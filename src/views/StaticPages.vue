@@ -70,6 +70,7 @@ async function loadHotSearch() {
 // 说说托管在 GitHub Issues（label=moment），评论即回复；拉不到时用本地数据兜底
 const moments = ref(localMoments)
 const openReply = ref(null)
+const replyTimedOut = ref({})
 async function loadMoments() {
   if (props.kind !== 'moment') return
   try {
@@ -107,6 +108,10 @@ function toggleReply(m, el) {
     script.setAttribute('crossorigin', 'anonymous')
     script.async = true
     box.appendChild(script)
+    setTimeout(() => {
+      const frame = box.querySelector('iframe')
+      if (!frame || frame.offsetHeight < 40) replyTimedOut.value = { ...replyTimedOut.value, [m.issue]: true }
+    }, 8000)
   }, 50)
 }
 function startGuestbook() { guestbookStarted.value = true; mountGuestbook() }
@@ -170,8 +175,9 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
           <a class="reply-link" :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">#{{ m.issue }} ↗</a>
         </div>
         <div v-if="m.issue && openReply === m.issue" :id="'moment-reply-' + m.issue" class="moment-reply">
-          <p class="reply-loading">{{ t('loading') }}… {{ t('replyFallback') }}
+          <p v-if="!replyTimedOut[m.issue]" class="reply-loading">{{ t('loading') }}… {{ t('replyFallback') }}
             <a :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">GitHub ↗</a></p>
+          <a v-else class="reply-timeout" :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">💬 {{ t('replyTimeout') }} ↗</a>
         </div>
       </div>
       <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" /></div>
@@ -297,6 +303,8 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
 .reply-btn:hover { background: var(--el-color-primary); color: #fff; }
 .reply-link { font-size: 12px; color: var(--front-text-muted); }
 .moment-reply { margin-top: 10px; min-height: 120px; }
+.reply-timeout { display: inline-flex; margin-bottom: 10px; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 14px;
+  color: #fff; background: var(--brand-grad); box-shadow: 0 10px 24px rgba(124,92,246,.35); }
 .reply-loading { font-size: 13px; color: var(--front-text-faint); margin: 0 0 8px; }
 .moment-reply .utterances { max-width: 100%; }
 .moment-list { position: relative; display: flex; flex-direction: column; gap: 18px; padding-left: 34px; }

@@ -71,7 +71,7 @@ body {
 h1, h2, h3, h4 { letter-spacing: 0.005em; }
 button, input { font-family: inherit; }
 a { color: inherit; text-decoration: none; }
-.front-main { padding: 20px 0 40px; }
+.front-main { padding: 20px 0 40px; min-height: 72vh; }
 .front-main__inner { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; gap: 24px; align-items: flex-start; }
 .front-main__left { flex: 1; min-width: 0; }
 .front-main__right { width: 300px; flex-shrink: 0; position: sticky; top: 76px; }

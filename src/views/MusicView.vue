@@ -130,7 +130,7 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
         </aside>
         <div class="player-main">
       <div class="list-card music-list">
-        <p v-if="state === 'loading'" class="empty-tip">{{ t('loading') }}</p>
+        <div v-if="state === 'loading'" class="music-skeleton"><div v-for="n in 6" :key="n" class="sk-row"></div></div>
         <p v-else-if="state === 'empty'" class="empty-tip">{{ t('musicEmpty') }}</p>
         <button v-for="(tr, i) in pageTracks" :key="tr.id" class="track-row"
           :class="{ active: (page - 1) * PAGE_SIZE + i === current }" @click="play((page - 1) * PAGE_SIZE + i)">
@@ -224,4 +224,8 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
   .vinyl { width: 240px; height: 240px; }
   .vinyl-cover { width: 132px; height: 132px; }
 }
+.music-skeleton { padding: 14px; min-height: 420px; }
+.music-skeleton .sk-row { height: 52px; border-radius: 14px; margin-bottom: 12px;
+  background: linear-gradient(90deg, rgba(255,255,255,.08) 25%, rgba(255,255,255,.18) 50%, rgba(255,255,255,.08) 75%);
+  background-size: 200% 100%; animation: sk-shine 1.4s infinite; }
 </style>

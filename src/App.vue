@@ -13,7 +13,7 @@ const MusicView = defineAsyncComponent(() => import('./views/MusicView.vue'))
 const NewsView = defineAsyncComponent(() => import('./views/NewsView.vue'))
 import SearchDialog from './components/common/SearchDialog.vue'
 import CoverPage from './components/common/CoverPage.vue'
-import { t } from './i18n.js'
+import { t, lang } from './i18n.js'
 
 // 轻量 hash 路由：GitHub Pages 静态托管下刷新不 404
 const route = ref(parse())
@@ -39,6 +39,14 @@ function enterBlog() {
 }
 const param = computed(() => route.value[1] || '')
 const active = computed(() => (page.value === 'post' ? 'home' : page.value))
+const TITLES = { home: '', archive: 'archive', category: 'category', tag: 'tag', column: 'column', series: 'series',
+  moment: 'moment', hot: 'hot', resource: 'resource', message: 'message', link: 'link', friend: 'friend',
+  music: 'music', news: 'aiNews', about: 'about', post: '' }
+watch([page, param, lang], () => {
+  const key = TITLES[page.value]
+  document.title = key ? `${t(key)} · ${t('siteName')}` : t('siteName')
+}, { immediate: true })
+
 
 const theme = ref(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
 function toggleTheme() {
@@ -81,7 +89,7 @@ function toggleTheme() {
           </div>
         </div>
       </div>
-      <div v-if="page !== 'post' && page !== 'music'" class="front-main__right">
+      <div v-if="page !== 'post' && page !== 'music' && page !== 'about'" class="front-main__right">
         <FrontSidebar />
       </div>
     </div>
