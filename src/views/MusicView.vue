@@ -47,7 +47,7 @@ watch(activeLyric, async () => {
 async function loadLyrics(id) {
   lyrics.value = []
   try {
-    const r = await fetch(`https://api.injahow.cn/meting/?server=netease&type=lrc&id=${id}`)
+    const r = await fetch(`https://api.zxki.cn/api/wyy?server=netease&type=lrc&id=${id}`)
     const text = await r.text()
     lyrics.value = text.split('\n').map((line) => {
       const m = line.match(/\[(\d+):([\d.]+)\](.*)/)
@@ -56,35 +56,16 @@ async function loadLyrics(id) {
   } catch { lyrics.value = [] }
 }
 
-async function gdJson(url) {
-  for (let k = 0; k < 3; k++) {
-    try {
-      const r = await fetch(url)
-      if (r.ok) return await r.json()
-    } catch { /* 重试 */ }
-    await new Promise((res) => setTimeout(res, 1200 * (k + 1)))
-  }
-  return null
-}
-async function fullUrl(tr) {
-  // GDStudio JOOX 源是整首（接口偶尔 503，自动重试）；搜不到再回退 Meting 试听
-  const q = encodeURIComponent(`${tr.name} ${tr.artist.split('/')[0]}`)
-  const list = await gdJson(`https://music-api.gdstudio.xyz/api.php?types=search&source=joox&name=${q}&count=5`)
-  const hit = list?.find((x) => x.name.includes(tr.name)) || list?.[0]
-  if (!hit) return null
-  const data = await gdJson(`https://music-api.gdstudio.xyz/api.php?types=url&source=joox&id=${encodeURIComponent(hit.url_id)}&br=320`)
-  return data?.url || null
-}
 async function play(i) {
   if (current.value === i) { toggle(); return }
   current.value = i
   progress.value = 0
   const tr = tracks.value[i]
   loadLyrics(tr.id)
-  const url = await fullUrl(tr)
-  if (current.value !== i) return
   const a = audio.value
-  a.src = url || `https://api.injahow.cn/meting/?server=netease&type=url&id=${tr.id}`
+  // 酷酷 Meting 整首源，失败回退 injahow
+  a.src = `https://api.zxki.cn/api/wyy?server=netease&type=url&id=${tr.id}`
+  a.onerror = () => { a.onerror = null; a.src = `https://api.injahow.cn/meting/?server=netease&type=url&id=${tr.id}`; a.play().catch(() => {}) }
   a.play().then(() => { playing.value = true }).catch(() => { playing.value = false })
 }
 function toggle() {

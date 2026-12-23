@@ -1,16 +1,16 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import FrontHeader from './components/FrontHeader.vue'
 import FrontSidebar from './components/FrontSidebar.vue'
 import FrontFooter from './components/FrontFooter.vue'
 import HomeView from './views/HomeView.vue'
-import PostView from './views/PostView.vue'
-import ArchiveView from './views/ArchiveView.vue'
-import TaxonomyView from './views/TaxonomyView.vue'
-import AboutView from './views/AboutView.vue'
-import StaticPages from './views/StaticPages.vue'
-import MusicView from './views/MusicView.vue'
-import NewsView from './views/NewsView.vue'
+const PostView = defineAsyncComponent(() => import('./views/PostView.vue'))
+const ArchiveView = defineAsyncComponent(() => import('./views/ArchiveView.vue'))
+const TaxonomyView = defineAsyncComponent(() => import('./views/TaxonomyView.vue'))
+const AboutView = defineAsyncComponent(() => import('./views/AboutView.vue'))
+const StaticPages = defineAsyncComponent(() => import('./views/StaticPages.vue'))
+const MusicView = defineAsyncComponent(() => import('./views/MusicView.vue'))
+const NewsView = defineAsyncComponent(() => import('./views/NewsView.vue'))
 import SearchDialog from './components/SearchDialog.vue'
 import CoverPage from './components/CoverPage.vue'
 import { t } from './i18n.js'

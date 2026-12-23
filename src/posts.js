@@ -100,7 +100,8 @@ export const posts = Object.entries(files)
       cover: meta.cover || '',
       summary: meta.summary || excerpt(body),
       top: meta.top === 'true',
-      html: (headingSeq = 0, marked.parse(renderMath(body))),
+      body,
+      get html() { return (headingSeq = 0, marked.parse(renderMath(body))) },
       toc: extractToc(body),
       words: body.replace(/\s/g, '').length
     }
