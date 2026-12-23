@@ -169,7 +169,10 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
           <button class="reply-btn" @click="toggleReply(m)">💬 {{ t('reply') }}<span v-if="m.comments"> ({{ m.comments }})</span></button>
           <a class="reply-link" :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">#{{ m.issue }} ↗</a>
         </div>
-        <div v-if="m.issue && openReply === m.issue" :id="'moment-reply-' + m.issue" class="moment-reply"></div>
+        <div v-if="m.issue && openReply === m.issue" :id="'moment-reply-' + m.issue" class="moment-reply">
+          <p class="reply-loading">{{ t('loading') }}… {{ t('replyFallback') }}
+            <a :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </div>
       </div>
       <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" /></div>
     </div>
@@ -294,6 +297,8 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
 .reply-btn:hover { background: var(--el-color-primary); color: #fff; }
 .reply-link { font-size: 12px; color: var(--front-text-muted); }
 .moment-reply { margin-top: 10px; min-height: 120px; }
+.reply-loading { font-size: 13px; color: var(--front-text-faint); margin: 0 0 8px; }
+.moment-reply .utterances { max-width: 100%; }
 .moment-list { position: relative; display: flex; flex-direction: column; gap: 18px; padding-left: 34px; }
 .moment-list::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 3px; border-radius: 999px;
   background: linear-gradient(180deg, #409eff, #a855f7, rgba(168,85,247,.15)); }
