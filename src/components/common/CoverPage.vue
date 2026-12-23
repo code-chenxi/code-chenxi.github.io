@@ -77,5 +77,12 @@ function enter() {
 .cover__stats i { width: 1px; height: 16px; background: rgba(255,255,255,.3); }
 .cover__hint { position: absolute; bottom: 26px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.65); font-size: 13px; letter-spacing: 4px; margin: 0; animation: cover-bob 1.6s ease-in-out infinite; }
 @keyframes cover-bob { 0%,100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(6px); opacity: 1; } }
-@media (max-width: 640px) { .cover__card { padding: 34px 24px 28px; } .cover__name { font-size: 29px; letter-spacing: 3px; } .cover__quote { font-size: 16px; } }
+@media (max-width: 640px) {
+  .cover__card { padding: 30px 22px 26px; margin: 14px; width: calc(100% - 28px); border-radius: 22px; }
+  .cover__name { font-size: 27px; letter-spacing: 2px; margin: 16px 0 6px; }
+  .cover__bio { font-size: 13.5px; }
+  .cover__quote { font-size: 15.5px; margin: 18px auto 2px; }
+  .cover__btn { margin-top: 20px; padding: 13px 34px; min-height: 48px; }
+  .cover__stats { gap: 12px; margin-top: 22px; }
+}
 </style>

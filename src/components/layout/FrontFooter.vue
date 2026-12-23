@@ -72,8 +72,11 @@ const cols = [
   .front-footer__inner { grid-template-columns: 1fr 1fr; padding: var(--sp-8) var(--sp-5) var(--sp-6); }
   .front-footer__brand { grid-column: 1 / -1; }
 }
-@media (max-width: 480px) {
-  .front-footer__inner { grid-template-columns: 1fr 1fr; gap: var(--sp-6) var(--sp-4); }
-  .front-footer__bar { padding: var(--sp-4) var(--sp-5); }
+@media (max-width: 640px) {
+  .front-footer__inner { grid-template-columns: repeat(3, 1fr); gap: var(--sp-6) var(--sp-3); padding: var(--sp-8) var(--sp-5) var(--sp-6); }
+  .front-footer__col { gap: 2px; }
+  .front-footer__col a { font-size: 14px; padding: 7px 0; }
+  .front-footer__bio { max-width: none; }
+  .front-footer__bar { padding: var(--sp-4) var(--sp-5); flex-direction: column; gap: 6px; }
 }
 </style>
