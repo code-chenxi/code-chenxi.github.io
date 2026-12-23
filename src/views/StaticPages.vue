@@ -118,7 +118,7 @@ watch(() => props.theme, mountGuestbook)
         <h2 class="link-group__title">{{ term(g.group) }}</h2>
         <div class="card-grid">
           <a v-for="l in g.links" :key="l.name" class="group-card small" :href="l.url" target="_blank" rel="noopener">
-            <div class="group-card__name">{{ term(l.name) }}</div>
+            <div class="group-card__name"><img class="link-icon" :src="`https://api.zxki.cn/api/ico?url=${encodeURIComponent(l.url)}`" alt="" loading="lazy" @error="$event.target.style.display = 'none'" />{{ term(l.name) }}<span class="link-arrow">↗</span></div>
             <div class="group-card__first">{{ lang === 'en' && l.descEn ? l.descEn : l.desc }}</div>
           </a>
         </div>
@@ -159,6 +159,8 @@ watch(() => props.theme, mountGuestbook)
 .group-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px var(--front-shadow-color); }
 .group-card.small { padding: 16px 18px; }
 .group-card__cover { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #409eff, #8b5cf6); color: #fff; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.link-icon { width: 20px; height: 20px; border-radius: 5px; vertical-align: -4px; margin-right: 8px; background: var(--front-soft-bg); }
+.link-arrow { float: right; color: var(--front-text-faint); font-size: 13px; }
 .group-card__name { font-size: 16px; font-weight: 700; color: var(--front-text-title); margin-bottom: 6px; }
 .group-card__meta { font-size: 12px; color: var(--front-text-muted); margin-bottom: 8px; }
 .group-card__first { font-size: 13px; color: var(--front-text-secondary); line-height: 1.6; }
