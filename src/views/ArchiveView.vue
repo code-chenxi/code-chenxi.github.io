@@ -13,6 +13,15 @@ const yearGroups = computed(() => {
   }
   return [...map.entries()].map(([year, items]) => ({ year, items }))
 })
+const shown = ref(10)
+const pagedGroups = computed(() => {
+  let left = shown.value
+  return yearGroups.value.map((g) => {
+    const items = g.items.slice(0, Math.max(0, left))
+    left -= items.length
+    return { ...g, items }
+  }).filter((g) => g.items.length)
+})
 const latestDate = computed(() => posts.reduce((m, p) => (p.date > m ? p.date : m), ''))
 const activeYear = ref('')
 function scrollToYear(y) { document.getElementById(`archive-year-${y}`)?.scrollIntoView({ behavior: 'smooth' }) }
@@ -49,7 +58,7 @@ const day = (d) => d.slice(8, 10)
         </div>
       </aside>
       <div class="archive-timeline">
-        <section v-for="g in yearGroups" :id="`archive-year-${g.year}`" :key="g.year" class="year-section" :data-year="g.year">
+        <section v-for="g in pagedGroups" :id="`archive-year-${g.year}`" :key="g.year" class="year-section" :data-year="g.year">
           <div class="year-section__head">
             <span class="year-section__num">{{ g.year }}</span>
             <span class="year-section__total">{{ t('groupTotal', g.items.length) }}</span>
@@ -72,6 +81,7 @@ const day = (d) => d.slice(8, 10)
         </section>
       </div>
     </div>
+    <button v-if="shown < posts.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ posts.length - shown }}）</button>
   </div>
 </template>
 

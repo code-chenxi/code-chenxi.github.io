@@ -53,12 +53,17 @@ const index = computed(() => [
   })))
 ])
 
+const shown = ref(14)
 const results = computed(() => {
   const k = keyword.value.trim().toLowerCase()
-  if (!k) return index.value.slice(0, 14)
-  return index.value.filter((i) => i.text.toLowerCase().includes(k)).slice(0, 50)
+  const all = !k ? index.value : index.value.filter((i) => i.text.toLowerCase().includes(k))
+  return all.slice(0, shown.value)
 })
 
+const total = computed(() => {
+  const k = keyword.value.trim().toLowerCase()
+  return !k ? index.value.length : index.value.filter((i) => i.text.toLowerCase().includes(k)).length
+})
 async function show() {
   open.value = true
   await nextTick()
@@ -109,6 +114,7 @@ onUnmounted(() => {
           <span class="search-result__arrow">{{ item.external ? '↗' : '→' }}</span>
         </button>
       </div>
+      <button v-if="shown < total" class="load-more-btn" @click="shown += 14">{{ t('loadMore') }}（{{ total - shown }}）</button>
       <div class="search-dialog__foot">Ctrl+K {{ t('search') }} · Esc {{ t('close') }} · Enter {{ t('openFirst') }}</div>
     </div>
   </div>

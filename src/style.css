@@ -468,3 +468,24 @@ a.article-card:hover, .project-card:hover, .link-card:hover, .group-card:hover,
 @media (max-width: 560px) {
   :root { --card-radius: 18px; }
 }
+
+/* 加载更多按钮（全站长列表懒加载） */
+.load-more-btn { display: block; margin: 22px auto 6px; border: 1px solid var(--card-border);
+  background: var(--card-surface); color: var(--brand-primary); font-size: 14px; font-weight: 800;
+  padding: 12px 34px; border-radius: 999px; cursor: pointer; box-shadow: var(--card-shadow);
+  transition: all .22s ease; }
+.load-more-btn:hover { transform: translateY(-2px); color: #fff; background: var(--brand-grad); box-shadow: var(--card-shadow-hover); }
+/* 分类/标签列表卡与当前分类条并入卡片语言 */
+.article-list, .tag-articles, .current-category, .tag-cloud {
+  background: var(--card-surface) !important; border: 1px solid var(--card-border) !important;
+  border-radius: var(--card-radius) !important; box-shadow: var(--card-shadow) !important;
+}
+/* 关于「当前在做」行卡片 */
+.doing-item { border-bottom: none !important; margin-bottom: 12px; padding: 16px 18px !important; }
+.doing-item:last-child { margin-bottom: 0; }
+.doing-item__emoji { flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px; font-size: 23px;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  background: linear-gradient(135deg, #5b6cff, #a855f7); box-shadow: 0 10px 22px rgba(124,92,246,.38); }
+.doing-item:nth-child(2) .doing-item__emoji { background: linear-gradient(135deg, #10b981, #06b6d4); box-shadow: 0 10px 22px rgba(16,185,129,.35); }
+.doing-item:nth-child(3) .doing-item__emoji { background: linear-gradient(135deg, #f59e0b, #ec4899); box-shadow: 0 10px 22px rgba(245,158,11,.35); }
+.doing-item:nth-child(4) .doing-item__emoji { background: linear-gradient(135deg, #a855f7, #ff9a62); box-shadow: 0 10px 22px rgba(255,154,98,.35); }
