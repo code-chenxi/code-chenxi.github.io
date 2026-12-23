@@ -2,16 +2,24 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { t } from '../i18n.js'
 
-// 沉浸式听歌页：模糊封面背景 + 旋转唱片 + 同步歌词
-// 歌单构建时抓取 music.json；播放与歌词走 Meting 接口（网易云外链已 404）
+// 音乐馆：桌面播放器布局（左导航 / 中歌曲列表 / 底播放栏 / 歌词面板）
+// 歌单构建时抓取 music.json；播放与歌词走 Meting 接口
 const playlists = ref([])
 const activeList = ref(0)
-const page = ref(1)
-const PAGE_SIZE = 10
-const tracks = computed(() => playlists.value[activeList.value]?.tracks || [])
-const pageCount = computed(() => Math.max(1, Math.ceil(tracks.value.length / PAGE_SIZE)))
-const pageTracks = computed(() => tracks.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
 const state = ref('loading')
+const keyword = ref('')
+const charts = computed(() => playlists.value.map((p, i) => ({ ...p, i })).filter((p) => p.kind !== 'artist'))
+const artists = computed(() => playlists.value.map((p, i) => ({ ...p, i })).filter((p) => p.kind === 'artist'))
+const active = computed(() => playlists.value[activeList.value] || null)
+const tracks = computed(() => active.value?.tracks || [])
+const shown = computed(() => {
+  const k = keyword.value.trim().toLowerCase()
+  return tracks.value.map((tr, i) => ({ tr, i })).filter(({ tr }) =>
+    !k || tr.name.toLowerCase().includes(k) || tr.artist.toLowerCase().includes(k) || tr.album.toLowerCase().includes(k))
+})
+const totalTracks = computed(() => playlists.value.reduce((n, p) => n + p.tracks.length, 0))
+const headerCover = computed(() => tracks.value.find((x) => x.cover)?.cover || '')
+
 const current = ref(-1)
 const playing = ref(false)
 const progress = ref(0)
@@ -19,6 +27,10 @@ const duration = ref(0)
 const audio = ref(null)
 const lyrics = ref([])
 const lyricEl = ref(null)
+const showLyrics = ref(true)
+const mode = ref('loop') // loop | shuffle | one
+const volume = ref(0.8)
+const muted = ref(false)
 const cur = computed(() => tracks.value[current.value] || null)
 const activeLyric = computed(() => {
   let idx = -1
@@ -29,6 +41,8 @@ const fmt = (s) => {
   if (!isFinite(s) || s < 0) return '0:00'
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 }
+const modeIcon = computed(() => ({ loop: '🔁', shuffle: '🔀', one: '🔂' }[mode.value]))
+const modeLabel = computed(() => t('mode_' + mode.value))
 
 onMounted(async () => {
   try {
@@ -43,6 +57,7 @@ watch(activeLyric, async () => {
   await nextTick()
   lyricEl.value?.querySelector('.lyric-line.active')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
 })
+watch([volume, muted], () => { if (audio.value) { audio.value.volume = volume.value; audio.value.muted = muted.value } })
 
 async function loadLyrics(id) {
   lyrics.value = []
@@ -56,13 +71,15 @@ async function loadLyrics(id) {
   } catch { lyrics.value = [] }
 }
 
-async function play(i) {
+function play(i) {
   if (current.value === i) { toggle(); return }
   current.value = i
   progress.value = 0
+  duration.value = tracks.value[i]?.duration || 0
   const tr = tracks.value[i]
   loadLyrics(tr.id)
   const a = audio.value
+  a.volume = volume.value; a.muted = muted.value
   // 酷酷 Meting 整首源，失败回退 injahow
   a.src = `https://api.zxki.cn/api/wyy?server=netease&type=url&id=${tr.id}`
   a.onerror = () => { a.onerror = null; a.src = `https://api.injahow.cn/meting/?server=netease&type=url&id=${tr.id}`; a.play().catch(() => {}) }
@@ -75,16 +92,31 @@ function toggle() {
 }
 function step(d) {
   if (!tracks.value.length) return
+  if (mode.value === 'shuffle' && tracks.value.length > 1) {
+    let n = current.value
+    while (n === current.value) n = Math.floor(Math.random() * tracks.value.length)
+    play(n); return
+  }
   play((current.value + d + tracks.value.length) % tracks.value.length)
 }
+function onEnded() {
+  if (mode.value === 'one') { audio.value.currentTime = 0; audio.value.play().catch(() => {}); return }
+  step(1)
+}
+function cycleMode() { mode.value = { loop: 'shuffle', shuffle: 'one', one: 'loop' }[mode.value] }
 function seek(e) {
   const a = audio.value
   if (!a || !duration.value) return
   const rect = e.currentTarget.getBoundingClientRect()
   a.currentTime = ((e.clientX - rect.left) / rect.width) * duration.value
+  progress.value = a.currentTime
 }
-function setList(i) { activeList.value = i; page.value = 1; current.value = -1; playing.value = false; lyrics.value = []; audio.value?.pause() }
-function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
+function setList(i) {
+  if (i === activeList.value) return
+  activeList.value = i; keyword.value = ''; current.value = -1
+  playing.value = false; lyrics.value = []; progress.value = 0; duration.value = 0
+  audio.value?.pause()
+}
 </script>
 
 <template>
@@ -95,185 +127,264 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
       <div class="music-head">
         <span class="music-head__eyebrow">MUSIC HALL</span>
         <h1 class="music-head__title">🎵 {{ t('music') }}</h1>
-        <p class="music-head__desc">{{ t('musicDesc') }}</p>
+        <p class="music-head__desc">{{ t('musicDesc') }}<span v-if="totalTracks"> · {{ playlists.length }} {{ t('playlistsUnit') }} / {{ totalTracks }} {{ t('tracksUnit') }}</span></p>
       </div>
-      <div class="music-stage">
-        <div class="vinyl-wrap">
+
+      <div class="app">
+        <!-- 左侧导航 -->
+        <aside class="app-side">
+          <p class="app-side__group">🔥 {{ t('charts') }}</p>
+          <button v-for="p in charts" :key="p.name" class="app-side__item" :class="{ active: p.i === activeList }" @click="setList(p.i)">
+            <span class="app-side__name">{{ p.name }}</span><span class="app-side__count">{{ p.tracks.length }}</span>
+          </button>
+          <p class="app-side__group">🎤 {{ t('artists') }}</p>
+          <button v-for="p in artists" :key="p.name" class="app-side__item" :class="{ active: p.i === activeList }" @click="setList(p.i)">
+            <span class="app-side__name">{{ p.name }}</span><span class="app-side__count">{{ p.tracks.length }}</span>
+          </button>
+        </aside>
+
+        <!-- 中间歌曲列表 -->
+        <section class="app-main">
+          <div class="list-head">
+            <img v-if="headerCover" class="list-head__cover" :src="headerCover" alt="" />
+            <div v-else class="list-head__cover list-head__cover--ph">🎵</div>
+            <div class="list-head__meta">
+              <span class="list-head__kind">{{ active?.kind === 'artist' ? '🎤 ' + t('artists') : '🔥 ' + t('charts') }}</span>
+              <h2 class="list-head__name">{{ active?.name || t('music') }}</h2>
+              <p class="list-head__sub">{{ tracks.length }} {{ t('tracksUnit') }}</p>
+              <div class="list-head__actions">
+                <button class="play-all" :disabled="!tracks.length" @click="play(0)">▶ {{ t('playAll') }}</button>
+                <input v-model="keyword" class="song-search" type="search" :placeholder="t('searchSong')" />
+              </div>
+            </div>
+          </div>
+
+          <div v-if="state === 'loading'" class="music-skeleton"><div v-for="n in 8" :key="n" class="sk-row"></div></div>
+          <p v-else-if="state === 'empty'" class="empty-tip">{{ t('musicEmpty') }}</p>
+          <template v-else>
+            <div class="song-table__head">
+              <span class="col-idx">#</span><span class="col-name">{{ t('song') }}</span>
+              <span class="col-artist">{{ t('singer') }}</span><span class="col-album">{{ t('album') }}</span>
+              <span class="col-dur">{{ t('duration') }}</span>
+            </div>
+            <div class="song-list">
+              <button v-for="{ tr, i } in shown" :key="tr.id + '-' + i" class="song-row" :class="{ active: i === current }" @click="play(i)">
+                <span class="col-idx">
+                  <span v-if="i === current && playing" class="eq-mini"><i></i><i></i><i></i></span>
+                  <template v-else>{{ i + 1 }}</template>
+                </span>
+                <span class="col-name">
+                  <img v-if="tr.cover" class="song-cover" :src="tr.cover" alt="" loading="lazy" />
+                  <span class="song-name">{{ tr.name }}</span>
+                </span>
+                <span class="col-artist">{{ tr.artist }}</span>
+                <span class="col-album">{{ tr.album }}</span>
+                <span class="col-dur">{{ tr.duration ? fmt(tr.duration) : '—' }}</span>
+              </button>
+              <p v-if="!shown.length" class="empty-tip">{{ t('noResult') }}</p>
+            </div>
+          </template>
+        </section>
+
+        <!-- 右侧正在播放 / 歌词 -->
+        <aside v-if="showLyrics" class="app-now">
           <div class="vinyl" :class="{ spinning: playing }">
             <img v-if="cur?.cover" class="vinyl-cover" :src="cur.cover" alt="" />
             <span v-else class="vinyl-emoji">🎵</span>
             <span class="vinyl-hole"></span>
           </div>
-          <div class="tonearm" :class="{ on: playing }"></div>
-        </div>
-        <div class="music-info">
-          <h2 class="music-title">{{ cur ? cur.name : t('musicPick') }}</h2>
-          <p class="music-artist">{{ cur ? `${cur.artist} · ${cur.album}` : t('musicDesc') }}</p>
+          <h3 class="now-title">{{ cur ? cur.name : t('musicPick') }}</h3>
+          <p class="now-artist">{{ cur ? cur.artist : t('musicDesc') }}</p>
           <div ref="lyricEl" class="lyrics">
             <p v-if="!cur" class="lyric-line">🎵</p>
             <p v-else-if="!lyrics.length" class="lyric-line">{{ t('lyricLoading') }}</p>
             <p v-for="(l, i) in lyrics" :key="i" class="lyric-line" :class="{ active: i === activeLyric }">{{ l.text }}</p>
           </div>
-          <div class="player-bar" @click="seek">
-            <div class="player-bar__fill" :style="{ width: duration ? (progress / duration * 100) + '%' : '0%' }"></div>
-          </div>
-          <div class="player-time"><span>{{ fmt(progress) }}</span><span>{{ fmt(duration) }}</span></div>
-          <div class="eq" :class="{ on: playing }" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="player-controls">
-            <button class="player-btn" @click="step(-1)">⏮</button>
-            <button class="player-btn play" @click="toggle">{{ playing ? '⏸' : '▶' }}</button>
-            <button class="player-btn" @click="step(1)">⏭</button>
-          </div>
-        </div>
+        </aside>
       </div>
 
-      <div class="player-layout">
-        <aside class="player-side">
-          <p class="player-side__title">🎧 {{ t('music') }}</p>
-          <button v-for="(pl, i) in playlists" :key="pl.name" class="player-side__item" :class="{ active: i === activeList }" @click="setList(i)">
-            <span>{{ i === 0 ? '🔥' : '🎤' }} {{ pl.name }}</span><span class="player-side__count">{{ pl.tracks.length }}</span>
-          </button>
-        </aside>
-        <div class="player-main">
-      <div class="list-card music-list">
-        <div v-if="state === 'loading'" class="music-skeleton"><div v-for="n in 6" :key="n" class="sk-row"></div></div>
-        <p v-else-if="state === 'empty'" class="empty-tip">{{ t('musicEmpty') }}</p>
-        <button v-for="(tr, i) in pageTracks" :key="tr.id" class="track-row"
-          :class="{ active: (page - 1) * PAGE_SIZE + i === current }" @click="play((page - 1) * PAGE_SIZE + i)">
-          <span class="rank" :class="'rank--' + ((page - 1) * PAGE_SIZE + i + 1)">{{ (page - 1) * PAGE_SIZE + i === current && playing ? '♪' : (page - 1) * PAGE_SIZE + i + 1 }}</span>
-          <img v-if="tr.cover" class="track-cover" :src="tr.cover" alt="" loading="lazy" />
-          <span class="track-main">
-            <span class="track-name">{{ tr.name }}</span>
-            <span class="track-artist">{{ tr.artist }} · {{ tr.album }}</span>
-          </span>
-          <span class="track-play">{{ (page - 1) * PAGE_SIZE + i === current && playing ? '⏸' : '▶' }}</span>
-        </button>
-      </div>
-      <div v-if="pageCount > 1" class="pagination">
-        <button class="page-btn" :disabled="page === 1" @click="goto(page - 1)">‹</button>
-        <button v-for="p in pageCount" :key="p" class="page-btn" :class="{ active: p === page }" @click="goto(p)">{{ p }}</button>
-        <button class="page-btn" :disabled="page === pageCount" @click="goto(page + 1)">›</button>
-      </div>
+      <!-- 底部播放栏 -->
+      <div class="player-bar-wrap">
+        <div class="pb-progress" @click="seek">
+          <div class="pb-progress__fill" :style="{ width: duration ? (progress / duration * 100) + '%' : '0%' }"></div>
+        </div>
+        <div class="pb">
+          <div class="pb-song">
+            <img v-if="cur?.cover" class="pb-cover" :class="{ spinning: playing }" :src="cur.cover" alt="" />
+            <span v-else class="pb-cover pb-cover--ph">🎵</span>
+            <span class="pb-meta">
+              <span class="pb-name">{{ cur ? cur.name : t('musicPick') }}</span>
+              <span class="pb-artist">{{ cur ? cur.artist : '—' }}</span>
+            </span>
+          </div>
+          <div class="pb-center">
+            <div class="pb-controls">
+              <button class="pb-btn" :title="modeLabel" @click="cycleMode">{{ modeIcon }}</button>
+              <button class="pb-btn" @click="step(-1)">⏮</button>
+              <button class="pb-btn play" @click="toggle">{{ playing ? '⏸' : '▶' }}</button>
+              <button class="pb-btn" @click="step(1)">⏭</button>
+              <button class="pb-btn" :class="{ on: showLyrics }" :title="t('lyrics')" @click="showLyrics = !showLyrics">词</button>
+            </div>
+            <div class="pb-time">{{ fmt(progress) }} / {{ fmt(duration) }}<span v-if="cur"> · {{ modeLabel }}</span></div>
+          </div>
+          <div class="pb-volume">
+            <button class="pb-btn small" @click="muted = !muted">{{ muted || volume === 0 ? '🔇' : '🔊' }}</button>
+            <input v-model.number="volume" class="vol" type="range" min="0" max="1" step="0.01" @input="muted = false" />
+          </div>
         </div>
       </div>
     </div>
-    <audio ref="audio" @timeupdate="progress = audio.currentTime" @loadedmetadata="duration = audio.duration"
-      @ended="step(1)" @pause="playing = false" @play="playing = true"></audio>
+    <audio ref="audio" @timeupdate="progress = audio.currentTime"
+      @loadedmetadata="duration = audio.duration || duration"
+      @ended="onEnded" @pause="playing = false" @play="playing = true"></audio>
   </div>
 </template>
 
 <style scoped>
-.music-page { position: relative; border-radius: 24px; overflow: hidden; padding: 34px 30px 26px; isolation: isolate; }
+.music-page { position: relative; border-radius: 28px; overflow: hidden; isolation: isolate;
+  border: 1px solid rgba(168,140,255,.35); box-shadow: 0 30px 70px rgba(20,14,60,.45); padding: 34px 30px 24px; }
 .music-bg { position: absolute; inset: -40px; z-index: -2; background: url('/cover-bg.jpg') center/cover no-repeat;
   filter: blur(34px) saturate(1.25); transform: scale(1.08); transition: background-image .6s ease; }
-.music-veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, rgba(8,12,28,.72), rgba(28,18,54,.78)); }
-.music-stage { display: flex; gap: 44px; align-items: center; color: #fff; margin-bottom: 30px; }
-.vinyl-wrap { position: relative; flex-shrink: 0; }
-.vinyl { position: relative; width: 300px; height: 300px; border-radius: 50%;
+.music-veil { position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(155deg, rgba(16,14,44,.84), rgba(58,28,92,.78) 55%, rgba(120,52,40,.68)); }
+.music-head { color: #fff; margin-bottom: 22px; }
+.music-head__eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .28em;
+  background: linear-gradient(90deg, #a5b0ff, #ffb38a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.music-head__title { margin: 6px 0 4px; font-size: clamp(30px, 4vw, 42px); font-weight: 900; }
+.music-head__desc { margin: 0; color: rgba(255,255,255,.72); font-size: 14.5px; }
+
+.app { display: grid; grid-template-columns: 208px minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.app-side, .app-main, .app-now {
+  background: linear-gradient(160deg, rgba(91,108,255,.20), rgba(255,154,98,.10)), rgba(10,14,30,.58);
+  border: 1px solid rgba(168,140,255,.35); border-radius: 22px; box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  backdrop-filter: blur(14px); color: #fff; }
+.app-side { padding: 16px 12px; position: sticky; top: 84px; max-height: calc(100vh - 220px); overflow-y: auto; scrollbar-width: thin; }
+.app-side__group { margin: 14px 10px 8px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; color: rgba(255,255,255,.6); }
+.app-side__group:first-child { margin-top: 2px; }
+.app-side__item { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; cursor: pointer;
+  background: transparent; color: rgba(255,255,255,.88); font-size: 15px; font-weight: 700;
+  padding: 10px 12px; border-radius: 13px; transition: all .2s ease; text-align: left; }
+.app-side__item:hover { background: rgba(255,255,255,.12); transform: translateX(2px); }
+.app-side__item.active { background: linear-gradient(135deg, #5b6cff, #a855f7 60%, #ff9a62 140%); color: #fff;
+  box-shadow: 0 10px 24px rgba(124,92,246,.45); }
+.app-side__count { font-size: 12px; opacity: .75; font-family: 'JetBrains Mono', Consolas, monospace; }
+
+.app-main { padding: 22px; min-height: 560px; }
+.list-head { display: flex; gap: 22px; align-items: flex-end; margin-bottom: 20px; }
+.list-head__cover { width: 148px; height: 148px; border-radius: 20px; object-fit: cover; flex-shrink: 0;
+  box-shadow: 0 22px 44px rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.2); }
+.list-head__cover--ph { display: flex; align-items: center; justify-content: center; font-size: 56px;
+  background: linear-gradient(135deg, #5b6cff, #a855f7, #ff9a62); }
+.list-head__kind { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; color: #ffb38a; }
+.list-head__name { margin: 4px 0 2px; font-size: clamp(28px, 3.4vw, 40px); font-weight: 900; line-height: 1.15; }
+.list-head__sub { margin: 0 0 14px; color: rgba(255,255,255,.68); font-size: 13.5px; }
+.list-head__actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.play-all { border: none; cursor: pointer; padding: 11px 26px; border-radius: 999px; color: #fff;
+  font-size: 15px; font-weight: 800; background: linear-gradient(120deg, #5b6cff, #a855f7 55%, #ff9a62);
+  box-shadow: 0 12px 28px rgba(168,85,247,.5); transition: all .22s ease; }
+.play-all:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(168,85,247,.6); }
+.play-all:disabled { opacity: .5; cursor: default; }
+.song-search { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.10); color: #fff;
+  border-radius: 999px; padding: 10px 18px; font-size: 14px; outline: none; width: 210px; }
+.song-search::placeholder { color: rgba(255,255,255,.55); }
+.song-search:focus { border-color: rgba(255,179,138,.8); background: rgba(255,255,255,.16); }
+
+.song-table__head, .song-row { display: grid; grid-template-columns: 44px minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.1fr) 56px;
+  gap: 14px; align-items: center; padding: 10px 14px; }
+.song-table__head { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; color: rgba(255,255,255,.55);
+  border-bottom: 1px solid rgba(255,255,255,.14); }
+.song-list { max-height: 620px; overflow-y: auto; scrollbar-width: thin; }
+.song-row { width: 100%; border: none; background: transparent; cursor: pointer; text-align: left;
+  border-radius: 14px; color: rgba(255,255,255,.82); font-size: 14.5px; transition: background .18s ease; }
+.song-row:nth-child(even) { background: rgba(255,255,255,.035); }
+.song-row:hover { background: rgba(255,255,255,.11); }
+.song-row.active { background: linear-gradient(90deg, rgba(91,108,255,.35), rgba(255,154,98,.22)); color: #fff; }
+.col-idx { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 13px; color: rgba(255,255,255,.6); text-align: center; }
+.song-row.active .col-idx { color: #ffb38a; }
+.col-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.song-cover { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+.song-name { font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.col-artist, .col-album { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.col-dur { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 13px; color: rgba(255,255,255,.6); text-align: right; }
+.eq-mini { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 16px; }
+.eq-mini i { width: 4px; border-radius: 2px; background: linear-gradient(180deg, #ff9a62, #a855f7); animation: eq-b 0.9s ease-in-out infinite; }
+.eq-mini i:nth-child(2) { animation-delay: .18s; } .eq-mini i:nth-child(3) { animation-delay: .36s; }
+@keyframes eq-b { 0%,100% { height: 5px; } 50% { height: 16px; } }
+
+.app-now { padding: 26px 22px 20px; text-align: center; position: sticky; top: 84px; }
+.vinyl { position: relative; width: 208px; height: 208px; margin: 0 auto; border-radius: 50%;
   background: repeating-radial-gradient(circle, #111 0 2px, #1d1d22 2px 4px);
-  box-shadow: 0 34px 70px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.06);
+  box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 50px rgba(138,92,246,.4);
   display: flex; align-items: center; justify-content: center; }
 .vinyl.spinning { animation: vinyl-spin 9s linear infinite; }
 @keyframes vinyl-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-.vinyl-cover { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 5px solid rgba(255,255,255,.18); }
-.vinyl-emoji { font-size: 84px; }
-.vinyl-hole { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #0b0f1e; border: 3px solid rgba(255,255,255,.35); }
-.tonearm { position: absolute; top: -8px; right: -16px; width: 118px; height: 10px; border-radius: 999px;
-  background: linear-gradient(90deg, #d7dbe6, #8b93a7); transform-origin: right center; transform: rotate(-38deg);
-  transition: transform .8s ease; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
-.tonearm::after { content: ''; position: absolute; right: -13px; top: -9px; width: 28px; height: 28px; border-radius: 50%;
-  background: radial-gradient(circle, #e8ecf5, #7c8499); }
-.tonearm.on { transform: rotate(-16deg); }
-.music-info { flex: 1; min-width: 0; }
-.music-title { margin: 0; font-size: 34px; font-weight: 800; line-height: 1.25; }
-.music-artist { margin: 8px 0 0; font-size: 15px; color: rgba(255,255,255,.75); }
-.lyrics { height: 168px; overflow-y: auto; margin: 20px 0 6px; padding-right: 8px; scrollbar-width: none;
-  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
+.vinyl-cover { width: 118px; height: 118px; border-radius: 50%; object-fit: cover; border: 5px solid rgba(255,255,255,.18); }
+.vinyl-emoji { font-size: 60px; }
+.vinyl-hole { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #0b0f1e; border: 3px solid rgba(255,255,255,.35); }
+.now-title { margin: 18px 0 2px; font-size: 20px; font-weight: 800; }
+.now-artist { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.68); }
+.lyrics { height: 300px; overflow-y: auto; margin-top: 16px; scrollbar-width: none;
+  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); }
 .lyrics::-webkit-scrollbar { display: none; }
-.lyric-line { margin: 0; padding: 7px 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.48); transition: all .3s ease; }
-.lyric-line.active { color: #fff; font-size: 19px; font-weight: 800; text-shadow: 0 4px 22px rgba(125,211,252,.65); }
-.player-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,.25); margin-top: 18px; cursor: pointer; overflow: hidden; }
-.player-bar__fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7dd3fc, #a855f7); transition: width .3s linear; }
-.player-time { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,.7); margin-top: 7px; font-family: 'JetBrains Mono', Consolas, monospace; }
-.player-controls { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
-.player-btn { border: none; cursor: pointer; width: 48px; height: 48px; border-radius: 50%; font-size: 18px; color: #fff;
-  background: rgba(255,255,255,.16); transition: all .2s ease; }
-.player-btn:hover { background: rgba(255,255,255,.3); transform: translateY(-2px); }
-.player-btn.play { width: 64px; height: 64px; font-size: 24px; background: linear-gradient(135deg, #5b6cff, #a855f7); box-shadow: 0 14px 32px rgba(124,92,246,.55); }
-.music-list { background: rgba(255,255,255,.94); }
-.player-layout { display: flex; gap: 18px; align-items: flex-start; }
-.player-side { flex: 0 0 190px; background: rgba(10,14,30,.55); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.14);
-  border-radius: 18px; padding: 16px 12px; color: #fff; position: sticky; top: 84px; }
-.player-side__title { margin: 0 8px 12px; font-size: 14px; font-weight: 800; letter-spacing: .06em; color: rgba(255,255,255,.75); }
-.player-side__item { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; cursor: pointer;
-  background: transparent; color: rgba(255,255,255,.85); font-size: 15px; font-weight: 700; padding: 11px 12px; border-radius: 12px; transition: all .2s ease; }
-.player-side__item:hover { background: rgba(255,255,255,.12); }
-.player-side__item.active { background: linear-gradient(135deg, #5b6cff, #a855f7); color: #fff; box-shadow: 0 10px 24px rgba(124,92,246,.45); }
-.player-side__count { font-size: 12px; opacity: .75; font-family: 'JetBrains Mono', Consolas, monospace; }
-.player-main { flex: 1; min-width: 0; }
-@media (max-width: 860px) { .player-layout { flex-direction: column; } .player-side { flex: none; width: 100%; position: static; display: flex; flex-wrap: wrap; gap: 6px; } .player-side__item { width: auto; } }
-.track-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: none; background: transparent;
-  padding: 11px 14px; border-radius: 13px; cursor: pointer; }
-.track-row:hover { background: var(--front-hover-bg); }
-.track-row.active { background: var(--front-hover-bg); }
-.track-row.active .track-name { color: var(--brand-primary); }
-.track-cover { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
-.track-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.track-name { font-size: 15px; font-weight: 700; color: var(--front-text-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.track-artist { font-size: 12.5px; color: var(--front-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.track-play { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 13px; color: var(--front-text-muted); background: var(--front-soft-bg); }
-.track-row.active .track-play { color: #fff; background: linear-gradient(135deg, #5b6cff, #a855f7); }
-@media (max-width: 860px) {
-  .music-stage { flex-direction: column; text-align: center; }
-  .player-controls { justify-content: center; }
-  .vinyl { width: 240px; height: 240px; }
-  .vinyl-cover { width: 132px; height: 132px; }
-}
-.music-skeleton { padding: 14px; min-height: 420px; }
-.music-skeleton .sk-row { height: 52px; border-radius: 14px; margin-bottom: 12px;
-  background: linear-gradient(90deg, rgba(255,255,255,.08) 25%, rgba(255,255,255,.18) 50%, rgba(255,255,255,.08) 75%);
-  background-size: 200% 100%; animation: sk-shine 1.4s infinite; }
+.lyric-line { margin: 0; padding: 7px 4px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.48); transition: all .3s ease; }
+.lyric-line.active { font-size: 17.5px; font-weight: 800;
+  background: linear-gradient(90deg, #fff, #ffb38a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* 音乐馆重做：日出卡片语言的深色玻璃变体 */
-.music-page { border-radius: 28px; border: 1px solid rgba(168,140,255,.35); box-shadow: 0 30px 70px rgba(20,14,60,.45); padding: 38px 34px 30px; }
-.music-veil { background: linear-gradient(155deg, rgba(16,14,44,.78), rgba(58,28,92,.72) 55%, rgba(120,52,40,.62)); }
-.music-head { color: #fff; margin-bottom: 28px; }
-.music-head__eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .28em;
-  background: linear-gradient(90deg, #a5b0ff, #ffb38a); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.music-head__title { margin: 6px 0 4px; font-size: clamp(30px, 4vw, 42px); font-weight: 900; letter-spacing: -.01em; }
-.music-head__desc { margin: 0; color: rgba(255,255,255,.72); font-size: 14.5px; }
-.music-stage { background: linear-gradient(155deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
-  border: 1px solid rgba(255,255,255,.18); border-radius: 26px; padding: 34px 38px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 24px 50px rgba(0,0,0,.35); backdrop-filter: blur(14px); }
-.vinyl { box-shadow: 0 34px 70px rgba(0,0,0,.65), 0 0 0 10px rgba(255,255,255,.05), 0 0 60px rgba(138,92,246,.45); }
-.music-title { font-size: clamp(26px, 3vw, 36px); }
-.lyric-line.active { background: linear-gradient(90deg, #fff, #ffb38a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
-.player-bar { height: 8px; background: rgba(255,255,255,.18); }
-.player-bar__fill { background: linear-gradient(90deg, #5b6cff, #a855f7, #ff9a62); position: relative; }
-.eq { display: flex; align-items: flex-end; gap: 4px; height: 22px; margin-top: 16px; }
-.eq i { width: 5px; height: 6px; border-radius: 3px; background: linear-gradient(180deg, #ff9a62, #a855f7); opacity: .45; }
-.eq.on i { opacity: 1; animation: eq-bounce 1s ease-in-out infinite; }
-.eq.on i:nth-child(2) { animation-delay: .12s; } .eq.on i:nth-child(3) { animation-delay: .24s; }
-.eq.on i:nth-child(4) { animation-delay: .36s; } .eq.on i:nth-child(5) { animation-delay: .48s; }
-.eq.on i:nth-child(6) { animation-delay: .6s; } .eq.on i:nth-child(7) { animation-delay: .72s; }
-@keyframes eq-bounce { 0%,100% { height: 6px; } 50% { height: 22px; } }
-.player-btn { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); }
-.player-btn.play { background: linear-gradient(135deg, #5b6cff, #a855f7 60%, #ff9a62 140%); box-shadow: 0 16px 36px rgba(168,85,247,.55); }
-.player-side { background: linear-gradient(160deg, rgba(91,108,255,.22), rgba(255,154,98,.12)), rgba(10,14,30,.55);
-  border: 1px solid rgba(168,140,255,.35); border-radius: 22px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
-.player-side__item { border-radius: 14px; }
-.player-side__item.active { background: linear-gradient(135deg, #5b6cff, #a855f7 60%, #ff9a62 140%); }
-.music-page .music-list { border-radius: 22px !important;
-  background: linear-gradient(160deg, rgba(91,108,255,.20), rgba(255,154,98,.10)), rgba(10,14,30,.55) !important;
-  border: 1px solid rgba(168,140,255,.35) !important; box-shadow: 0 18px 40px rgba(0,0,0,.35) !important;
-  backdrop-filter: blur(14px); }
-.track-row { border-radius: 16px; }
-.track-cover { border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
-@media (max-width: 860px) {
-  .music-page { padding: 26px 18px 22px; border-radius: 22px; }
-  .music-stage { padding: 28px 20px; gap: 26px; }
-  .eq { justify-content: center; }
+.player-bar-wrap { position: sticky; bottom: 14px; margin-top: 16px; z-index: 5;
+  background: linear-gradient(160deg, rgba(91,108,255,.30), rgba(255,154,98,.16)), rgba(10,14,30,.72);
+  border: 1px solid rgba(168,140,255,.45); border-radius: 22px; backdrop-filter: blur(18px);
+  box-shadow: 0 24px 54px rgba(0,0,0,.5); color: #fff; overflow: hidden; }
+.pb-progress { height: 8px; background: rgba(255,255,255,.16); cursor: pointer; }
+.pb-progress__fill { height: 100%; background: linear-gradient(90deg, #5b6cff, #a855f7, #ff9a62);
+  border-radius: 999px; transition: width .3s linear; position: relative; }
+.pb-progress__fill::after { content: ''; position: absolute; right: -6px; top: 50%; width: 14px; height: 14px;
+  transform: translateY(-50%); border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.pb { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 20px; }
+.pb-song { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.pb-cover { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  border: 3px solid rgba(255,255,255,.22); box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+.pb-cover.spinning { animation: vinyl-spin 9s linear infinite; }
+.pb-cover--ph { display: flex; align-items: center; justify-content: center; font-size: 24px;
+  background: linear-gradient(135deg, #5b6cff, #a855f7, #ff9a62); }
+.pb-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pb-name { font-weight: 800; font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-artist { font-size: 12.5px; color: rgba(255,255,255,.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-center { text-align: center; }
+.pb-controls { display: flex; align-items: center; gap: 10px; justify-content: center; }
+.pb-btn { border: 1px solid rgba(255,255,255,.2); cursor: pointer; width: 44px; height: 44px; border-radius: 50%;
+  font-size: 16px; color: #fff; background: rgba(255,255,255,.12); backdrop-filter: blur(8px); transition: all .2s ease; }
+.pb-btn:hover { background: rgba(255,255,255,.26); transform: translateY(-2px); }
+.pb-btn.on { background: linear-gradient(135deg, #5b6cff, #a855f7); border-color: transparent; }
+.pb-btn.play { width: 60px; height: 60px; font-size: 23px; border: none;
+  background: linear-gradient(135deg, #5b6cff, #a855f7 60%, #ff9a62 140%); box-shadow: 0 16px 36px rgba(168,85,247,.55); }
+.pb-btn.small { width: 38px; height: 38px; font-size: 15px; }
+.pb-time { margin-top: 6px; font-size: 12px; color: rgba(255,255,255,.68);
+  font-family: 'JetBrains Mono', Consolas, monospace; }
+.pb-volume { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+.vol { width: 110px; accent-color: #a855f7; cursor: pointer; }
+
+.music-skeleton { padding: 6px 0; }
+.music-skeleton .sk-row { height: 54px; border-radius: 14px; margin-bottom: 10px;
+  background: linear-gradient(90deg, rgba(255,255,255,.07) 25%, rgba(255,255,255,.16) 50%, rgba(255,255,255,.07) 75%);
+  background-size: 200% 100%; animation: sk-shine 1.4s infinite; }
+@keyframes sk-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.empty-tip { color: rgba(255,255,255,.7); text-align: center; padding: 30px 0; }
+
+@media (max-width: 1180px) { .app { grid-template-columns: 190px minmax(0, 1fr); } .app-now { display: none; } }
+@media (max-width: 820px) {
+  .music-page { padding: 24px 14px 18px; border-radius: 22px; }
   .music-head { text-align: center; }
+  .app { grid-template-columns: 1fr; }
+  .app-side { position: static; max-height: none; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .app-side__group { width: 100%; margin: 8px 6px 2px; }
+  .app-side__item { width: auto; padding: 8px 14px; }
+  .app-side__count { display: none; }
+  .list-head { flex-direction: column; align-items: center; text-align: center; }
+  .list-head__actions { justify-content: center; }
+  .col-album { display: none; }
+  .song-table__head, .song-row { grid-template-columns: 36px minmax(0, 1.6fr) minmax(0, 1fr) 50px; gap: 10px; padding: 9px 10px; }
+  .pb { grid-template-columns: 1fr; gap: 8px; padding: 12px 14px; }
+  .pb-song { justify-content: center; text-align: left; }
+  .pb-volume { justify-content: center; }
 }
 </style>
