@@ -197,3 +197,4 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
 @keyframes sk-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .guestbook { min-height: 0; opacity: 0; transition: opacity .4s ease; }
 .guestbook.ready { opacity: 1; }
+.hot-search__head { font-weight: 700; font-size: 17px; padding: 4px 6px 12px; }
