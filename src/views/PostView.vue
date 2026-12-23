@@ -24,7 +24,12 @@ async function onBodyClick(e) {
 </script>
 
 <template>
-  <div v-if="post" class="post-card">
+  <div v-if="post" class="post-layout">
+    <aside v-if="post.toc.length > 1" class="post-toc-side">
+      <div class="post-toc__title">📑 {{ t('toc') }}</div>
+      <button v-for="h in post.toc" :key="h.id" class="post-toc__item" :class="'lv' + h.level" @click="jump(h.id)">{{ h.text }}</button>
+    </aside>
+    <div class="post-card">
     <h1 class="post-title">{{ post.title }}</h1>
     <div class="post-meta">
       <AuthorAvatar :size="24" :radius="7" />
@@ -40,10 +45,6 @@ async function onBodyClick(e) {
         <a v-for="tag in post.tags" :key="tag" class="tax-chip tag" :href="`#/tag/${encodeURIComponent(tag)}`">🏷️ {{ term(tag) }}</a>
       </span>
     </div>
-    <nav v-if="post.toc.length > 1" class="post-toc">
-      <div class="post-toc__title">📑 {{ t('toc') }}</div>
-      <button v-for="h in post.toc" :key="h.id" class="post-toc__item" :class="'lv' + h.level" @click="jump(h.id)">{{ h.text }}</button>
-    </nav>
     <img class="post-cover" :src="post.cover || randomCover(post)" alt="cover" @click="lightbox = $event.target.src" @error="$event.target.style.display = 'none'" />
     <div class="md-body" v-html="post.html" @click="onBodyClick"></div>
     <div v-if="post.tags.length" class="post-tags">
@@ -59,11 +60,16 @@ async function onBodyClick(e) {
       </a>
     </div>
     <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" /></div>
+    </div>
   </div>
   <div v-else class="empty-tip">{{ t('postNotFound') }}<a href="#/" style="color: var(--el-color-primary)">{{ t('backHome') }}</a>{{ t('look') }}</div>
 </template>
 
 <style scoped>
+.post-layout { display: flex; gap: 24px; align-items: flex-start; }
+.post-toc-side { width: 240px; flex-shrink: 0; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 12px; box-shadow: var(--front-shadow-sm); padding: 18px 14px; max-height: calc(100vh - 110px); overflow-y: auto; }
+.post-layout .post-card { flex: 1; min-width: 0; }
+@media (max-width: 900px) { .post-toc-side { display: none; } }
 .post-card {
   background: var(--front-card-bg); border-radius: 12px; padding: 36px 40px;
   box-shadow: var(--front-shadow-sm);
@@ -100,7 +106,11 @@ async function onBodyClick(e) {
 .post-nav__item.right { text-align: right; }
 .post-nav__item.empty { background: transparent; }
 @media (max-width: 768px) {
-  .post-card { padding: 24px 18px; }
+  .post-layout { display: flex; gap: 24px; align-items: flex-start; }
+.post-toc-side { width: 240px; flex-shrink: 0; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 12px; box-shadow: var(--front-shadow-sm); padding: 18px 14px; max-height: calc(100vh - 110px); overflow-y: auto; }
+.post-layout .post-card { flex: 1; min-width: 0; }
+@media (max-width: 900px) { .post-toc-side { display: none; } }
+.post-card { padding: 24px 18px; }
   .post-taxonomy { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 6px; }
 .tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 20px; transition: all .2s; }
 .tax-chip.cat { background: rgba(64,158,255,.12); color: var(--el-color-primary); }
