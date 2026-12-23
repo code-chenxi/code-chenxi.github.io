@@ -419,3 +419,52 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
   background: linear-gradient(135deg, #5b6cff, #8a5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hot-item.top3 .rank { background: linear-gradient(135deg, #ff5f6d, #ff9a62); -webkit-background-clip: text; background-clip: text; }
 .hot-item__title { flex: 1; font-size: 15.5px; font-weight: 700; color: var(--front-text-title); line-height: 1.45; }
+
+/* ===== 全站卡片统一设计语言（杂志风） =====
+   所有卡片共用同一套表面：日出渐变氛围底 + 紫描边 + 22px 圆角 + 分层阴影。
+   新增卡片时把类名加进下面两个选择器组即可，不要再写纯白素卡。 */
+:root {
+  --card-surface: linear-gradient(155deg, rgba(91,108,255,.075), rgba(168,85,247,.05) 45%, rgba(255,154,98,.075)), var(--front-card-bg);
+  --card-border: rgba(138,92,246,.22);
+  --card-radius: 22px;
+  --card-shadow: 0 16px 38px rgba(91,108,255,.12), 0 3px 8px rgba(64,52,140,.06), inset 0 1px 0 rgba(255,255,255,.65);
+  --card-shadow-hover: 0 24px 48px rgba(91,108,255,.20), 0 6px 14px rgba(64,52,140,.08), inset 0 1px 0 rgba(255,255,255,.65);
+}
+[data-theme='dark'] {
+  --card-surface: linear-gradient(155deg, rgba(91,108,255,.17), rgba(168,85,247,.12) 45%, rgba(255,154,98,.10)), var(--front-card-bg);
+  --card-border: rgba(168,140,255,.28);
+  --card-shadow: 0 16px 38px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08);
+  --card-shadow-hover: 0 24px 48px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.article-card, .sidebar-card, .author-card, .notice-card, .list-card, .moment-card,
+.project-card, .link-card, .group-card, .section-card, .stat-card, .rose-card,
+.post-card, .empty-tip, .not-found, .hot-item, .archive-item, .contact-item,
+.doing-item, .life-item, .info-item, .module-item, .search-box {
+  background: var(--card-surface) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--card-radius) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+/* 可点击卡片：统一悬停上浮 */
+a.article-card, .project-card, .link-card, .group-card, .hot-item, .archive-item,
+.contact-item, .doing-item, .life-item {
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease !important;
+}
+a.article-card:hover, .project-card:hover, .link-card:hover, .group-card:hover,
+.hot-item:hover, .archive-item:hover, .contact-item:hover, .doing-item:hover, .life-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(138,92,246,.45) !important;
+  box-shadow: var(--card-shadow-hover) !important;
+}
+/* 列表行（简报/归档/搜索/队列等行式卡片）统一行面 */
+.news-row, .row-item, .article-item, .ic-item, .post-nav__item {
+  border-radius: 16px;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.news-row:hover, .article-item:hover, .ic-item:hover, .post-nav__item:hover {
+  background: linear-gradient(120deg, rgba(91,108,255,.10), rgba(255,154,98,.08));
+  transform: translateX(3px);
+}
+@media (max-width: 560px) {
+  :root { --card-radius: 18px; }
+}
