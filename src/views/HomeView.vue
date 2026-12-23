@@ -5,6 +5,7 @@ import { posts, categories, tags, columns, seriesList } from '../posts.js'
 import { moments } from '../extra-data.js'
 import ArticleCard from '../components/post/ArticleCard.vue'
 import AuthorAvatar from '../components/common/AuthorAvatar.vue'
+import FilterSelect from '../components/common/FilterSelect.vue'
 
 const PAGE_SIZE = 6
 const page = ref(1)
@@ -76,13 +77,9 @@ onUnmounted(() => clearInterval(timer))
     </div>
 
     <div class="home-filters">
-      <label v-for="g in filterGroups" :key="g.kind" class="home-filter-select">
-        <span>{{ g.label }}</span>
-        <select :value="filter.kind === g.kind ? filter.value : ''" @change="setFilter(g.kind, $event.target.value)">
-          <option value="">{{ t('all') }}</option>
-          <option v-for="v in g.items" :key="v" :value="v">{{ term(v) }}</option>
-        </select>
-      </label>
+      <FilterSelect v-for="g in filterGroups" :key="g.kind" :label="g.label" :items="g.items"
+        :all-label="t('all')" :model-value="filter.kind === g.kind ? filter.value : ''"
+        @update:model-value="setFilter(g.kind, $event)" />
       <button v-if="filter.kind" class="home-filter-clear" @click="filter = { kind: '', value: '' }; page = 1">✕ {{ t('clearFilter') }}（{{ filtered.length }}）</button>
     </div>
 
