@@ -41,6 +41,7 @@ import Icon from '../common/Icon.vue'
       </div>
       <div class="author-card__social">
         <a class="social-link social-link--github" :href="site.github" target="_blank" rel="noopener" title="GitHub"><SocialIcon type="github" /></a>
+        <a class="social-link social-link--mail" :href="`mailto:${site.email}`" :title="site.email"><SocialIcon type="mail" /></a>
         <a class="social-link social-link--gitee" :href="site.gitee" target="_blank" rel="noopener" title="Gitee"><SocialIcon type="gitee" /></a>
       </div>
     </div>
