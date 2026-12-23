@@ -548,15 +548,14 @@ a.article-card:hover, .project-card:hover, .link-card:hover, .group-card:hover,
 .sidebar-card .tag-chip:nth-child(3n) { background: linear-gradient(135deg, #f59e0b, #ff9a62); box-shadow: 0 8px 18px rgba(245,158,11,.32); }
 .sidebar-card .tag-chip:hover { transform: translateY(-2px) scale(1.04); }
 
-/* 英文模式页头防溢出 */
-html[lang='en'] .front-header__nav { margin-left: 14px; gap: 0; min-width: 0; }
-html[lang='en'] .nav-item { padding: 7px 9px; font-size: 13.5px; }
-html[lang='en'] .logo-text { font-size: 17px; gap: 8px; }
+/* 英文模式页头防溢出：容器上限 1280，英文导航长，天气胶囊全隐藏+导航压缩 */
+html[lang='en'] .front-header__nav { margin-left: 10px; gap: 0; min-width: 0; }
+html[lang='en'] .nav-item { padding: 6px 7px; font-size: 13px; }
+html[lang='en'] .logo-text { font-size: 16px; gap: 7px; }
 html[lang='en'] .front-header__actions { gap: 4px; flex-shrink: 0; }
 html[lang='en'] .icon-btn { width: 36px; height: 36px; }
-@media (max-width: 1500px) {
-  html[lang='en'] .front-header__actions .nav-weather { display: none; }
-}
+html[lang='en'] .lang-btn { padding: 0 8px; }
+html[lang='en'] .front-header__actions .nav-weather { display: none; }
 @media (max-width: 1240px) {
   html[lang='en'] .front-header__nav { display: none; }
   html[lang='en'] .menu-btn { display: inline-flex; }
