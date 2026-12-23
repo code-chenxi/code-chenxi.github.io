@@ -13,6 +13,7 @@ const loading = ref(true)
 const failed = ref(false)
 const ip = ref('')
 const ipLoc = ref('')
+const open = ref(false)
 
 const WMO = { 0: ['☀️', '晴', 'Clear'], 1: ['🌤️', '晴间多云', 'Mostly clear'], 2: ['⛅', '多云', 'Partly cloudy'], 3: ['☁️', '阴', 'Overcast'], 45: ['🌫️', '雾', 'Fog'], 48: ['🌫️', '雾凇', 'Rime fog'], 51: ['🌦️', '毛毛雨', 'Drizzle'], 53: ['🌦️', '毛毛雨', 'Drizzle'], 55: ['🌦️', '毛毛雨', 'Drizzle'], 61: ['🌧️', '小雨', 'Light rain'], 63: ['🌧️', '中雨', 'Rain'], 65: ['🌧️', '大雨', 'Heavy rain'], 71: ['🌨️', '小雪', 'Light snow'], 73: ['🌨️', '中雪', 'Snow'], 75: ['❄️', '大雪', 'Heavy snow'], 80: ['🌦️', '阵雨', 'Showers'], 81: ['🌧️', '阵雨', 'Showers'], 82: ['⛈️', '暴雨', 'Violent showers'], 95: ['⛈️', '雷阵雨', 'Thunderstorm'] }
 const wmo = (c) => WMO[c] || ['🌡️', '—', '—']
@@ -91,33 +92,51 @@ onMounted(() => { loadWeather(city.value); loadIp() })
 </script>
 
 <template>
-  <div class="sidebar-card weather-card">
-    <div class="weather-head">
-      <span class="weather-title">🌤️ {{ t('weather') }}</span>
-      <select class="city-select" :value="cities.includes(city) ? city : ''" @change="pickCity($event.target.value)">
-        <option v-if="!cities.includes(city)" :value="''">{{ city }}</option>
-        <option v-for="c in cities" :key="c" :value="c">{{ c }}</option>
-      </select>
-    </div>
-    <div class="city-custom">
-      <input v-model="custom" :placeholder="t('cityPh')" @keyup.enter="pickCity(custom.trim()); custom = ''" />
-      <button @click="pickCity(custom.trim()); custom = ''">{{ t('query') }}</button>
-    </div>
-    <p v-if="loading" class="weather-tip">{{ t('loading') }}</p>
-    <p v-else-if="failed" class="weather-tip">{{ t('weatherFail') }}</p>
-    <div v-else class="weather-days">
-      <div v-for="d in days" :key="d.label" class="weather-day">
-        <span class="weather-day__label">{{ d.label }}</span>
-        <span class="weather-day__icon">{{ d.icon }}</span>
-        <span class="weather-day__desc">{{ d.desc }}</span>
-        <span class="weather-day__temp">{{ d.temp }}</span>
+  <div class="nav-weather">
+    <button class="nav-weather__btn" @click="open = !open">
+      <span v-if="days.length">{{ days[0].icon }} {{ city }} {{ days[0].temp }}</span>
+      <span v-else>🌤️ {{ city }}</span>
+      <span v-if="ip" class="nav-weather__ip">🌐 {{ ip }}</span>
+      <i class="nav-caret">▾</i>
+    </button>
+    <div v-if="open" class="nav-weather__pop">
+      <div class="weather-head">
+        <span class="weather-title">🌤️ {{ t('weather') }}</span>
+        <select class="city-select" :value="cities.includes(city) ? city : ''" @change="pickCity($event.target.value)">
+          <option v-if="!cities.includes(city)" :value="''">{{ city }}</option>
+          <option v-for="c in cities" :key="c" :value="c">{{ c }}</option>
+        </select>
       </div>
+      <div class="city-custom">
+        <input v-model="custom" :placeholder="t('cityPh')" @keyup.enter="pickCity(custom.trim()); custom = ''" />
+        <button @click="pickCity(custom.trim()); custom = ''">{{ t('query') }}</button>
+      </div>
+      <p v-if="loading" class="weather-tip">{{ t('loading') }}</p>
+      <p v-else-if="failed" class="weather-tip">{{ t('weatherFail') }}</p>
+      <div v-else class="weather-days">
+        <div v-for="d in days" :key="d.label" class="weather-day">
+          <span class="weather-day__label">{{ d.label }}</span>
+          <span class="weather-day__icon">{{ d.icon }}</span>
+          <span class="weather-day__desc">{{ d.desc }}</span>
+          <span class="weather-day__temp">{{ d.temp }}</span>
+        </div>
+      </div>
+      <p v-if="ip" class="ip-line">🌐 {{ t('yourIp') }}：{{ ip }}<span v-if="ipLoc"> · {{ ipLoc }}</span></p>
     </div>
-    <p v-if="ip" class="ip-line">🌐 {{ t('yourIp') }}：{{ ip }}<span v-if="ipLoc"> · {{ ipLoc }}</span></p>
   </div>
 </template>
 
+
 <style scoped>
+.nav-weather { position: relative; }
+.nav-weather__btn { display: flex; align-items: center; gap: 8px; border: 1px solid var(--front-border-light); background: var(--front-card-bg); color: var(--front-text-secondary); border-radius: 20px; padding: 6px 14px; font-size: 13px; cursor: pointer; white-space: nowrap; transition: all .2s; }
+.nav-weather__btn:hover { color: var(--el-color-primary); border-color: var(--el-color-primary); }
+.nav-weather__ip { color: var(--front-text-muted); font-size: 12.5px; }
+.nav-weather__pop { position: absolute; right: 0; top: calc(100% + 10px); width: 300px; background: var(--front-card-bg); border-radius: 14px; box-shadow: 0 16px 40px rgba(15,23,42,.18); padding: 18px; z-index: 120; animation: nav-pop .18s ease; }
+@keyframes nav-pop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) { .nav-weather__ip { display: none; } }
+@media (max-width: 640px) { .nav-weather { display: none; } }
+
 .weather-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .weather-title { font-size: 15px; font-weight: 600; color: var(--front-text-title); }
 .city-select { border: 1px solid var(--front-border-light); background: var(--front-card-bg); color: var(--front-text-secondary); border-radius: 8px; padding: 4px 8px; font-size: 13px; cursor: pointer; }
