@@ -282,3 +282,18 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
 .guestbook-load { width: 100%; padding: 34px; border-radius: 16px; border: 2px dashed var(--front-border);
   background: var(--front-soft-bg); color: var(--front-text-secondary); font-size: 16px; font-weight: 700; cursor: pointer; transition: all .2s ease; }
 .guestbook-load:hover { border-color: var(--el-color-primary); color: var(--el-color-primary); }
+
+/* 公告卡与侧栏统一 */
+.notice-card { background: var(--front-card-bg) !important; }
+.notice-card .sidebar-card__title svg { color: #f59e0b; }
+
+/* 文章表格 */
+.post-content table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 20px 0; font-size: 14.5px;
+  border: 1px solid var(--front-border-light); border-radius: 14px; overflow: hidden; box-shadow: var(--front-shadow-sm); }
+.post-content thead th { background: linear-gradient(120deg, rgba(64,158,255,.16), rgba(168,85,247,.16));
+  color: var(--front-text-title); font-weight: 800; text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--front-border-light); }
+.post-content tbody td { padding: 12px 16px; border-bottom: 1px solid var(--front-border-light); color: var(--front-text-body); vertical-align: top; }
+.post-content tbody tr:last-child td { border-bottom: none; }
+.post-content tbody tr:nth-child(even) { background: var(--front-soft-bg); }
+.post-content tbody tr { transition: background .15s ease; }
+.post-content tbody tr:hover { background: var(--front-hover-bg); }
