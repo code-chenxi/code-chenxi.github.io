@@ -4,3 +4,4 @@ screenshots
 .DS_Store
 *.local
 public/hot.json
+public/music.json
