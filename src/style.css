@@ -26,6 +26,21 @@
   --page-bg: #f5f3fc;
   --radius: 20px;
   --radius-sm: 14px;
+  /* 字号体系 */
+  --fs-display: clamp(30px, 4.2vw, 44px);
+  --fs-h1: clamp(26px, 3vw, 34px);
+  --fs-h2: 22px;
+  --fs-h3: 18px;
+  --fs-body: 15px;
+  --fs-small: 13px;
+  --fs-mini: 12px;
+  /* 间距体系（4 的倍数） */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+  /* 容器与栏宽 */
+  --container: 1280px;
+  --sidebar-w: 308px;
+  --header-h: 64px;
 }
 [data-theme='dark'] {
   --front-header-bg: rgba(18, 17, 34, 0.82);
@@ -53,8 +68,8 @@ body {
   /* 字体栈沿用原站 plus-ui：MiSans/鸿蒙优先，英文 Inter 优先，系统字体兜底，无在线字体依赖 */
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'MiSans', 'HarmonyOS Sans SC',
     'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: var(--fs-body);
+  line-height: 1.7;
   letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -71,14 +86,14 @@ body {
 h1, h2, h3, h4 { letter-spacing: 0.005em; }
 button, input { font-family: inherit; }
 a { color: inherit; text-decoration: none; }
-.front-main { padding: 20px 0 40px; min-height: 72vh; }
-.front-main__inner { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; gap: 24px; align-items: flex-start; }
+.front-main { padding: var(--sp-8) 0 var(--sp-12); min-height: 72vh; }
+.front-main__inner { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-6); display: flex; gap: var(--sp-8); align-items: flex-start; }
 .front-main__left { flex: 1; min-width: 0; }
-.front-main__right { width: 300px; flex-shrink: 0; position: sticky; top: 76px; }
+.front-main__right { width: var(--sidebar-w); flex-shrink: 0; position: sticky; top: calc(var(--header-h) + 28px); }
 @media (max-width: 1100px) { .front-main__right { display: none; } }
 @media (max-width: 768px) {
-  .front-main { padding: 12px 0 32px; }
-  .front-main__inner { padding: 0 12px; }
+  .front-main { padding: var(--sp-4) 0 var(--sp-8); }
+  .front-main__inner { padding: 0 var(--sp-3); }
 }
 .sidebar-card {
   background: var(--front-card-bg); border-radius: 12px; padding: 20px;
@@ -93,7 +108,7 @@ a { color: inherit; text-decoration: none; }
 .tag-chip:hover { background: var(--brand-primary); color: #fff; }
 .tag-chip.violet { background: var(--front-tint-violet); color: var(--front-tint-violet-text); }
 .tag-chip.violet:hover { background: #8b5cf6; color: #fff; }
-.page-title { font-size: 23px; letter-spacing: -.01em; font-weight: 700; color: var(--front-text-title); margin-bottom: 16px; display: flex; align-items: baseline; gap: 10px; }
+.page-title { font-size: var(--fs-h2); letter-spacing: -.01em; font-weight: 700; color: var(--front-text-title); margin-bottom: 16px; display: flex; align-items: baseline; gap: 10px; }
 .page-title small { font-size: 13px; color: var(--front-text-muted); font-weight: 400; }
 .empty-tip { background: var(--front-card-bg); border-radius: 12px; padding: 48px 20px; text-align: center; color: var(--front-text-muted); box-shadow: var(--front-shadow-sm); }
 /* 文章正文排版 */
@@ -368,3 +383,12 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
   background: linear-gradient(160deg, rgba(91,108,255,.16), rgba(168,85,247,.12) 45%, rgba(255,154,98,.10)), var(--front-card-bg) !important;
   box-shadow: 0 16px 38px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08) !important;
 }
+
+/* 栏目小标题：杂志风 eyebrow + 大标题 */
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); margin: var(--sp-8) 0 var(--sp-5); }
+.section-head:first-child { margin-top: 0; }
+.section-head__eyebrow { font-size: var(--fs-mini); font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
+  background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.section-head__title { font-size: var(--fs-h2); font-weight: 800; color: var(--front-text-title); letter-spacing: -.01em; margin-top: 2px; }
+.section-head__more { font-size: var(--fs-small); font-weight: 700; color: var(--brand-primary); white-space: nowrap; padding-bottom: 3px; }
+.section-head__more:hover { text-decoration: underline; }
