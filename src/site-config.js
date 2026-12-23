@@ -42,7 +42,7 @@ export const siteConfig = {
     { label: '文章格式', labelEn: 'Posts', value: 'Markdown + marked' },
     { label: '代码高亮', labelEn: 'Highlighting', value: 'highlight.js + KaTeX' },
     { label: '托管部署', labelEn: 'Hosting', value: 'GitHub Pages + Actions' },
-    { label: '留言 / 说说', labelEn: 'Guestbook / Moments', value: 'GitHub Issues + utterances' },
+    { label: '留言 / 说说', labelEn: 'Guestbook / Moments', value: 'GitHub Issues' },
     { label: '后端 / 数据库', labelEn: 'Backend / Database', value: '无 · None' },
     { label: '天气 / 一言等', labelEn: 'Weather / Quotes', value: '酷酷API + Open-Meteo' },
     { label: '部署方式', labelEn: 'Deploy', value: 'GitHub Pages + Actions（每小时刷新数据）' }

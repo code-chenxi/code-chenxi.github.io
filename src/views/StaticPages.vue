@@ -1,10 +1,11 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { posts, columns, seriesList, site } from '../posts.js'
 import { moments as localMoments, resources, linkGroups, friendLinks, messages } from '../extra-data.js'
 import { t, term, lang } from '../i18n.js'
 import Icon from '../components/common/Icon.vue'
 import AuthorAvatar from '../components/common/AuthorAvatar.vue'
+import IssueComments from '../components/common/IssueComments.vue'
 
 // 原 chenxi-blog 前台中能静态化的页面：专栏/系列/说说/热门/资源/留言/链接/友链/搜索
 const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' }, theme: { type: String, default: 'light' } })
@@ -24,28 +25,7 @@ const hot = computed(() => [...posts].sort((a, b) => (b.top - a.top) || b.date.l
 const hostOf = (u) => { try { return new URL(u).host } catch { return '' } }
 const initial = (name) => name.trim().charAt(0).toUpperCase()
 const lightbox = ref('')
-// 留言：utterances 把 GitHub Issue 评论框嵌进站内，留言存为仓库 Issue 评论
-const guestbookEl = ref(null)
-const guestbookReady = ref(false)
-const guestbookStarted = ref(false)
-function mountGuestbook() {
-  if (props.kind !== 'message' || !guestbookEl.value) return
-  guestbookEl.value.innerHTML = ''
-  const script = document.createElement('script')
-  script.src = 'https://utteranc.es/client.js'
-  script.setAttribute('repo', 'code-chenxi/code-chenxi.github.io')
-  script.setAttribute('issue-term', 'guestbook')
-  script.setAttribute('label', 'guestbook')
-  script.setAttribute('theme', props.theme === 'dark' ? 'github-dark' : 'github-light')
-  script.setAttribute('crossorigin', 'anonymous')
-  script.async = true
-  guestbookEl.value.appendChild(script)
-  const timer = setInterval(() => {
-    const frame = guestbookEl.value?.querySelector('iframe')
-    if (frame) { guestbookReady.value = true; clearInterval(timer) }
-  }, 300)
-  setTimeout(() => clearInterval(timer), 20000)
-}
+// 留言：站内渲染 GitHub Issue #28 评论（IssueComments），回复跳 GitHub
 // 热门：微博热搜走酷酷API wbrs，拉不到或为空时如实提示
 const hotSearch = ref([])
 const hotSearchState = ref('loading')
@@ -70,7 +50,6 @@ async function loadHotSearch() {
 // 说说托管在 GitHub Issues（label=moment），评论即回复；拉不到时用本地数据兜底
 const moments = ref(localMoments)
 const openReply = ref(null)
-const replyTimedOut = ref({})
 async function loadMoments() {
   if (props.kind !== 'moment') return
   try {
@@ -93,30 +72,10 @@ async function loadMoments() {
     }).sort((a, b) => (b.datetime || b.date).localeCompare(a.datetime || a.date))
   } catch (e) { /* 本地兜底 */ }
 }
-function toggleReply(m, el) {
+function toggleReply(m) {
   openReply.value = openReply.value === m.issue ? null : m.issue
-  if (openReply.value !== m.issue) return
-  setTimeout(() => {
-    const box = document.getElementById('moment-reply-' + m.issue)
-    if (!box || box.dataset.mounted) return
-    box.dataset.mounted = '1'
-    const script = document.createElement('script')
-    script.src = 'https://utteranc.es/client.js'
-    script.setAttribute('repo', 'code-chenxi/code-chenxi.github.io')
-    script.setAttribute('issue-number', String(m.issue))
-    script.setAttribute('theme', props.theme === 'dark' ? 'github-dark' : 'github-light')
-    script.setAttribute('crossorigin', 'anonymous')
-    script.async = true
-    box.appendChild(script)
-    setTimeout(() => {
-      const frame = box.querySelector('iframe')
-      if (!frame || frame.offsetHeight < 40) replyTimedOut.value = { ...replyTimedOut.value, [m.issue]: true }
-    }, 8000)
-  }, 50)
 }
-function startGuestbook() { guestbookStarted.value = true; mountGuestbook() }
 onMounted(() => { loadMoments(); loadHotSearch() })
-watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
 </script>
 
 <template>
@@ -174,11 +133,7 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
           <button class="reply-btn" @click="toggleReply(m)">💬 {{ t('reply') }}<span v-if="m.comments"> ({{ m.comments }})</span></button>
           <a class="reply-link" :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">#{{ m.issue }} ↗</a>
         </div>
-        <div v-if="m.issue && openReply === m.issue" :id="'moment-reply-' + m.issue" class="moment-reply">
-          <p v-if="!replyTimedOut[m.issue]" class="reply-loading">{{ t('loading') }}… {{ t('replyFallback') }}
-            <a :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">GitHub ↗</a></p>
-          <a v-else class="reply-timeout" :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">💬 {{ t('replyTimeout') }} ↗</a>
-        </div>
+        <IssueComments v-if="m.issue && openReply === m.issue" :issue="m.issue" />
       </div>
       <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" /></div>
     </div>
@@ -209,13 +164,10 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
       </a>
     </div>
 
-    <!-- 留言：站内嵌入 GitHub Issue 评论框 -->
+    <!-- 留言：站内渲染 GitHub Issue #28 评论 -->
     <div v-else-if="kind === 'message'" class="list-card pad">
       <p class="guestbook-tip">💬 {{ t('guestbookTip') }}</p>
-      <button v-if="!guestbookStarted" class="guestbook-load" @click="startGuestbook">💬 {{ t('guestbookLoad') }}</button>
-      <div v-else-if="!guestbookReady" class="guestbook-skeleton"><div class="sk-line w40"></div><div class="sk-box"></div><div class="sk-line w25"></div></div>
-      <div ref="guestbookEl" class="guestbook" :class="{ ready: guestbookReady }"></div>
-      <p class="guestbook-fallback">{{ t('guestbookFallback') }} <a href="https://github.com/code-chenxi/code-chenxi.github.io/issues/28" target="_blank" rel="noopener">GitHub Issue #28 ↗</a></p>
+      <IssueComments :issue="28" />
     </div>
 
     <!-- 链接（网址导航） -->
@@ -264,10 +216,7 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
 .moment-images.n1 img { aspect-ratio: 1; max-height: 200px; object-fit: cover; }
 .lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
 .lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 12px; }
-.guestbook { min-height: 240px; }
 .guestbook-tip { font-size: 14px; color: var(--front-text-secondary); margin-bottom: 14px; }
-.guestbook-fallback { font-size: 12.5px; color: var(--front-text-muted); margin-top: 14px; }
-.guestbook-fallback a { color: var(--brand-primary); }
 .detail-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 6px; flex-wrap: wrap; gap: 10px; }
 .back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--brand-primary); background: rgba(91,108,255,.1); padding: 7px 16px; border-radius: 20px; transition: all .2s; }
 .back-btn:hover { background: var(--brand-primary); color: #fff; transform: translateX(-2px); }
@@ -302,11 +251,6 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
 .reply-btn { border: none; background: rgba(91,108,255,.1); color: var(--brand-primary); font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 16px; cursor: pointer; transition: all .18s; }
 .reply-btn:hover { background: var(--brand-primary); color: #fff; }
 .reply-link { font-size: 12px; color: var(--front-text-muted); }
-.moment-reply { margin-top: 10px; min-height: 120px; }
-.reply-timeout { display: inline-flex; margin-bottom: 10px; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 14px;
-  color: #fff; background: var(--brand-grad); box-shadow: 0 10px 24px rgba(124,92,246,.35); }
-.reply-loading { font-size: 13px; color: var(--front-text-faint); margin: 0 0 8px; }
-.moment-reply .utterances { max-width: 100%; }
 .moment-list { position: relative; display: flex; flex-direction: column; gap: 18px; padding-left: 34px; }
 .moment-list::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 3px; border-radius: 999px;
   background: linear-gradient(180deg, #5b6cff, #a855f7, rgba(168,85,247,.15)); }
