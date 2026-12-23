@@ -13,6 +13,21 @@ function jump(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 const lightbox = ref('')
+const tocOpen = ref(true)
+const collapsed = ref(new Set())
+const tocTree = computed(() => {
+  const tree = []
+  for (const h of post.value?.toc || []) {
+    if (h.level === 2 || !tree.length) tree.push({ ...h, children: [] })
+    else tree[tree.length - 1].children.push(h)
+  }
+  return tree
+})
+function toggleSection(id) {
+  const next = new Set(collapsed.value)
+  next.has(id) ? next.delete(id) : next.add(id)
+  collapsed.value = next
+}
 async function onBodyClick(e) {
   if (e.target.tagName === 'IMG') { lightbox.value = e.target.src; return }
   const btn = e.target.closest('.code-copy')
@@ -25,9 +40,21 @@ async function onBodyClick(e) {
 
 <template>
   <div v-if="post" class="post-layout">
-    <aside v-if="post.toc.length > 1" class="post-toc-side">
-      <div class="post-toc__title">📑 {{ t('toc') }}</div>
-      <button v-for="h in post.toc" :key="h.id" class="post-toc__item" :class="'lv' + h.level" @click="jump(h.id)">{{ h.text }}</button>
+    <aside v-if="post.toc.length > 1" class="post-toc-side" :class="{ closed: !tocOpen }">
+      <button class="post-toc__title" @click="tocOpen = !tocOpen">
+        <span>📑 {{ t('toc') }}</span><span class="toc-chevron" :class="{ open: tocOpen }">▾</span>
+      </button>
+      <div v-show="tocOpen" class="toc-body">
+        <div v-for="(h, i) in tocTree" :key="h.id" class="toc-section">
+          <div class="toc-row">
+            <button class="toc-item lv2" @click="jump(h.id)"><span class="toc-no">{{ i + 1 }}</span>{{ h.text }}</button>
+            <button v-if="h.children.length" class="toc-fold" :class="{ open: !collapsed.has(h.id) }" @click="toggleSection(h.id)">▾</button>
+          </div>
+          <div v-show="!collapsed.has(h.id)" class="toc-children">
+            <button v-for="c in h.children" :key="c.id" class="toc-item lv3" @click="jump(c.id)">{{ c.text }}</button>
+          </div>
+        </div>
+      </div>
     </aside>
     <div class="post-card">
     <h1 class="post-title">{{ post.title }}</h1>
@@ -64,7 +91,20 @@ async function onBodyClick(e) {
 
 <style scoped>
 .post-layout { display: flex; gap: 24px; align-items: flex-start; }
-.post-toc-side { width: 240px; flex-shrink: 0; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 12px; box-shadow: var(--front-shadow-sm); padding: 18px 14px; max-height: calc(100vh - 110px); overflow-y: auto; }
+.post-toc-side { width: 248px; flex-shrink: 0; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--el-color-primary); }
+.post-toc__title { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; background: transparent; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--front-text-title); padding: 10px 12px; }
+.toc-chevron { color: var(--front-text-muted); transition: transform .25s; }
+.toc-chevron.open { transform: rotate(180deg); }
+.toc-body { padding: 2px 4px 8px; }
+.toc-row { display: flex; align-items: center; }
+.toc-item { flex: 1; min-width: 0; text-align: left; border: none; background: transparent; cursor: pointer; border-radius: 8px; color: var(--front-text-secondary); transition: all .18s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-item.lv2 { font-size: 14px; font-weight: 600; color: var(--front-text-title); padding: 9px 10px; display: flex; align-items: center; gap: 9px; }
+.toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(64,158,255,.12); color: var(--el-color-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.toc-item.lv3 { display: block; width: 100%; font-size: 13px; padding: 7px 10px 7px 39px; position: relative; }
+.toc-item.lv3::before { content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1.5px; background: var(--front-border-light); }
+.toc-item:hover { background: rgba(64,158,255,.08); color: var(--el-color-primary); transform: translateX(2px); }
+.toc-fold { border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px; transition: transform .25s; }
+.toc-fold.open { transform: rotate(180deg); }
 .post-layout .post-card { flex: 1; min-width: 0; }
 @media (max-width: 900px) { .post-toc-side { display: none; } }
 .post-card {
@@ -78,11 +118,6 @@ async function onBodyClick(e) {
 .tax-chip.ser { background: rgba(245,158,11,.1); color: #d97706; border: 1.5px dashed rgba(245,158,11,.6); border-radius: 20px; }
 .tax-chip.tag { background: rgba(139,92,246,.12); color: #8b5cf6; }
 .tax-chip:hover { transform: translateY(-1px); filter: brightness(1.05); }
-.post-toc { background: var(--front-soft-bg); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }
-.post-toc__title { font-size: 14px; font-weight: 700; color: var(--front-text-title); margin-bottom: 10px; }
-.post-toc__item { display: block; width: 100%; text-align: left; border: none; background: transparent; padding: 5px 8px; border-radius: 6px; font-size: 13.5px; color: var(--front-text-secondary); cursor: pointer; }
-.post-toc__item:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
-.post-toc__item.lv3 { padding-left: 28px; font-size: 13px; color: var(--front-text-muted); }
 .post-title { font-size: 27px; font-weight: 700; color: var(--front-text-title); line-height: 1.4; }
 .post-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--front-border-light); font-size: 13.5px; color: var(--front-text-muted); }
 .mini-avatar {
@@ -105,7 +140,20 @@ async function onBodyClick(e) {
 .post-nav__item.empty { background: transparent; }
 @media (max-width: 768px) {
   .post-layout { display: flex; gap: 24px; align-items: flex-start; }
-.post-toc-side { width: 240px; flex-shrink: 0; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 12px; box-shadow: var(--front-shadow-sm); padding: 18px 14px; max-height: calc(100vh - 110px); overflow-y: auto; }
+.post-toc-side { width: 248px; flex-shrink: 0; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--el-color-primary); }
+.post-toc__title { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; background: transparent; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--front-text-title); padding: 10px 12px; }
+.toc-chevron { color: var(--front-text-muted); transition: transform .25s; }
+.toc-chevron.open { transform: rotate(180deg); }
+.toc-body { padding: 2px 4px 8px; }
+.toc-row { display: flex; align-items: center; }
+.toc-item { flex: 1; min-width: 0; text-align: left; border: none; background: transparent; cursor: pointer; border-radius: 8px; color: var(--front-text-secondary); transition: all .18s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-item.lv2 { font-size: 14px; font-weight: 600; color: var(--front-text-title); padding: 9px 10px; display: flex; align-items: center; gap: 9px; }
+.toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(64,158,255,.12); color: var(--el-color-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.toc-item.lv3 { display: block; width: 100%; font-size: 13px; padding: 7px 10px 7px 39px; position: relative; }
+.toc-item.lv3::before { content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1.5px; background: var(--front-border-light); }
+.toc-item:hover { background: rgba(64,158,255,.08); color: var(--el-color-primary); transform: translateX(2px); }
+.toc-fold { border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px; transition: transform .25s; }
+.toc-fold.open { transform: rotate(180deg); }
 .post-layout .post-card { flex: 1; min-width: 0; }
 @media (max-width: 900px) { .post-toc-side { display: none; } }
 .post-card { padding: 24px 18px; }
@@ -116,11 +164,6 @@ async function onBodyClick(e) {
 .tax-chip.ser { background: rgba(245,158,11,.1); color: #d97706; border: 1.5px dashed rgba(245,158,11,.6); border-radius: 20px; }
 .tax-chip.tag { background: rgba(139,92,246,.12); color: #8b5cf6; }
 .tax-chip:hover { transform: translateY(-1px); filter: brightness(1.05); }
-.post-toc { background: var(--front-soft-bg); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }
-.post-toc__title { font-size: 14px; font-weight: 700; color: var(--front-text-title); margin-bottom: 10px; }
-.post-toc__item { display: block; width: 100%; text-align: left; border: none; background: transparent; padding: 5px 8px; border-radius: 6px; font-size: 13.5px; color: var(--front-text-secondary); cursor: pointer; }
-.post-toc__item:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
-.post-toc__item.lv3 { padding-left: 28px; font-size: 13px; color: var(--front-text-muted); }
 .post-title { font-size: 22px; }
   .post-nav { flex-direction: column; }
 }

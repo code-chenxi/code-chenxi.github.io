@@ -102,10 +102,9 @@ onMounted(() => { loadWeather(city.value); loadIp() })
     <div v-if="open" class="nav-weather__pop">
       <div class="weather-head">
         <span class="weather-title">🌤️ {{ t('weather') }}</span>
-        <select class="city-select" :value="cities.includes(city) ? city : ''" @change="pickCity($event.target.value)">
-          <option v-if="!cities.includes(city)" :value="''">{{ city }}</option>
-          <option v-for="c in cities" :key="c" :value="c">{{ c }}</option>
-        </select>
+        <div class="city-grid">
+          <button v-for="c in cities" :key="c" class="city-pill" :class="{ active: city === c }" @click="pickCity(c)">{{ c }}</button>
+        </div>
       </div>
       <div class="city-custom">
         <input v-model="custom" :placeholder="t('cityPh')" @keyup.enter="pickCity(custom.trim()); custom = ''" />
@@ -139,7 +138,10 @@ onMounted(() => { loadWeather(city.value); loadIp() })
 
 .weather-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .weather-title { font-size: 15px; font-weight: 600; color: var(--front-text-title); }
-.city-select { border: 1px solid var(--front-border-light); background: var(--front-card-bg); color: var(--front-text-secondary); border-radius: 8px; padding: 4px 8px; font-size: 13px; cursor: pointer; }
+.city-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+.city-pill { border: 1px solid var(--front-border-light); background: var(--front-soft-bg); color: var(--front-text-secondary); border-radius: 16px; padding: 5px 0; font-size: 12.5px; cursor: pointer; transition: all .18s; }
+.city-pill:hover { border-color: var(--el-color-primary); color: var(--el-color-primary); }
+.city-pill.active { background: linear-gradient(120deg,#409eff,#6366f1); border-color: transparent; color: #fff; font-weight: 700; box-shadow: 0 3px 10px rgba(64,158,255,.35); }
 .city-custom { display: flex; gap: 8px; margin-bottom: 12px; }
 .city-custom input { flex: 1; min-width: 0; border: 1px solid var(--front-border-light); background: var(--front-soft-bg); color: var(--front-text-body); border-radius: 8px; padding: 6px 10px; font-size: 13px; outline: none; }
 .city-custom input:focus { border-color: var(--el-color-primary); }
