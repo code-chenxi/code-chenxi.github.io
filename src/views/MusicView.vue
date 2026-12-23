@@ -55,7 +55,8 @@ onMounted(async () => {
 onUnmounted(() => { audio.value?.pause() })
 watch(activeLyric, async () => {
   await nextTick()
-  lyricEl.value?.querySelector('.lyric-line.active')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  const box = lyricEl.value; const line = box?.querySelector('.lyric-line.active')
+  if (box && line) box.scrollTo({ top: line.offsetTop - box.clientHeight / 2 + line.clientHeight / 2, behavior: 'smooth' })
 })
 watch([volume, muted], () => { if (audio.value) { audio.value.volume = volume.value; audio.value.muted = muted.value } })
 
