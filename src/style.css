@@ -523,3 +523,15 @@ a.article-card:hover, .project-card:hover, .link-card:hover, .group-card:hover,
 .friend-apply__btn { flex-shrink: 0; padding: 13px 28px; border-radius: 999px; color: #fff; font-weight: 800; font-size: 14.5px;
   background: var(--brand-grad); box-shadow: 0 14px 30px rgba(124,92,246,.4); transition: all .22s ease; }
 .friend-apply__btn:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(124,92,246,.5); }
+
+/* 文章大纲选中态：整行高亮 */
+.toc-item.active {
+  background: linear-gradient(90deg, rgba(91,108,255,.20), rgba(168,85,247,.14), rgba(255,154,98,.10)) !important;
+  color: var(--brand-primary) !important; font-weight: 800 !important;
+  box-shadow: inset 3.5px 0 0 #8a5cf6, 0 6px 16px rgba(91,108,255,.16);
+  border-radius: 10px;
+}
+.toc-item.active .toc-no { background: var(--brand-grad) !important; color: #fff !important;
+  box-shadow: 0 6px 14px rgba(124,92,246,.45); }
+[data-theme='dark'] .toc-item.active { color: #c4b5fd !important;
+  background: linear-gradient(90deg, rgba(91,108,255,.34), rgba(168,85,247,.24), rgba(255,154,98,.14)) !important; }
