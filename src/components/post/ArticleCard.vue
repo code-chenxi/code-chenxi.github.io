@@ -46,7 +46,7 @@ function grad(slug) {
       <div class="article-card__cover">
         <img v-if="!coverFailed" :src="post.cover || randomCover(post)" alt="cover" loading="lazy" @error="coverFailed = true" />
         <div v-else class="cover-fallback" :style="{ background: grad(post.slug) }">
-          <span>{{ post.title.slice(0, 1) }}</span>
+          <span>{{ post.title.replace(/^[【\[（(\s]+/, '').slice(0, 1) }}</span>
         </div>
       </div>
     </div>

@@ -70,7 +70,7 @@ const petals = computed(() => {
            @click="emit('select', p.name)">
           <title>{{ term(p.name) }} · {{ p.count }} ({{ p.percent }}%)</title>
           <path :d="p.path" :fill="p.color" />
-          <text :x="p.labelX" :y="p.labelY" class="rose-petal__label" text-anchor="middle">
+          <text v-if="items.length <= 8" :x="p.labelX" :y="p.labelY" class="rose-petal__label" text-anchor="middle">
             {{ term(p.name) }} {{ p.count }}
           </text>
         </g>
