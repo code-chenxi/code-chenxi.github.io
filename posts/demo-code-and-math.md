@@ -2,6 +2,8 @@
 title: 【Demo】代码块与公式渲染
 date: 2026-12-23
 category: 技术
+column: Python Agent
+series: FastAPI 学习笔记
 tags: [Python, FastAPI]
 summary: 演示文章：验证代码高亮、复制按钮与 KaTeX 公式渲染效果，可删。
 ---

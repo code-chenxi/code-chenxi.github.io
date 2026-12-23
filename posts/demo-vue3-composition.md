@@ -2,6 +2,8 @@
 title: 【Demo】Vue 3 组合式 API 手感
 date: 2026-12-07
 category: 技术
+column: 博客折腾
+series: 博客搬家记
 tags: [Vue, TypeScript]
 summary: 演示文章：ref 和 reactive 的选择，逻辑复用靠组合函数而不是 mixin。
 ---

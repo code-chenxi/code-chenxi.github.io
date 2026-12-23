@@ -2,6 +2,8 @@
 title: 【Demo】Spring Boot 自动配置速记
 date: 2026-12-11
 category: 技术
+column: 博客折腾
+series: 博客搬家记
 tags: [Java, Spring]
 summary: 演示文章：starter 依赖加条件装配，约定大于配置，排查时先看自动配置报告。
 ---

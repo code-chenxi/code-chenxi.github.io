@@ -2,6 +2,8 @@
 title: 【Demo】MyBatis-Plus 常用坑
 date: 2026-12-10
 category: 技术
+column: 博客折腾
+series: 博客搬家记
 tags: [Java, Spring, PostgreSQL]
 summary: 演示文章：逻辑删除、乐观锁、分页插件，三个最容易踩的配置点。
 ---
