@@ -107,8 +107,10 @@ function grad(slug) {
 .tag-chip.ser { color: #b45309; background: rgba(245,158,11,.12); border: 1px dashed rgba(245,158,11,.55); }
 @media (max-width: 560px) {
   .article-card__cover { aspect-ratio: 16 / 9; }
-  .article-card__info { padding: 16px 18px; }
-  .article-card__title { font-size: 18px; }
+  .article-card__info { padding: 16px 16px 18px; }
+  .article-card__title { font-size: 17.5px; }
+  .card-tags { flex-wrap: wrap; overflow: visible; }
+  .card-tags .tag-chip { max-width: none; padding: 5px 11px; }
 
 }
 </style>

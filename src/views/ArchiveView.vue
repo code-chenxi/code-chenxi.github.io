@@ -122,7 +122,12 @@ const day = (d) => d.slice(8, 10)
   .year-nav { position: static; width: 100%; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
   .year-nav__item { flex-shrink: 0; border-left: none; border-bottom: 3px solid transparent; border-radius: 8px; }
   .year-nav__item.is-active { border-bottom-color: var(--brand-primary); }
-  .stat-card__num { font-size: 18px; }
+  .archive-stats { gap: 10px; margin-bottom: 16px; }
+  .stat-card { padding: 14px 8px; }
+  .stat-card__num { font-size: 17px; white-space: nowrap; }
+  .stat-card__label { letter-spacing: 1px; }
+  .archive-item { gap: 12px; padding: 13px 14px; }
+  .archive-item__date { width: 50px; height: 50px; }
   .archive-item__title { white-space: normal; }
 }
 .archive-item__meta { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 8px; }
