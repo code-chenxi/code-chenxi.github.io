@@ -45,7 +45,7 @@ export const siteConfig = {
     { label: '留言 / 说说', labelEn: 'Guestbook / Moments', value: 'GitHub Issues + utterances' },
     { label: '后端 / 数据库', labelEn: 'Backend / Database', value: '无 · None' },
     { label: '天气 / 一言等', labelEn: 'Weather / Quotes', value: '酷酷API + Open-Meteo' },
-    { label: '原站来源', labelEn: 'Origin', value: 'RuoYi-Vue-Plus 前台 UI' }
+    { label: '部署方式', labelEn: 'Deploy', value: 'GitHub Pages + Actions（每小时刷新数据）' }
   ],
   siteModules: ['文章', '分类玫瑰图', '标签云', '专栏 / 系列', '说说', '留言板', '微博热搜', '网址导航', '友链', '封面页'],
   siteModulesEn: ['Articles', 'Category rose chart', 'Tag cloud', 'Columns / Series', 'Moments', 'Guestbook', 'Weibo hot', 'Site directory', 'Friend links', 'Cover page'],

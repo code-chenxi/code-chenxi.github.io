@@ -3,7 +3,15 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { t } from '../i18n.js'
 
 // 听歌页：网易云热歌榜（构建时抓取 music.json），播放走官方外链
-const tracks = ref([])
+const playlists = ref([])
+const activeList = ref(0)
+const page = ref(1)
+const PAGE_SIZE = 10
+const tracks = computed(() => playlists.value[activeList.value]?.tracks || [])
+const pageCount = computed(() => Math.max(1, Math.ceil(tracks.value.length / PAGE_SIZE)))
+const pageTracks = computed(() => tracks.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+function setList(i) { activeList.value = i; page.value = 1; current.value = -1; playing.value = false; audio.value?.pause() }
+function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
 const state = ref('loading')
 const current = ref(-1)
 const playing = ref(false)
@@ -21,8 +29,8 @@ onMounted(async () => {
   try {
     const r = await fetch('/music.json')
     const data = await r.json()
-    tracks.value = data.list || []
-    state.value = tracks.value.length ? 'ok' : 'empty'
+    playlists.value = data.playlists || (data.list ? [{ name: '热歌榜', tracks: data.list }] : [])
+    state.value = playlists.value.length ? 'ok' : 'empty'
   } catch { state.value = 'empty' }
 })
 onUnmounted(() => { audio.value?.pause() })
@@ -79,18 +87,26 @@ function seek(e) {
       </div>
     </div>
 
+    <div class="news-filters">
+      <button v-for="(pl, i) in playlists" :key="pl.name" class="news-filter" :class="{ active: i === activeList }" @click="setList(i)">{{ pl.name }}</button>
+    </div>
     <div class="list-card">
       <p v-if="state === 'loading'" class="empty-tip">{{ t('loading') }}</p>
       <p v-else-if="state === 'empty'" class="empty-tip">{{ t('musicEmpty') }}</p>
-      <button v-for="(tr, i) in tracks" :key="tr.id" class="track-row" :class="{ active: i === current }" @click="play(i)">
-        <span class="rank" :class="'rank--' + (i + 1)">{{ i === current && playing ? '♪' : i + 1 }}</span>
+      <button v-for="(tr, i) in pageTracks" :key="tr.id" class="track-row"  :class="{ active: (page - 1) * PAGE_SIZE + i === current }" @click="play((page - 1) * PAGE_SIZE + i)">
+        <span class="rank" :class="'rank--' + (i + 1)">{{ (page - 1) * PAGE_SIZE + i === current && playing ? '♪' : (page - 1) * PAGE_SIZE + i + 1 }}</span>
         <img v-if="tr.cover" class="track-cover" :src="tr.cover" alt="" loading="lazy" />
         <span class="track-main">
           <span class="track-name">{{ tr.name }}</span>
           <span class="track-artist">{{ tr.artist }} · {{ tr.album }}</span>
         </span>
-        <span class="track-play">{{ i === current && playing ? '⏸' : '▶' }}</span>
+        <span class="track-play">{{ (page - 1) * PAGE_SIZE + i === current && playing ? '⏸' : '▶' }}</span>
       </button>
+    </div>
+    <div v-if="pageCount > 1" class="pagination">
+      <button class="page-btn" :disabled="page === 1" @click="goto(page - 1)">‹</button>
+      <button v-for="p in pageCount" :key="p" class="page-btn" :class="{ active: p === page }" @click="goto(p)">{{ p }}</button>
+      <button class="page-btn" :disabled="page === pageCount" @click="goto(page + 1)">›</button>
     </div>
     <audio ref="audio" @timeupdate="progress = audio.currentTime" @loadedmetadata="duration = audio.duration"
       @ended="step(1)" @pause="playing = false" @play="playing = true"></audio>

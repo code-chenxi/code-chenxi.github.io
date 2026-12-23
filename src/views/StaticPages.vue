@@ -27,6 +27,7 @@ const lightbox = ref('')
 // 留言：utterances 把 GitHub Issue 评论框嵌进站内，留言存为仓库 Issue 评论
 const guestbookEl = ref(null)
 const guestbookReady = ref(false)
+const guestbookStarted = ref(false)
 function mountGuestbook() {
   if (props.kind !== 'message' || !guestbookEl.value) return
   guestbookEl.value.innerHTML = ''
@@ -108,8 +109,9 @@ function toggleReply(m, el) {
     box.appendChild(script)
   }, 50)
 }
-onMounted(() => { mountGuestbook(); loadMoments(); loadHotSearch() })
-watch(() => props.theme, mountGuestbook)
+function startGuestbook() { guestbookStarted.value = true; mountGuestbook() }
+onMounted(() => { loadMoments(); loadHotSearch() })
+watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
 </script>
 
 <template>
@@ -178,13 +180,6 @@ watch(() => props.theme, mountGuestbook)
         <span class="row-item__title">{{ w }}</span><span class="link-arrow">↗</span>
       </a>
     </div>
-    <div class="list-card">
-      <a v-for="(p, i) in hot" :key="p.slug" class="row-item" :href="`#/post/${p.slug}`">
-        <span class="rank" :class="'rank--' + (i + 1)">{{ i + 1 }}</span>
-        <span class="row-item__title">{{ p.title }}<em v-if="p.top" class="top-badge">{{ t('top') }}</em></span>
-        <span class="row-item__date">{{ term(p.category) }} · {{ p.date }}</span>
-      </a>
-    </div>
     </template>
 
     <!-- 资源 -->
@@ -203,7 +198,8 @@ watch(() => props.theme, mountGuestbook)
     <!-- 留言：站内嵌入 GitHub Issue 评论框 -->
     <div v-else-if="kind === 'message'" class="list-card pad">
       <p class="guestbook-tip">💬 {{ t('guestbookTip') }}</p>
-      <div v-if="!guestbookReady" class="guestbook-skeleton"><div class="sk-line w40"></div><div class="sk-box"></div><div class="sk-line w25"></div></div>
+      <button v-if="!guestbookStarted" class="guestbook-load" @click="startGuestbook">💬 {{ t('guestbookLoad') }}</button>
+      <div v-else-if="!guestbookReady" class="guestbook-skeleton"><div class="sk-line w40"></div><div class="sk-box"></div><div class="sk-line w25"></div></div>
       <div ref="guestbookEl" class="guestbook" :class="{ ready: guestbookReady }"></div>
       <p class="guestbook-fallback">{{ t('guestbookFallback') }} <a href="https://github.com/code-chenxi/code-chenxi.github.io/issues/28" target="_blank" rel="noopener">GitHub Issue #28 ↗</a></p>
     </div>

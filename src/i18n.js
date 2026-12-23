@@ -37,7 +37,7 @@ const dict = {
     bio: '记录技术、生活与折腾。车联网与 AI 应用开发双线进行中。',
     signature: '种一棵树最好的时间是十年前，其次是现在。',
     authorTags: ['00后', '全栈开发', '终身学习者'],
-    weather: '天气', quote: '每日一言', enterBlog: '点击进入博客', viewAll: '查看全部', prevPage: '上一页', reply: '回复', weiboHot: '微博热搜', loading: '加载中…', hotSearchEmpty: '热搜接口暂时没有数据，下面是本站热门文章。', backTop: '回到顶部', copyLink: '复制文章链接', toggleToc: '展开/收起大纲', nextPage: '下一页', guestbookTip: '用 GitHub 账号登录后即可留言，留言会同步到仓库 Issue。', guestbookFallback: '评论框没加载出来？也可以直接去', toc: '文章大纲', refresh: '换一句', cityPh: '输入城市，如 苏州', query: '查询', loading: '加载中…',
+    weather: '天气', quote: '每日一言', enterBlog: '点击进入博客', viewAll: '查看全部', prevPage: '上一页', reply: '回复', weiboHot: '微博热搜', loading: '加载中…', hotSearchEmpty: '热搜暂时没拉到，稍后再来。', backTop: '回到顶部', copyLink: '复制文章链接', toggleToc: '展开/收起大纲', nextPage: '下一页', guestbookLoad: '点击加载留言框（按需加载，不卡页面）', guestbookTip: '用 GitHub 账号登录后即可留言，留言会同步到仓库 Issue。', guestbookFallback: '评论框没加载出来？也可以直接去', toc: '文章大纲', refresh: '换一句', cityPh: '输入城市，如 苏州', query: '查询', loading: '加载中…',
     weatherFail: '天气获取失败，换个城市试试。', yourIp: '你的 IP', close: '关闭', openFirst: '打开第一条'
   },
   en: {
@@ -75,7 +75,7 @@ const dict = {
     bio: 'Notes on tech, life and tinkering. Connected cars and AI apps, in parallel.',
     signature: 'The best time to plant a tree was ten years ago. The second best time is now.',
     authorTags: ['Gen Z', 'Full-stack dev', 'Lifelong learner'],
-    weather: 'Weather', quote: 'Daily Quote', enterBlog: 'Click to enter', viewAll: 'View all', prevPage: 'Prev', reply: 'Reply', weiboHot: 'Weibo Hot Search', loading: 'Loading…', hotSearchEmpty: 'Hot search API returned no data right now; site hot posts below.', backTop: 'Back to top', copyLink: 'Copy post link', toggleToc: 'Toggle outline', nextPage: 'Next', guestbookTip: 'Sign in with GitHub to comment; comments sync to the repo issue.', guestbookFallback: 'Comment box not loading? Head to', toc: 'Outline', refresh: 'Refresh', cityPh: 'City, e.g. Suzhou', query: 'Go', loading: 'Loading…',
+    weather: 'Weather', quote: 'Daily Quote', enterBlog: 'Click to enter', viewAll: 'View all', prevPage: 'Prev', reply: 'Reply', weiboHot: 'Weibo Hot Search', loading: 'Loading…', hotSearchEmpty: 'Hot search unavailable right now.', backTop: 'Back to top', copyLink: 'Copy post link', toggleToc: 'Toggle outline', nextPage: 'Next', guestbookLoad: 'Load guestbook (on demand)', guestbookTip: 'Sign in with GitHub to comment; comments sync to the repo issue.', guestbookFallback: 'Comment box not loading? Head to', toc: 'Outline', refresh: 'Refresh', cityPh: 'City, e.g. Suzhou', query: 'Go', loading: 'Loading…',
     weatherFail: 'Weather unavailable, try another city.', yourIp: 'Your IP', close: 'close', openFirst: 'open first'
   }
 }
