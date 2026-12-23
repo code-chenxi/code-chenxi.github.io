@@ -135,13 +135,17 @@ function setList(i) {
         <!-- 左侧导航 -->
         <aside class="app-side">
           <p class="app-side__group">🔥 {{ t('charts') }}</p>
+          <div class="app-side__row">
           <button v-for="p in charts" :key="p.name" class="app-side__item" :class="{ active: p.i === activeList }" @click="setList(p.i)">
             <span class="app-side__name">{{ p.name }}</span><span class="app-side__count">{{ p.tracks.length }}</span>
           </button>
+          </div>
           <p class="app-side__group">🎤 {{ t('artists') }}</p>
+          <div class="app-side__row">
           <button v-for="p in artists" :key="p.name" class="app-side__item" :class="{ active: p.i === activeList }" @click="setList(p.i)">
             <span class="app-side__name">{{ p.name }}</span><span class="app-side__count">{{ p.tracks.length }}</span>
           </button>
+          </div>
         </aside>
 
         <!-- 中间歌曲列表 -->
@@ -176,7 +180,7 @@ function setList(i) {
                 </span>
                 <span class="col-name">
                   <img v-if="tr.cover" class="song-cover" :src="tr.cover" alt="" loading="lazy" />
-                  <span class="song-name">{{ tr.name }}</span>
+                  <span class="song-name-wrap"><span class="song-name">{{ tr.name }}</span><span class="song-sub">{{ tr.artist }}</span></span>
                 </span>
                 <span class="col-artist">{{ tr.artist }}</span>
                 <span class="col-album">{{ tr.album }}</span>
@@ -304,6 +308,8 @@ function setList(i) {
 .song-row.active .col-idx { color: #ffb38a; }
 .col-name { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .song-cover { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+.song-name-wrap { display: flex; flex-direction: column; min-width: 0; }
+.song-sub { display: none; }
 .song-name { font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .col-artist, .col-album { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .col-dur { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 13px; color: rgba(255,255,255,.6); text-align: right; }
@@ -373,19 +379,49 @@ function setList(i) {
 
 @media (max-width: 1180px) { .app { grid-template-columns: 190px minmax(0, 1fr); } .app-now { display: none; } }
 @media (max-width: 820px) {
-  .music-page { padding: 24px 14px 18px; border-radius: 22px; }
-  .music-head { text-align: center; }
-  .app { grid-template-columns: 1fr; }
-  .app-side { position: static; max-height: none; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .app-side__group { width: 100%; margin: 8px 6px 2px; }
-  .app-side__item { width: auto; padding: 8px 14px; }
+  .music-page { padding: 20px 12px 16px; border-radius: 20px; }
+  .music-head { margin-bottom: 16px; }
+  .music-head__title { font-size: 28px; }
+  .music-head__desc { font-size: 13.5px; line-height: 1.7; }
+  .music-head__desc span { display: block; }
+  .app { grid-template-columns: 1fr; gap: 12px; }
+  .app-side { position: static; max-height: none; padding: 12px 10px 6px; overflow: hidden; }
+  .app-side__group { margin: 4px 8px 6px; }
+  .app-side__row { display: flex; overflow-x: auto; padding: 2px 4px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .app-side__row::-webkit-scrollbar { display: none; }
+  .app-side__item { flex-shrink: 0; }
+  .app-side__item { display: inline-flex; width: auto; padding: 8px 15px; min-height: 40px; margin: 0 6px 8px 0;
+    background: rgba(255,255,255,.09); border-radius: 999px; font-size: 14px; }
+  .app-side__item:hover { transform: none; }
   .app-side__count { display: none; }
-  .list-head { flex-direction: column; align-items: center; text-align: center; }
-  .list-head__actions { justify-content: center; }
-  .col-album { display: none; }
-  .song-table__head, .song-row { grid-template-columns: 36px minmax(0, 1.6fr) minmax(0, 1fr) 50px; gap: 10px; padding: 9px 10px; }
-  .pb { grid-template-columns: 1fr; gap: 8px; padding: 12px 14px; }
-  .pb-song { justify-content: center; text-align: left; }
-  .pb-volume { justify-content: center; }
+  .app-main { padding: 16px 14px; min-height: 0; }
+  .list-head { flex-direction: row; align-items: center; gap: 16px; margin-bottom: 14px; text-align: left; }
+  .list-head__meta { min-width: 0; flex: 1; }
+  .list-head__cover { width: 84px; height: 84px; border-radius: 16px; }
+  .list-head__cover--ph { font-size: 34px; }
+  .list-head__name { font-size: 24px; }
+  .list-head__sub { margin-bottom: 10px; }
+  .list-head__actions { gap: 9px; }
+  .play-all { padding: 10px 20px; min-height: 42px; font-size: 14px; }
+  .song-search { width: 150px; padding: 10px 15px; font-size: 16px; }
+  .col-artist, .col-album { display: none; }
+  .song-table__head, .song-row { grid-template-columns: 30px minmax(0, 1fr) 46px; gap: 10px; padding: 9px 8px; }
+  .song-list { max-height: 520px; }
+  .song-cover { width: 44px; height: 44px; }
+  .song-sub { display: block; font-size: 12.5px; color: rgba(255,255,255,.6);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-now { display: block; position: static; padding: 22px 16px 14px; }
+  .vinyl { width: 156px; height: 156px; }
+  .vinyl-cover { width: 88px; height: 88px; }
+  .now-title { font-size: 18px; margin-top: 14px; }
+  .lyrics { height: 216px; }
+  .player-bar-wrap { bottom: 10px; padding: 14px 14px 2px; border-radius: 20px; }
+  .pb { grid-template-columns: 1fr; gap: 6px; padding: 10px 0 10px; }
+  .pb-song { justify-content: flex-start; }
+  .pb-cover { width: 46px; height: 46px; }
+  .pb-controls { gap: 8px; }
+  .pb-btn { width: 42px; height: 42px; }
+  .pb-btn.play { width: 54px; height: 54px; font-size: 20px; }
+  .pb-volume { display: none; }
 }
 </style>
