@@ -120,12 +120,18 @@ watch(() => props.theme, mountGuestbook)
     </div>
 
     <!-- 专栏 / 系列：列表 -->
-    <div v-if="(kind === 'column' || kind === 'series') && !isDetail" class="card-grid">
-      <a v-for="g in groups" :key="g.name" class="group-card" :href="`#/${kind}/${encodeURIComponent(g.name)}`">
-        <div class="group-card__cover"><Icon :name="meta[0]" :size="26" /></div>
-        <div class="group-card__name">{{ term(g.name) }}</div>
-        <div class="group-card__meta">{{ t('countTotal', g.count) }} · {{ t('latestUpdate') }} {{ g.latest }}</div>
-        <div class="group-card__first">{{ g.posts[0]?.title }}</div>
+    <div v-if="(kind === 'column' || kind === 'series') && !isDetail" class="project-grid">
+      <a v-for="(g, i) in groups" :key="g.name" class="project-card" :class="'tone-' + (i % 4)" :href="`#/${kind}/${encodeURIComponent(g.name)}`">
+        <div class="project-card__head">
+          <span class="project-card__icon">{{ kind === 'column' ? '📚' : '🧵' }}</span>
+          <span class="project-card__name">{{ term(g.name) }}</span>
+          <span class="project-card__arrow">→</span>
+        </div>
+        <p class="project-card__desc">{{ g.posts[0]?.title }}</p>
+        <div class="project-card__foot">
+          <span class="project-card__tag">{{ t('countTotal', g.count) }}</span>
+          <span class="project-card__host">{{ t('latestUpdate') }} {{ g.latest }}</span>
+        </div>
       </a>
     </div>
 
