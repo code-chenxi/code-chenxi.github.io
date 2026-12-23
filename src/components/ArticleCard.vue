@@ -1,5 +1,5 @@
 <script setup>
-import { t } from '../i18n.js'
+import { t, term } from '../i18n.js'
 import SiteLogo from './SiteLogo.vue'
 defineProps({ post: { type: Object, required: true } })
 const gradients = [
@@ -22,13 +22,13 @@ function grad(slug) {
       <div class="article-card__info">
         <div class="article-card__meta">
           <span v-if="post.top" class="meta-tag top">{{ t('top') }}</span>
-          <a class="meta-tag cat" :href="`#/category/${encodeURIComponent(post.category)}`" @click.stop>{{ post.category }}</a>
+          <a class="meta-tag cat" :href="`#/category/${encodeURIComponent(post.category)}`" @click.stop>{{ term(post.category) }}</a>
           <h3 class="article-card__title">{{ post.title }}</h3>
         </div>
         <p class="article-card__summary">{{ post.summary }}</p>
         <div class="article-card__footer">
           <SiteLogo :size="22" :radius="6" />
-          <span class="author-name">林晨曦</span>
+          <span class="author-name">{{ t('authorName') }}</span>
           <span class="article-date">{{ post.date }}</span>
           <span class="dot-sep">·</span>
           <span class="article-date">{{ post.words }} {{ t('words') }}</span>

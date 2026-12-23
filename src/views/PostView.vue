@@ -1,5 +1,5 @@
 <script setup>
-import { t } from '../i18n.js'
+import { t, term } from '../i18n.js'
 import { computed } from 'vue'
 import { posts } from '../posts.js'
 import SiteLogo from '../components/SiteLogo.vue'
@@ -16,18 +16,18 @@ const next = computed(() => posts[idx.value - 1])
     <h1 class="post-title">{{ post.title }}</h1>
     <div class="post-meta">
       <SiteLogo :size="24" :radius="7" />
-      <span>林晨曦</span>
+      <span>{{ t('authorName') }}</span>
       <span class="dot-sep">·</span>
       <span>{{ post.date }}</span>
       <span class="dot-sep">·</span>
-      <a class="meta-link" :href="`#/category/${encodeURIComponent(post.category)}`">{{ post.category }}</a>
+      <a class="meta-link" :href="`#/category/${encodeURIComponent(post.category)}`">{{ term(post.category) }}</a>
       <span class="dot-sep">·</span>
       <span>{{ post.words }} {{ t('words') }}</span>
     </div>
     <img v-if="post.cover" class="post-cover" :src="post.cover" alt="cover" />
     <div class="md-body" v-html="post.html"></div>
     <div v-if="post.tags.length" class="post-tags">
-      <a v-for="t in post.tags" :key="t" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(t)}`"># {{ t }}</a>
+      <a v-for="tag in post.tags" :key="tag" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(tag)}`"># {{ term(tag) }}</a>
     </div>
     <div class="post-nav">
       <a v-if="prev" class="post-nav__item" :href="`#/post/${prev.slug}`">

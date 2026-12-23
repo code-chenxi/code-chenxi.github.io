@@ -7,8 +7,8 @@ const year = new Date().getFullYear()
 <template>
   <footer class="front-footer">
     <div class="front-footer__inner">
-      <p class="front-footer__name">{{ site.name }}</p>
-      <p class="front-footer__meta">© {{ year }} {{ site.author }} · {{ t('footerBuilt') }}</p>
+      <p class="front-footer__name">{{ t('siteName') }}</p>
+      <p class="front-footer__meta">© {{ year }} {{ t('authorName') }} · {{ t('footerBuilt') }}</p>
       <p class="front-footer__links">
         <a href="#/">{{ t('home') }}</a><span>·</span>
         <a href="#/archive">{{ t('archive') }}</a><span>·</span>

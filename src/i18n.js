@@ -32,7 +32,11 @@ const dict = {
     leaveMessage: '去 GitHub 留言', applyFriend: '申请友链', noMessages: '还没有留言，来抢沙发。',
     noFriends: '友链虚位以待。', siteInfo: '本站信息', latestUpdate: '最近更新',
     backToList: '返回列表', chapter: (n) => `第 ${n} 篇`,
-    location: '上海'
+    location: '上海', siteName: '林晨曦的部落阁', authorName: '林晨曦',
+    job: '全栈工程师 · Full Stack Engineer',
+    bio: '记录技术、生活与折腾。车联网与 AI 应用开发双线进行中。',
+    signature: '种一棵树最好的时间是十年前，其次是现在。',
+    authorTags: ['00后', '全栈开发', '终身学习者']
   },
   en: {
     home: 'Home', archive: 'Archive', category: 'Categories', tag: 'Tags', about: 'About',
@@ -64,18 +68,37 @@ const dict = {
     leaveMessage: 'Leave a message on GitHub', applyFriend: 'Apply for a link', noMessages: 'No messages yet. Be the first.',
     noFriends: 'This space is waiting for friends.', siteInfo: 'Site info', latestUpdate: 'Latest',
     backToList: 'Back to list', chapter: (n) => `Part ${n}`,
-    location: 'Shanghai'
+    location: 'Shanghai', siteName: "Chenxi's Blog", authorName: 'Lin Chenxi',
+    job: 'Full Stack Engineer',
+    bio: 'Notes on tech, life and tinkering. Connected cars and AI apps, in parallel.',
+    signature: 'The best time to plant a tree was ten years ago. The second best time is now.',
+    authorTags: ['Gen Z', 'Full-stack dev', 'Lifelong learner']
   }
 }
 
 let saved = 'zh'
-try { saved = localStorage.getItem('blog-lang') || 'zh' } catch (e) {}
+try { saved = new URLSearchParams(location.search).get('lang') || localStorage.getItem('blog-lang') || 'zh' } catch (e) {}
 export const lang = ref(saved === 'en' ? 'en' : 'zh')
 
-export function toggleLang() {
-  lang.value = lang.value === 'zh' ? 'en' : 'zh'
+export function setLang(l) {
+  lang.value = l === 'en' ? 'en' : 'zh'
   try { localStorage.setItem('blog-lang', lang.value) } catch (e) {}
   document.documentElement.lang = lang.value === 'zh' ? 'zh-CN' : 'en'
+  document.title = t('siteName')
+}
+export function toggleLang() { setLang(lang.value === 'zh' ? 'en' : 'zh') }
+
+// 数据类名称（分类/标签/专栏/系列/分组）的英文显示名，未收录的原样显示
+const TERMS = {
+  '生活': 'Life', '技术': 'Tech', '车联网': 'Connected Cars', '未分类': 'Uncategorized',
+  '博客': 'Blog', '随笔': 'Essays', '物联网': 'IoT',
+  '博客折腾': 'Blogging', '博客搬家记': 'Blog Migration',
+  'FastAPI 学习笔记': 'FastAPI Notes', '车联网模拟项目': 'Telematics Sim',
+  '前端开发': 'Frontend', '后端与数据': 'Backend & Data', '开发工具': 'Dev Tools', '资讯社区': 'Community',
+  '掘金': 'Juejin', '少数派': 'SSPAI', '哔哩哔哩': 'Bilibili', '生活 · 配方': 'Life · Recipes'
+}
+export function term(name) {
+  return lang.value === 'en' ? (TERMS[name] || name) : name
 }
 
 export function t(key, arg) {

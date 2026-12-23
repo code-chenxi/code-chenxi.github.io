@@ -1,6 +1,6 @@
 <script setup>
 import { posts, categories, tags, site } from '../posts.js'
-import { t } from '../i18n.js'
+import { t, term } from '../i18n.js'
 import SocialIcon from './SocialIcon.vue'
 import SiteLogo from './SiteLogo.vue'
 import Icon from './Icon.vue'
@@ -14,12 +14,12 @@ import Icon from './Icon.vue'
         <SiteLogo :size="84" :radius="22" />
       </div>
       <div class="author-card__name-row">
-        <h3 class="author-card__name">{{ site.author }}</h3>
+        <h3 class="author-card__name">{{ t('authorName') }}</h3>
         <span class="author-card__status is-online"><i class="dot"></i>{{ t('online') }}</span>
       </div>
-      <p class="author-card__job">{{ site.job }}</p>
+      <p class="author-card__job">{{ t('job') }}</p>
       <p class="author-card__location"><Icon name="pin" :size="14" /> {{ t('location') }}</p>
-      <p class="author-card__bio">{{ site.bio }}</p>
+      <p class="author-card__bio">{{ t('bio') }}</p>
       <div class="author-card__stats">
         <a class="author-card__stat" href="#/archive">
           <span class="author-card__stat-num">{{ posts.length }}</span>
@@ -58,7 +58,7 @@ import Icon from './Icon.vue'
         <span>{{ t('categories') }}</span>
       </div>
       <a v-for="c in categories" :key="c.name" class="cat-row" :href="`#/category/${encodeURIComponent(c.name)}`">
-        <span>{{ c.name }}</span>
+        <span>{{ term(c.name) }}</span>
         <span class="cat-count">{{ c.count }}</span>
       </a>
     </div>
@@ -70,7 +70,7 @@ import Icon from './Icon.vue'
         <span>{{ t('tags') }}</span>
       </div>
       <div class="tag-cloud">
-        <a v-for="t in tags" :key="t.name" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(t.name)}`">{{ t.name }} · {{ t.count }}</a>
+        <a v-for="t in tags" :key="t.name" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(t.name)}`">{{ term(t.name) }} · {{ t.count }}</a>
       </div>
     </div>
   </aside>

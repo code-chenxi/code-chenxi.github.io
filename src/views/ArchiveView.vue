@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { posts } from '../posts.js'
-import { t } from '../i18n.js'
+import { t, term } from '../i18n.js'
 import Icon from '../components/Icon.vue'
 
 const yearGroups = computed(() => {
@@ -59,7 +59,7 @@ const day = (d) => d.slice(8, 10)
             <div class="archive-item__date"><div class="date-month">{{ month(p.date) }}</div><div class="date-day">{{ day(p.date) }}</div></div>
             <div class="archive-item__body">
               <div class="archive-item__title">{{ p.title }}</div>
-              <div class="archive-item__meta"><span class="meta-tag">{{ p.category }}</span><span class="meta-date">{{ p.date }}</span></div>
+              <div class="archive-item__meta"><span class="meta-tag">{{ term(p.category) }}</span><span class="meta-date">{{ p.date }}</span></div>
             </div>
             <span class="archive-item__arrow">›</span>
           </a>

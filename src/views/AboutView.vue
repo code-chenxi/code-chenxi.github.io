@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { siteConfig, visibleSocial } from '../site-config.js'
-import { t } from '../i18n.js'
+import { t, lang } from '../i18n.js'
 import SocialIcon from '../components/SocialIcon.vue'
 import SiteLogo from '../components/SiteLogo.vue'
 import Icon from '../components/Icon.vue'
@@ -30,26 +30,26 @@ function contactHref(s) {
       <div class="profile-banner__bg"></div>
       <div class="profile-banner__content">
         <SiteLogo :size="96" :radius="26" />
-        <h1 class="profile-name">{{ siteConfig.author }}</h1>
-        <p class="profile-title">{{ siteConfig.job }}</p>
+        <h1 class="profile-name">{{ t('authorName') }}</h1>
+        <p class="profile-title">{{ t('job') }}</p>
         <p v-if="siteConfig.location" class="profile-location"><Icon name="pin" :size="14" /> {{ t('location') }}</p>
-        <p class="profile-bio">{{ siteConfig.signature }}</p>
+        <p class="profile-bio">{{ t('signature') }}</p>
         <div class="profile-tags">
-          <span v-for="tag in siteConfig.tags" :key="tag" class="tag">{{ tag }}</span>
+          <span v-for="tag in t('authorTags')" :key="tag" class="tag">{{ tag }}</span>
         </div>
       </div>
     </div>
 
     <div class="section-card">
       <div class="section-header"><span class="section-icon"><Icon name="user" :size="20" /></span><h2 class="section-title">{{ t('aboutMe') }}</h2></div>
-      <div class="section-content" v-html="siteConfig.aboutHtml"></div>
+      <div class="section-content" v-html="lang === 'en' ? siteConfig.aboutHtmlEn : siteConfig.aboutHtml"></div>
     </div>
 
     <div class="section-card">
       <div class="section-header"><span class="section-icon"><Icon name="wrench" :size="20" /></span><h2 class="section-title">{{ t('myStack') }}</h2></div>
       <div class="section-content">
         <div v-for="g in siteConfig.skillGroups" :key="g.title" class="skill-group">
-          <div class="skill-group__title">{{ g.title }}</div>
+          <div class="skill-group__title">{{ lang === 'en' ? g.titleEn : g.title }}</div>
           <div class="skill-list">
             <span v-for="i in g.items" :key="i.name" class="skill-item" :class="`skill-item--${i.color}`">{{ i.name }}</span>
           </div>
@@ -60,16 +60,16 @@ function contactHref(s) {
     <div class="section-card">
       <div class="section-header"><span class="section-icon"><Icon name="file" :size="20" /></span><h2 class="section-title">{{ t('siteStack') }}</h2></div>
       <div class="section-content">
-        <div class="site-intro" v-html="siteConfig.siteIntroHtml"></div>
+        <div class="site-intro" v-html="lang === 'en' ? siteConfig.siteIntroHtmlEn : siteConfig.siteIntroHtml"></div>
         <div class="info-grid">
           <div v-for="i in siteConfig.siteInfo" :key="i.label" class="info-item">
-            <div class="info-item__label">{{ i.label }}</div>
+            <div class="info-item__label">{{ lang === 'en' ? i.labelEn : i.label }}</div>
             <div class="info-item__value">{{ i.value }}</div>
           </div>
         </div>
         <div class="module-list__title">{{ t('modules') }}</div>
         <div class="module-list__grid">
-          <div v-for="m in siteConfig.siteModules" :key="m" class="module-item">{{ m }}</div>
+          <div v-for="m in (lang === 'en' ? siteConfig.siteModulesEn : siteConfig.siteModules)" :key="m" class="module-item">{{ m }}</div>
         </div>
       </div>
     </div>
@@ -80,12 +80,12 @@ function contactHref(s) {
         <template v-for="s in visibleSocial" :key="s.type">
           <a v-if="contactHref(s)" class="contact-item" :href="contactHref(s)" target="_blank" rel="noopener">
             <span class="social-link" :class="`social-link--${s.type}`"><SocialIcon :type="s.type" /></span>
-            <span class="contact-item__name">{{ s.name }}</span>
+            <span class="contact-item__name">{{ lang === 'en' && s.nameEn ? s.nameEn : s.name }}</span>
             <span class="contact-item__sub">{{ s.sub }}</span>
           </a>
           <div v-else class="contact-item" :title="t('copy')" @click="copyText(s.value)">
             <span class="social-link" :class="`social-link--${s.type}`"><SocialIcon :type="s.type" /></span>
-            <span class="contact-item__name">{{ s.name }}</span>
+            <span class="contact-item__name">{{ lang === 'en' && s.nameEn ? s.nameEn : s.name }}</span>
             <span class="contact-item__sub">{{ copied === s.value ? t('copied') : s.sub }}</span>
           </div>
         </template>
