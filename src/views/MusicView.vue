@@ -56,18 +56,24 @@ async function loadLyrics(id) {
   } catch { lyrics.value = [] }
 }
 
+async function gdJson(url) {
+  for (let k = 0; k < 3; k++) {
+    try {
+      const r = await fetch(url)
+      if (r.ok) return await r.json()
+    } catch { /* 重试 */ }
+    await new Promise((res) => setTimeout(res, 1200 * (k + 1)))
+  }
+  return null
+}
 async function fullUrl(tr) {
-  // GDStudio JOOX 源是整首；搜不到再回退 Meting 试听
-  try {
-    const q = encodeURIComponent(`${tr.name} ${tr.artist.split('/')[0]}`)
-    const r = await fetch(`https://music-api.gdstudio.xyz/api.php?types=search&source=joox&name=${q}&count=5`)
-    const list = await r.json()
-    const hit = list.find((x) => x.name.includes(tr.name)) || list[0]
-    if (!hit) return null
-    const r2 = await fetch(`https://music-api.gdstudio.xyz/api.php?types=url&source=joox&id=${encodeURIComponent(hit.url_id)}&br=320`)
-    const data = await r2.json()
-    return data.url || null
-  } catch { return null }
+  // GDStudio JOOX 源是整首（接口偶尔 503，自动重试）；搜不到再回退 Meting 试听
+  const q = encodeURIComponent(`${tr.name} ${tr.artist.split('/')[0]}`)
+  const list = await gdJson(`https://music-api.gdstudio.xyz/api.php?types=search&source=joox&name=${q}&count=5`)
+  const hit = list?.find((x) => x.name.includes(tr.name)) || list?.[0]
+  if (!hit) return null
+  const data = await gdJson(`https://music-api.gdstudio.xyz/api.php?types=url&source=joox&id=${encodeURIComponent(hit.url_id)}&br=320`)
+  return data?.url || null
 }
 async function play(i) {
   if (current.value === i) { toggle(); return }
