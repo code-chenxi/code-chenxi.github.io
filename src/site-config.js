@@ -35,20 +35,20 @@ export const siteConfig = {
       { name: 'Linux', color: 'blue' }, { name: 'Git', color: 'green' },
       { name: 'Maven', color: 'orange' } ] }
   ],
-  siteIntroHtml: '本博客系统基于 <b>RuoYi-Vue-Plus</b> 前后端分离脚手架开发，在其基础上扩展了完整的博客业务模块。',
-  siteIntroHtmlEn: 'This blog was originally built on the <b>RuoYi-Vue-Plus</b> full-stack scaffold with a complete blog module on top; it now runs as a static site.',
+  siteIntroHtml: '本站已从原 <b>RuoYi-Vue-Plus</b> 前后端分离博客迁移为纯静态站点：文章是仓库里的 Markdown，构建后部署到 GitHub Pages，没有后端、没有数据库。留言与说说走 GitHub Issues。',
+  siteIntroHtmlEn: 'Migrated from the original <b>RuoYi-Vue-Plus</b> full-stack blog to a fully static site: posts are Markdown in the repo, built and deployed to GitHub Pages. No backend, no database. Guestbook and moments run on GitHub Issues.',
   siteInfo: [
-    { label: '前端框架', labelEn: 'Frontend framework', value: 'Vue 3 + TypeScript + Vite' },
-    { label: 'UI 组件库', labelEn: 'UI library', value: 'Element Plus' },
-    { label: '后端框架', labelEn: 'Backend framework', value: 'Spring Boot 3 + Java 17' },
-    { label: 'ORM 框架', labelEn: 'ORM', value: 'MyBatis-Plus' },
-    { label: '数据库', labelEn: 'Database', value: 'PostgreSQL' },
-    { label: '权限认证', labelEn: 'Auth', value: 'Sa-Token + JWT' },
-    { label: '缓存', labelEn: 'Cache', value: 'Redis' },
-    { label: '构建工具', labelEn: 'Build tools', value: 'Maven / Vite' }
+    { label: '前端框架', labelEn: 'Frontend', value: 'Vue 3 + Vite' },
+    { label: '文章格式', labelEn: 'Posts', value: 'Markdown + marked' },
+    { label: '代码高亮', labelEn: 'Highlighting', value: 'highlight.js + KaTeX' },
+    { label: '托管部署', labelEn: 'Hosting', value: 'GitHub Pages + Actions' },
+    { label: '留言 / 说说', labelEn: 'Guestbook / Moments', value: 'GitHub Issues + utterances' },
+    { label: '后端 / 数据库', labelEn: 'Backend / Database', value: '无 · None' },
+    { label: '天气 / 一言等', labelEn: 'Weather / Quotes', value: '酷酷API + Open-Meteo' },
+    { label: '原站来源', labelEn: 'Origin', value: 'RuoYi-Vue-Plus 前台 UI' }
   ],
-  siteModules: ['文章管理', '标签管理', '分类管理', '说说管理', '专栏管理', '留言板', '微博热榜', '友情链接', '公告管理', '站点配置'],
-  siteModulesEn: ['Articles', 'Tags', 'Categories', 'Moments', 'Columns', 'Guestbook', 'Hot list', 'Friend links', 'Notices', 'Site config'],
+  siteModules: ['文章', '分类玫瑰图', '标签云', '专栏 / 系列', '说说', '留言板', '微博热搜', '网址导航', '友链', '封面页'],
+  siteModulesEn: ['Articles', 'Category rose chart', 'Tag cloud', 'Columns / Series', 'Moments', 'Guestbook', 'Weibo hot', 'Site directory', 'Friend links', 'Cover page'],
   social: [
     { type: 'github', name: 'GitHub', value: 'https://github.com/code-chenxi', sub: 'code-chenxi', show: true },
     { type: 'gitee', name: 'Gitee', value: 'https://gitee.com/codechenxi', sub: 'codechenxi', show: true },
