@@ -169,3 +169,21 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
 /* 公式 */
 .md-body .math-block { margin: 1.2em 0; padding: 18px 16px; background: var(--front-soft-bg); border-radius: 12px; overflow-x: auto; text-align: center; }
 .md-body .katex { font-size: 1.08em; }
+
+/* 浅色主题代码块：浅色 mac 窗口 */
+:root:not([data-theme="dark"]) .md-body .code-block { background: #f6f8fa; border: 1px solid #e3e8ef; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+:root:not([data-theme="dark"]) .md-body .code-block__head { background: #eaeef3; }
+:root:not([data-theme="dark"]) .md-body .code-block__lang { color: #64748b; }
+:root:not([data-theme="dark"]) .md-body .code-copy { color: #64748b; border-color: #cbd5e1; }
+:root:not([data-theme="dark"]) .md-body .code-copy:hover { color: #2563eb; border-color: #2563eb; }
+:root:not([data-theme="dark"]) .md-body .code-line::before { color: #a3b1c2; border-right-color: #e3e8ef; }
+:root:not([data-theme="dark"]) .md-body .code-line:hover { background: rgba(37,99,235,.05); }
+:root:not([data-theme="dark"]) .hljs { color: #24292e; }
+:root:not([data-theme="dark"]) .hljs-keyword, :root:not([data-theme="dark"]) .hljs-selector-tag, :root:not([data-theme="dark"]) .hljs-built_in, :root:not([data-theme="dark"]) .hljs-name { color: #d73a49; }
+:root:not([data-theme="dark"]) .hljs-string, :root:not([data-theme="dark"]) .hljs-regexp, :root:not([data-theme="dark"]) .hljs-addition { color: #032f62; }
+:root:not([data-theme="dark"]) .hljs-number, :root:not([data-theme="dark"]) .hljs-literal { color: #005cc5; }
+:root:not([data-theme="dark"]) .hljs-title, :root:not([data-theme="dark"]) .hljs-title.function_, :root:not([data-theme="dark"]) .hljs-section { color: #6f42c1; }
+:root:not([data-theme="dark"]) .hljs-title.class_, :root:not([data-theme="dark"]) .hljs-type { color: #e36209; }
+:root:not([data-theme="dark"]) .hljs-attr, :root:not([data-theme="dark"]) .hljs-attribute, :root:not([data-theme="dark"]) .hljs-variable, :root:not([data-theme="dark"]) .hljs-template-variable { color: #22863a; }
+:root:not([data-theme="dark"]) .hljs-comment, :root:not([data-theme="dark"]) .hljs-quote { color: #6a737d; }
+:root:not([data-theme="dark"]) .hljs-meta, :root:not([data-theme="dark"]) .hljs-symbol, :root:not([data-theme="dark"]) .hljs-bullet { color: #005cc5; }
