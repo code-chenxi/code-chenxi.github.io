@@ -78,14 +78,14 @@ const day = (d) => d.slice(8, 10)
 <style scoped>
 .archive-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
 .stat-card { padding: 16px 18px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 14px; box-shadow: var(--front-shadow-sm); text-align: center; }
-.stat-card__num { font-size: 24px; font-weight: 800; color: var(--el-color-primary); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat-card__num { font-size: 24px; font-weight: 800; color: var(--brand-primary); line-height: 1.2; font-variant-numeric: tabular-nums; }
 .stat-card__label { margin-top: 4px; font-size: 12px; color: var(--front-text-faint); letter-spacing: 2px; }
 .archive-layout { display: flex; gap: 20px; align-items: flex-start; }
 .year-nav { width: 110px; flex-shrink: 0; position: sticky; top: 80px; display: flex; flex-direction: column; gap: 4px; }
 .year-nav__item { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-left: 3px solid transparent; border-radius: 0 10px 10px 0; cursor: pointer; transition: all .2s; }
 .year-nav__item:hover { background: var(--front-hover-bg); }
-.year-nav__item.is-active { border-left-color: var(--el-color-primary); background: var(--front-hover-bg); }
-.year-nav__item.is-active .year-nav__year { color: var(--el-color-primary); font-weight: 700; }
+.year-nav__item.is-active { border-left-color: var(--brand-primary); background: var(--front-hover-bg); }
+.year-nav__item.is-active .year-nav__year { color: var(--brand-primary); font-weight: 700; }
 .year-nav__year { font-size: 15px; color: var(--front-text-body); font-variant-numeric: tabular-nums; }
 .year-nav__count { font-size: 11px; color: var(--front-text-faint); }
 .archive-timeline { flex: 1; min-width: 0; }
@@ -96,7 +96,7 @@ const day = (d) => d.slice(8, 10)
 .year-section__line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--front-border), transparent); }
 .archive-item { display: flex; align-items: center; gap: 16px; padding: 13px 16px; margin-bottom: 10px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 12px; transition: transform .2s, box-shadow .2s, border-color .2s; }
 .archive-item:hover { transform: translateX(4px); box-shadow: 0 6px 18px var(--front-shadow-color); border-color: rgba(91,108,255,.35); }
-.archive-item:hover .archive-item__title { color: var(--el-color-primary); }
+.archive-item:hover .archive-item__title { color: var(--brand-primary); }
 .archive-item:hover .archive-item__arrow { opacity: 1; transform: translateX(0); }
 .archive-item__date { width: 56px; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--front-hover-bg); border-radius: 12px; flex-shrink: 0; }
 .date-month { font-size: 11px; color: var(--front-text-muted); line-height: 1; margin-bottom: 4px; }
@@ -104,14 +104,14 @@ const day = (d) => d.slice(8, 10)
 .archive-item__body { flex: 1; min-width: 0; }
 .archive-item__title { font-size: 15px; font-weight: 600; color: var(--front-text-body); line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color .2s; }
 .archive-item__meta { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-.meta-tag { font-size: 11px; padding: 1px 9px; border: 1px solid rgba(91,108,255,.4); color: var(--el-color-primary); border-radius: 999px; }
+.meta-tag { font-size: 11px; padding: 1px 9px; border: 1px solid rgba(91,108,255,.4); color: var(--brand-primary); border-radius: 999px; }
 .meta-date { font-size: 12px; color: var(--front-text-faint); font-variant-numeric: tabular-nums; }
-.archive-item__arrow { flex-shrink: 0; font-size: 20px; color: var(--el-color-primary); opacity: 0; transform: translateX(-4px); transition: all .2s; }
+.archive-item__arrow { flex-shrink: 0; font-size: 20px; color: var(--brand-primary); opacity: 0; transform: translateX(-4px); transition: all .2s; }
 @media (max-width: 768px) {
   .archive-layout { flex-direction: column; }
   .year-nav { position: static; width: 100%; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
   .year-nav__item { flex-shrink: 0; border-left: none; border-bottom: 3px solid transparent; border-radius: 8px; }
-  .year-nav__item.is-active { border-bottom-color: var(--el-color-primary); }
+  .year-nav__item.is-active { border-bottom-color: var(--brand-primary); }
   .stat-card__num { font-size: 18px; }
   .archive-item__title { white-space: normal; }
 }

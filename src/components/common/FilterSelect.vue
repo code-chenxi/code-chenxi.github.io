@@ -87,7 +87,7 @@ onUnmounted(() => document.removeEventListener('click', onDoc))
   padding: 10px 14px; border-radius: 12px; font-size: 14px; font-weight: 650;
   color: var(--front-text-body); transition: all .15s ease; white-space: nowrap;
 }
-.filter-select__panel button:hover { background: rgba(124,92,246,.12); color: var(--el-color-primary); transform: translateX(2px); }
+.filter-select__panel button:hover { background: rgba(124,92,246,.12); color: var(--brand-primary); transform: translateX(2px); }
 .filter-select__panel button.selected {
   color: #fff; background: linear-gradient(135deg, #5b6cff, #a855f7);
   box-shadow: 0 8px 20px rgba(124,92,246,.35);

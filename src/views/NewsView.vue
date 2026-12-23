@@ -70,7 +70,7 @@ onMounted(async () => {
 .news-filters { display: flex; gap: 9px; margin-bottom: 16px; flex-wrap: wrap; }
 .news-filter { border: 1px solid var(--front-border); background: var(--front-card-bg); color: var(--front-text-secondary);
   padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s ease; }
-.news-filter:hover { border-color: var(--el-color-primary); color: var(--el-color-primary); }
+.news-filter:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
 .news-filter.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #5b6cff, #8a5cf6); box-shadow: 0 8px 20px rgba(124,92,246,.35); }
 .news-row { display: flex; align-items: flex-start; gap: 14px; padding: 15px 14px; border-radius: 13px; text-decoration: none; }
 .news-row:hover { background: var(--front-hover-bg); }

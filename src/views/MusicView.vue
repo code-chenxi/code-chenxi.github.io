@@ -210,7 +210,7 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
   padding: 11px 14px; border-radius: 13px; cursor: pointer; }
 .track-row:hover { background: var(--front-hover-bg); }
 .track-row.active { background: var(--front-hover-bg); }
-.track-row.active .track-name { color: var(--el-color-primary); }
+.track-row.active .track-name { color: var(--brand-primary); }
 .track-cover { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
 .track-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .track-name { font-size: 15px; font-weight: 700; color: var(--front-text-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
