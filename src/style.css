@@ -198,3 +198,5 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
 .guestbook { min-height: 0; opacity: 0; transition: opacity .4s ease; }
 .guestbook.ready { opacity: 1; }
 .hot-search__head { font-weight: 700; font-size: 17px; padding: 4px 6px 12px; }
+.toc-item.active { color: var(--el-color-primary); background: var(--front-hover-bg); font-weight: 700; }
+.toc-item.active .toc-no { background: linear-gradient(135deg, #409eff, #6366f1); color: #fff; }
