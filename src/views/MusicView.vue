@@ -92,6 +92,11 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
     <div class="music-bg" :style="cur?.cover ? { backgroundImage: `url(${cur.cover})` } : {}"></div>
     <div class="music-veil"></div>
     <div class="music-inner">
+      <div class="music-head">
+        <span class="music-head__eyebrow">MUSIC HALL</span>
+        <h1 class="music-head__title">🎵 {{ t('music') }}</h1>
+        <p class="music-head__desc">{{ t('musicDesc') }}</p>
+      </div>
       <div class="music-stage">
         <div class="vinyl-wrap">
           <div class="vinyl" :class="{ spinning: playing }">
@@ -102,7 +107,7 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
           <div class="tonearm" :class="{ on: playing }"></div>
         </div>
         <div class="music-info">
-          <h1 class="music-title">{{ cur ? cur.name : t('musicPick') }}</h1>
+          <h2 class="music-title">{{ cur ? cur.name : t('musicPick') }}</h2>
           <p class="music-artist">{{ cur ? `${cur.artist} · ${cur.album}` : t('musicDesc') }}</p>
           <div ref="lyricEl" class="lyrics">
             <p v-if="!cur" class="lyric-line">🎵</p>
@@ -113,6 +118,7 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
             <div class="player-bar__fill" :style="{ width: duration ? (progress / duration * 100) + '%' : '0%' }"></div>
           </div>
           <div class="player-time"><span>{{ fmt(progress) }}</span><span>{{ fmt(duration) }}</span></div>
+          <div class="eq" :class="{ on: playing }" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="player-controls">
             <button class="player-btn" @click="step(-1)">⏮</button>
             <button class="player-btn play" @click="toggle">{{ playing ? '⏸' : '▶' }}</button>
@@ -228,4 +234,46 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
 .music-skeleton .sk-row { height: 52px; border-radius: 14px; margin-bottom: 12px;
   background: linear-gradient(90deg, rgba(255,255,255,.08) 25%, rgba(255,255,255,.18) 50%, rgba(255,255,255,.08) 75%);
   background-size: 200% 100%; animation: sk-shine 1.4s infinite; }
+
+/* 音乐馆重做：日出卡片语言的深色玻璃变体 */
+.music-page { border-radius: 28px; border: 1px solid rgba(168,140,255,.35); box-shadow: 0 30px 70px rgba(20,14,60,.45); padding: 38px 34px 30px; }
+.music-veil { background: linear-gradient(155deg, rgba(16,14,44,.78), rgba(58,28,92,.72) 55%, rgba(120,52,40,.62)); }
+.music-head { color: #fff; margin-bottom: 28px; }
+.music-head__eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .28em;
+  background: linear-gradient(90deg, #a5b0ff, #ffb38a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.music-head__title { margin: 6px 0 4px; font-size: clamp(30px, 4vw, 42px); font-weight: 900; letter-spacing: -.01em; }
+.music-head__desc { margin: 0; color: rgba(255,255,255,.72); font-size: 14.5px; }
+.music-stage { background: linear-gradient(155deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.18); border-radius: 26px; padding: 34px 38px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 24px 50px rgba(0,0,0,.35); backdrop-filter: blur(14px); }
+.vinyl { box-shadow: 0 34px 70px rgba(0,0,0,.65), 0 0 0 10px rgba(255,255,255,.05), 0 0 60px rgba(138,92,246,.45); }
+.music-title { font-size: clamp(26px, 3vw, 36px); }
+.lyric-line.active { background: linear-gradient(90deg, #fff, #ffb38a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.player-bar { height: 8px; background: rgba(255,255,255,.18); }
+.player-bar__fill { background: linear-gradient(90deg, #5b6cff, #a855f7, #ff9a62); position: relative; }
+.eq { display: flex; align-items: flex-end; gap: 4px; height: 22px; margin-top: 16px; }
+.eq i { width: 5px; height: 6px; border-radius: 3px; background: linear-gradient(180deg, #ff9a62, #a855f7); opacity: .45; }
+.eq.on i { opacity: 1; animation: eq-bounce 1s ease-in-out infinite; }
+.eq.on i:nth-child(2) { animation-delay: .12s; } .eq.on i:nth-child(3) { animation-delay: .24s; }
+.eq.on i:nth-child(4) { animation-delay: .36s; } .eq.on i:nth-child(5) { animation-delay: .48s; }
+.eq.on i:nth-child(6) { animation-delay: .6s; } .eq.on i:nth-child(7) { animation-delay: .72s; }
+@keyframes eq-bounce { 0%,100% { height: 6px; } 50% { height: 22px; } }
+.player-btn { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); }
+.player-btn.play { background: linear-gradient(135deg, #5b6cff, #a855f7 60%, #ff9a62 140%); box-shadow: 0 16px 36px rgba(168,85,247,.55); }
+.player-side { background: linear-gradient(160deg, rgba(91,108,255,.22), rgba(255,154,98,.12)), rgba(10,14,30,.55);
+  border: 1px solid rgba(168,140,255,.35); border-radius: 22px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.player-side__item { border-radius: 14px; }
+.player-side__item.active { background: linear-gradient(135deg, #5b6cff, #a855f7 60%, #ff9a62 140%); }
+.music-page .music-list { border-radius: 22px !important;
+  background: linear-gradient(160deg, rgba(91,108,255,.20), rgba(255,154,98,.10)), rgba(10,14,30,.55) !important;
+  border: 1px solid rgba(168,140,255,.35) !important; box-shadow: 0 18px 40px rgba(0,0,0,.35) !important;
+  backdrop-filter: blur(14px); }
+.track-row { border-radius: 16px; }
+.track-cover { border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+@media (max-width: 860px) {
+  .music-page { padding: 26px 18px 22px; border-radius: 22px; }
+  .music-stage { padding: 28px 20px; gap: 26px; }
+  .eq { justify-content: center; }
+  .music-head { text-align: center; }
+}
 </style>
