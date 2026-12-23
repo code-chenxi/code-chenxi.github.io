@@ -56,14 +56,30 @@ async function loadLyrics(id) {
   } catch { lyrics.value = [] }
 }
 
-function play(i) {
+async function fullUrl(tr) {
+  // GDStudio JOOX 源是整首；搜不到再回退 Meting 试听
+  try {
+    const q = encodeURIComponent(`${tr.name} ${tr.artist.split('/')[0]}`)
+    const r = await fetch(`https://music-api.gdstudio.xyz/api.php?types=search&source=joox&name=${q}&count=5`)
+    const list = await r.json()
+    const hit = list.find((x) => x.name.includes(tr.name)) || list[0]
+    if (!hit) return null
+    const r2 = await fetch(`https://music-api.gdstudio.xyz/api.php?types=url&source=joox&id=${encodeURIComponent(hit.url_id)}&br=320`)
+    const data = await r2.json()
+    return data.url || null
+  } catch { return null }
+}
+async function play(i) {
   if (current.value === i) { toggle(); return }
   current.value = i
   progress.value = 0
+  const tr = tracks.value[i]
+  loadLyrics(tr.id)
+  const url = await fullUrl(tr)
+  if (current.value !== i) return
   const a = audio.value
-  a.src = `https://api.injahow.cn/meting/?server=netease&type=url&id=${tracks.value[i].id}`
+  a.src = url || `https://api.injahow.cn/meting/?server=netease&type=url&id=${tr.id}`
   a.play().then(() => { playing.value = true }).catch(() => { playing.value = false })
-  loadLyrics(tracks.value[i].id)
 }
 function toggle() {
   const a = audio.value
@@ -118,9 +134,14 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
         </div>
       </div>
 
-      <div class="news-filters">
-        <button v-for="(pl, i) in playlists" :key="pl.name" class="news-filter" :class="{ active: i === activeList }" @click="setList(i)">{{ pl.name }}</button>
-      </div>
+      <div class="player-layout">
+        <aside class="player-side">
+          <p class="player-side__title">🎧 {{ t('music') }}</p>
+          <button v-for="(pl, i) in playlists" :key="pl.name" class="player-side__item" :class="{ active: i === activeList }" @click="setList(i)">
+            <span>{{ i === 0 ? '🔥' : '🎤' }} {{ pl.name }}</span><span class="player-side__count">{{ pl.tracks.length }}</span>
+          </button>
+        </aside>
+        <div class="player-main">
       <div class="list-card music-list">
         <p v-if="state === 'loading'" class="empty-tip">{{ t('loading') }}</p>
         <p v-else-if="state === 'empty'" class="empty-tip">{{ t('musicEmpty') }}</p>
@@ -139,6 +160,8 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
         <button class="page-btn" :disabled="page === 1" @click="goto(page - 1)">‹</button>
         <button v-for="p in pageCount" :key="p" class="page-btn" :class="{ active: p === page }" @click="goto(p)">{{ p }}</button>
         <button class="page-btn" :disabled="page === pageCount" @click="goto(page + 1)">›</button>
+      </div>
+        </div>
       </div>
     </div>
     <audio ref="audio" @timeupdate="progress = audio.currentTime" @loadedmetadata="duration = audio.duration"
@@ -185,6 +208,17 @@ function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
 .player-btn:hover { background: rgba(255,255,255,.3); transform: translateY(-2px); }
 .player-btn.play { width: 64px; height: 64px; font-size: 24px; background: linear-gradient(135deg, #409eff, #a855f7); box-shadow: 0 14px 32px rgba(99,102,241,.55); }
 .music-list { background: rgba(255,255,255,.94); }
+.player-layout { display: flex; gap: 18px; align-items: flex-start; }
+.player-side { flex: 0 0 190px; background: rgba(10,14,30,.55); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 18px; padding: 16px 12px; color: #fff; position: sticky; top: 84px; }
+.player-side__title { margin: 0 8px 12px; font-size: 14px; font-weight: 800; letter-spacing: .06em; color: rgba(255,255,255,.75); }
+.player-side__item { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; cursor: pointer;
+  background: transparent; color: rgba(255,255,255,.85); font-size: 15px; font-weight: 700; padding: 11px 12px; border-radius: 12px; transition: all .2s ease; }
+.player-side__item:hover { background: rgba(255,255,255,.12); }
+.player-side__item.active { background: linear-gradient(135deg, #409eff, #a855f7); color: #fff; box-shadow: 0 10px 24px rgba(99,102,241,.45); }
+.player-side__count { font-size: 12px; opacity: .75; font-family: 'JetBrains Mono', Consolas, monospace; }
+.player-main { flex: 1; min-width: 0; }
+@media (max-width: 860px) { .player-layout { flex-direction: column; } .player-side { flex: none; width: 100%; position: static; display: flex; flex-wrap: wrap; gap: 6px; } .player-side__item { width: auto; } }
 .track-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: none; background: transparent;
   padding: 11px 14px; border-radius: 13px; cursor: pointer; }
 .track-row:hover { background: var(--front-hover-bg); }
