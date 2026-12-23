@@ -3,6 +3,8 @@ import { ref } from 'vue'
 import { siteConfig, visibleSocial } from '../site-config.js'
 import { t } from '../i18n.js'
 import SocialIcon from '../components/SocialIcon.vue'
+import SiteLogo from '../components/SiteLogo.vue'
+import Icon from '../components/Icon.vue'
 
 const copied = ref('')
 async function copyText(text) {
@@ -27,10 +29,10 @@ function contactHref(s) {
     <div class="profile-banner">
       <div class="profile-banner__bg"></div>
       <div class="profile-banner__content">
-        <div class="profile-avatar">晨</div>
+        <SiteLogo :size="96" :radius="26" />
         <h1 class="profile-name">{{ siteConfig.author }}</h1>
         <p class="profile-title">{{ siteConfig.job }}</p>
-        <p v-if="siteConfig.location" class="profile-location">📍 {{ t('location') }}</p>
+        <p v-if="siteConfig.location" class="profile-location"><Icon name="pin" :size="14" /> {{ t('location') }}</p>
         <p class="profile-bio">{{ siteConfig.signature }}</p>
         <div class="profile-tags">
           <span v-for="tag in siteConfig.tags" :key="tag" class="tag">{{ tag }}</span>
@@ -39,12 +41,12 @@ function contactHref(s) {
     </div>
 
     <div class="section-card">
-      <div class="section-header"><span class="section-icon">👤</span><h2 class="section-title">{{ t('aboutMe') }}</h2></div>
+      <div class="section-header"><span class="section-icon"><Icon name="user" :size="20" /></span><h2 class="section-title">{{ t('aboutMe') }}</h2></div>
       <div class="section-content" v-html="siteConfig.aboutHtml"></div>
     </div>
 
     <div class="section-card">
-      <div class="section-header"><span class="section-icon">🛠</span><h2 class="section-title">{{ t('myStack') }}</h2></div>
+      <div class="section-header"><span class="section-icon"><Icon name="wrench" :size="20" /></span><h2 class="section-title">{{ t('myStack') }}</h2></div>
       <div class="section-content">
         <div v-for="g in siteConfig.skillGroups" :key="g.title" class="skill-group">
           <div class="skill-group__title">{{ g.title }}</div>
@@ -56,7 +58,7 @@ function contactHref(s) {
     </div>
 
     <div class="section-card">
-      <div class="section-header"><span class="section-icon">📄</span><h2 class="section-title">{{ t('siteStack') }}</h2></div>
+      <div class="section-header"><span class="section-icon"><Icon name="file" :size="20" /></span><h2 class="section-title">{{ t('siteStack') }}</h2></div>
       <div class="section-content">
         <div class="site-intro" v-html="siteConfig.siteIntroHtml"></div>
         <div class="info-grid">
@@ -73,7 +75,7 @@ function contactHref(s) {
     </div>
 
     <div v-if="visibleSocial.length" class="section-card">
-      <div class="section-header"><span class="section-icon">💬</span><h2 class="section-title">{{ t('contactMe') }}</h2></div>
+      <div class="section-header"><span class="section-icon"><Icon name="mail" :size="20" /></span><h2 class="section-title">{{ t('contactMe') }}</h2></div>
       <div class="contact-grid">
         <template v-for="s in visibleSocial" :key="s.type">
           <a v-if="contactHref(s)" class="contact-item" :href="contactHref(s)" target="_blank" rel="noopener">

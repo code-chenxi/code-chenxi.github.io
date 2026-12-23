@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { posts, categories, tags } from '../posts.js'
 import { t } from '../i18n.js'
 import RoseChart from '../components/RoseChart.vue'
+import Icon from '../components/Icon.vue'
 
 const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' } })
 const isCat = computed(() => props.kind === 'category')
@@ -16,7 +17,8 @@ const filtered = computed(() => {
 const cloudColors = ['#409eff', '#8b5cf6', '#67c23a', '#e6a23c', '#f0529e', '#13c2c2', '#fa541c']
 const tagStyle = (tag, i) => {
   const max = Math.max(...tags.map((x) => x.count), 1)
-  return { fontSize: 14 + Math.round((tag.count / max) * 12) + 'px', color: cloudColors[i % cloudColors.length], fontWeight: tag.count >= max ? 700 : 500 }
+  const ratio = Math.sqrt(tag.count / max)
+  return { fontSize: Math.round(13 + ratio * 23) + 'px', color: cloudColors[i % cloudColors.length], fontWeight: ratio > .75 ? 800 : ratio > .5 ? 700 : 500, opacity: .55 + ratio * .45 }
 }
 // 玫瑰图点选：分类再点一次回到全部，标签再点一次取消
 const onRoseSelect = (name) => {
@@ -31,7 +33,7 @@ const day = (d) => d.slice(8, 10)
 <template>
   <div>
     <div class="page-hero">
-      <h1 class="page-hero__title">{{ isCat ? '🗂' : '🏷' }} {{ t(isCat ? 'category' : 'tag') }}
+      <h1 class="page-hero__title"><Icon :name="isCat ? 'folder' : 'tag'" :size="26" /> {{ t(isCat ? 'category' : 'tag') }}
         <span v-if="!isCat" class="page-hero__count">{{ t('tagCount', tags.length) }}</span></h1>
       <p class="page-hero__desc">{{ t(isCat ? 'categoryDesc' : 'tagDesc') }}</p>
     </div>
@@ -41,7 +43,7 @@ const day = (d) => d.slice(8, 10)
                  :center-label="active === 'all' ? t('all') : active"
                  :hint="t('roseHint')" @select="onRoseSelect" @clear="onRoseClear" />
       <div class="current-category">
-        <h2 class="current-category__title">🗂 {{ active === 'all' ? t('all') : active }}</h2>
+        <h2 class="current-category__title"><Icon name="folder" :size="18" /> {{ active === 'all' ? t('all') : active }}</h2>
         <span class="current-category__count">{{ t('countTotal', filtered.length) }}</span>
       </div>
       <div v-if="!filtered.length" class="empty-tip">{{ t('emptyCategory') }}</div>
@@ -64,7 +66,7 @@ const day = (d) => d.slice(8, 10)
       </div>
       <div v-if="active" class="tag-articles">
         <div class="tag-articles__header">
-          <span class="tag-articles__title">🏷 {{ t('articlesOf', active) }}</span>
+          <span class="tag-articles__title"><Icon name="tag" :size="16" /> {{ t('articlesOf', active) }}</span>
           <button class="clear-btn" @click="active = ''">{{ t('clear') }}</button>
         </div>
         <div v-if="!filtered.length" class="empty-tip">{{ t('emptyTag') }}</div>

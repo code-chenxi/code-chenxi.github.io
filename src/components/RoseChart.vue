@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import Icon from './Icon.vue'
 
 // 南丁格尔玫瑰图：每个条目角度相等，花瓣半径编码数量。
 // 手写 SVG，不引图表库；点击花瓣/图例筛选，点击中心恢复全部。
@@ -84,7 +85,7 @@ const petals = computed(() => {
       <button type="button" class="rose-legend__row" :class="{ 'rose-legend__row--active': !hasActive }"
               @click="emit('clear')">
         <span class="rose-legend__dot" style="background: var(--el-color-primary)"></span>
-        <span class="rose-legend__name">🗂 {{ allLabel }}</span>
+        <span class="rose-legend__name rose-legend__name--all"><Icon name="grid" :size="14" /> {{ allLabel }}</span>
         <span class="rose-legend__bar"><i style="width: 100%; background: var(--el-color-primary)"></i></span>
         <span class="rose-legend__count">{{ allCount ?? total }}</span>
       </button>
@@ -121,6 +122,7 @@ const petals = computed(() => {
 .rose-legend__row:hover { background: var(--front-hover-bg); }
 .rose-legend__row--active { background: var(--front-hover-bg); border-color: rgba(64, 158, 255, .3); }
 .rose-legend__dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.rose-legend__name--all { display: inline-flex; align-items: center; gap: 5px; }
 .rose-legend__name { font-size: 14px; color: var(--front-text-body); min-width: 64px; }
 .rose-legend__bar { flex: 1; height: 6px; border-radius: 3px; background: var(--front-soft-bg); overflow: hidden; }
 .rose-legend__bar i { display: block; height: 100%; border-radius: 3px; transition: width .4s; }

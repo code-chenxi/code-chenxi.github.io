@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { posts } from '../posts.js'
 import { t } from '../i18n.js'
+import Icon from '../components/Icon.vue'
 
 const yearGroups = computed(() => {
   const map = new Map()
@@ -31,7 +32,7 @@ const day = (d) => d.slice(8, 10)
 <template>
   <div>
     <div class="page-hero">
-      <h1 class="page-hero__title">📁 {{ t('archive') }}</h1>
+      <h1 class="page-hero__title"><Icon name="archive" :size="26" /> {{ t('archive') }}</h1>
       <p class="page-hero__desc">{{ t('archiveDesc') }}</p>
     </div>
     <div class="archive-stats">

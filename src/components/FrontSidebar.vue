@@ -2,6 +2,8 @@
 import { posts, categories, tags, site } from '../posts.js'
 import { t } from '../i18n.js'
 import SocialIcon from './SocialIcon.vue'
+import SiteLogo from './SiteLogo.vue'
+import Icon from './Icon.vue'
 </script>
 
 <template>
@@ -9,14 +11,14 @@ import SocialIcon from './SocialIcon.vue'
     <!-- 作者信息卡：沿用原站 FrontSidebar 的结构 -->
     <div class="sidebar-card author-card">
       <div class="author-card__avatar-wrap">
-        <div class="author-card__avatar">晨</div>
+        <SiteLogo :size="84" :radius="22" />
       </div>
       <div class="author-card__name-row">
         <h3 class="author-card__name">{{ site.author }}</h3>
         <span class="author-card__status is-online"><i class="dot"></i>{{ t('online') }}</span>
       </div>
       <p class="author-card__job">{{ site.job }}</p>
-      <p class="author-card__location">📍 {{ t('location') }}</p>
+      <p class="author-card__location"><Icon name="pin" :size="14" /> {{ t('location') }}</p>
       <p class="author-card__bio">{{ site.bio }}</p>
       <div class="author-card__stats">
         <a class="author-card__stat" href="#/archive">
@@ -43,7 +45,7 @@ import SocialIcon from './SocialIcon.vue'
     <!-- 公告 -->
     <div class="sidebar-card notice-card">
       <div class="sidebar-card__title">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="#e6a23c"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a2.5 2.5 0 1 0-5 0v.7C6.6 5.4 5 7.9 5 11v5l-2 2v1h18v-1z"/></svg>
+        <Icon name="bell" :size="18" />
         <span>{{ t('notice') }}</span>
       </div>
       <p class="notice-item">{{ t('noticeText') }}</p>
@@ -52,7 +54,7 @@ import SocialIcon from './SocialIcon.vue'
     <!-- 分类 -->
     <div class="sidebar-card">
       <div class="sidebar-card__title">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="#409eff"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+        <Icon name="grid" :size="18" />
         <span>{{ t('categories') }}</span>
       </div>
       <a v-for="c in categories" :key="c.name" class="cat-row" :href="`#/category/${encodeURIComponent(c.name)}`">
@@ -64,7 +66,7 @@ import SocialIcon from './SocialIcon.vue'
     <!-- 标签 -->
     <div class="sidebar-card">
       <div class="sidebar-card__title">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="#8b5cf6"><path d="M21.4 11.6l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg>
+        <Icon name="tag" :size="18" />
         <span>{{ t('tags') }}</span>
       </div>
       <div class="tag-cloud">
