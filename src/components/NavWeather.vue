@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { t, lang } from '../i18n.js'
 
 // 天气：先试酷酷API（api.zxki.cn），其接口目前返回 select_city 空数据且无 CORS 头，
@@ -88,11 +88,14 @@ async function loadIp() {
   }
 }
 
-onMounted(() => { loadWeather(city.value); loadIp() })
+const rootEl = ref(null)
+function onDocClick(e) { if (open.value && rootEl.value && !rootEl.value.contains(e.target)) open.value = false }
+onMounted(() => { loadWeather(city.value); loadIp(); addEventListener('click', onDocClick) })
+onUnmounted(() => removeEventListener('click', onDocClick))
 </script>
 
 <template>
-  <div class="nav-weather">
+  <div ref="rootEl" class="nav-weather">
     <button class="nav-weather__btn" @click="open = !open">
       <span v-if="days.length">{{ days[0].icon }} {{ city }} {{ days[0].temp }}</span>
       <span v-else>🌤️ {{ city }}</span>

@@ -1,27 +1,34 @@
 <script setup>
-// 站点 Logo：晨曦日出——渐变天空、升起的太阳与地平线，替代原来的「晨」字块
-defineProps({ size: { type: Number, default: 32 }, radius: { type: Number, default: 9 } })
+// 站点 Logo：晨曦——深蓝夜空里升起的金色太阳与三道地平线
+defineProps({ size: { type: Number, default: 32 }, radius: { type: Number, default: 14 } })
 </script>
 
 <template>
   <svg class="site-logo" :width="size" :height="size" viewBox="0 0 64 64" role="img" aria-label="林晨曦的部落阁">
     <defs>
-      <linearGradient id="logo-sky" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#409eff" />
-        <stop offset=".55" stop-color="#6366f1" />
-        <stop offset="1" stop-color="#a855f7" />
+      <linearGradient id="logo-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0b1e3f" />
+        <stop offset=".58" stop-color="#1d3a7a" />
+        <stop offset="1" stop-color="#3b5bb5" />
       </linearGradient>
       <linearGradient id="logo-sun" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fde68a" />
-        <stop offset="1" stop-color="#f59e0b" />
+        <stop offset="0" stop-color="#ffe9a8" />
+        <stop offset=".55" stop-color="#ffb340" />
+        <stop offset="1" stop-color="#ff7a45" />
       </linearGradient>
+      <clipPath id="logo-clip"><rect width="64" height="64" :rx="radius" /></clipPath>
     </defs>
-    <rect width="64" height="64" :rx="radius" fill="url(#logo-sky)" />
-    <g stroke="#fde68a" stroke-width="3" stroke-linecap="round">
-      <path d="M32 10v5M14.5 17.5l3.5 3.5M49.5 17.5L46 21M9 32h5M50 32h5" />
+    <g clip-path="url(#logo-clip)">
+      <rect width="64" height="64" fill="url(#logo-sky)" />
+      <circle cx="14" cy="13" r="1.6" fill="#fff" opacity=".85" />
+      <circle cx="50" cy="10" r="1.3" fill="#fff" opacity=".7" />
+      <circle cx="42" cy="18" r="1" fill="#fff" opacity=".55" />
+      <circle cx="22" cy="20" r="1" fill="#fff" opacity=".5" />
+      <circle cx="32" cy="40" r="13" fill="url(#logo-sun)" />
+      <path d="M0 44 Q16 38 32 44 T64 44 V64 H0 Z" fill="#12275c" />
+      <path d="M0 50 Q16 45 32 50 T64 50 V64 H0 Z" fill="#0a1a42" />
+      <path d="M14 55h36" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round" opacity=".8" />
     </g>
-    <path d="M18 42a14 14 0 0 1 28 0z" fill="url(#logo-sun)" />
-    <path d="M10 47h44M16 53h32" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".92" />
   </svg>
 </template>
 
