@@ -41,7 +41,31 @@ renderer.code = ({ text, lang }) => {
     `<button class="code-copy" data-code="${raw}">复制</button></div>` +
     `<pre><code class="hljs language-${language}">${lines}</code></pre></div>`
 }
+let headingSeq = 0
+renderer.heading = ({ tokens, depth }) => {
+  const text = tokens.map((t) => t.text || '').join('')
+  const id = 'h-' + (++headingSeq)
+  return `<h${depth} id="${id}">${text}</h${depth}>\n`
+}
 marked.use({ renderer })
+
+// 从正文提取大纲（h2/h3），id 与 renderer 生成顺序一致
+function extractToc(body) {
+  const toc = []
+  let seq = 0
+  let inCode = false
+  for (const line of body.split('\n')) {
+    if (line.trim().startsWith('```')) inCode = !inCode
+    if (inCode) continue
+    const m = line.match(/^(#{1,6})\s+(.+)$/)
+    if (!m) continue
+    seq++
+    if (m[1].length === 2 || m[1].length === 3) {
+      toc.push({ id: 'h-' + seq, level: m[1].length, text: m[2].replace(/[*`]/g, '').trim() })
+    }
+  }
+  return toc
+}
 
 // 公式：$$...$$ 块级、$...$ 行内，跳过代码块与行内代码
 function renderMath(body) {
@@ -76,7 +100,8 @@ export const posts = Object.entries(files)
       cover: meta.cover || '',
       summary: meta.summary || excerpt(body),
       top: meta.top === 'true',
-      html: marked.parse(renderMath(body)),
+      html: (headingSeq = 0, marked.parse(renderMath(body))),
+      toc: extractToc(body),
       words: body.replace(/\s/g, '').length
     }
   })

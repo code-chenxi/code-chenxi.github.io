@@ -5,6 +5,7 @@ import SocialIcon from './SocialIcon.vue'
 import AuthorAvatar from './AuthorAvatar.vue'
 import Icon from './Icon.vue'
 import WeatherCard from './WeatherCard.vue'
+import QuoteCard from './QuoteCard.vue'
 </script>
 
 <template>
@@ -44,6 +45,7 @@ import WeatherCard from './WeatherCard.vue'
     </div>
 
     <WeatherCard />
+    <QuoteCard />
 
     <!-- 公告 -->
     <div class="sidebar-card notice-card">
