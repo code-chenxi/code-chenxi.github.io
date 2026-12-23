@@ -60,8 +60,11 @@ watch(() => props.theme, mountGuestbook)
     </div>
 
     <!-- 专栏 / 系列：详情 -->
-    <div v-else-if="isDetail" class="list-card">
-      <a class="back-link" :href="`#/${kind}`">← {{ t('backToList') }}</a>
+    <div v-else-if="isDetail" class="list-card detail-card">
+      <div class="detail-head">
+        <a class="back-btn" :href="`#/${kind}`">← {{ t('backToList') }}</a>
+        <span v-if="detail" class="detail-meta">{{ t('countTotal', detail.count) }} · {{ t('latestUpdate') }} {{ detail.latest }}</span>
+      </div>
       <template v-if="detail">
         <a v-for="(p, i) in detail.posts" :key="p.slug" class="row-item" :href="`#/post/${p.slug}`">
           <span class="row-item__no">{{ kind === 'series' ? t('chapter', i + 1) : p.date }}</span>
@@ -109,7 +112,9 @@ watch(() => props.theme, mountGuestbook)
 
     <!-- 留言：站内嵌入 GitHub Issue 评论框 -->
     <div v-else-if="kind === 'message'" class="list-card pad">
+      <p class="guestbook-tip">💬 {{ t('guestbookTip') }}</p>
       <div ref="guestbookEl" class="guestbook"></div>
+      <p class="guestbook-fallback">{{ t('guestbookFallback') }} <a href="https://github.com/code-chenxi/code-chenxi.github.io/issues/28" target="_blank" rel="noopener">GitHub Issue #28 ↗</a></p>
     </div>
 
     <!-- 链接（网址导航） -->
@@ -146,14 +151,21 @@ watch(() => props.theme, mountGuestbook)
 
 <style scoped>
 .moment-images { display: grid; gap: 8px; margin-top: 12px; max-width: 520px; }
-.moment-images.n1 { grid-template-columns: minmax(0, 320px); }
+.moment-images.n1 { grid-template-columns: minmax(0, 200px); }
 .moment-images.n2 { grid-template-columns: repeat(2, 1fr); }
 .moment-images.n3 { grid-template-columns: repeat(3, 1fr); }
 .moment-images img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: zoom-in; background: var(--front-soft-bg); }
-.moment-images.n1 img { aspect-ratio: auto; max-height: 360px; object-fit: contain; }
+.moment-images.n1 img { aspect-ratio: 1; max-height: 200px; object-fit: cover; }
 .lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
 .lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 12px; }
 .guestbook { min-height: 240px; }
+.guestbook-tip { font-size: 14px; color: var(--front-text-secondary); margin-bottom: 14px; }
+.guestbook-fallback { font-size: 12.5px; color: var(--front-text-muted); margin-top: 14px; }
+.guestbook-fallback a { color: var(--el-color-primary); }
+.detail-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 6px; flex-wrap: wrap; gap: 10px; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--el-color-primary); background: rgba(64,158,255,.1); padding: 7px 16px; border-radius: 20px; transition: all .2s; }
+.back-btn:hover { background: var(--el-color-primary); color: #fff; transform: translateX(-2px); }
+.detail-meta { font-size: 12.5px; color: var(--front-text-muted); }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .group-card { background: var(--front-card-bg); border-radius: 12px; padding: 20px; box-shadow: var(--front-shadow-sm); transition: transform .2s, box-shadow .2s; display: block; }
 .group-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px var(--front-shadow-color); }
