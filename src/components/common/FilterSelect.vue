@@ -63,11 +63,11 @@ onUnmounted(() => document.removeEventListener('click', onDoc))
   color: var(--front-text-title); box-shadow: 0 6px 18px rgba(15,23,42,.07);
   transition: all .2s ease;
 }
-.filter-select__btn:hover { border-color: rgba(99,102,241,.5); transform: translateY(-1px); }
+.filter-select__btn:hover { border-color: rgba(124,92,246,.5); transform: translateY(-1px); }
 .filter-select.chosen .filter-select__btn {
   color: #fff; border-color: transparent;
-  background: linear-gradient(135deg, #409eff, #a855f7);
-  box-shadow: 0 10px 24px rgba(99,102,241,.38);
+  background: linear-gradient(135deg, #5b6cff, #a855f7);
+  box-shadow: 0 10px 24px rgba(124,92,246,.38);
 }
 .filter-select__value { font-weight: 700; opacity: .85; }
 .filter-select__chev { font-size: 11px; transition: transform .25s ease; }
@@ -87,10 +87,10 @@ onUnmounted(() => document.removeEventListener('click', onDoc))
   padding: 10px 14px; border-radius: 12px; font-size: 14px; font-weight: 650;
   color: var(--front-text-body); transition: all .15s ease; white-space: nowrap;
 }
-.filter-select__panel button:hover { background: rgba(99,102,241,.12); color: var(--el-color-primary); transform: translateX(2px); }
+.filter-select__panel button:hover { background: rgba(124,92,246,.12); color: var(--el-color-primary); transform: translateX(2px); }
 .filter-select__panel button.selected {
-  color: #fff; background: linear-gradient(135deg, #409eff, #a855f7);
-  box-shadow: 0 8px 20px rgba(99,102,241,.35);
+  color: #fff; background: linear-gradient(135deg, #5b6cff, #a855f7);
+  box-shadow: 0 8px 20px rgba(124,92,246,.35);
 }
 .tick { font-weight: 900; }
 .fs-pop-enter-active, .fs-pop-leave-active { transition: all .18s ease; transform-origin: top left; }

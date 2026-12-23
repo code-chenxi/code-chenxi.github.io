@@ -14,7 +14,7 @@ const filtered = computed(() => {
   if (isCat.value) return active.value === 'all' ? list : list.filter((p) => p.category === active.value)
   return active.value ? list.filter((p) => p.tags.includes(active.value)) : []
 })
-const cloudColors = ['#409eff', '#8b5cf6', '#67c23a', '#e6a23c', '#f0529e', '#13c2c2', '#fa541c']
+const cloudColors = ['#5b6cff', '#8b5cf6', '#67c23a', '#e6a23c', '#f0529e', '#13c2c2', '#fa541c']
 const tagStyle = (tag, i) => {
   const max = Math.max(...tags.map((x) => x.count), 1)
   const ratio = Math.sqrt(tag.count / max)
@@ -91,7 +91,7 @@ const day = (d) => d.slice(8, 10)
 .article-item:hover { transform: translateX(4px); }
 .article-item:hover .article-item__title { color: var(--el-color-primary); }
 .cat-list .article-item { border-left: 4px solid var(--el-color-primary); padding-left: 16px; margin-left: -20px; margin-right: -20px; padding-right: 20px; }
-.cat-list .article-item__date { background: linear-gradient(135deg,#409eff,#6366f1); border: none; }
+.cat-list .article-item__date { background: linear-gradient(135deg,#5b6cff,#8a5cf6); border: none; }
 .cat-list .date-month, .cat-list .date-day { color: #fff; }
 .tag-article-list .article-item { border-bottom: 1.5px dashed rgba(139,92,246,.35); }
 .tag-article-list .article-item__date { background: rgba(139,92,246,.12); border: 1.5px solid rgba(139,92,246,.35); border-radius: 50%; }

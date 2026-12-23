@@ -85,10 +85,10 @@ import Icon from '../common/Icon.vue'
 .author-card__avatar-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
 .author-card__avatar {
   width: 84px; height: 84px; border-radius: 50%;
-  background: linear-gradient(135deg, #409eff, #6366f1 60%, #8b5cf6);
+  background: linear-gradient(135deg, #5b6cff, #8a5cf6 60%, #8b5cf6);
   color: #fff; font-size: 34px; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 16px rgba(64, 158, 255, 0.35);
+  box-shadow: 0 6px 16px rgba(91, 108, 255, 0.35);
 }
 .author-card__name-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .author-card__name { font-size: 18px; color: var(--front-text-title); }
