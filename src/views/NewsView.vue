@@ -43,14 +43,14 @@ onMounted(async () => {
       </button>
     </div>
     <div class="list-card">
-      <p v-if="state === 'loading'" class="empty-tip">{{ t('loading') }}</p>
+      <div v-if="state === 'loading'" class="news-skeleton"><div v-for="n in 6" :key="n" class="sk-row"></div></div>
       <p v-else-if="state === 'empty'" class="empty-tip">{{ t('newsEmpty') }}</p>
       <a v-for="(n, i) in shown" :key="n.url + i" class="news-row" :href="n.url" target="_blank" rel="noopener">
         <span class="rank" :class="'rank--' + ((page - 1) * PAGE_SIZE + i + 1)">{{ (page - 1) * PAGE_SIZE + i + 1 }}</span>
         <span class="news-main">
           <span class="news-title">{{ n.title }}</span>
           <span class="news-meta">
-            <span class="news-source" :class="n.source === '量子位' ? 'qbit' : 'hn'">{{ n.source }}</span>
+            <span class="news-source" :class="n.source === '量子位' ? 'qbit' : 'hn'">{{ n.source || 'AI' }}</span>
             <span>{{ fmtTime(n.time) }}</span>
             <span v-if="n.points">▲ {{ n.points }}</span>
           </span>
@@ -81,4 +81,8 @@ onMounted(async () => {
 .news-source.qbit { color: #db2777; background: rgba(236,72,153,.13); }
 .news-source.hn { color: #ea580c; background: rgba(249,115,22,.13); }
 .news-arrow { color: var(--front-text-faint); padding-top: 4px; }
+.news-skeleton { padding: 10px 6px; }
+.sk-row { height: 54px; border-radius: 14px; margin-bottom: 12px;
+  background: linear-gradient(90deg, rgba(124,92,246,.10) 25%, rgba(124,92,246,.22) 50%, rgba(124,92,246,.10) 75%);
+  background-size: 200% 100%; animation: sk-shine 1.4s infinite; }
 </style>

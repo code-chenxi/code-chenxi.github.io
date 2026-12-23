@@ -99,7 +99,7 @@ onUnmounted(() => removeEventListener('click', onDocClick))
     <button class="nav-weather__btn" @click="open = !open">
       <span v-if="days.length">{{ days[0].icon }} {{ city }} {{ days[0].temp }}</span>
       <span v-else>🌤️ {{ city }}</span>
-      <span v-if="ip" class="nav-weather__ip">🌐 {{ ip }}</span>
+      <span v-if="ipLoc" class="nav-weather__ip">📍 {{ ipLoc.split(' ')[0] }}</span>
       <i class="nav-caret">▾</i>
     </button>
     <div v-if="open" class="nav-weather__pop">

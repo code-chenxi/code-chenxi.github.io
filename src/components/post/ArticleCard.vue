@@ -82,7 +82,8 @@ function grad(slug) {
 .author-name { color: var(--front-text-secondary); }
 .dot-sep { color: var(--front-text-faint); }
 .card-tags { display: inline-flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
-.article-card__cover { width: 200px; flex-shrink: 0; }
+.article-card__cover { width: 200px; flex-shrink: 0; border-radius: 14px; overflow: hidden; background: linear-gradient(135deg, rgba(91,108,255,.35), rgba(138,92,246,.35), rgba(255,154,98,.35)); background-size: 200% 200%; animation: cover-shine 2.2s ease infinite; }
+@keyframes cover-shine { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 .article-card__cover img, .cover-fallback {
   width: 100%; height: 100%; min-height: 120px; object-fit: cover; border-radius: 10px; display: block;
 }
