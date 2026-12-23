@@ -196,9 +196,14 @@ watch(() => props.theme, mountGuestbook)
       <div v-for="g in linkGroups" :key="g.group" class="link-group">
         <h2 class="link-group__title">{{ term(g.group) }}</h2>
         <div class="card-grid">
-          <a v-for="l in g.links" :key="l.name" class="group-card small" :href="l.url" target="_blank" rel="noopener">
-            <div class="group-card__name"><img class="link-icon" :src="`/favicons/${hostOf(l.url)}.png`" alt="" loading="lazy" @error="$event.target.src = `https://api.zxki.cn/api/ico?url=${encodeURIComponent(l.url)}`" />{{ term(l.name) }}<span class="link-arrow">↗</span></div>
-            <div class="group-card__first">{{ lang === 'en' && l.descEn ? l.descEn : l.desc }}</div>
+          <a v-for="l in g.links" :key="l.name" class="link-card" :href="l.url" target="_blank" rel="noopener">
+            <span class="link-card__icon"><img :src="`/favicons/${hostOf(l.url)}.png`" alt="" loading="lazy" @error="$event.target.src = `https://api.zxki.cn/api/ico?url=${encodeURIComponent(l.url)}`" /></span>
+            <span class="link-card__body">
+              <span class="link-card__name">{{ term(l.name) }}</span>
+              <span class="link-card__desc">{{ lang === 'en' && l.descEn ? l.descEn : l.desc }}</span>
+              <span class="link-card__host">{{ hostOf(l.url) }}</span>
+            </span>
+            <span class="link-card__arrow">↗</span>
           </a>
         </div>
       </div>
