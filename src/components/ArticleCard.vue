@@ -1,7 +1,8 @@
 <script setup>
 import { t, term } from '../i18n.js'
 import AuthorAvatar from './AuthorAvatar.vue'
-defineProps({ post: { type: Object, required: true } })
+const props = defineProps({ post: { type: Object, required: true } })
+const openPost = () => { location.hash = `#/post/${props.post.slug}` }
 const gradients = [
   'linear-gradient(135deg,#409eff,#6366f1)',
   'linear-gradient(135deg,#12b7f5,#409eff)',
@@ -17,7 +18,7 @@ function grad(slug) {
 </script>
 
 <template>
-  <article class="article-card" @click="location.hash = `#/post/${post.slug}`">
+  <article class="article-card" @click="openPost">
     <div class="article-card__body">
       <div class="article-card__info">
         <div class="article-card__meta">
@@ -33,7 +34,7 @@ function grad(slug) {
           <span class="dot-sep">·</span>
           <span class="article-date">{{ post.words }} {{ t('words') }}</span>
           <span class="card-tags">
-            <a v-for="t in post.tags" :key="t" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(t)}`" @click.stop>{{ t }}</a>
+            <a v-for="tag in post.tags" :key="tag" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(tag)}`" @click.stop>{{ term(tag) }}</a>
           </span>
         </div>
       </div>
