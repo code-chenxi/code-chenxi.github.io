@@ -1,6 +1,6 @@
 <script setup>
 import { t, term } from '../i18n.js'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { posts, randomCover } from '../posts.js'
 import AuthorAvatar from '../components/AuthorAvatar.vue'
 
@@ -12,7 +12,9 @@ const next = computed(() => posts[idx.value - 1])
 function jump(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
+const lightbox = ref('')
 async function onBodyClick(e) {
+  if (e.target.tagName === 'IMG') { lightbox.value = e.target.src; return }
   const btn = e.target.closest('.code-copy')
   if (!btn) return
   try { await navigator.clipboard.writeText(decodeURIComponent(btn.dataset.code)) } catch (err) {}
@@ -23,12 +25,6 @@ async function onBodyClick(e) {
 
 <template>
   <div v-if="post" class="post-card">
-    <div class="post-taxonomy">
-      <a class="tax-chip cat" :href="`#/category/${encodeURIComponent(post.category)}`">📁 {{ term(post.category) }}</a>
-      <a v-if="post.column" class="tax-chip col" :href="`#/column/${encodeURIComponent(post.column)}`">📚 {{ term(post.column) }}</a>
-      <a v-if="post.series" class="tax-chip col" :href="`#/series/${encodeURIComponent(post.series)}`">🧵 {{ term(post.series) }}</a>
-      <a v-for="tag in post.tags" :key="tag" class="tax-chip tag" :href="`#/tag/${encodeURIComponent(tag)}`">🏷️ {{ term(tag) }}</a>
-    </div>
     <h1 class="post-title">{{ post.title }}</h1>
     <div class="post-meta">
       <AuthorAvatar :size="24" :radius="7" />
@@ -36,15 +32,19 @@ async function onBodyClick(e) {
       <span class="dot-sep">·</span>
       <span>{{ post.date }}</span>
       <span class="dot-sep">·</span>
-      <a class="meta-link" :href="`#/category/${encodeURIComponent(post.category)}`">{{ term(post.category) }}</a>
-      <span class="dot-sep">·</span>
       <span>{{ post.words }} {{ t('words') }}</span>
+      <span class="post-taxonomy">
+        <a class="tax-chip cat" :href="`#/category/${encodeURIComponent(post.category)}`">📁 {{ term(post.category) }}</a>
+        <a v-if="post.column" class="tax-chip col" :href="`#/column/${encodeURIComponent(post.column)}`">📚 {{ term(post.column) }}</a>
+        <a v-if="post.series" class="tax-chip col" :href="`#/series/${encodeURIComponent(post.series)}`">🧵 {{ term(post.series) }}</a>
+        <a v-for="tag in post.tags" :key="tag" class="tax-chip tag" :href="`#/tag/${encodeURIComponent(tag)}`">🏷️ {{ term(tag) }}</a>
+      </span>
     </div>
     <nav v-if="post.toc.length > 1" class="post-toc">
       <div class="post-toc__title">📑 {{ t('toc') }}</div>
       <button v-for="h in post.toc" :key="h.id" class="post-toc__item" :class="'lv' + h.level" @click="jump(h.id)">{{ h.text }}</button>
     </nav>
-    <img class="post-cover" :src="post.cover || randomCover(post)" alt="cover" @error="$event.target.style.display = 'none'" />
+    <img class="post-cover" :src="post.cover || randomCover(post)" alt="cover" @click="lightbox = $event.target.src" @error="$event.target.style.display = 'none'" />
     <div class="md-body" v-html="post.html" @click="onBodyClick"></div>
     <div v-if="post.tags.length" class="post-tags">
       <a v-for="tag in post.tags" :key="tag" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(tag)}`"># {{ term(tag) }}</a>
@@ -58,6 +58,7 @@ async function onBodyClick(e) {
         <small>{{ t('next') }}</small><span>{{ next.title }}</span>
       </a>
     </div>
+    <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" /></div>
   </div>
   <div v-else class="empty-tip">{{ t('postNotFound') }}<a href="#/" style="color: var(--el-color-primary)">{{ t('backHome') }}</a>{{ t('look') }}</div>
 </template>
@@ -67,7 +68,7 @@ async function onBodyClick(e) {
   background: var(--front-card-bg); border-radius: 12px; padding: 36px 40px;
   box-shadow: var(--front-shadow-sm);
 }
-.post-taxonomy { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.post-taxonomy { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 6px; }
 .tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 20px; transition: all .2s; }
 .tax-chip.cat { background: rgba(64,158,255,.12); color: var(--el-color-primary); }
 .tax-chip.col { background: rgba(16,185,129,.12); color: #0a9d74; }
@@ -86,7 +87,10 @@ async function onBodyClick(e) {
   display: inline-flex; align-items: center; justify-content: center;
 }
 .meta-link { color: var(--el-color-primary); }
-.post-cover { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 24px; }
+.lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; animation: lb-fade .2s ease; }
+.lightbox img { max-width: 94vw; max-height: 94vh; border-radius: 12px; box-shadow: 0 24px 64px rgba(0,0,0,.5); }
+@keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
+.post-cover { cursor: zoom-in; width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 24px; }
 .post-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
 .post-nav { display: flex; gap: 16px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--front-border-light); }
 .post-nav__item { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; background: var(--front-soft-bg); transition: all 0.2s; min-width: 0; }
@@ -97,7 +101,7 @@ async function onBodyClick(e) {
 .post-nav__item.empty { background: transparent; }
 @media (max-width: 768px) {
   .post-card { padding: 24px 18px; }
-  .post-taxonomy { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .post-taxonomy { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 6px; }
 .tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 20px; transition: all .2s; }
 .tax-chip.cat { background: rgba(64,158,255,.12); color: var(--el-color-primary); }
 .tax-chip.col { background: rgba(16,185,129,.12); color: #0a9d74; }
