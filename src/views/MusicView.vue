@@ -334,13 +334,13 @@ function setList(i) {
 .player-bar-wrap { position: sticky; bottom: 14px; margin-top: 16px; z-index: 5;
   background: linear-gradient(160deg, rgba(91,108,255,.30), rgba(255,154,98,.16)), rgba(10,14,30,.72);
   border: 1px solid rgba(168,140,255,.45); border-radius: 22px; backdrop-filter: blur(18px);
-  box-shadow: 0 24px 54px rgba(0,0,0,.5); color: #fff; overflow: hidden; }
-.pb-progress { height: 8px; background: rgba(255,255,255,.16); cursor: pointer; }
+  padding: 16px 20px 4px; box-shadow: 0 24px 54px rgba(0,0,0,.5); color: #fff; }
+.pb-progress { height: 8px; border-radius: 999px; background: rgba(255,255,255,.16); cursor: pointer; }
 .pb-progress__fill { height: 100%; background: linear-gradient(90deg, #5b6cff, #a855f7, #ff9a62);
   border-radius: 999px; transition: width .3s linear; position: relative; }
 .pb-progress__fill::after { content: ''; position: absolute; right: -6px; top: 50%; width: 14px; height: 14px;
   transform: translateY(-50%); border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.45); }
-.pb { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 20px; }
+.pb { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0 12px; }
 .pb-song { display: flex; align-items: center; gap: 13px; min-width: 0; }
 .pb-cover { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
   border: 3px solid rgba(255,255,255,.22); box-shadow: 0 10px 24px rgba(0,0,0,.45); }
