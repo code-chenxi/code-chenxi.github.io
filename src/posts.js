@@ -1,4 +1,6 @@
 import { marked } from 'marked'
+import hljs from 'highlight.js/lib/common'
+import katex from 'katex'
 import { siteConfig } from './site-config.js'
 
 // 构建时把 posts/ 下所有 .md 打进包里
@@ -28,6 +30,36 @@ function excerpt(body, n = 120) {
   return text.length > n ? text.slice(0, n) + '…' : text
 }
 
+// 代码块：highlight.js 高亮 + 语言标签 + 复制按钮 + 行号
+const renderer = new marked.Renderer()
+renderer.code = ({ text, lang }) => {
+  const language = lang && hljs.getLanguage(lang) ? lang : 'plaintext'
+  const highlighted = hljs.highlight(text, { language }).value
+  const lines = highlighted.split('\n').map((l) => `<span class="code-line">${l || ' '}</span>`).join('')
+  const raw = encodeURIComponent(text)
+  return `<div class="code-block"><div class="code-block__head"><span class="code-block__lang">${language}</span>` +
+    `<button class="code-copy" data-code="${raw}">复制</button></div>` +
+    `<pre><code class="hljs language-${language}">${lines}</code></pre></div>`
+}
+marked.use({ renderer })
+
+// 公式：$$...$$ 块级、$...$ 行内，跳过代码块与行内代码
+function renderMath(body) {
+  const stash = []
+  const keep = (html) => `\u0001${stash.push(html) - 1}\u0002`
+  let out = body.replace(/```[\s\S]*?```|`[^`\n]+`/g, (m) => keep(m))
+  out = out.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) =>
+    keep(`<div class="math-block">${katex.renderToString(tex.trim(), { displayMode: true, throwOnError: false })}</div>`))
+  out = out.replace(/\$([^$\n]+?)\$/g, (_, tex) =>
+    keep(katex.renderToString(tex.trim(), { throwOnError: false })))
+  return out.replace(/\u0001(\d+)\u0002/g, (_, i) => stash[Number(i)])
+}
+
+// 随机封面：酷酷API 高清背景图，按分类选主题，slug 做种子参数让每篇固定一张
+const COVER_TOPIC = { '车联网': '汽车', '生活': '清新', '技术': '风景' }
+export const randomCover = (post) =>
+  `https://api.zxki.cn/api/gqbjt?msg=${encodeURIComponent(COVER_TOPIC[post.category] || '风景')}&seed=${post.slug}`
+
 export const posts = Object.entries(files)
   .map(([path, raw]) => {
     const slug = path.split('/').pop().replace(/\.md$/, '')
@@ -44,7 +76,7 @@ export const posts = Object.entries(files)
       cover: meta.cover || '',
       summary: meta.summary || excerpt(body),
       top: meta.top === 'true',
-      html: marked.parse(body),
+      html: marked.parse(renderMath(body)),
       words: body.replace(/\s/g, '').length
     }
   })

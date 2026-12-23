@@ -1,7 +1,7 @@
 <script setup>
 import { t, term } from '../i18n.js'
 import { computed } from 'vue'
-import { posts } from '../posts.js'
+import { posts, randomCover } from '../posts.js'
 import AuthorAvatar from '../components/AuthorAvatar.vue'
 
 const props = defineProps({ slug: { type: String, required: true } })
@@ -9,6 +9,13 @@ const idx = computed(() => posts.findIndex((p) => p.slug === props.slug))
 const post = computed(() => posts[idx.value])
 const prev = computed(() => posts[idx.value + 1])
 const next = computed(() => posts[idx.value - 1])
+async function onBodyClick(e) {
+  const btn = e.target.closest('.code-copy')
+  if (!btn) return
+  try { await navigator.clipboard.writeText(decodeURIComponent(btn.dataset.code)) } catch (err) {}
+  btn.textContent = '已复制 ✓'
+  setTimeout(() => (btn.textContent = '复制'), 1600)
+}
 </script>
 
 <template>
@@ -24,8 +31,8 @@ const next = computed(() => posts[idx.value - 1])
       <span class="dot-sep">·</span>
       <span>{{ post.words }} {{ t('words') }}</span>
     </div>
-    <img v-if="post.cover" class="post-cover" :src="post.cover" alt="cover" />
-    <div class="md-body" v-html="post.html"></div>
+    <img class="post-cover" :src="post.cover || randomCover(post)" alt="cover" @error="$event.target.style.display = 'none'" />
+    <div class="md-body" v-html="post.html" @click="onBodyClick"></div>
     <div v-if="post.tags.length" class="post-tags">
       <a v-for="tag in post.tags" :key="tag" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(tag)}`"># {{ term(tag) }}</a>
     </div>
@@ -55,7 +62,7 @@ const next = computed(() => posts[idx.value - 1])
   display: inline-flex; align-items: center; justify-content: center;
 }
 .meta-link { color: var(--el-color-primary); }
-.post-cover { width: 100%; border-radius: 12px; margin-bottom: 24px; }
+.post-cover { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 24px; }
 .post-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
 .post-nav { display: flex; gap: 16px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--front-border-light); }
 .post-nav__item { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; background: var(--front-soft-bg); transition: all 0.2s; min-width: 0; }

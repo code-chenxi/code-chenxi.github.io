@@ -1,6 +1,9 @@
 <script setup>
 import { t, term } from '../i18n.js'
 import AuthorAvatar from './AuthorAvatar.vue'
+import { randomCover } from '../posts.js'
+import { ref } from 'vue'
+const coverFailed = ref(false)
 const props = defineProps({ post: { type: Object, required: true } })
 const openPost = () => { location.hash = `#/post/${props.post.slug}` }
 const gradients = [
@@ -39,7 +42,7 @@ function grad(slug) {
         </div>
       </div>
       <div class="article-card__cover">
-        <img v-if="post.cover" :src="post.cover" alt="cover" loading="lazy" />
+        <img v-if="!coverFailed" :src="post.cover || randomCover(post)" alt="cover" loading="lazy" @error="coverFailed = true" />
         <div v-else class="cover-fallback" :style="{ background: grad(post.slug) }">
           <span>{{ post.title.slice(0, 1) }}</span>
         </div>

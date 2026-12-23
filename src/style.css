@@ -137,3 +137,29 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
     border-color .45s ease, box-shadow .45s ease, fill .45s ease, stroke .45s ease !important;
 }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+
+/* 代码块：深色底 + 语言标签 + 复制 + 行号 */
+.md-body .code-block { margin: 1.1em 0; border-radius: 12px; overflow: hidden; background: #161b26; box-shadow: 0 8px 24px rgba(15,23,42,.18); }
+.md-body .code-block__head { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; background: #1e2433; }
+.md-body .code-block__lang { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8ea2c9; font-family: 'JetBrains Mono', Consolas, monospace; }
+.md-body .code-copy { border: 1px solid rgba(255,255,255,.16); background: transparent; color: #c6d3ee; font-size: 12px; padding: 3px 12px; border-radius: 20px; cursor: pointer; transition: all .2s; }
+.md-body .code-copy:hover { background: var(--el-color-primary); border-color: var(--el-color-primary); color: #fff; }
+.md-body .code-block pre { margin: 0; padding: 14px 0; background: transparent; border-radius: 0; overflow-x: auto; }
+.md-body .code-block code { display: block; font-size: 13.5px; line-height: 1.75; counter-reset: line; }
+.md-body .code-line { display: block; padding: 0 18px 0 0; white-space: pre; }
+.md-body .code-line::before { counter-increment: line; content: counter(line); display: inline-block; width: 44px; margin-right: 16px; padding-right: 12px; text-align: right; color: #4b5872; border-right: 1px solid rgba(255,255,255,.07); user-select: none; }
+.md-body .code-line:hover { background: rgba(255,255,255,.04); }
+/* highlight.js 配色（深色底） */
+.hljs { color: #d6deeb; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-name { color: #c792ea; }
+.hljs-string, .hljs-regexp, .hljs-addition { color: #9ece8a; }
+.hljs-number, .hljs-literal { color: #f78c6c; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: #82aaff; }
+.hljs-title.class_, .hljs-type { color: #ffcb6b; }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable { color: #addb67; }
+.hljs-comment, .hljs-quote { color: #637777; font-style: italic; }
+.hljs-meta, .hljs-symbol, .hljs-bullet { color: #89ddff; }
+.hljs-deletion { color: #ff5370; }
+/* 公式 */
+.md-body .math-block { margin: 1.2em 0; padding: 18px 16px; background: var(--front-soft-bg); border-radius: 12px; overflow-x: auto; text-align: center; }
+.md-body .katex { font-size: 1.08em; }
