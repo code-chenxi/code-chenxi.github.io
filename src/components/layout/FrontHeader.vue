@@ -110,9 +110,9 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
   width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #5b6cff, #8a5cf6);
   color: #fff; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.front-header__nav { display: flex; align-items: center; flex: 1; justify-content: center; }
+.front-header__nav { display: flex; align-items: center; flex: 1; justify-content: center; margin-left: 28px; gap: 2px; }
 .nav-item {
-  padding: 8px 15px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--front-text-secondary);
+  padding: 8px 13px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--front-text-secondary);
   transition: all 0.2s; white-space: nowrap;
 }
 .nav-item:hover { background: var(--front-hover-bg); color: var(--brand-primary); transform: translateY(-1px); }

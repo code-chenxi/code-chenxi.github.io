@@ -39,8 +39,10 @@ function grad(slug) {
       <h3 class="article-card__title">{{ post.title }}</h3>
       <p class="article-card__summary">{{ post.summary }}</p>
       <div class="article-card__footer">
-        <AuthorAvatar :size="22" :radius="6" />
-        <span class="author-name">{{ t('authorName') }}</span>
+        <span class="footer-author">
+          <AuthorAvatar :size="22" :radius="6" />
+          <span class="author-name">{{ t('authorName') }}</span>
+        </span>
         <span class="card-tags">
           <a v-if="post.column" class="tag-chip col" :href="`#/column/${encodeURIComponent(post.column)}`" @click.stop>📚 {{ term(post.column) }}</a>
           <a v-if="post.series" class="tag-chip ser" :href="`#/series/${encodeURIComponent(post.series)}`" @click.stop>🧵 {{ term(post.series) }}</a>
@@ -89,22 +91,24 @@ function grad(slug) {
 }
 .article-card:hover .article-card__title { color: var(--brand-primary); }
 .article-card__summary {
-  font-size: 14px; line-height: 1.75; color: var(--front-text-secondary); flex: 1;
+  font-size: 14px; line-height: 1.75; color: var(--front-text-secondary); margin-bottom: 16px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .article-card__footer {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--front-border);
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--front-border);
   font-size: 13px; color: var(--front-text-muted);
 }
+.footer-author { display: inline-flex; align-items: center; gap: 8px; }
 .author-name { font-weight: 700; color: var(--front-text-secondary); }
-.card-tags { display: inline-flex; gap: 6px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+.card-tags { display: flex; gap: 6px; flex-wrap: nowrap; overflow: hidden; min-height: 26px; }
+.card-tags .tag-chip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46%; }
 .tag-chip.col { color: #15803d; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4); }
 .tag-chip.ser { color: #b45309; background: rgba(245,158,11,.12); border: 1px dashed rgba(245,158,11,.55); }
 @media (max-width: 560px) {
   .article-card__cover { aspect-ratio: 16 / 9; }
   .article-card__info { padding: 16px 18px; }
   .article-card__title { font-size: 18px; }
-  .card-tags { margin-left: 0; justify-content: flex-start; }
+
 }
 </style>

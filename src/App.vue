@@ -30,10 +30,8 @@ onMounted(() => addEventListener('hashchange', onHash))
 onUnmounted(() => removeEventListener('hashchange', onHash))
 
 const page = computed(() => route.value[0] || 'home')
-// 封面页：从首页打开时先展示，点击进入；深链直达内页不拦
+// 封面页：仅整页刷新/首次打开且落在首页时展示；站内点首页不显示，深链直达内页不拦
 const showCover = ref(page.value === 'home')
-// 每次进入首页都加载封面（不只是刷新时）
-watch(page, (p, old) => { if (p === 'home' && old !== 'home') showCover.value = true })
 function enterBlog() {
   showCover.value = false
 }

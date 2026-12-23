@@ -199,17 +199,29 @@ onMounted(() => { loadMoments(); loadHotSearch() })
 
     <!-- 友链 -->
     <div v-else-if="kind === 'friend'">
-      <div v-if="friendLinks.length" class="card-grid">
-        <a v-for="f in friendLinks" :key="f.name" class="group-card" :href="f.url" target="_blank" rel="noopener">
-          <div class="group-card__cover">{{ initial(f.name) }}</div>
-          <div class="group-card__name">{{ f.name }}</div>
-          <div class="group-card__first">{{ f.desc }}</div>
+      <div v-if="friendLinks.length" class="friend-grid">
+        <a v-for="(f, i) in friendLinks" :key="f.name" class="friend-card" :class="'tone-' + (i % 4)" :href="f.url" target="_blank" rel="noopener">
+          <img v-if="f.avatar" class="friend-card__avatar" :src="f.avatar" alt="" loading="lazy" decoding="async" />
+          <span v-else class="friend-card__avatar friend-card__avatar--letter">{{ initial(f.name) }}</span>
+          <span class="friend-card__main">
+            <span class="friend-card__name">{{ f.name }}</span>
+            <span class="friend-card__desc">{{ f.desc }}</span>
+            <span class="friend-card__host">{{ hostOf(f.url) }}</span>
+          </span>
+          <span class="friend-card__arrow">↗</span>
         </a>
       </div>
-      <div v-else class="list-card pad">
-        <div class="empty-tip">{{ t('noFriends') }}</div>
-        <p class="site-info"><b>{{ t('siteInfo') }}</b>：{{ t('siteName') }} · https://code-chenxi.github.io/ · {{ t('authorName') }}</p>
-        <a class="cta-btn" href="https://github.com/code-chenxi/code-chenxi.github.io/issues/new?title=%E7%94%B3%E8%AF%B7%E5%8F%8B%E9%93%BE%EF%BC%9A" target="_blank" rel="noopener">{{ t('applyFriend') }} →</a>
+      <div v-else class="friend-empty">
+        <div class="friend-empty__icon">🤝</div>
+        <h2 class="friend-empty__title">{{ t('noFriends') }}</h2>
+        <p class="friend-empty__desc">{{ t('friendDesc') }}</p>
+      </div>
+      <div class="friend-apply">
+        <div class="friend-apply__main">
+          <h2 class="friend-apply__title">💌 {{ t('applyFriend') }}</h2>
+          <p class="friend-apply__desc"><b>{{ t('siteInfo') }}</b>：{{ t('siteName') }} · https://code-chenxi.github.io/ · {{ t('authorName') }}</p>
+        </div>
+        <a class="friend-apply__btn" href="https://github.com/code-chenxi/code-chenxi.github.io/issues/new?title=%E7%94%B3%E8%AF%B7%E5%8F%8B%E9%93%BE%EF%BC%9A" target="_blank" rel="noopener">{{ t('applyFriend') }} →</a>
       </div>
     </div>
 
