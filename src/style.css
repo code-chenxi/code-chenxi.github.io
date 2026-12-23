@@ -272,3 +272,13 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
 .page-btn:hover:not(:disabled) { border-color: var(--el-color-primary); color: var(--el-color-primary); transform: translateY(-2px); }
 .page-btn.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #409eff, #6366f1); box-shadow: 0 8px 20px rgba(99,102,241,.35); }
 .page-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* 筛选胶囊（简报/听歌共用） */
+.news-filters { display: flex; gap: 9px; margin-bottom: 16px; flex-wrap: wrap; }
+.news-filter { border: 1px solid var(--front-border); background: var(--front-card-bg); color: var(--front-text-secondary);
+  padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s ease; }
+.news-filter:hover { border-color: var(--el-color-primary); color: var(--el-color-primary); }
+.news-filter.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #409eff, #6366f1); box-shadow: 0 8px 20px rgba(99,102,241,.35); }
+.guestbook-load { width: 100%; padding: 34px; border-radius: 16px; border: 2px dashed var(--front-border);
+  background: var(--front-soft-bg); color: var(--front-text-secondary); font-size: 16px; font-weight: 700; cursor: pointer; transition: all .2s ease; }
+.guestbook-load:hover { border-color: var(--el-color-primary); color: var(--el-color-primary); }

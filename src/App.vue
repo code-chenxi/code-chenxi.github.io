@@ -71,7 +71,7 @@ function toggleTheme() {
         <StaticPages v-else-if="['column', 'series', 'moment', 'hot', 'resource', 'message', 'link', 'friend'].includes(page)" :kind="page" :name="param" :theme="theme" />
         <div v-else class="empty-tip">{{ t('pageNotFound') }}<a href="#/" style="color: var(--el-color-primary)">{{ t('backHome') }}</a>。</div>
       </div>
-      <div v-if="page !== 'post'" class="front-main__right">
+      <div v-if="page !== 'post' && page !== 'music'" class="front-main__right">
         <FrontSidebar />
       </div>
     </div>
