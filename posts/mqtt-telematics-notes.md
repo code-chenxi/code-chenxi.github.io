@@ -1,4 +1,7 @@
 ---
+column: 车联网
+series: 车联网模拟项目
+seriesOrder: 1
 title: 车联网数据上报：MQTT 主题设计笔记
 date: 2026-12-20
 category: 车联网

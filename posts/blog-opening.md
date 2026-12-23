@@ -1,4 +1,7 @@
 ---
+column: 博客折腾
+series: 博客搬家记
+seriesOrder: 1
 title: 博客开张：把折腾记录搬到 GitHub Pages
 date: 2026-12-23
 category: 生活

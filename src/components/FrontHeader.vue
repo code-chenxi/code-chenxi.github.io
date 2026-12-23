@@ -3,14 +3,32 @@ import { ref } from 'vue'
 import { site } from '../posts.js'
 import { t, lang, toggleLang } from '../i18n.js'
 
-defineProps({ active: { type: String, default: 'home' }, theme: { type: String, default: 'light' } })
+const { active } = defineProps({ active: { type: String, default: 'home' }, theme: { type: String, default: 'light' } })
 defineEmits(['toggle-theme'])
 
+// 父子菜单：照原 chenxi-blog 的归档/关于下拉思路，把能静态化的页面分组收纳
 const nav = [
-  { key: 'home', href: '#/' }, { key: 'archive', href: '#/archive' },
-  { key: 'category', href: '#/category' }, { key: 'tag', href: '#/tag' },
-  { key: 'about', href: '#/about' }
+  { key: 'home', href: '#/' },
+  { key: 'navArticles', children: [
+    { key: 'archive', href: '#/archive', icon: '🗂' }, { key: 'category', href: '#/category', icon: '📁' },
+    { key: 'tag', href: '#/tag', icon: '🏷' }, { key: 'hot', href: '#/hot', icon: '🔥' }
+  ] },
+  { key: 'navColumns', children: [
+    { key: 'column', href: '#/column', icon: '📚' }, { key: 'series', href: '#/series', icon: '🗂' }
+  ] },
+  { key: 'navMoments', children: [
+    { key: 'moment', href: '#/moment', icon: '💭' }, { key: 'message', href: '#/message', icon: '💬' }
+  ] },
+  { key: 'navResources', children: [
+    { key: 'resource', href: '#/resource', icon: '🧰' }, { key: 'link', href: '#/link', icon: '🔗' },
+    { key: 'friend', href: '#/friend', icon: '🤝' }
+  ] },
+  { key: 'about', children: [
+    { key: 'about', href: '#/about', icon: '👤' },
+    { key: 'repo', href: 'https://github.com/code-chenxi/code-chenxi.github.io', icon: '🐙', external: true }
+  ] }
 ]
+const childActive = (n) => n.children?.some((c) => c.key === active)
 const drawer = ref(false)
 </script>
 
@@ -22,9 +40,24 @@ const drawer = ref(false)
         <span class="logo-name">{{ site.name }}</span>
       </a>
       <nav class="front-header__nav">
-        <a v-for="n in nav" :key="n.key" class="nav-item" :class="{ active: active === n.key }" :href="n.href">{{ t(n.key) }}</a>
+        <template v-for="n in nav" :key="n.key">
+          <a v-if="!n.children" class="nav-item" :class="{ active: active === n.key }" :href="n.href">{{ t(n.key) }}</a>
+          <div v-else class="nav-group">
+            <span class="nav-item nav-item--parent" :class="{ active: childActive(n) }">{{ t(n.key) }}<i class="nav-caret">▾</i></span>
+            <div class="nav-dropdown">
+              <a v-for="c in n.children" :key="c.key + c.href" class="nav-dropdown__item"
+                 :class="{ active: active === c.key && !c.external }" :href="c.href"
+                 :target="c.external ? '_blank' : undefined" :rel="c.external ? 'noopener' : undefined">
+                <span>{{ c.icon }}</span>{{ t(c.key) }}
+              </a>
+            </div>
+          </div>
+        </template>
       </nav>
       <div class="front-header__actions">
+        <a class="icon-btn" :title="t('search')" href="#/search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
         <button class="lang-btn" :title="lang === 'zh' ? 'Switch to English' : '切换到中文'" @click="toggleLang">{{ lang === 'zh' ? 'EN' : '中' }}</button>
         <button class="icon-btn" :title="theme === 'dark' ? t('toLight') : t('toDark')" @click="$emit('toggle-theme')">
           <svg v-if="theme !== 'dark'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -36,7 +69,16 @@ const drawer = ref(false)
       </div>
     </div>
     <nav v-if="drawer" class="front-header__drawer">
-      <a v-for="n in nav" :key="n.key" class="drawer-item" :class="{ active: active === n.key }" :href="n.href" @click="drawer = false">{{ t(n.key) }}</a>
+      <template v-for="n in nav" :key="n.key">
+        <a v-if="!n.children" class="drawer-item" :class="{ active: active === n.key }" :href="n.href" @click="drawer = false">{{ t(n.key) }}</a>
+        <template v-else>
+          <div class="drawer-group">{{ t(n.key) }}</div>
+          <a v-for="c in n.children" :key="c.key + c.href" class="drawer-item drawer-item--child"
+             :class="{ active: active === c.key && !c.external }" :href="c.href"
+             :target="c.external ? '_blank' : undefined" :rel="c.external ? 'noopener' : undefined"
+             @click="drawer = false">{{ c.icon }} {{ t(c.key) }}</a>
+        </template>
+      </template>
     </nav>
   </header>
 </template>
@@ -63,6 +105,22 @@ const drawer = ref(false)
 }
 .nav-item:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
 .nav-item.active { color: var(--el-color-primary); font-weight: 600; }
+.nav-group { position: relative; }
+.nav-item--parent { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+.nav-caret { font-style: normal; font-size: 10px; opacity: .7; transition: transform .2s; }
+.nav-group:hover .nav-caret, .nav-group:focus-within .nav-caret { transform: rotate(180deg); }
+.nav-dropdown {
+  position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, 6px);
+  min-width: 150px; padding: 6px; background: var(--front-card-bg); border: 1px solid var(--front-border-light);
+  border-radius: 10px; box-shadow: 0 12px 32px var(--front-shadow-color);
+  opacity: 0; visibility: hidden; transition: all .18s; z-index: 110;
+}
+.nav-group:hover .nav-dropdown, .nav-group:focus-within .nav-dropdown { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-dropdown__item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 7px; font-size: 14px; color: var(--front-text-secondary); white-space: nowrap; }
+.nav-dropdown__item:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
+.nav-dropdown__item.active { color: var(--el-color-primary); font-weight: 600; background: var(--front-hover-bg); }
+.drawer-group { padding: 12px 8px 4px; font-size: 12px; font-weight: 600; color: var(--front-text-faint); letter-spacing: 1px; }
+.drawer-item--child { padding-left: 20px; }
 .front-header__actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .icon-btn {
   width: 36px; height: 36px; border: none; background: transparent; border-radius: 8px;
