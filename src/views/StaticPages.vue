@@ -21,6 +21,7 @@ const groups = computed(() => (props.kind === 'column' ? columns : seriesList))
 const detail = computed(() => groups.value.find((g) => g.name === props.name))
 const hot = computed(() => [...posts].sort((a, b) => (b.top - a.top) || b.date.localeCompare(a.date)))
 
+const hostOf = (u) => { try { return new URL(u).host } catch { return '' } }
 const initial = (name) => name.trim().charAt(0).toUpperCase()
 const lightbox = ref('')
 // 留言：utterances 把 GitHub Issue 评论框嵌进站内，留言存为仓库 Issue 评论
@@ -43,6 +44,19 @@ function mountGuestbook() {
     if (frame) { guestbookReady.value = true; clearInterval(timer) }
   }, 300)
   setTimeout(() => clearInterval(timer), 20000)
+}
+// 热门：微博热搜走酷酷API wbrs，拉不到或为空时如实提示
+const hotSearch = ref([])
+const hotSearchState = ref('loading')
+async function loadHotSearch() {
+  if (props.kind !== 'hot') return
+  try {
+    const r = await fetch('https://api.zxki.cn/api/wbrs')
+    const data = await r.json()
+    const list = Object.values(data || {}).filter(Boolean)
+    hotSearch.value = list
+    hotSearchState.value = list.length ? 'ok' : 'empty'
+  } catch { hotSearchState.value = 'empty' }
 }
 // 说说托管在 GitHub Issues（label=moment），评论即回复；拉不到时用本地数据兜底
 const moments = ref(localMoments)
@@ -86,7 +100,7 @@ function toggleReply(m, el) {
     box.appendChild(script)
   }, 50)
 }
-onMounted(() => { mountGuestbook(); loadMoments() })
+onMounted(() => { mountGuestbook(); loadMoments(); loadHotSearch() })
 watch(() => props.theme, mountGuestbook)
 </script>
 
@@ -140,13 +154,24 @@ watch(() => props.theme, mountGuestbook)
     </div>
 
     <!-- 热门 -->
-    <div v-else-if="kind === 'hot'" class="list-card">
+    <template v-else-if="kind === 'hot'">
+    <div class="list-card" style="margin-bottom:18px">
+      <div class="hot-search__head">🔥 {{ t('weiboHot') }}</div>
+      <p v-if="hotSearchState === 'loading'" class="empty-tip">{{ t('loading') }}</p>
+      <p v-else-if="hotSearchState === 'empty'" class="empty-tip">{{ t('hotSearchEmpty') }}</p>
+      <a v-for="(w, i) in hotSearch" :key="i" class="row-item" :href="`https://s.weibo.com/weibo?q=${encodeURIComponent(w)}`" target="_blank" rel="noopener">
+        <span class="rank" :class="'rank--' + (i + 1)">{{ i + 1 }}</span>
+        <span class="row-item__title">{{ w }}</span><span class="link-arrow">↗</span>
+      </a>
+    </div>
+    <div class="list-card">
       <a v-for="(p, i) in hot" :key="p.slug" class="row-item" :href="`#/post/${p.slug}`">
         <span class="rank" :class="'rank--' + (i + 1)">{{ i + 1 }}</span>
         <span class="row-item__title">{{ p.title }}<em v-if="p.top" class="top-badge">{{ t('top') }}</em></span>
         <span class="row-item__date">{{ term(p.category) }} · {{ p.date }}</span>
       </a>
     </div>
+    </template>
 
     <!-- 资源 -->
     <div v-else-if="kind === 'resource'" class="card-grid">
@@ -172,7 +197,7 @@ watch(() => props.theme, mountGuestbook)
         <h2 class="link-group__title">{{ term(g.group) }}</h2>
         <div class="card-grid">
           <a v-for="l in g.links" :key="l.name" class="group-card small" :href="l.url" target="_blank" rel="noopener">
-            <div class="group-card__name"><img class="link-icon" :src="`https://api.zxki.cn/api/ico?url=${encodeURIComponent(l.url)}`" alt="" loading="lazy" @error="$event.target.style.display = 'none'" />{{ term(l.name) }}<span class="link-arrow">↗</span></div>
+            <div class="group-card__name"><img class="link-icon" :src="`/favicons/${hostOf(l.url)}.png`" alt="" loading="lazy" @error="$event.target.src = `https://api.zxki.cn/api/ico?url=${encodeURIComponent(l.url)}`" />{{ term(l.name) }}<span class="link-arrow">↗</span></div>
             <div class="group-card__first">{{ lang === 'en' && l.descEn ? l.descEn : l.desc }}</div>
           </a>
         </div>

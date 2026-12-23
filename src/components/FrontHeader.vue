@@ -19,7 +19,7 @@ const nav = [
     { key: 'column', emoji: '📚', href: '#/column', icon: 'book' }, { key: 'series', emoji: '🧵', href: '#/series', icon: 'layers' }
   ] },
   { key: 'navMoments', emoji: '🌊', children: [
-    { key: 'moment', emoji: '💭', href: '#/moment', icon: 'moment' }, { key: 'message', emoji: '💬', href: '#/message', icon: 'message' }
+    { key: 'moment', emoji: '💭', href: '#/moment', icon: 'moment' }, { key: 'message', emoji: '📮', href: '#/message', icon: 'message' }
   ] },
   { key: 'navResources', emoji: '🧰', children: [
     { key: 'resource', emoji: '🚀', href: '#/resource', icon: 'wrench' }, { key: 'link', emoji: '🧭', href: '#/link', icon: 'link' },
