@@ -234,7 +234,8 @@ function contactHref(s) {
 .prof-bar { flex: 1; height: 8px; border-radius: 20px; background: var(--front-soft-bg); overflow: hidden; }
 .prof-bar i { display: block; height: 100%; border-radius: 20px; }
 .prof-row__pct { width: 42px; text-align: right; font-size: 13px; font-weight: 600; color: var(--front-text-title); }
-.heatmap { display: block; background: #fff; border: 1px solid var(--front-border-light); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.heatmap { display: block; background: var(--front-soft-bg); border: 1px solid var(--front-border-light); border-radius: 14px; padding: 16px; overflow-x: auto; }
+[data-theme='dark'] .heatmap img { filter: invert(.92) hue-rotate(180deg); }
 .heatmap img { display: block; width: 100%; min-width: 560px; }
 .profile-banner__content .author-avatar { margin: -48px auto 0; border: 4px solid var(--front-card-bg); box-shadow: 0 4px 12px var(--front-shadow-color); position: relative; }
 @media (max-width: 640px) { .life-grid { grid-template-columns: 1fr; } .prof-row__name { width: 150px; } }
@@ -244,9 +245,9 @@ function contactHref(s) {
 .info-item__label { font-size: 12px; color: var(--front-text-faint); margin-bottom: 4px; }
 .info-item__value { font-size: 14px; font-weight: 600; color: var(--front-text-title); }
 .module-list__title { font-size: 14px; font-weight: 600; color: var(--front-text-title); margin-bottom: 10px; }
-.module-list__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.module-item { padding: 10px 14px; background: var(--front-soft-bg); border-radius: 6px; font-size: 13px; color: var(--front-text-secondary); transition: all .2s; }
-.module-item:hover { background: var(--front-hover-bg); color: var(--el-color-primary); transform: translateX(4px); }
+.module-list__grid { display: flex; flex-wrap: wrap; gap: 9px; }
+.module-item { padding: 8px 16px; background: var(--front-hover-bg); border: 1px solid var(--front-border-light); border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--front-text-body); transition: all .2s; }
+.module-item:hover { color: #fff; background: linear-gradient(135deg, #409eff, #6366f1); transform: translateY(-2px); }
 .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .contact-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--front-soft-bg); border-radius: 10px; color: var(--front-text-secondary); font-size: 14px; font-weight: 500; transition: all .2s; cursor: pointer; overflow: hidden; }
 .contact-item:hover { background: var(--front-hover-bg); transform: translateY(-2px); box-shadow: var(--front-shadow-sm); }
