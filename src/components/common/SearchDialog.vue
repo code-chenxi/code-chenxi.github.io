@@ -150,4 +150,17 @@ onUnmounted(() => {
 .search-result__summary { font-size: 13px; color: var(--front-text-muted); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .search-result__arrow { flex-shrink: 0; color: var(--front-text-faint); font-size: 15px; padding-top: 10px; }
 .search-dialog__foot { padding: 12px 22px; border-top: 1px solid var(--front-border-light); font-size: 12.5px; color: var(--front-text-faint); }
+@media (max-width: 640px) {
+  .search-overlay { padding: 10px; align-items: flex-start; }
+  .search-dialog { display: flex; flex-direction: column; max-height: calc(100dvh - 20px); border-radius: 18px; }
+  .search-dialog__head { padding: 14px 16px; gap: 10px; }
+  .search-dialog__head input { font-size: 16px; min-width: 0; }
+  .search-dialog__close { width: 38px; height: 38px; flex-shrink: 0; }
+  .search-dialog__body { max-height: none; flex: 1; overflow-y: auto; padding: 8px; -webkit-overflow-scrolling: touch; }
+  .search-result { padding: 12px 10px; gap: 11px; }
+  .search-result__icon { width: 34px; height: 34px; font-size: 16px; border-radius: 10px; }
+  .search-result__title { font-size: 15px; line-height: 1.45; }
+  .search-result__arrow { display: none; }
+  .search-dialog__foot { display: none; }
+}
 </style>

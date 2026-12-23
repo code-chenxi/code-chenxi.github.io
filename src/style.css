@@ -578,3 +578,19 @@ html[lang='en'] .front-header__actions .nav-weather { display: none; }
 /* 音乐馆整页铺满 */
 .front-main--full { padding: 14px 0 0; }
 .front-main--full .front-main__inner { max-width: none; padding: 0 18px; }
+
+/* ===== 移动端基础（全站） ===== */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 768px) {
+  .front-main__inner { padding: 0 12px; }
+  .front-main--full .front-main__inner { padding: 0 10px; }
+  .page-hero { padding: 22px 20px; border-radius: 20px; }
+  .page-hero__title { font-size: 25px; }
+  .page-hero__desc { font-size: 13.5px; line-height: 1.7; }
+  .section-head { margin: var(--sp-6) 0 var(--sp-4); }
+  .load-more-btn { min-height: 46px; padding: 12px 30px; }
+  .pagination { gap: 6px; }
+  .page-btn { min-width: 42px; height: 42px; padding: 0 12px; }
+  img { max-width: 100%; }
+}

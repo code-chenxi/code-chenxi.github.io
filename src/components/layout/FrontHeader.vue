@@ -63,7 +63,7 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
         <div class="lang-select">
-          <button class="lang-btn" @click="langOpen = !langOpen">🌐 {{ lang === 'zh' ? '中文' : 'English' }}<i class="nav-caret">▾</i></button>
+          <button class="lang-btn" @click="langOpen = !langOpen">🌐 <span class="lang-label">{{ lang === 'zh' ? '中文' : 'English' }}</span><i class="nav-caret">▾</i></button>
           <div v-if="langOpen" class="lang-menu">
             <button :class="{ active: lang === 'zh' }" @click="setLang('zh'); langOpen = false">中文<span v-if="lang === 'zh'">✓</span></button>
             <button :class="{ active: lang === 'en' }" @click="setLang('en'); langOpen = false">English<span v-if="lang === 'en'">✓</span></button>
@@ -133,8 +133,8 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
 .nav-dropdown__item { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 11px; font-weight: 600; font-size: 14px; color: var(--front-text-secondary); white-space: nowrap; }
 .nav-dropdown__item:hover { background: var(--front-hover-bg); color: var(--brand-primary); }
 .nav-dropdown__item.active { color: var(--brand-primary); font-weight: 600; background: var(--front-hover-bg); }
-.drawer-group { padding: 12px 8px 4px; font-size: 12px; font-weight: 600; color: var(--front-text-faint); letter-spacing: 1px; }
-.drawer-item--child { padding-left: 20px; }
+.drawer-group { padding: 16px 10px 6px; font-size: 13px; font-weight: 800; color: var(--front-text-muted); letter-spacing: .06em; }
+.drawer-item--child { margin-left: 14px; padding-left: 16px; border-left: 2px solid var(--front-border); border-radius: 0 10px 10px 0; }
 .front-header__actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
 .icon-btn {
   width: 38px; height: 38px; border: 1px solid transparent; background: transparent; border-radius: 12px;
@@ -162,25 +162,36 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
     background: var(--front-header-bg); backdrop-filter: blur(18px);
     border: 1px solid rgba(138,92,246,.22); border-radius: 18px;
     box-shadow: 0 18px 40px rgba(64,52,140,.16);
+    max-height: calc(100dvh - 104px); overflow-y: auto; overscroll-behavior: contain;
   }
-  .drawer-item { padding: 10px 8px; font-size: 15px; color: var(--front-text-secondary); border-radius: 8px; }
-  .drawer-item.active { color: var(--brand-primary); font-weight: 600; background: var(--front-hover-bg); }
+  .drawer-item { padding: 11px 10px; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--front-text-secondary); border-radius: 10px; }
+  .drawer-item.active { color: var(--brand-primary); font-weight: 700; background: var(--front-hover-bg); }
 }
 @media (max-width: 768px) {
-  .front-header { top: 8px; padding: 0 var(--sp-3); }
-  .front-header__inner { padding: 0 var(--sp-3); border-radius: 16px; }
+  .front-header { top: 8px; padding: 0 10px; }
+  .front-header__inner { padding: 0 10px; border-radius: 16px; height: 56px; }
   .front-header__nav { display: none; }
   .menu-btn { display: inline-flex; }
-  .logo-name { font-size: 17px; }
+  .logo-text { gap: 7px; min-width: 0; }
+  .logo-name { font-size: 16px; letter-spacing: .01em; }
+  .front-header__actions { gap: 2px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 11px; }
+  .lang-btn { height: 40px; padding: 0 8px; font-size: 12.5px; gap: 3px; }
   .front-header__drawer {
-    display: flex; flex-direction: column; padding: 10px 14px 14px; margin-top: 8px;
+    display: flex; flex-direction: column; padding: 8px 12px 14px; margin-top: 8px;
     max-width: var(--container); margin-left: auto; margin-right: auto;
     background: var(--front-header-bg); backdrop-filter: blur(18px);
     border: 1px solid rgba(138,92,246,.22); border-radius: 18px;
     box-shadow: 0 18px 40px rgba(64,52,140,.16);
+    max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain;
   }
-  .drawer-item { padding: 10px 8px; font-size: 15px; color: var(--front-text-secondary); border-radius: 8px; }
-  .drawer-item.active { color: var(--brand-primary); font-weight: 600; background: var(--front-hover-bg); }
+  .drawer-item { padding: 11px 10px; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--front-text-secondary); border-radius: 10px; }
+  .drawer-item.active { color: var(--brand-primary); font-weight: 700; background: var(--front-hover-bg); }
 }
-
+@media (max-width: 370px) {
+  .logo-name { font-size: 15px; }
+  .lang-label { display: none; }
+  .lang-btn { padding: 0 7px; }
+  .icon-btn { width: 38px; }
+}
 </style>
