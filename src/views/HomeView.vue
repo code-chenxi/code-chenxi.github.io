@@ -51,7 +51,7 @@ onUnmounted(() => clearInterval(timer))
           <span class="moment-slide__text">{{ lang === 'en' && latestMoments[cur].contentEn ? latestMoments[cur].contentEn : latestMoments[cur].content }}</span>
           <span class="moment-slide__meta">{{ latestMoments[cur].datetime || latestMoments[cur].date }}<span v-if="latestMoments[cur].location"> · 📍{{ lang === 'en' ? (latestMoments[cur].locationEn || latestMoments[cur].location) : latestMoments[cur].location }}</span></span>
         </span>
-        <img v-if="latestMoments[cur].images?.length" class="moment-slide__img" :src="latestMoments[cur].images[0]" alt="" />
+        <img loading="lazy" decoding="async" v-if="latestMoments[cur].images?.length" class="moment-slide__img" :src="latestMoments[cur].images[0]" alt="" />
       </a>
       <div class="moment-dots">
         <button v-for="(m, i) in latestMoments" :key="i" :class="{ active: i === cur }" @click="go(i)"></button>

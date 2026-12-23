@@ -59,7 +59,13 @@ const day = (d) => d.slice(8, 10)
             <div class="archive-item__date"><div class="date-month">{{ month(p.date) }}</div><div class="date-day">{{ day(p.date) }}</div></div>
             <div class="archive-item__body">
               <div class="archive-item__title">{{ p.title }}</div>
-              <div class="archive-item__meta"><span class="meta-tag">{{ term(p.category) }}</span><span class="meta-date">{{ p.date }}</span></div>
+              <div class="archive-item__meta">
+                <span class="chip chip--cat">📁 {{ t('category') }} · {{ term(p.category) }}</span>
+                <span v-if="p.column" class="chip chip--col">📚 {{ t('column') }} · {{ term(p.column) }}</span>
+                <span v-if="p.series" class="chip chip--ser">🧵 {{ t('series') }} · {{ term(p.series) }}</span>
+                <span v-for="tg in p.tags" :key="tg" class="chip chip--tag"># {{ term(tg) }}</span>
+                <span class="meta-date">{{ p.date }}</span>
+              </div>
             </div>
             <span class="archive-item__arrow">›</span>
           </a>
@@ -109,4 +115,10 @@ const day = (d) => d.slice(8, 10)
   .stat-card__num { font-size: 18px; }
   .archive-item__title { white-space: normal; }
 }
+.archive-item__meta { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 8px; }
+.chip { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.chip--cat { color: #fff; background: linear-gradient(135deg, #409eff, #6366f1); }
+.chip--col { color: #15803d; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4); }
+.chip--ser { color: #b45309; background: rgba(245,158,11,.12); border: 1px dashed rgba(245,158,11,.55); }
+.chip--tag { color: #7c3aed; background: rgba(168,85,247,.12); }
 </style>

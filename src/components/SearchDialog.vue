@@ -13,7 +13,7 @@ const index = computed(() => [
   ...posts.map((p) => ({
     kind: 'post', icon: '📝', title: p.title, href: `#/post/${p.slug}`,
     meta: `${term(p.category)} · ${p.date}`, summary: p.summary,
-    chips: [p.column && `📚 ${term(p.column)}`, p.series && `🧵 ${term(p.series)}`, ...p.tags.map((x) => `# ${term(x)}`)].filter(Boolean),
+    chips: [`📁 ${t('category')} · ${term(p.category)}`, p.column && `📚 ${t('column')} · ${term(p.column)}`, p.series && `🧵 ${t('series')} · ${term(p.series)}`, ...p.tags.map((x) => `# ${term(x)}`)].filter(Boolean),
     text: [p.title, p.category, p.column, p.series, p.summary, p.body, ...p.tags].join(' ')
   })),
   ...columns.map((c) => ({
@@ -55,8 +55,8 @@ const index = computed(() => [
 
 const results = computed(() => {
   const k = keyword.value.trim().toLowerCase()
-  if (!k) return index.value.filter((i) => i.kind === 'post').slice(0, 6)
-  return index.value.filter((i) => i.text.toLowerCase().includes(k)).slice(0, 30)
+  if (!k) return index.value.slice(0, 14)
+  return index.value.filter((i) => i.text.toLowerCase().includes(k)).slice(0, 50)
 })
 
 async function show() {
