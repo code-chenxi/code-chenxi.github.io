@@ -17,7 +17,16 @@ function jump(id) {
 const lightbox = ref('')
 const showTop = ref(false)
 const menu = ref(null)
-function onScroll() { showTop.value = window.scrollY > 500 }
+const activeId = ref('')
+function onScroll() {
+  showTop.value = window.scrollY > 500
+  let current = ''
+  for (const h of post.value?.toc || []) {
+    const el = document.getElementById(h.id)
+    if (el && el.getBoundingClientRect().top <= 120) current = h.id
+  }
+  activeId.value = current
+}
 function backTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); menu.value = null }
 function onContext(e) {
   e.preventDefault()
@@ -62,11 +71,11 @@ async function onBodyClick(e) {
       <div class="toc-body">
         <div v-for="(h, i) in tocTree" :key="h.id" class="toc-section">
           <div class="toc-row">
-            <button class="toc-item lv2" @click="jump(h.id)"><span class="toc-no">{{ i + 1 }}</span>{{ h.text }}</button>
+            <button class="toc-item lv2" :class="{ active: activeId === h.id }" @click="jump(h.id)"><span class="toc-no">{{ i + 1 }}</span>{{ h.text }}</button>
             <button v-if="h.children.length" class="toc-fold" :class="{ open: !collapsed.has(h.id) }" @click="toggleSection(h.id)">▾</button>
           </div>
           <div v-show="!collapsed.has(h.id)" class="toc-children">
-            <button v-for="c in h.children" :key="c.id" class="toc-item lv3" @click="jump(c.id)">{{ c.text }}</button>
+            <button v-for="c in h.children" :key="c.id" class="toc-item lv3" :class="{ active: activeId === c.id }" @click="jump(c.id)">{{ c.text }}</button>
           </div>
         </div>
       </div>
@@ -118,7 +127,7 @@ async function onBodyClick(e) {
 .ctx-menu button, .ctx-menu a { display: block; width: 100%; text-align: left; border: none; background: transparent; cursor: pointer; font-size: 13.5px; color: var(--front-text-body); padding: 9px 12px; border-radius: 8px; }
 .ctx-menu button:hover, .ctx-menu a:hover { background: rgba(64,158,255,.1); color: var(--el-color-primary); }
 .post-layout { display: flex; gap: 24px; align-items: flex-start; }
-.post-toc-side { width: 248px; flex-shrink: 0; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--el-color-primary); }
+.post-toc-side { width: 248px; flex-shrink: 0; align-self: flex-start; height: fit-content; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--el-color-primary); }
 .post-toc__title { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; background: transparent; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--front-text-title); padding: 10px 12px; }
 .toc-chevron { color: var(--front-text-muted); transition: transform .25s; }
 .toc-chevron.open { transform: rotate(180deg); }
@@ -173,7 +182,7 @@ async function onBodyClick(e) {
 .ctx-menu button, .ctx-menu a { display: block; width: 100%; text-align: left; border: none; background: transparent; cursor: pointer; font-size: 13.5px; color: var(--front-text-body); padding: 9px 12px; border-radius: 8px; }
 .ctx-menu button:hover, .ctx-menu a:hover { background: rgba(64,158,255,.1); color: var(--el-color-primary); }
 .post-layout { display: flex; gap: 24px; align-items: flex-start; }
-.post-toc-side { width: 248px; flex-shrink: 0; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--el-color-primary); }
+.post-toc-side { width: 248px; flex-shrink: 0; align-self: flex-start; height: fit-content; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--el-color-primary); }
 .post-toc__title { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; background: transparent; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--front-text-title); padding: 10px 12px; }
 .toc-chevron { color: var(--front-text-muted); transition: transform .25s; }
 .toc-chevron.open { transform: rotate(180deg); }
