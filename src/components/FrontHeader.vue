@@ -12,10 +12,10 @@ defineEmits(['toggle-theme'])
 const nav = [
   { key: 'home', emoji: '🏠', href: '#/' },
   { key: 'navArticles', emoji: '📝', children: [
-    { key: 'archive', emoji: '🗂️', href: '#/archive', icon: 'archive' }, { key: 'category', emoji: '📁', href: '#/category', icon: 'folder' },
+    { key: 'archive', emoji: '📅', href: '#/archive', icon: 'archive' }, { key: 'category', emoji: '🧩', href: '#/category', icon: 'folder' },
     { key: 'tag', emoji: '🏷️', href: '#/tag', icon: 'tag' }, { key: 'hot', emoji: '🔥', href: '#/hot', icon: 'flame' }
   ] },
-  { key: 'navColumns', emoji: '🗃️', children: [
+  { key: 'navColumns', emoji: '📦', children: [
     { key: 'column', emoji: '📚', href: '#/column', icon: 'book' }, { key: 'series', emoji: '🧵', href: '#/series', icon: 'layers' }
   ] },
   { key: 'navMoments', emoji: '🌊', children: [

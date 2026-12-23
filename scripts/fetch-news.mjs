@@ -3,7 +3,6 @@ import { writeFileSync } from 'node:fs'
 const items = []
 const FEEDS = [
   { source: '量子位', url: 'https://www.qbitai.com/feed', limit: 15 },
-  { source: '36氪', url: 'https://36kr.com/feed', limit: 15, aiOnly: true },
   { source: '雷锋网', url: 'https://www.leiphone.com/feed', limit: 15, aiOnly: true },
   { source: 'OpenAI', url: 'https://openai.com/news/rss.xml', limit: 10 },
   { source: 'Google AI', url: 'https://blog.google/technology/ai/rss/', limit: 10 },
@@ -34,6 +33,39 @@ try {
     if (h.title) items.push({ title: h.title, url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`, source: 'Hacker News', time: h.created_at, points: h.points || 0 })
   }
 } catch (e) { console.log('hn failed', e.message) }
+// X 官方账号：走 syndication 时间线（免登录），限流时本轮跳过、下轮再试
+for (const account of ['OpenAI', 'AnthropicAI', 'GoogleDeepMind', 'deepseek_ai', 'Alibaba_Qwen']) {
+  try {
+    const r = await fetch(`https://syndication.twitter.com/srv/timeline-profile/screen-name/${account}`,
+      { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' } })
+    if (!r.ok) { console.log('X', account, r.status); continue }
+    const html = await r.text()
+    const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)
+    if (!m) continue
+    const data = JSON.parse(m[1])
+    const tweets = []
+    const walk = (o) => {
+      if (Array.isArray(o)) o.forEach(walk)
+      else if (o && typeof o === 'object') {
+        if (o.full_text && o.id_str) tweets.push(o)
+        Object.values(o).forEach(walk)
+      }
+    }
+    walk(data)
+    const seen = new Set()
+    let n = 0
+    for (const tw of tweets) {
+      if (seen.has(tw.id_str) || tw.full_text.startsWith('RT @')) continue
+      seen.add(tw.id_str)
+      items.push({ title: `@${account}: ${tw.full_text.replace(/\s+/g, ' ').slice(0, 140)}`,
+        url: `https://x.com/${account}/status/${tw.id_str}`, source: 'X',
+        time: tw.created_at ? new Date(tw.created_at).toISOString() : '', points: tw.favorite_count || 0 })
+      if (++n >= 5) break
+    }
+    console.log('X', account, n)
+    await new Promise((res) => setTimeout(res, 3000))
+  } catch (e) { console.log('X', account, 'failed', e.message) }
+}
 items.sort((a, b) => (b.time || '').localeCompare(a.time || ''))
 writeFileSync('public/news.json', JSON.stringify({ updated: new Date().toISOString(), list: items.slice(0, 80) }))
 console.log('news.json:', items.length, 'items')
