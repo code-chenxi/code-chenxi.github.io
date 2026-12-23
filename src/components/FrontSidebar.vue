@@ -1,7 +1,10 @@
 <script setup>
 import { posts, categories, tags, site } from '../posts.js'
 import { t, term } from '../i18n.js'
+import { computed, ref } from 'vue'
 import SocialIcon from './SocialIcon.vue'
+const catOpen = ref(false)
+const shownCats = computed(() => catOpen.value ? categories : [...categories].sort((a,b)=>b.count-a.count).slice(0,6))
 import AuthorAvatar from './AuthorAvatar.vue'
 import Icon from './Icon.vue'
 </script>
@@ -58,7 +61,7 @@ import Icon from './Icon.vue'
         <Icon name="grid" :size="18" />
         <span>{{ t('categories') }}</span>
       </div>
-      <a v-for="c in categories" :key="c.name" class="cat-row" :href="`#/category/${encodeURIComponent(c.name)}`">
+      <a v-for="c in shownCats" :key="c.name" class="cat-row" :href="`#/category/${encodeURIComponent(c.name)}`">
         <span>{{ term(c.name) }}</span>
         <span class="cat-count">{{ c.count }}</span>
       </a>
