@@ -124,7 +124,8 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
   opacity: 0; visibility: hidden; transition: all .18s; z-index: 110;
 }
 .nav-group:hover .nav-dropdown, .nav-group:focus-within .nav-dropdown { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-.nav-dropdown__item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 7px; font-size: 14px; color: var(--front-text-secondary); white-space: nowrap; }
+.nav-dropdown { display: flex; flex-direction: column; gap: 6px; }
+.nav-dropdown__item { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 7px; font-size: 14px; color: var(--front-text-secondary); white-space: nowrap; }
 .nav-dropdown__item:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
 .nav-dropdown__item.active { color: var(--el-color-primary); font-weight: 600; background: var(--front-hover-bg); }
 .drawer-group { padding: 12px 8px 4px; font-size: 12px; font-weight: 600; color: var(--front-text-faint); letter-spacing: 1px; }
