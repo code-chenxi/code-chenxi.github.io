@@ -6,7 +6,7 @@ const dict = {
     home: '首页', archive: '归档', category: '分类', tag: '标签', about: '关于',
     online: '在线', posts: '文章', categories: '分类', tags: '标签', notice: '公告',
     noticeText: '博客刚搬到 GitHub Pages，文章陆续补齐中。',
-    latest: '最新文章', readMore: '阅读全文 →', searchPh: '搜索文章标题、分类、标签…',
+    latest: '最新文章', readMore: '阅读全文 →', searchPh: 'Search posts, columns, series, categories, tags, moments, projects…',
     noResult: '没有找到相关文章，换个关键词试试。', top: '置顶', words: '字',
     prev: '上一篇', next: '下一篇', postNotFound: '文章不存在，', backHome: '回首页', look: '看看。',
     pageNotFound: '页面不存在，', menu: '菜单', toDark: '切到深色', toLight: '切到浅色',

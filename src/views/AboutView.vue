@@ -156,7 +156,7 @@ function contactHref(s) {
 
 <style scoped>
 .profile-banner { position: relative; background: var(--front-card-bg); border-radius: 12px; overflow: hidden; box-shadow: var(--front-shadow-sm); margin-bottom: 20px; }
-.profile-banner__bg { height: 170px; position: relative; overflow: hidden; background: linear-gradient(120deg, #409eff, #6366f1, #a855f7, #ec4899, #409eff); background-size: 300% 300%; animation: banner-flow 14s ease infinite; }
+.profile-banner__bg { height: 190px; position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(10,16,38,.05), rgba(10,16,38,.38)), url('/cover-bg.jpg') center 62%/cover no-repeat; }
 .profile-banner__bg::before, .profile-banner__bg::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255,255,255,.16); }
 .profile-banner__bg::before { width: 340px; height: 340px; right: -90px; top: -170px; }
 .profile-banner__bg::after { width: 200px; height: 200px; left: 6%; top: 60px; background: rgba(255,255,255,.1); }
