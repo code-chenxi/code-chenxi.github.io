@@ -65,7 +65,7 @@ function toggleTheme() {
 <template>
   <CoverPage v-if="showCover" @enter="enterBlog" />
   <FrontHeader :active="active" :theme="theme" @toggle-theme="toggleTheme" />
-  <main class="front-main">
+  <main class="front-main" :class="{ 'front-main--full': page === 'music' }">
     <div class="front-main__inner">
       <div class="front-main__left">
         <HomeView v-if="page === 'home'" />
