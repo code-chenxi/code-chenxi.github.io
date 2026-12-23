@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import FrontHeader from './components/FrontHeader.vue'
 import FrontSidebar from './components/FrontSidebar.vue'
 import FrontFooter from './components/FrontFooter.vue'
