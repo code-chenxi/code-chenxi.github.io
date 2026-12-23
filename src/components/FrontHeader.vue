@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { site } from '../posts.js'
 import { t, lang, setLang } from '../i18n.js'
 import SiteLogo from './SiteLogo.vue'
+import NavWeather from './NavWeather.vue'
 
 const { active } = defineProps({ active: { type: String, default: 'home' }, theme: { type: String, default: 'light' } })
 defineEmits(['toggle-theme'])
@@ -58,6 +59,7 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
         </template>
       </nav>
       <div class="front-header__actions">
+        <NavWeather />
         <button class="icon-btn" :title="t('search') + ' (Ctrl+K)'" @click="openSearch()">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
