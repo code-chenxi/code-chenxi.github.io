@@ -1,12 +1,12 @@
 <script setup>
-import { posts, categories, tags, site } from '../posts.js'
-import { t, term } from '../i18n.js'
+import { posts, categories, tags, site } from '../../posts.js'
+import { t, term } from '../../i18n.js'
 import { computed, ref } from 'vue'
-import SocialIcon from './SocialIcon.vue'
+import SocialIcon from '../common/SocialIcon.vue'
 const catOpen = ref(false)
 const shownCats = computed(() => catOpen.value ? categories : [...categories].sort((a,b)=>b.count-a.count).slice(0,6))
-import AuthorAvatar from './AuthorAvatar.vue'
-import Icon from './Icon.vue'
+import AuthorAvatar from '../common/AuthorAvatar.vue'
+import Icon from '../common/Icon.vue'
 </script>
 
 <template>

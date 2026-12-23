@@ -2,8 +2,8 @@
 import { computed, ref, watch } from 'vue'
 import { posts, categories, tags } from '../posts.js'
 import { t, term } from '../i18n.js'
-import RoseChart from '../components/RoseChart.vue'
-import Icon from '../components/Icon.vue'
+import RoseChart from '../components/common/RoseChart.vue'
+import Icon from '../components/common/Icon.vue'
 
 const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' } })
 const isCat = computed(() => props.kind === 'category')

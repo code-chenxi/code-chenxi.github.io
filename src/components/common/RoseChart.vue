@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import Icon from './Icon.vue'
-import { term } from '../i18n.js'
+import { term } from '../../i18n.js'
 
 // 南丁格尔玫瑰图：每个条目角度相等，花瓣半径编码数量。
 // 手写 SVG，不引图表库；点击花瓣/图例筛选，点击中心恢复全部。

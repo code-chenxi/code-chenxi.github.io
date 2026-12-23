@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { t } from '../i18n.js'
-import { posts, categories, tags } from '../posts.js'
+import { t } from '../../i18n.js'
+import { posts, categories, tags } from '../../posts.js'
 import SiteLogo from './SiteLogo.vue'
 
 // 封面页：照片背景 + 毛玻璃卡片，展示每日一言，点击进入博客首页

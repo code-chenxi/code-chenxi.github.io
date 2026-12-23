@@ -1,8 +1,8 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
-import { posts, categories, tags, columns, seriesList } from '../posts.js'
-import { moments, resources, linkGroups } from '../extra-data.js'
-import { t, term, lang } from '../i18n.js'
+import { posts, categories, tags, columns, seriesList } from '../../posts.js'
+import { moments, resources, linkGroups } from '../../extra-data.js'
+import { t, term, lang } from '../../i18n.js'
 
 // 搜索对话框：全站搜索——文章 / 专栏 / 系列 / 分类 / 标签 / 说说 / 项目 / 网址
 const open = ref(false)

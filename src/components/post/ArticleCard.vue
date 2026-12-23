@@ -1,7 +1,7 @@
 <script setup>
-import { t, term } from '../i18n.js'
-import AuthorAvatar from './AuthorAvatar.vue'
-import { randomCover } from '../posts.js'
+import { t, term } from '../../i18n.js'
+import AuthorAvatar from '../common/AuthorAvatar.vue'
+import { randomCover } from '../../posts.js'
 import { ref } from 'vue'
 const coverFailed = ref(false)
 const props = defineProps({ post: { type: Object, required: true } })

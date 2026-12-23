@@ -2,7 +2,7 @@
 import { t, term } from '../i18n.js'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { posts, randomCover } from '../posts.js'
-import AuthorAvatar from '../components/AuthorAvatar.vue'
+import AuthorAvatar from '../components/common/AuthorAvatar.vue'
 
 const props = defineProps({ slug: { type: String, required: true } })
 const idx = computed(() => posts.findIndex((p) => p.slug === props.slug))

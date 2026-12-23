@@ -3,8 +3,8 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { posts, columns, seriesList, site } from '../posts.js'
 import { moments as localMoments, resources, linkGroups, friendLinks, messages } from '../extra-data.js'
 import { t, term, lang } from '../i18n.js'
-import Icon from '../components/Icon.vue'
-import AuthorAvatar from '../components/AuthorAvatar.vue'
+import Icon from '../components/common/Icon.vue'
+import AuthorAvatar from '../components/common/AuthorAvatar.vue'
 
 // 原 chenxi-blog 前台中能静态化的页面：专栏/系列/说说/热门/资源/留言/链接/友链/搜索
 const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' }, theme: { type: String, default: 'light' } })

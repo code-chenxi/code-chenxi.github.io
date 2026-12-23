@@ -3,8 +3,8 @@ import { t, lang, term } from '../i18n.js'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { posts, categories, tags, columns, seriesList } from '../posts.js'
 import { moments } from '../extra-data.js'
-import ArticleCard from '../components/ArticleCard.vue'
-import AuthorAvatar from '../components/AuthorAvatar.vue'
+import ArticleCard from '../components/post/ArticleCard.vue'
+import AuthorAvatar from '../components/common/AuthorAvatar.vue'
 
 const PAGE_SIZE = 6
 const page = ref(1)

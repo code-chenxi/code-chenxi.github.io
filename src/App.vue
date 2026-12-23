@@ -1,8 +1,8 @@
 <script setup>
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
-import FrontHeader from './components/FrontHeader.vue'
-import FrontSidebar from './components/FrontSidebar.vue'
-import FrontFooter from './components/FrontFooter.vue'
+import FrontHeader from './components/layout/FrontHeader.vue'
+import FrontSidebar from './components/layout/FrontSidebar.vue'
+import FrontFooter from './components/layout/FrontFooter.vue'
 import HomeView from './views/HomeView.vue'
 const PostView = defineAsyncComponent(() => import('./views/PostView.vue'))
 const ArchiveView = defineAsyncComponent(() => import('./views/ArchiveView.vue'))
@@ -11,8 +11,8 @@ const AboutView = defineAsyncComponent(() => import('./views/AboutView.vue'))
 const StaticPages = defineAsyncComponent(() => import('./views/StaticPages.vue'))
 const MusicView = defineAsyncComponent(() => import('./views/MusicView.vue'))
 const NewsView = defineAsyncComponent(() => import('./views/NewsView.vue'))
-import SearchDialog from './components/SearchDialog.vue'
-import CoverPage from './components/CoverPage.vue'
+import SearchDialog from './components/common/SearchDialog.vue'
+import CoverPage from './components/common/CoverPage.vue'
 import { t } from './i18n.js'
 
 // 轻量 hash 路由：GitHub Pages 静态托管下刷新不 404
