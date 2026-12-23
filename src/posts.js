@@ -86,10 +86,10 @@ export const randomCover = (post) =>
 
 export const posts = Object.entries(files)
   .map(([path, raw]) => {
-    const slug = path.split('/').pop().replace(/\.md$/, '')
+    const fileSlug = path.split('/').pop().replace(/\.md$/, '')
     const { meta, body } = parseFrontmatter(raw)
     return {
-      slug,
+      slug: meta.slug || fileSlug,
       title: meta.title || slug,
       date: meta.date || '',
       category: meta.category || '未分类',

@@ -5,3 +5,4 @@ screenshots
 *.local
 public/hot.json
 public/music.json
+public/news.json
