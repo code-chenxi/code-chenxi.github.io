@@ -18,8 +18,10 @@ const nav = [
   { key: 'navColumns', emoji: '📦', children: [
     { key: 'column', emoji: '📚', href: '#/column', icon: 'book' }, { key: 'series', emoji: '🧵', href: '#/series', icon: 'layers' }
   ] },
+  { key: 'music', emoji: '🎵', href: '#/music' },
+  { key: 'aiNews', emoji: '📰', href: '#/news' },
   { key: 'navMoments', emoji: '🌊', children: [
-    { key: 'moment', emoji: '💭', href: '#/moment', icon: 'moment' }, { key: 'music', emoji: '🎵', href: '#/music', icon: 'music' }, { key: 'aiNews', emoji: '📰', href: '#/news', icon: 'news' }, { key: 'message', emoji: '📮', href: '#/message', icon: 'message' }
+    { key: 'moment', emoji: '💭', href: '#/moment', icon: 'moment' }, { key: 'message', emoji: '📮', href: '#/message', icon: 'message' }
   ] },
   { key: 'navResources', emoji: '🧰', children: [
     { key: 'resource', emoji: '🚀', href: '#/resource', icon: 'wrench' }, { key: 'link', emoji: '🧭', href: '#/link', icon: 'link' },

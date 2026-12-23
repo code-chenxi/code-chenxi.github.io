@@ -436,7 +436,7 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
   --card-shadow: 0 16px 38px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08);
   --card-shadow-hover: 0 24px 48px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.10);
 }
-.article-card, .sidebar-card, .author-card, .notice-card, .list-card, .moment-card,
+.article-card, .sidebar-card, .author-card, .notice-card, .list-card, .moment-card, .profile-banner, .post-toc-side, .filter-select__panel, .search-dialog, .nav-dropdown, .nav-weather__pop, .lang-menu,
 .project-card, .link-card, .group-card, .section-card, .stat-card, .rose-card,
 .post-card, .empty-tip, .not-found, .hot-item, .archive-item, .contact-item,
 .doing-item, .life-item, .info-item, .module-item, .search-box {
