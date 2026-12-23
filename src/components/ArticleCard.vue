@@ -37,6 +37,8 @@ function grad(slug) {
           <span class="dot-sep">·</span>
           <span class="article-date">{{ post.words }} {{ t('words') }}</span>
           <span class="card-tags">
+            <a v-if="post.column" class="tag-chip col" :href="`#/column/${encodeURIComponent(post.column)}`" @click.stop>📚 {{ term(post.column) }}</a>
+            <a v-if="post.series" class="tag-chip ser" :href="`#/series/${encodeURIComponent(post.series)}`" @click.stop>🧵 {{ term(post.series) }}</a>
             <a v-for="tag in post.tags" :key="tag" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(tag)}`" @click.stop>{{ term(tag) }}</a>
           </span>
         </div>
@@ -93,4 +95,6 @@ function grad(slug) {
   .article-card__cover img, .cover-fallback { height: 150px; }
   .card-tags { margin-left: 0; }
 }
+.tag-chip.col { color: #15803d; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4); }
+.tag-chip.ser { color: #b45309; background: rgba(245,158,11,.12); border: 1px dashed rgba(245,158,11,.55); }
 </style>
