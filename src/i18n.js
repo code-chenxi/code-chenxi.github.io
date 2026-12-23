@@ -36,7 +36,9 @@ const dict = {
     job: '全栈工程师 · Full Stack Engineer',
     bio: '记录技术、生活与折腾。车联网与 AI 应用开发双线进行中。',
     signature: '种一棵树最好的时间是十年前，其次是现在。',
-    authorTags: ['00后', '全栈开发', '终身学习者']
+    authorTags: ['00后', '全栈开发', '终身学习者'],
+    weather: '天气', cityPh: '输入城市，如 苏州', query: '查询', loading: '加载中…',
+    weatherFail: '天气获取失败，换个城市试试。', yourIp: '你的 IP', close: '关闭', openFirst: '打开第一条'
   },
   en: {
     home: 'Home', archive: 'Archive', category: 'Categories', tag: 'Tags', about: 'About',
@@ -72,7 +74,9 @@ const dict = {
     job: 'Full Stack Engineer',
     bio: 'Notes on tech, life and tinkering. Connected cars and AI apps, in parallel.',
     signature: 'The best time to plant a tree was ten years ago. The second best time is now.',
-    authorTags: ['Gen Z', 'Full-stack dev', 'Lifelong learner']
+    authorTags: ['Gen Z', 'Full-stack dev', 'Lifelong learner'],
+    weather: 'Weather', cityPh: 'City, e.g. Suzhou', query: 'Go', loading: 'Loading…',
+    weatherFail: 'Weather unavailable, try another city.', yourIp: 'Your IP', close: 'close', openFirst: 'open first'
   }
 }
 

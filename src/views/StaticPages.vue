@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { posts, columns, seriesList, site } from '../posts.js'
 import { moments, resources, linkGroups, friendLinks, messages } from '../extra-data.js'
 import { t, term, lang } from '../i18n.js'
@@ -7,14 +7,13 @@ import Icon from '../components/Icon.vue'
 import AuthorAvatar from '../components/AuthorAvatar.vue'
 
 // 原 chenxi-blog 前台中能静态化的页面：专栏/系列/说说/热门/资源/留言/链接/友链/搜索
-const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' } })
+const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' }, theme: { type: String, default: 'light' } })
 
 const META = {
   column: ['book', 'column', 'columnDesc'], series: ['layers', 'series', 'seriesDesc'],
   moment: ['moment', 'moment', 'momentDesc'], hot: ['flame', 'hot', 'hotDesc'],
   resource: ['wrench', 'resource', 'resourceDesc'], message: ['message', 'message', 'messageDesc'],
-  link: ['link', 'link', 'linkDesc'], friend: ['users', 'friend', 'friendDesc'],
-  search: ['search', 'search', 'searchDesc']
+  link: ['link', 'link', 'linkDesc'], friend: ['users', 'friend', 'friendDesc']
 }
 const meta = computed(() => META[props.kind] || META.column)
 const isDetail = computed(() => (props.kind === 'column' || props.kind === 'series') && props.name)
@@ -22,15 +21,25 @@ const groups = computed(() => (props.kind === 'column' ? columns : seriesList))
 const detail = computed(() => groups.value.find((g) => g.name === props.name))
 const hot = computed(() => [...posts].sort((a, b) => (b.top - a.top) || b.date.localeCompare(a.date)))
 
-const keyword = ref(props.kind === 'search' ? props.name : '')
-watch(() => props.name, (v) => { if (props.kind === 'search') keyword.value = v })
-const results = computed(() => {
-  const kw = keyword.value.trim().toLowerCase()
-  if (!kw) return posts
-  return posts.filter((p) => [p.title, p.category, p.column, p.series, p.summary, ...p.tags]
-    .join(' ').toLowerCase().includes(kw))
-})
 const initial = (name) => name.trim().charAt(0).toUpperCase()
+const lightbox = ref('')
+// 留言：utterances 把 GitHub Issue 评论框嵌进站内，留言存为仓库 Issue 评论
+const guestbookEl = ref(null)
+function mountGuestbook() {
+  if (props.kind !== 'message' || !guestbookEl.value) return
+  guestbookEl.value.innerHTML = ''
+  const script = document.createElement('script')
+  script.src = 'https://utteranc.es/client.js'
+  script.setAttribute('repo', 'code-chenxi/code-chenxi.github.io')
+  script.setAttribute('issue-term', 'guestbook')
+  script.setAttribute('label', 'guestbook')
+  script.setAttribute('theme', props.theme === 'dark' ? 'github-dark' : 'github-light')
+  script.setAttribute('crossorigin', 'anonymous')
+  script.async = true
+  guestbookEl.value.appendChild(script)
+}
+onMounted(mountGuestbook)
+watch(() => props.theme, mountGuestbook)
 </script>
 
 <template>
@@ -69,10 +78,14 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
         <div class="moment-card__head">
           <AuthorAvatar :size="34" :radius="10" />
           <span class="moment-card__author">{{ t('authorName') }}</span>
-          <span class="moment-card__date">{{ m.date }}</span>
+          <span class="moment-card__date">{{ m.datetime || m.date }}<span v-if="m.location"> · 📍{{ lang === 'en' ? (m.locationEn || m.location) : m.location }}</span></span>
         </div>
         <p class="moment-card__body">{{ lang === 'en' && m.contentEn ? m.contentEn : m.content }}</p>
+        <div v-if="m.images?.length" class="moment-images" :class="'n' + Math.min(m.images.length, 3)">
+          <img v-for="img in m.images" :key="img" :src="img" alt="" loading="lazy" @click="lightbox = img" />
+        </div>
       </div>
+      <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" /></div>
     </div>
 
     <!-- 热门 -->
@@ -94,14 +107,9 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
       </a>
     </div>
 
-    <!-- 留言 -->
+    <!-- 留言：站内嵌入 GitHub Issue 评论框 -->
     <div v-else-if="kind === 'message'" class="list-card pad">
-      <a class="cta-btn" href="https://github.com/code-chenxi/code-chenxi.github.io/issues/new?title=%E7%95%99%E8%A8%80%EF%BC%9A" target="_blank" rel="noopener">{{ t('leaveMessage') }} →</a>
-      <div v-if="!messages.length" class="empty-tip">{{ t('noMessages') }}</div>
-      <div v-for="m in messages" :key="m.date + m.name" class="moment-card flat">
-        <div class="moment-card__head"><span class="moment-card__author">{{ m.name }}</span><span class="moment-card__date">{{ m.date }}</span></div>
-        <p class="moment-card__body">{{ lang === 'en' && m.contentEn ? m.contentEn : m.content }}</p>
-      </div>
+      <div ref="guestbookEl" class="guestbook"></div>
     </div>
 
     <!-- 链接（网址导航） -->
@@ -133,23 +141,19 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
       </div>
     </div>
 
-    <!-- 搜索 -->
-    <div v-else-if="kind === 'search'">
-      <div class="search-box">
-        <input v-model="keyword" type="search" :placeholder="t('searchPh')" autofocus />
-      </div>
-      <div class="list-card">
-        <div v-if="!results.length" class="empty-tip">{{ t('noResult') }}</div>
-        <a v-for="p in results" :key="p.slug" class="row-item" :href="`#/post/${p.slug}`">
-          <span class="row-item__title">{{ p.title }}</span>
-          <span class="row-item__date">{{ term(p.category) }} · {{ p.date }}</span>
-        </a>
-      </div>
-    </div>
   </div>
 </template>
 
 <style scoped>
+.moment-images { display: grid; gap: 8px; margin-top: 12px; max-width: 520px; }
+.moment-images.n1 { grid-template-columns: minmax(0, 320px); }
+.moment-images.n2 { grid-template-columns: repeat(2, 1fr); }
+.moment-images.n3 { grid-template-columns: repeat(3, 1fr); }
+.moment-images img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: zoom-in; background: var(--front-soft-bg); }
+.moment-images.n1 img { aspect-ratio: auto; max-height: 360px; object-fit: contain; }
+.lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+.lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 12px; }
+.guestbook { min-height: 240px; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .group-card { background: var(--front-card-bg); border-radius: 12px; padding: 20px; box-shadow: var(--front-shadow-sm); transition: transform .2s, box-shadow .2s; display: block; }
 .group-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px var(--front-shadow-color); }

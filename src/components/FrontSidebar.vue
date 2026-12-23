@@ -4,6 +4,7 @@ import { t, term } from '../i18n.js'
 import SocialIcon from './SocialIcon.vue'
 import AuthorAvatar from './AuthorAvatar.vue'
 import Icon from './Icon.vue'
+import WeatherCard from './WeatherCard.vue'
 </script>
 
 <template>
@@ -41,6 +42,8 @@ import Icon from './Icon.vue'
         <a class="social-link social-link--gitee" :href="site.gitee" target="_blank" rel="noopener" title="Gitee"><SocialIcon type="gitee" /></a>
       </div>
     </div>
+
+    <WeatherCard />
 
     <!-- 公告 -->
     <div class="sidebar-card notice-card">

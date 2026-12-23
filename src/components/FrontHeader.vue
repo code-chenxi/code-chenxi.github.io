@@ -32,6 +32,7 @@ const nav = [
 const childActive = (n) => n.children?.some((c) => c.key === active)
 const drawer = ref(false)
 const langOpen = ref(false)
+const openSearch = () => dispatchEvent(new Event('open-search'))
 </script>
 
 <template>
@@ -57,9 +58,9 @@ const langOpen = ref(false)
         </template>
       </nav>
       <div class="front-header__actions">
-        <a class="icon-btn" :title="t('search')" href="#/search">
+        <button class="icon-btn" :title="t('search') + ' (Ctrl+K)'" @click="openSearch()">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        </a>
+        </button>
         <div class="lang-select">
           <button class="lang-btn" @click="langOpen = !langOpen">🌐 {{ lang === 'zh' ? '中文' : 'English' }}<i class="nav-caret">▾</i></button>
           <div v-if="langOpen" class="lang-menu">
