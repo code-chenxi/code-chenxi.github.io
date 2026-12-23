@@ -25,6 +25,7 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
 const lightbox = ref('')
 // 留言：utterances 把 GitHub Issue 评论框嵌进站内，留言存为仓库 Issue 评论
 const guestbookEl = ref(null)
+const guestbookReady = ref(false)
 function mountGuestbook() {
   if (props.kind !== 'message' || !guestbookEl.value) return
   guestbookEl.value.innerHTML = ''
@@ -37,6 +38,11 @@ function mountGuestbook() {
   script.setAttribute('crossorigin', 'anonymous')
   script.async = true
   guestbookEl.value.appendChild(script)
+  const timer = setInterval(() => {
+    const frame = guestbookEl.value?.querySelector('iframe')
+    if (frame) { guestbookReady.value = true; clearInterval(timer) }
+  }, 300)
+  setTimeout(() => clearInterval(timer), 20000)
 }
 // 说说托管在 GitHub Issues（label=moment），评论即回复；拉不到时用本地数据兜底
 const moments = ref(localMoments)
@@ -155,7 +161,8 @@ watch(() => props.theme, mountGuestbook)
     <!-- 留言：站内嵌入 GitHub Issue 评论框 -->
     <div v-else-if="kind === 'message'" class="list-card pad">
       <p class="guestbook-tip">💬 {{ t('guestbookTip') }}</p>
-      <div ref="guestbookEl" class="guestbook"></div>
+      <div v-if="!guestbookReady" class="guestbook-skeleton"><div class="sk-line w40"></div><div class="sk-box"></div><div class="sk-line w25"></div></div>
+      <div ref="guestbookEl" class="guestbook" :class="{ ready: guestbookReady }"></div>
       <p class="guestbook-fallback">{{ t('guestbookFallback') }} <a href="https://github.com/code-chenxi/code-chenxi.github.io/issues/28" target="_blank" rel="noopener">GitHub Issue #28 ↗</a></p>
     </div>
 

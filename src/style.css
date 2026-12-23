@@ -187,3 +187,13 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
 :root:not([data-theme="dark"]) .hljs-attr, :root:not([data-theme="dark"]) .hljs-attribute, :root:not([data-theme="dark"]) .hljs-variable, :root:not([data-theme="dark"]) .hljs-template-variable { color: #22863a; }
 :root:not([data-theme="dark"]) .hljs-comment, :root:not([data-theme="dark"]) .hljs-quote { color: #6a737d; }
 :root:not([data-theme="dark"]) .hljs-meta, :root:not([data-theme="dark"]) .hljs-symbol, :root:not([data-theme="dark"]) .hljs-bullet { color: #005cc5; }
+
+/* 留言骨架屏 */
+.guestbook-skeleton { padding: 8px 0 4px; }
+.guestbook-skeleton .sk-line, .guestbook-skeleton .sk-box { border-radius: 8px; background: linear-gradient(90deg, rgba(100,116,139,.12) 25%, rgba(100,116,139,.22) 50%, rgba(100,116,139,.12) 75%); background-size: 200% 100%; animation: sk-shine 1.4s infinite; }
+.guestbook-skeleton .sk-line { height: 16px; margin-bottom: 14px; }
+.guestbook-skeleton .w40 { width: 40%; } .guestbook-skeleton .w25 { width: 25%; margin-top: 14px; }
+.guestbook-skeleton .sk-box { height: 140px; border-radius: 12px; }
+@keyframes sk-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.guestbook { min-height: 0; opacity: 0; transition: opacity .4s ease; }
+.guestbook.ready { opacity: 1; }

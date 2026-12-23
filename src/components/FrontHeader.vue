@@ -25,10 +25,7 @@ const nav = [
     { key: 'resource', emoji: '🚀', href: '#/resource', icon: 'wrench' }, { key: 'link', emoji: '🧭', href: '#/link', icon: 'link' },
     { key: 'friend', emoji: '🤝', href: '#/friend', icon: 'users' }
   ] },
-  { key: 'about', emoji: '👤', children: [
-    { key: 'aboutMe', emoji: '🙋', href: '#/about', icon: 'user' },
-    { key: 'repo', emoji: '🐙', href: 'https://github.com/code-chenxi/code-chenxi.github.io', icon: 'link', external: true }
-  ] }
+  { key: 'about', emoji: '👤', href: '#/about' }
 ]
 const childActive = (n) => n.children?.some((c) => c.key === active || c.href === '#/' + active)
 const drawer = ref(false)
