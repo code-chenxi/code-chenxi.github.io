@@ -6,7 +6,14 @@ import { moments } from '../extra-data.js'
 import ArticleCard from '../components/ArticleCard.vue'
 import AuthorAvatar from '../components/AuthorAvatar.vue'
 
-const list = computed(() => posts)
+const PAGE_SIZE = 6
+const page = ref(1)
+const pageCount = computed(() => Math.max(1, Math.ceil(posts.length / PAGE_SIZE)))
+const list = computed(() => posts.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+function goPage(p) {
+  page.value = Math.min(Math.max(1, p), pageCount.value)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 const banner = computed(() => posts[0])
 // 说说轮播：最近三条，4 秒自动切换
 const latestMoments = moments.slice(0, 3)
@@ -53,6 +60,11 @@ onUnmounted(() => clearInterval(timer))
 
     <ArticleCard v-for="p in list" :key="p.slug" :post="p" />
     <div v-if="!list.length" class="empty-tip">{{ t('noResult') }}</div>
+    <nav v-if="pageCount > 1" class="pagination">
+      <button class="page-btn" :disabled="page === 1" @click="goPage(page - 1)">‹ {{ t('prevPage') }}</button>
+      <button v-for="n in pageCount" :key="n" class="page-btn num" :class="{ active: n === page }" @click="goPage(n)">{{ n }}</button>
+      <button class="page-btn" :disabled="page === pageCount" @click="goPage(page + 1)">{{ t('nextPage') }} ›</button>
+    </nav>
   </div>
 </template>
 
@@ -77,6 +89,12 @@ onUnmounted(() => clearInterval(timer))
   display: inline-block; margin-top: 18px; padding: 7px 20px; border-radius: 999px;
   background: #fff; color: #2f7fd6; font-size: 13.5px; font-weight: 600;
 }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 26px 0 8px; flex-wrap: wrap; }
+.page-btn { border: 1px solid var(--front-border-light); background: var(--front-card-bg); color: var(--front-text-secondary); border-radius: 10px; padding: 8px 16px; font-size: 13.5px; cursor: pointer; transition: all .18s; }
+.page-btn.num { min-width: 38px; padding: 8px 0; font-weight: 600; }
+.page-btn:hover:not(:disabled) { border-color: var(--el-color-primary); color: var(--el-color-primary); transform: translateY(-1px); }
+.page-btn.active { background: linear-gradient(120deg,#409eff,#6366f1); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(64,158,255,.35); }
+.page-btn:disabled { opacity: .4; cursor: not-allowed; }
 .moment-carousel { background: var(--front-card-bg); border-radius: 12px; box-shadow: var(--front-shadow-sm); padding: 16px 20px 12px; margin-bottom: 16px; }
 .moment-carousel__head { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; color: var(--front-text-title); margin-bottom: 12px; }
 .moment-carousel__head a { font-size: 12.5px; font-weight: 500; color: var(--el-color-primary); }
