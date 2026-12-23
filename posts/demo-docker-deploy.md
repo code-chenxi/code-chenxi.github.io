@@ -2,6 +2,8 @@
 title: 【Demo】Docker 部署一个 Spring Boot 服务
 date: 2026-12-06
 category: 技术
+column: Python Agent
+series: FastAPI 学习笔记
 tags: [Docker, Vue, Java, Spring]
 summary: 演示文章：多阶段构建瘦身镜像，环境变量注入配置，健康检查别省。
 ---
