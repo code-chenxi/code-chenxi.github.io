@@ -4,7 +4,6 @@ import { t, term } from '../i18n.js'
 import SocialIcon from './SocialIcon.vue'
 import AuthorAvatar from './AuthorAvatar.vue'
 import Icon from './Icon.vue'
-import QuoteCard from './QuoteCard.vue'
 </script>
 
 <template>
@@ -43,7 +42,6 @@ import QuoteCard from './QuoteCard.vue'
       </div>
     </div>
 
-    <QuoteCard />
 
     <!-- 公告 -->
     <div class="sidebar-card notice-card">

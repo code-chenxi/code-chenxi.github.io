@@ -10,6 +10,7 @@ import TaxonomyView from './views/TaxonomyView.vue'
 import AboutView from './views/AboutView.vue'
 import StaticPages from './views/StaticPages.vue'
 import SearchDialog from './components/SearchDialog.vue'
+import CoverPage from './components/CoverPage.vue'
 import { t } from './i18n.js'
 
 // 轻量 hash 路由：GitHub Pages 静态托管下刷新不 404
@@ -27,6 +28,12 @@ onMounted(() => addEventListener('hashchange', onHash))
 onUnmounted(() => removeEventListener('hashchange', onHash))
 
 const page = computed(() => route.value[0] || 'home')
+// 封面页：从首页打开时先展示，点击进入；深链直达内页不拦
+const showCover = ref(page.value === 'home' && !sessionStorage.getItem('blog-entered'))
+function enterBlog() {
+  showCover.value = false
+  try { sessionStorage.setItem('blog-entered', '1') } catch (e) {}
+}
 const param = computed(() => route.value[1] || '')
 const active = computed(() => (page.value === 'post' ? 'home' : page.value))
 
@@ -47,6 +54,7 @@ function toggleTheme() {
 </script>
 
 <template>
+  <CoverPage v-if="showCover" @enter="enterBlog" />
   <FrontHeader :active="active" :theme="theme" @toggle-theme="toggleTheme" />
   <main class="front-main">
     <div class="front-main__inner">
