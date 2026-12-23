@@ -144,10 +144,12 @@ onMounted(() => { loadMoments(); loadHotSearch() })
       <div class="hot-search__head">🔥 {{ t('weiboHot') }}</div>
       <p v-if="hotSearchState === 'loading'" class="empty-tip">{{ t('loading') }}</p>
       <p v-else-if="hotSearchState === 'empty'" class="empty-tip">{{ t('hotSearchEmpty') }}</p>
-      <a v-for="(w, i) in hotSearch" :key="i" class="row-item" :href="`https://s.weibo.com/weibo?q=${encodeURIComponent(w)}`" target="_blank" rel="noopener">
-        <span class="rank" :class="'rank--' + (i + 1)">{{ i + 1 }}</span>
-        <span class="row-item__title">{{ w }}</span><span class="link-arrow">↗</span>
-      </a>
+      <div class="hot-list">
+        <a v-for="(w, i) in hotSearch" :key="i" class="hot-item" :class="{ top3: i < 3 }" :href="`https://s.weibo.com/weibo?q=${encodeURIComponent(w)}`" target="_blank" rel="noopener">
+          <span class="rank">{{ i + 1 }}</span>
+          <span class="hot-item__title">{{ w }}</span><span class="link-arrow">↗</span>
+        </a>
+      </div>
     </div>
     </template>
 
