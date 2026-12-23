@@ -71,9 +71,9 @@ function contactHref(s) {
           <div><b>{{ posts.reduce((n, p) => n + p.words, 0).toLocaleString() }}</b><span>{{ t('words') }}</span></div>
         </div>
         <div class="profile-social">
-          <a href="https://github.com/code-chenxi" target="_blank" rel="noopener" class="social-btn github">🐙 GitHub</a>
-          <a href="https://gitee.com/codechenxi" target="_blank" rel="noopener" class="social-btn gitee">🔴 Gitee</a>
-          <a href="mailto:codechenxi@126.com" class="social-btn mail">✉️ codechenxi@126.com</a>
+          <a href="https://github.com/code-chenxi" target="_blank" rel="noopener" class="social-btn github"><SocialIcon type="github" /> GitHub</a>
+          <a href="https://gitee.com/codechenxi" target="_blank" rel="noopener" class="social-btn gitee"><SocialIcon type="gitee" /> Gitee</a>
+          <a href="mailto:codechenxi@126.com" class="social-btn mail"><SocialIcon type="email" /> codechenxi@126.com</a>
         </div>
       </div>
     </div>
@@ -166,7 +166,7 @@ function contactHref(s) {
 .profile-stats b { font-size: 21px; color: var(--front-text-title); }
 .profile-stats span { font-size: 12px; color: var(--front-text-muted); }
 .profile-social { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-.social-btn { font-size: 13px; font-weight: 600; padding: 8px 18px; border-radius: 22px; color: #fff; transition: all .2s; }
+.social-btn { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; padding: 8px 18px; border-radius: 22px; color: #fff; transition: all .2s; }
 .social-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,.2); }
 .social-btn.github { background: #24292e; }
 .social-btn.gitee { background: #c71d23; }
