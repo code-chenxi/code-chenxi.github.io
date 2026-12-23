@@ -288,8 +288,14 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
 .reply-btn:hover { background: var(--el-color-primary); color: #fff; }
 .reply-link { font-size: 12px; color: var(--front-text-muted); }
 .moment-reply { margin-top: 10px; min-height: 120px; }
-.moment-list { display: flex; flex-direction: column; gap: 16px; }
-.moment-card { background: var(--front-card-bg); border-radius: 12px; padding: 18px 20px; box-shadow: var(--front-shadow-sm); }
+.moment-list { position: relative; display: flex; flex-direction: column; gap: 18px; padding-left: 34px; }
+.moment-list::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 3px; border-radius: 999px;
+  background: linear-gradient(180deg, #409eff, #a855f7, rgba(168,85,247,.15)); }
+.moment-card { position: relative; background: var(--front-card-bg); border: 1px solid var(--front-border-light);
+  border-radius: 18px; padding: 20px 22px; box-shadow: var(--front-shadow-sm); transition: all .2s ease; }
+.moment-card::before { content: ''; position: absolute; left: -31px; top: 26px; width: 13px; height: 13px; border-radius: 50%;
+  background: linear-gradient(135deg, #409eff, #a855f7); border: 3px solid var(--front-card-bg); box-shadow: 0 0 0 2px rgba(99,102,241,.35); }
+.moment-card:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(15,23,42,.13); }
 .moment-card.flat { box-shadow: none; border: 1px solid var(--front-border-light); margin-top: 14px; }
 .moment-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .moment-card__avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #409eff, #6366f1); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
