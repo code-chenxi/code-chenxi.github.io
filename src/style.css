@@ -390,8 +390,11 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
 .section-head__eyebrow { font-size: var(--fs-mini); font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
   background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .section-head__title { font-size: var(--fs-h2); font-weight: 800; color: var(--front-text-title); letter-spacing: -.01em; margin-top: 2px; }
-.section-head__more { font-size: var(--fs-small); font-weight: 700; color: var(--brand-primary); white-space: nowrap; padding-bottom: 3px; }
-.section-head__more:hover { text-decoration: underline; }
+.section-head__more { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 999px;
+  background: linear-gradient(120deg, #5b6cff, #8a5cf6 55%, #ff9a62); color: #fff !important;
+  font-size: var(--fs-small); font-weight: 800; white-space: nowrap; text-decoration: none;
+  box-shadow: 0 10px 22px rgba(124,92,246,.35); transition: all .22s ease; }
+.section-head__more:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(124,92,246,.45); }
 
 /* 内页列表卡与行：统一节奏 */
 .list-card { background: var(--front-card-bg); border: 1px solid var(--front-border-light);

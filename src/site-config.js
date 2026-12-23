@@ -35,15 +35,12 @@ export const siteConfig = {
       { name: 'Linux', color: 'blue' }, { name: 'Git', color: 'green' },
       { name: 'Maven', color: 'orange' } ] }
   ],
-  siteIntroHtml: '本站已从原 <b>RuoYi-Vue-Plus</b> 前后端分离博客迁移为纯静态站点：文章是仓库里的 Markdown，构建后部署到 GitHub Pages，没有后端、没有数据库。留言与说说走 GitHub Issues。',
-  siteIntroHtmlEn: 'Migrated from the original <b>RuoYi-Vue-Plus</b> full-stack blog to a fully static site: posts are Markdown in the repo, built and deployed to GitHub Pages. No backend, no database. Guestbook and moments run on GitHub Issues.',
   siteInfo: [
     { label: '前端框架', labelEn: 'Frontend', value: 'Vue 3 + Vite' },
     { label: '文章格式', labelEn: 'Posts', value: 'Markdown + marked' },
     { label: '代码高亮', labelEn: 'Highlighting', value: 'highlight.js + KaTeX' },
     { label: '托管部署', labelEn: 'Hosting', value: 'GitHub Pages + Actions' },
     { label: '留言 / 说说', labelEn: 'Guestbook / Moments', value: 'GitHub Issues' },
-    { label: '后端 / 数据库', labelEn: 'Backend / Database', value: '无 · None' },
     { label: '天气 / 一言等', labelEn: 'Weather / Quotes', value: '酷酷API + Open-Meteo' },
     { label: '部署方式', labelEn: 'Deploy', value: 'GitHub Pages + Actions（每小时刷新数据）' }
   ],
