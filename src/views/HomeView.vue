@@ -1,25 +1,30 @@
 <script setup>
-const openSearch = () => dispatchEvent(new Event('open-search'))
-import { t } from '../i18n.js'
-import { computed, ref } from 'vue'
+import { t, lang } from '../i18n.js'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { posts } from '../posts.js'
+import { moments } from '../extra-data.js'
 import ArticleCard from '../components/ArticleCard.vue'
+import AuthorAvatar from '../components/AuthorAvatar.vue'
 
-const keyword = ref('')
-const list = computed(() => {
-  const k = keyword.value.trim().toLowerCase()
-  if (!k) return posts
-  return posts.filter((p) =>
-    p.title.toLowerCase().includes(k) || p.summary.toLowerCase().includes(k) ||
-    p.category.includes(k) || p.tags.some((t) => t.toLowerCase().includes(k)))
-})
+const list = computed(() => posts)
 const banner = computed(() => posts[0])
+// 说说轮播：最近三条，4 秒自动切换
+const latestMoments = moments.slice(0, 3)
+const cur = ref(0)
+let timer = null
+function go(i) { cur.value = i; restart() }
+function restart() {
+  clearInterval(timer)
+  timer = setInterval(() => (cur.value = (cur.value + 1) % latestMoments.length), 4000)
+}
+onMounted(restart)
+onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
   <div>
     <!-- 轮播 Banner 位：原站是轮播图，这里用{{ t('latest') }}做一张大横幅 -->
-    <a v-if="banner && !keyword" class="banner-item" :href="`#/post/${banner.slug}`">
+    <a v-if="banner" class="banner-item" :href="`#/post/${banner.slug}`">
       <div class="banner-item__content">
         <div class="banner-item__badge">{{ t('latest') }}</div>
         <h2 class="banner-item__title">{{ banner.title }}</h2>
@@ -28,8 +33,22 @@ const banner = computed(() => posts[0])
       </div>
     </a>
 
-    <div class="search-row">
-      <input class="search-input" type="search" readonly :placeholder="t('searchPh')" @click="openSearch()" @focus="openSearch()" />
+    <div class="moment-carousel">
+      <div class="moment-carousel__head">
+        <span>💭 {{ t('moment') }}</span>
+        <a href="#/moment">{{ t('viewAll') }} →</a>
+      </div>
+      <a href="#/moment" class="moment-slide" :key="cur">
+        <AuthorAvatar :size="34" :radius="10" />
+        <span class="moment-slide__main">
+          <span class="moment-slide__text">{{ lang === 'en' && latestMoments[cur].contentEn ? latestMoments[cur].contentEn : latestMoments[cur].content }}</span>
+          <span class="moment-slide__meta">{{ latestMoments[cur].datetime || latestMoments[cur].date }}<span v-if="latestMoments[cur].location"> · 📍{{ lang === 'en' ? (latestMoments[cur].locationEn || latestMoments[cur].location) : latestMoments[cur].location }}</span></span>
+        </span>
+        <img v-if="latestMoments[cur].images?.length" class="moment-slide__img" :src="latestMoments[cur].images[0]" alt="" />
+      </a>
+      <div class="moment-dots">
+        <button v-for="(m, i) in latestMoments" :key="i" :class="{ active: i === cur }" @click="go(i)"></button>
+      </div>
     </div>
 
     <ArticleCard v-for="p in list" :key="p.slug" :post="p" />
@@ -58,7 +77,18 @@ const banner = computed(() => posts[0])
   display: inline-block; margin-top: 18px; padding: 7px 20px; border-radius: 999px;
   background: #fff; color: #2f7fd6; font-size: 13.5px; font-weight: 600;
 }
-.search-row { margin-bottom: 16px; }
+.moment-carousel { background: var(--front-card-bg); border-radius: 12px; box-shadow: var(--front-shadow-sm); padding: 16px 20px 12px; margin-bottom: 16px; }
+.moment-carousel__head { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; color: var(--front-text-title); margin-bottom: 12px; }
+.moment-carousel__head a { font-size: 12.5px; font-weight: 500; color: var(--el-color-primary); }
+.moment-slide { display: flex; gap: 14px; align-items: center; animation: moment-in .45s ease both; min-height: 64px; }
+@keyframes moment-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+.moment-slide__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.moment-slide__text { font-size: 14.5px; line-height: 1.7; color: var(--front-text-body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.moment-slide__meta { font-size: 12px; color: var(--front-text-muted); }
+.moment-slide__img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.moment-dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+.moment-dots button { width: 7px; height: 7px; border-radius: 20px; border: none; background: var(--front-border); cursor: pointer; padding: 0; transition: all .3s; }
+.moment-dots button.active { width: 22px; background: var(--el-color-primary); }
 .search-input {
   width: 100%; padding: 11px 16px; border-radius: 10px; font-size: 14px;
   border: 1px solid var(--front-border-light); background: var(--front-card-bg);
