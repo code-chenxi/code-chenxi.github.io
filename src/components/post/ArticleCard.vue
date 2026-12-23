@@ -7,8 +7,8 @@ const coverFailed = ref(false)
 const props = defineProps({ post: { type: Object, required: true } })
 const openPost = () => { location.hash = `#/post/${props.post.slug}` }
 const gradients = [
-  'linear-gradient(135deg,#409eff,#6366f1)',
-  'linear-gradient(135deg,#12b7f5,#409eff)',
+  'linear-gradient(135deg,#5b6cff,#8a5cf6)',
+  'linear-gradient(135deg,#12b7f5,#5b6cff)',
   'linear-gradient(135deg,#8b5cf6,#ec4899)',
   'linear-gradient(135deg,#10b981,#06b6d4)',
   'linear-gradient(135deg,#f97316,#e6a23c)'
@@ -76,7 +76,7 @@ function grad(slug) {
 .article-card__footer { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; color: var(--front-text-muted); flex-wrap: wrap; }
 .mini-avatar {
   width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: 12px;
-  background: linear-gradient(135deg, #409eff, #6366f1);
+  background: linear-gradient(135deg, #5b6cff, #8a5cf6);
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .author-name { color: var(--front-text-secondary); }

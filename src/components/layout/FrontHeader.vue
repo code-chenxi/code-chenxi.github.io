@@ -103,7 +103,7 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
 }
 .logo-text { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; color: var(--el-color-primary); letter-spacing: 1px; white-space: nowrap; }
 .logo-badge {
-  width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #409eff, #6366f1);
+  width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #5b6cff, #8a5cf6);
   color: #fff; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .front-header__nav { display: flex; align-items: center; flex: 1; justify-content: center; }
@@ -137,7 +137,7 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
 }
 .icon-btn:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
 .lang-btn { height: 36px; min-width: 40px; padding: 0 10px; border: 1px solid var(--front-border-light); background: transparent; border-radius: 8px; color: var(--front-text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
-.lang-btn:hover { background: var(--front-hover-bg); color: var(--el-color-primary); border-color: rgba(64,158,255,.35); }
+.lang-btn:hover { background: var(--front-hover-bg); color: var(--el-color-primary); border-color: rgba(91,108,255,.35); }
 .lang-select { position: relative; }
 .lang-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; }
 .lang-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 140px; padding: 6px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 10px; box-shadow: 0 12px 32px var(--front-shadow-color); z-index: 120; animation: lang-pop .18s ease; }

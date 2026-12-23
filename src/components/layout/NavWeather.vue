@@ -146,7 +146,7 @@ onUnmounted(() => removeEventListener('click', onDocClick))
 .city-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 4px 0 12px; }
 .city-pill { border: 1px solid var(--front-border-light); background: var(--front-soft-bg); color: var(--front-text-secondary); border-radius: 9px; padding: 7px 0; font-size: 13px; cursor: pointer; transition: all .18s; }
 .city-pill:hover { border-color: var(--el-color-primary); color: var(--el-color-primary); }
-.city-pill.active { background: linear-gradient(120deg,#409eff,#6366f1); border-color: transparent; color: #fff; font-weight: 700; box-shadow: 0 3px 10px rgba(64,158,255,.35); }
+.city-pill.active { background: linear-gradient(120deg,#5b6cff,#8a5cf6); border-color: transparent; color: #fff; font-weight: 700; box-shadow: 0 3px 10px rgba(91,108,255,.35); }
 .city-custom { display: flex; gap: 8px; margin-bottom: 12px; }
 .city-custom input { flex: 1; min-width: 0; border: 1px solid var(--front-border-light); background: var(--front-soft-bg); color: var(--front-text-body); border-radius: 8px; padding: 6px 10px; font-size: 13px; outline: none; }
 .city-custom input:focus { border-color: var(--el-color-primary); }

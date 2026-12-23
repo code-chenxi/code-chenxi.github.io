@@ -130,7 +130,7 @@ function contactHref(s) {
     <div class="section-card">
       <div class="section-header"><h2 class="section-title">{{ lang === 'en' ? 'GitHub Contributions' : '贡献热力图' }}</h2></div>
       <a class="heatmap" href="https://github.com/code-chenxi" target="_blank" rel="noopener">
-        <img src="https://ghchart.rshah.org/409eff/code-chenxi" alt="code-chenxi GitHub contribution chart" loading="lazy" />
+        <img src="https://ghchart.rshah.org/5b6cff/code-chenxi" alt="code-chenxi GitHub contribution chart" loading="lazy" />
       </a>
     </div>
 
@@ -170,15 +170,15 @@ function contactHref(s) {
 .social-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,.2); }
 .social-btn.github { background: #24292e; }
 .social-btn.gitee { background: #c71d23; }
-.social-btn.mail { background: linear-gradient(90deg,#409eff,#6366f1); }
-.profile-tags .tag.tag-c0 { background: rgba(64,158,255,.13); color: #409eff; }
+.social-btn.mail { background: linear-gradient(90deg,#5b6cff,#8a5cf6); }
+.profile-tags .tag.tag-c0 { background: rgba(91,108,255,.13); color: #5b6cff; }
 .profile-tags .tag.tag-c1 { background: rgba(16,185,129,.13); color: #059669; }
 .profile-tags .tag.tag-c2 { background: rgba(245,158,11,.15); color: #d97706; }
 .profile-banner__content { padding: 0 32px 32px; text-align: center; }
 .profile-avatar {
   width: 100px; height: 100px; margin: -50px auto 0; border-radius: 50%;
   border: 4px solid var(--front-card-bg); box-shadow: 0 4px 12px var(--front-shadow-color);
-  background: linear-gradient(135deg, #409eff, #6366f1 60%, #8b5cf6);
+  background: linear-gradient(135deg, #5b6cff, #8a5cf6 60%, #8b5cf6);
   color: #fff; font-size: 40px; font-weight: 700; display: flex; align-items: center; justify-content: center;
 }
 .profile-name { font-size: 26px; font-weight: 700; color: var(--front-text-title); margin: 12px 0 4px; }
@@ -203,7 +203,7 @@ function contactHref(s) {
 .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .skill-item { padding: 5px 12px; font-size: 13px; font-weight: 500; border-radius: 6px; transition: transform .2s; }
 .skill-item:hover { transform: translateY(-2px); }
-.skill-item--blue { background: rgba(64,158,255,.1); color: #409eff; }
+.skill-item--blue { background: rgba(91,108,255,.1); color: #5b6cff; }
 .skill-item--green { background: rgba(103,194,58,.12); color: #5da93a; }
 .skill-item--orange { background: rgba(230,162,60,.12); color: #d98e1f; }
 .skill-item--purple { background: rgba(144,147,199,.14); color: #7c80b8; }
@@ -243,17 +243,17 @@ function contactHref(s) {
 .heatmap img { display: block; width: 100%; min-width: 560px; }
 .profile-banner__content .author-avatar { margin: -48px auto 0; border: 4px solid var(--front-card-bg); box-shadow: 0 4px 12px var(--front-shadow-color); position: relative; }
 @media (max-width: 640px) { .life-grid { grid-template-columns: 1fr; } .prof-row__name { width: 150px; } }
-.site-intro { margin-bottom: 20px; padding: 16px 20px; background: linear-gradient(120deg, rgba(64,158,255,.13), rgba(168,85,247,.13)); border: 1px solid var(--front-border-light); border-radius: 14px; font-size: 14.5px; line-height: 1.85; }
+.site-intro { margin-bottom: 20px; padding: 16px 20px; background: linear-gradient(120deg, rgba(91,108,255,.13), rgba(168,85,247,.13)); border: 1px solid var(--front-border-light); border-radius: 14px; font-size: 14.5px; line-height: 1.85; }
 .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
 .info-item { position: relative; padding: 18px; background: var(--front-soft-bg); border: 1px solid var(--front-border-light); border-radius: 16px; overflow: hidden; transition: all .2s ease; }
-.info-item::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, #409eff, #a855f7); }
+.info-item::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, #5b6cff, #a855f7); }
 .info-item:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,23,42,.12); }
 .info-item__label { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--el-color-primary); margin-bottom: 7px; }
 .info-item__value { font-size: 15px; font-weight: 800; line-height: 1.55; color: var(--front-text-title); }
 .module-list__title { font-size: 14px; font-weight: 600; color: var(--front-text-title); margin-bottom: 10px; }
 .module-list__grid { display: flex; flex-wrap: wrap; gap: 9px; }
 .module-item { padding: 8px 16px; background: var(--front-hover-bg); border: 1px solid var(--front-border-light); border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--front-text-body); transition: all .2s; }
-.module-item:hover { color: #fff; background: linear-gradient(135deg, #409eff, #6366f1); transform: translateY(-2px); }
+.module-item:hover { color: #fff; background: linear-gradient(135deg, #5b6cff, #8a5cf6); transform: translateY(-2px); }
 .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .contact-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--front-soft-bg); border-radius: 10px; color: var(--front-text-secondary); font-size: 14px; font-weight: 500; transition: all .2s; cursor: pointer; overflow: hidden; }
 .contact-item:hover { background: var(--front-hover-bg); transform: translateY(-2px); box-shadow: var(--front-shadow-sm); }

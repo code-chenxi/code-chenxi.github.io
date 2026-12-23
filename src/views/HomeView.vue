@@ -96,7 +96,7 @@ onUnmounted(() => clearInterval(timer))
 <style scoped>
 .banner-item {
   display: block; border-radius: 12px; overflow: hidden; margin-bottom: 20px;
-  background: linear-gradient(120deg, rgba(24, 38, 66, 0.92), rgba(64, 158, 255, 0.75) 60%, rgba(99, 102, 241, 0.8));
+  background: linear-gradient(120deg, rgba(24, 38, 66, 0.92), rgba(91, 108, 255, 0.75) 60%, rgba(124, 92, 246, 0.8));
   box-shadow: var(--front-shadow-sm); transition: transform 0.2s, box-shadow 0.2s;
 }
 .banner-item:hover { transform: translateY(-2px); box-shadow: 0 6px 18px var(--front-shadow-color); }
@@ -118,7 +118,7 @@ onUnmounted(() => clearInterval(timer))
 .page-btn { border: 1px solid var(--front-border-light); background: var(--front-card-bg); color: var(--front-text-secondary); border-radius: 10px; padding: 8px 16px; font-size: 13.5px; cursor: pointer; transition: all .18s; }
 .page-btn.num { min-width: 38px; padding: 8px 0; font-weight: 600; }
 .page-btn:hover:not(:disabled) { border-color: var(--el-color-primary); color: var(--el-color-primary); transform: translateY(-1px); }
-.page-btn.active { background: linear-gradient(120deg,#409eff,#6366f1); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(64,158,255,.35); }
+.page-btn.active { background: linear-gradient(120deg,#5b6cff,#8a5cf6); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(91,108,255,.35); }
 .page-btn:disabled { opacity: .4; cursor: not-allowed; }
 .moment-carousel { background: var(--front-card-bg); border-radius: 12px; box-shadow: var(--front-shadow-sm); padding: 16px 20px 12px; margin-bottom: 16px; }
 .moment-carousel__head { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; color: var(--front-text-title); margin-bottom: 12px; }
@@ -155,7 +155,7 @@ onUnmounted(() => clearInterval(timer))
 .home-filter-chip { border: 1px solid var(--front-border); background: var(--front-soft-bg); color: var(--front-text-secondary);
   font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all .2s ease; }
 .home-filter-chip:hover { border-color: var(--el-color-primary); color: var(--el-color-primary); transform: translateY(-1px); }
-.home-filter-chip.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #409eff, #a855f7); box-shadow: 0 8px 20px rgba(99,102,241,.35); }
+.home-filter-chip.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #5b6cff, #a855f7); box-shadow: 0 8px 20px rgba(124,92,246,.35); }
 .home-filter-clear { align-self: flex-start; border: none; background: rgba(245,108,108,.12); color: #f56c6c;
   font-size: 13px; font-weight: 800; padding: 7px 16px; border-radius: 999px; cursor: pointer; }
 </style>

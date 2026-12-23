@@ -67,9 +67,9 @@ function enter() {
 .cover__quote { color: #fff; font-size: 18px; line-height: 1.9; margin: 24px auto 6px; max-width: 470px; font-weight: 600; }
 .cover__mark { color: #7dd3fc; font-size: 24px; padding: 0 2px; }
 .cover__btn { margin-top: 26px; border: none; cursor: pointer; color: #fff; font-size: 16px; font-weight: 700; letter-spacing: 2px;
-  padding: 13px 38px; border-radius: 999px; background: linear-gradient(135deg, #409eff, #6366f1 55%, #a855f7);
-  box-shadow: 0 14px 34px rgba(99,102,241,.5); transition: transform .2s ease, box-shadow .2s ease; }
-.cover__btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(99,102,241,.65); }
+  padding: 13px 38px; border-radius: 999px; background: linear-gradient(135deg, #5b6cff, #8a5cf6 55%, #a855f7);
+  box-shadow: 0 14px 34px rgba(124,92,246,.5); transition: transform .2s ease, box-shadow .2s ease; }
+.cover__btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(124,92,246,.65); }
 .cover__arrow { display: inline-block; animation: cover-arrow 1.4s ease-in-out infinite; }
 @keyframes cover-arrow { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
 .cover__stats { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 28px; color: rgba(255,255,255,.75); font-size: 13px; }

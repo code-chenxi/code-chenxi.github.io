@@ -16,7 +16,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['select', 'clear'])
 
-const COLORS = ['#409eff', '#8b5cf6', '#67c23a', '#e6a23c', '#f0529e', '#13c2c2', '#fa541c', '#2f54eb']
+const COLORS = ['#5b6cff', '#8b5cf6', '#67c23a', '#e6a23c', '#f0529e', '#13c2c2', '#fa541c', '#2f54eb']
 const C = 160 // viewBox 320x320 的中心
 const R_MIN = 46
 const R_MAX = 118
@@ -121,7 +121,7 @@ const petals = computed(() => {
 .rose-legend { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 14px; align-content: start; }
 .rose-legend__row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 9px; border: 1px solid transparent; border-radius: 8px; background: transparent; cursor: pointer; font: inherit; text-align: left; transition: background .2s, border-color .2s; }
 .rose-legend__row:hover { background: var(--front-hover-bg); }
-.rose-legend__row--active { background: var(--front-hover-bg); border-color: rgba(64, 158, 255, .3); }
+.rose-legend__row--active { background: var(--front-hover-bg); border-color: rgba(91, 108, 255, .3); }
 .rose-legend__dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
 .rose-legend__name--all { display: inline-flex; align-items: center; gap: 5px; }
 .rose-legend__name { font-size: 14px; color: var(--front-text-body); min-width: 64px; }
