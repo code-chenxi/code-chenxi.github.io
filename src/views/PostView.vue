@@ -96,7 +96,7 @@ async function onBodyClick(e) {
         <a v-for="tag in post.tags" :key="tag" class="tax-chip tag" :href="`#/tag/${encodeURIComponent(tag)}`"># {{ term(tag) }}</a>
       </span>
     </div>
-    <img class="post-cover" :src="post.cover || randomCover(post)" alt="cover" @click="lightbox = $event.target.src" @error="$event.target.style.display = 'none'" />
+    <img loading="lazy" decoding="async" class="post-cover" :src="post.cover || randomCover(post)" alt="cover" @click="lightbox = $event.target.src" @error="$event.target.style.display = 'none'" />
     <div class="md-body" v-html="post.html" @click="onBodyClick"></div>
     <div class="post-nav">
       <a v-if="prev" class="post-nav__item" :href="`#/post/${prev.slug}`">
@@ -107,7 +107,7 @@ async function onBodyClick(e) {
         <small>{{ t('next') }}</small><span>{{ next.title }}</span>
       </a>
     </div>
-    <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" /></div>
+    <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img loading="lazy" decoding="async" :src="lightbox" alt="" /></div>
     <button v-show="showTop" class="back-top" @click="backTop" :title="t('backTop')">↑</button>
     <div v-if="menu" class="ctx-menu" :style="{ left: menu.x + 'px', top: menu.y + 'px' }" @click.stop>
       <button @click="copyLink">🔗 {{ t('copyLink') }}</button>
