@@ -2,8 +2,8 @@
 import { ref } from 'vue'
 import { siteConfig, visibleSocial } from '../site-config.js'
 import { t, lang } from '../i18n.js'
-import SocialIcon from '../components/SocialIcon.vue'
-import AuthorAvatar from '../components/AuthorAvatar.vue'
+import SocialIcon from '../components/common/SocialIcon.vue'
+import AuthorAvatar from '../components/common/AuthorAvatar.vue'
 import { posts, categories, tags } from '../posts.js'
 
 const copied = ref('')

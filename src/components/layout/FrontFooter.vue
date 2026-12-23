@@ -1,6 +1,6 @@
 <script setup>
-import { site } from '../posts.js'
-import { t } from '../i18n.js'
+import { site } from '../../posts.js'
+import { t } from '../../i18n.js'
 const year = new Date().getFullYear()
 </script>
 

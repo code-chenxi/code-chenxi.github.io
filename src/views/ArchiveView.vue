@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { posts } from '../posts.js'
 import { t, term } from '../i18n.js'
-import Icon from '../components/Icon.vue'
+import Icon from '../components/common/Icon.vue'
 
 const yearGroups = computed(() => {
   const map = new Map()

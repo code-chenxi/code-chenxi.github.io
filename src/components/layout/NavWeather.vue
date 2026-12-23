@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import { t, lang } from '../i18n.js'
+import { t, lang } from '../../i18n.js'
 
 // 天气：先试酷酷API（api.zxki.cn），其接口目前返回 select_city 空数据且无 CORS 头，
 // 浏览器直连会被拦，故失败时自动切 Open-Meteo（免 key、支持跨域）保证可用。

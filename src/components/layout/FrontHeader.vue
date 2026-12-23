@@ -1,8 +1,8 @@
 <script setup>
 import { ref } from 'vue'
-import { site } from '../posts.js'
-import { t, lang, setLang } from '../i18n.js'
-import SiteLogo from './SiteLogo.vue'
+import { site } from '../../posts.js'
+import { t, lang, setLang } from '../../i18n.js'
+import SiteLogo from '../common/SiteLogo.vue'
 import NavWeather from './NavWeather.vue'
 
 const { active } = defineProps({ active: { type: String, default: 'home' }, theme: { type: String, default: 'light' } })
