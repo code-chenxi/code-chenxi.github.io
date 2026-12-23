@@ -2,6 +2,8 @@
 import { ref } from 'vue'
 import { site } from '../posts.js'
 import { t, lang, toggleLang } from '../i18n.js'
+import SiteLogo from './SiteLogo.vue'
+import Icon from './Icon.vue'
 
 const { active } = defineProps({ active: { type: String, default: 'home' }, theme: { type: String, default: 'light' } })
 defineEmits(['toggle-theme'])
@@ -10,22 +12,22 @@ defineEmits(['toggle-theme'])
 const nav = [
   { key: 'home', href: '#/' },
   { key: 'navArticles', children: [
-    { key: 'archive', href: '#/archive', icon: '🗂' }, { key: 'category', href: '#/category', icon: '📁' },
-    { key: 'tag', href: '#/tag', icon: '🏷' }, { key: 'hot', href: '#/hot', icon: '🔥' }
+    { key: 'archive', href: '#/archive', icon: 'archive' }, { key: 'category', href: '#/category', icon: 'folder' },
+    { key: 'tag', href: '#/tag', icon: 'tag' }, { key: 'hot', href: '#/hot', icon: 'flame' }
   ] },
   { key: 'navColumns', children: [
-    { key: 'column', href: '#/column', icon: '📚' }, { key: 'series', href: '#/series', icon: '🗂' }
+    { key: 'column', href: '#/column', icon: 'book' }, { key: 'series', href: '#/series', icon: 'layers' }
   ] },
   { key: 'navMoments', children: [
-    { key: 'moment', href: '#/moment', icon: '💭' }, { key: 'message', href: '#/message', icon: '💬' }
+    { key: 'moment', href: '#/moment', icon: 'moment' }, { key: 'message', href: '#/message', icon: 'message' }
   ] },
   { key: 'navResources', children: [
-    { key: 'resource', href: '#/resource', icon: '🧰' }, { key: 'link', href: '#/link', icon: '🔗' },
-    { key: 'friend', href: '#/friend', icon: '🤝' }
+    { key: 'resource', href: '#/resource', icon: 'wrench' }, { key: 'link', href: '#/link', icon: 'link' },
+    { key: 'friend', href: '#/friend', icon: 'users' }
   ] },
   { key: 'about', children: [
-    { key: 'about', href: '#/about', icon: '👤' },
-    { key: 'repo', href: 'https://github.com/code-chenxi/code-chenxi.github.io', icon: '🐙', external: true }
+    { key: 'about', href: '#/about', icon: 'user' },
+    { key: 'repo', href: 'https://github.com/code-chenxi/code-chenxi.github.io', icon: 'link', external: true }
   ] }
 ]
 const childActive = (n) => n.children?.some((c) => c.key === active)
@@ -36,7 +38,7 @@ const drawer = ref(false)
   <header class="front-header">
     <div class="front-header__inner">
       <a class="logo-text" href="#/">
-        <span class="logo-badge">晨</span>
+        <SiteLogo :size="30" />
         <span class="logo-name">{{ site.name }}</span>
       </a>
       <nav class="front-header__nav">
@@ -48,7 +50,7 @@ const drawer = ref(false)
               <a v-for="c in n.children" :key="c.key + c.href" class="nav-dropdown__item"
                  :class="{ active: active === c.key && !c.external }" :href="c.href"
                  :target="c.external ? '_blank' : undefined" :rel="c.external ? 'noopener' : undefined">
-                <span>{{ c.icon }}</span>{{ t(c.key) }}
+                <Icon :name="c.icon" :size="16" />{{ t(c.key) }}
               </a>
             </div>
           </div>
@@ -76,7 +78,7 @@ const drawer = ref(false)
           <a v-for="c in n.children" :key="c.key + c.href" class="drawer-item drawer-item--child"
              :class="{ active: active === c.key && !c.external }" :href="c.href"
              :target="c.external ? '_blank' : undefined" :rel="c.external ? 'noopener' : undefined"
-             @click="drawer = false">{{ c.icon }} {{ t(c.key) }}</a>
+             @click="drawer = false"><Icon :name="c.icon" :size="16" /> {{ t(c.key) }}</a>
         </template>
       </template>
     </nav>

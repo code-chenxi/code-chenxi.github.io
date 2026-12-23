@@ -3,16 +3,18 @@ import { computed, ref, watch } from 'vue'
 import { posts, columns, seriesList, site } from '../posts.js'
 import { moments, resources, linkGroups, friendLinks, messages } from '../extra-data.js'
 import { t } from '../i18n.js'
+import Icon from '../components/Icon.vue'
+import SiteLogo from '../components/SiteLogo.vue'
 
 // 原 chenxi-blog 前台中能静态化的页面：专栏/系列/说说/热门/资源/留言/链接/友链/搜索
 const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' } })
 
 const META = {
-  column: ['📚', 'column', 'columnDesc'], series: ['🗂', 'series', 'seriesDesc'],
-  moment: ['💭', 'moment', 'momentDesc'], hot: ['🔥', 'hot', 'hotDesc'],
-  resource: ['🧰', 'resource', 'resourceDesc'], message: ['💬', 'message', 'messageDesc'],
-  link: ['🔗', 'link', 'linkDesc'], friend: ['🤝', 'friend', 'friendDesc'],
-  search: ['🔍', 'search', 'searchDesc']
+  column: ['book', 'column', 'columnDesc'], series: ['layers', 'series', 'seriesDesc'],
+  moment: ['moment', 'moment', 'momentDesc'], hot: ['flame', 'hot', 'hotDesc'],
+  resource: ['wrench', 'resource', 'resourceDesc'], message: ['message', 'message', 'messageDesc'],
+  link: ['link', 'link', 'linkDesc'], friend: ['users', 'friend', 'friendDesc'],
+  search: ['search', 'search', 'searchDesc']
 }
 const meta = computed(() => META[props.kind] || META.column)
 const isDetail = computed(() => (props.kind === 'column' || props.kind === 'series') && props.name)
@@ -34,14 +36,14 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
 <template>
   <div>
     <div class="page-hero">
-      <h1 class="page-hero__title">{{ meta[0] }} {{ isDetail ? name : t(meta[1]) }}</h1>
+      <h1 class="page-hero__title"><Icon :name="meta[0]" :size="26" /> {{ isDetail ? name : t(meta[1]) }}</h1>
       <p class="page-hero__desc">{{ t(meta[2]) }}</p>
     </div>
 
     <!-- 专栏 / 系列：列表 -->
     <div v-if="(kind === 'column' || kind === 'series') && !isDetail" class="card-grid">
       <a v-for="g in groups" :key="g.name" class="group-card" :href="`#/${kind}/${encodeURIComponent(g.name)}`">
-        <div class="group-card__cover">{{ meta[0] }}</div>
+        <div class="group-card__cover"><Icon :name="meta[0]" :size="26" /></div>
         <div class="group-card__name">{{ g.name }}</div>
         <div class="group-card__meta">{{ t('countTotal', g.count) }} · {{ t('latestUpdate') }} {{ g.latest }}</div>
         <div class="group-card__first">{{ g.posts[0]?.title }}</div>
@@ -65,7 +67,7 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
     <div v-else-if="kind === 'moment'" class="moment-list">
       <div v-for="m in moments" :key="m.date + m.content" class="moment-card">
         <div class="moment-card__head">
-          <span class="moment-card__avatar">晨</span>
+          <SiteLogo :size="34" :radius="10" />
           <span class="moment-card__author">{{ site.author }}</span>
           <span class="moment-card__date">{{ m.date }}</span>
         </div>

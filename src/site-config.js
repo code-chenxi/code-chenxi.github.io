@@ -7,11 +7,11 @@ export const siteConfig = {
   location: '上海',
   signature: '种一棵树最好的时间是十年前，其次是现在。',
   bio: '记录技术、生活与折腾。车联网与 AI 应用开发双线进行中。',
-  tags: ['🎂 00后', '💼 全栈开发', '🌱 终身学习者'],
+  tags: ['00后', '全栈开发', '终身学习者'],
   aboutHtml:
     '<p>你好，我是 <b>林晨曦</b>，一名热爱技术的<b>全栈工程师</b>。日常主要负责 Web 应用的全流程开发，从前端的交互体验到后端的服务架构，再到数据库设计与部署运维，都有涉猎和实战经验。</p>' +
     '<p>我相信"代码改变世界"，也坚信"技术服务于业务"。工作之外，我热爱写技术博客、记录踩坑笔记，希望通过分享帮助更多同行少走弯路。</p>' +
-    '<p>如果你对技术、博客或者项目合作有兴趣，欢迎通过 <a href="mailto:admin@chenxi.blog">admin@chenxi.blog</a> 与我联系 ✉️</p>',
+    '<p>如果你对技术、博客或者项目合作有兴趣，欢迎通过 <a href="mailto:codechenxi@126.com">codechenxi@126.com</a> 与我联系</p>',
   skillGroups: [
     { title: '前端 Frontend', items: [
       { name: 'Vue 3', color: 'blue' }, { name: 'Element Plus', color: 'green' },
@@ -42,11 +42,11 @@ export const siteConfig = {
     { label: '缓存', value: 'Redis' },
     { label: '构建工具', value: 'Maven / Vite' }
   ],
-  siteModules: ['📝 文章管理', '🏷️ 标签管理', '📂 分类管理', '💭 说说管理', '📚 专栏管理', '💬 留言板', '🔥 微博热榜', '🔗 友情链接', '📢 公告管理', '⚙️ 站点配置'],
+  siteModules: ['文章管理', '标签管理', '分类管理', '说说管理', '专栏管理', '留言板', '微博热榜', '友情链接', '公告管理', '站点配置'],
   social: [
     { type: 'github', name: 'GitHub', value: 'https://github.com/code-chenxi', sub: 'code-chenxi', show: true },
     { type: 'gitee', name: 'Gitee', value: 'https://gitee.com/codechenxi', sub: 'codechenxi', show: true },
-    { type: 'email', name: '邮箱', value: 'admin@chenxi.blog', sub: 'admin@chenxi.blog', show: true },
+    { type: 'email', name: '邮箱', value: 'codechenxi@126.com', sub: 'codechenxi@126.com', show: true },
     { type: 'qq', name: 'QQ', value: '', sub: '', show: true },
     { type: 'qq_group', name: 'QQ群', value: '', sub: '', show: true },
     { type: 'wechat', name: '微信', value: '', sub: '', show: true }
