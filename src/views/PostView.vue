@@ -9,6 +9,9 @@ const idx = computed(() => posts.findIndex((p) => p.slug === props.slug))
 const post = computed(() => posts[idx.value])
 const prev = computed(() => posts[idx.value + 1])
 const next = computed(() => posts[idx.value - 1])
+function jump(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 async function onBodyClick(e) {
   const btn = e.target.closest('.code-copy')
   if (!btn) return
@@ -20,6 +23,12 @@ async function onBodyClick(e) {
 
 <template>
   <div v-if="post" class="post-card">
+    <div class="post-taxonomy">
+      <a class="tax-chip cat" :href="`#/category/${encodeURIComponent(post.category)}`">📁 {{ term(post.category) }}</a>
+      <a v-if="post.column" class="tax-chip col" :href="`#/column/${encodeURIComponent(post.column)}`">📚 {{ term(post.column) }}</a>
+      <a v-if="post.series" class="tax-chip col" :href="`#/series/${encodeURIComponent(post.series)}`">🧵 {{ term(post.series) }}</a>
+      <a v-for="tag in post.tags" :key="tag" class="tax-chip tag" :href="`#/tag/${encodeURIComponent(tag)}`">🏷️ {{ term(tag) }}</a>
+    </div>
     <h1 class="post-title">{{ post.title }}</h1>
     <div class="post-meta">
       <AuthorAvatar :size="24" :radius="7" />
@@ -31,6 +40,10 @@ async function onBodyClick(e) {
       <span class="dot-sep">·</span>
       <span>{{ post.words }} {{ t('words') }}</span>
     </div>
+    <nav v-if="post.toc.length > 1" class="post-toc">
+      <div class="post-toc__title">📑 {{ t('toc') }}</div>
+      <button v-for="h in post.toc" :key="h.id" class="post-toc__item" :class="'lv' + h.level" @click="jump(h.id)">{{ h.text }}</button>
+    </nav>
     <img class="post-cover" :src="post.cover || randomCover(post)" alt="cover" @error="$event.target.style.display = 'none'" />
     <div class="md-body" v-html="post.html" @click="onBodyClick"></div>
     <div v-if="post.tags.length" class="post-tags">
@@ -54,6 +67,17 @@ async function onBodyClick(e) {
   background: var(--front-card-bg); border-radius: 12px; padding: 36px 40px;
   box-shadow: var(--front-shadow-sm);
 }
+.post-taxonomy { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 20px; transition: all .2s; }
+.tax-chip.cat { background: rgba(64,158,255,.12); color: var(--el-color-primary); }
+.tax-chip.col { background: rgba(16,185,129,.12); color: #0a9d74; }
+.tax-chip.tag { background: rgba(139,92,246,.12); color: #8b5cf6; }
+.tax-chip:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.post-toc { background: var(--front-soft-bg); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }
+.post-toc__title { font-size: 14px; font-weight: 700; color: var(--front-text-title); margin-bottom: 10px; }
+.post-toc__item { display: block; width: 100%; text-align: left; border: none; background: transparent; padding: 5px 8px; border-radius: 6px; font-size: 13.5px; color: var(--front-text-secondary); cursor: pointer; }
+.post-toc__item:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
+.post-toc__item.lv3 { padding-left: 28px; font-size: 13px; color: var(--front-text-muted); }
 .post-title { font-size: 27px; font-weight: 700; color: var(--front-text-title); line-height: 1.4; }
 .post-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--front-border-light); font-size: 13.5px; color: var(--front-text-muted); }
 .mini-avatar {
@@ -73,7 +97,18 @@ async function onBodyClick(e) {
 .post-nav__item.empty { background: transparent; }
 @media (max-width: 768px) {
   .post-card { padding: 24px 18px; }
-  .post-title { font-size: 22px; }
+  .post-taxonomy { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 20px; transition: all .2s; }
+.tax-chip.cat { background: rgba(64,158,255,.12); color: var(--el-color-primary); }
+.tax-chip.col { background: rgba(16,185,129,.12); color: #0a9d74; }
+.tax-chip.tag { background: rgba(139,92,246,.12); color: #8b5cf6; }
+.tax-chip:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.post-toc { background: var(--front-soft-bg); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }
+.post-toc__title { font-size: 14px; font-weight: 700; color: var(--front-text-title); margin-bottom: 10px; }
+.post-toc__item { display: block; width: 100%; text-align: left; border: none; background: transparent; padding: 5px 8px; border-radius: 6px; font-size: 13.5px; color: var(--front-text-secondary); cursor: pointer; }
+.post-toc__item:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
+.post-toc__item.lv3 { padding-left: 28px; font-size: 13px; color: var(--front-text-muted); }
+.post-title { font-size: 22px; }
   .post-nav { flex-direction: column; }
 }
 </style>

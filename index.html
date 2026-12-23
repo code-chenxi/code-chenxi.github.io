@@ -21,6 +21,45 @@
     </script>
   </head>
   <body>
+    <div id="splash">
+      <img src="/favicon.svg" alt="" width="72" height="72" />
+      <div class="splash-name">林晨曦的部落阁</div>
+      <div class="splash-bar"><i id="splash-fill"></i></div>
+      <div class="splash-pct" id="splash-pct">0%</div>
+    </div>
+    <style>
+      #splash { position: fixed; inset: 0; z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #f4f6fb; transition: opacity .45s ease, visibility .45s; font-family: Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      html[data-theme="dark"] #splash { background: #14171f; }
+      #splash img { animation: splash-bob 1.2s ease-in-out infinite; border-radius: 18px; }
+      @keyframes splash-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+      .splash-name { font-size: 20px; font-weight: 700; letter-spacing: 2px; color: #409eff; }
+      .splash-bar { width: 220px; height: 8px; border-radius: 20px; background: rgba(64,158,255,.16); overflow: hidden; }
+      .splash-bar i { display: block; height: 100%; width: 0; border-radius: 20px; background: linear-gradient(90deg,#409eff,#6366f1,#a855f7); transition: width .25s ease; }
+      .splash-pct { font-size: 13px; color: #909399; font-variant-numeric: tabular-nums; }
+      #splash.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    </style>
+    <script>
+      // 加载进度：先爬到 90%，应用挂载后由 main.js 推到 100% 并淡出
+      (function () {
+        var pct = 0
+        var fill = document.getElementById('splash-fill')
+        var label = document.getElementById('splash-pct')
+        window.__splashTimer = setInterval(function () {
+          pct = Math.min(90, pct + Math.random() * 14 + 4)
+          fill.style.width = pct + '%'
+          label.textContent = Math.round(pct) + '%'
+        }, 160)
+        window.__splashDone = function () {
+          clearInterval(window.__splashTimer)
+          fill.style.width = '100%'
+          label.textContent = '100%'
+          setTimeout(function () {
+            document.getElementById('splash').classList.add('done')
+            setTimeout(function () { document.getElementById('splash').remove() }, 500)
+          }, 260)
+        }
+      })()
+    </script>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
