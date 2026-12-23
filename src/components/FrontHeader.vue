@@ -14,22 +14,22 @@ const nav = [
     { key: 'archive', emoji: '🗂️', href: '#/archive', icon: 'archive' }, { key: 'category', emoji: '📁', href: '#/category', icon: 'folder' },
     { key: 'tag', emoji: '🏷️', href: '#/tag', icon: 'tag' }, { key: 'hot', emoji: '🔥', href: '#/hot', icon: 'flame' }
   ] },
-  { key: 'navColumns', emoji: '📚', children: [
-    { key: 'column', emoji: '📚', href: '#/column', icon: 'book' }, { key: 'series', emoji: '🗂️', href: '#/series', icon: 'layers' }
+  { key: 'navColumns', emoji: '🗃️', children: [
+    { key: 'column', emoji: '📚', href: '#/column', icon: 'book' }, { key: 'series', emoji: '🧵', href: '#/series', icon: 'layers' }
   ] },
-  { key: 'navMoments', emoji: '💭', children: [
+  { key: 'navMoments', emoji: '🌊', children: [
     { key: 'moment', emoji: '💭', href: '#/moment', icon: 'moment' }, { key: 'message', emoji: '💬', href: '#/message', icon: 'message' }
   ] },
   { key: 'navResources', emoji: '🧰', children: [
-    { key: 'resource', emoji: '🧰', href: '#/resource', icon: 'wrench' }, { key: 'link', emoji: '🔗', href: '#/link', icon: 'link' },
+    { key: 'resource', emoji: '🚀', href: '#/resource', icon: 'wrench' }, { key: 'link', emoji: '🧭', href: '#/link', icon: 'link' },
     { key: 'friend', emoji: '🤝', href: '#/friend', icon: 'users' }
   ] },
   { key: 'about', emoji: '👤', children: [
-    { key: 'about', emoji: '👤', href: '#/about', icon: 'user' },
+    { key: 'aboutMe', emoji: '🙋', href: '#/about', icon: 'user' },
     { key: 'repo', emoji: '🐙', href: 'https://github.com/code-chenxi/code-chenxi.github.io', icon: 'link', external: true }
   ] }
 ]
-const childActive = (n) => n.children?.some((c) => c.key === active)
+const childActive = (n) => n.children?.some((c) => c.key === active || c.href === '#/' + active)
 const drawer = ref(false)
 const langOpen = ref(false)
 const openSearch = () => dispatchEvent(new Event('open-search'))
