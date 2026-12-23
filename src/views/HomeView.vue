@@ -18,7 +18,7 @@ const filtered = computed(() => {
 const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / PAGE_SIZE)))
 const list = computed(() => filtered.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
 function setFilter(kind, value) {
-  filter.value = filter.value.kind === kind && filter.value.value === value ? { kind: '', value: '' } : { kind, value }
+  filter.value = value ? { kind, value } : { kind: '', value: '' }
   page.value = 1
 }
 const filterGroups = computed(() => [
@@ -76,11 +76,13 @@ onUnmounted(() => clearInterval(timer))
     </div>
 
     <div class="home-filters">
-      <div v-for="g in filterGroups" :key="g.kind" class="home-filter-row">
-        <span class="home-filter-label">{{ g.label }}</span>
-        <button v-for="v in g.items" :key="v" class="home-filter-chip"
-          :class="{ active: filter.kind === g.kind && filter.value === v }" @click="setFilter(g.kind, v)">{{ term(v) }}</button>
-      </div>
+      <label v-for="g in filterGroups" :key="g.kind" class="home-filter-select">
+        <span>{{ g.label }}</span>
+        <select :value="filter.kind === g.kind ? filter.value : ''" @change="setFilter(g.kind, $event.target.value)">
+          <option value="">{{ t('all') }}</option>
+          <option v-for="v in g.items" :key="v" :value="v">{{ term(v) }}</option>
+        </select>
+      </label>
       <button v-if="filter.kind" class="home-filter-clear" @click="filter = { kind: '', value: '' }; page = 1">✕ {{ t('clearFilter') }}（{{ filtered.length }}）</button>
     </div>
 
@@ -145,8 +147,12 @@ onUnmounted(() => clearInterval(timer))
   .banner-item__content { padding: 28px 22px 26px; }
   .banner-item__title { font-size: 21px; }
 }
-.home-filters { background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 18px;
-  padding: 16px 18px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 11px; box-shadow: var(--front-shadow-sm); }
+.home-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+.home-filter-select { display: inline-flex; align-items: center; gap: 9px; background: var(--front-card-bg);
+  border: 1px solid var(--front-border-light); border-radius: 999px; padding: 7px 8px 7px 16px;
+  box-shadow: 0 6px 18px rgba(15,23,42,.07); font-size: 13.5px; font-weight: 800; color: var(--front-text-title); }
+.home-filter-select select { border: none; outline: none; background: var(--front-soft-bg); color: var(--front-text-body);
+  font-size: 13.5px; font-weight: 700; padding: 7px 28px 7px 12px; border-radius: 999px; cursor: pointer; max-width: 170px; }
 .home-filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .home-filter-label { font-size: 13px; font-weight: 800; color: var(--front-text-title); min-width: 74px; }
 .home-filter-chip { border: 1px solid var(--front-border); background: var(--front-soft-bg); color: var(--front-text-secondary);
