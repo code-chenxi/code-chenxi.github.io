@@ -83,6 +83,7 @@ const dict = {
 let saved = 'zh'
 try { saved = new URLSearchParams(location.search).get('lang') || localStorage.getItem('blog-lang') || 'zh' } catch (e) {}
 export const lang = ref(saved === 'en' ? 'en' : 'zh')
+try { document.documentElement.lang = lang.value === 'zh' ? 'zh-CN' : 'en' } catch (e) {}
 
 export function setLang(l) {
   lang.value = l === 'en' ? 'en' : 'zh'

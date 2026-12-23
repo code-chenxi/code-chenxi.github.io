@@ -64,6 +64,7 @@
   --page-bg: #12101f;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
 body {
   /* 字体栈沿用原站 plus-ui：MiSans/鸿蒙优先，英文 Inter 优先，系统字体兜底，无在线字体依赖 */
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'MiSans', 'HarmonyOS Sans SC',
@@ -546,3 +547,24 @@ a.article-card:hover, .project-card:hover, .link-card:hover, .group-card:hover,
 .sidebar-card .tag-chip:nth-child(3n+2) { background: linear-gradient(135deg, #8a5cf6, #ec4899); box-shadow: 0 8px 18px rgba(236,72,153,.30); }
 .sidebar-card .tag-chip:nth-child(3n) { background: linear-gradient(135deg, #f59e0b, #ff9a62); box-shadow: 0 8px 18px rgba(245,158,11,.32); }
 .sidebar-card .tag-chip:hover { transform: translateY(-2px) scale(1.04); }
+
+/* 英文模式页头防溢出 */
+html[lang='en'] .front-header__nav { margin-left: 14px; gap: 0; min-width: 0; }
+html[lang='en'] .nav-item { padding: 7px 9px; font-size: 13.5px; }
+html[lang='en'] .logo-text { font-size: 17px; gap: 8px; }
+html[lang='en'] .front-header__actions { gap: 4px; flex-shrink: 0; }
+html[lang='en'] .icon-btn { width: 36px; height: 36px; }
+@media (max-width: 1500px) {
+  html[lang='en'] .front-header__actions .nav-weather { display: none; }
+}
+@media (max-width: 1240px) {
+  html[lang='en'] .front-header__nav { display: none; }
+  html[lang='en'] .menu-btn { display: inline-flex; }
+  html[lang='en'] .front-header__drawer {
+    display: flex; flex-direction: column; padding: 10px 14px 14px; margin-top: 8px;
+    max-width: var(--container); margin-left: auto; margin-right: auto;
+    background: var(--front-header-bg); backdrop-filter: blur(18px);
+    border: 1px solid rgba(138,92,246,.22); border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(64,52,140,.16);
+  }
+}

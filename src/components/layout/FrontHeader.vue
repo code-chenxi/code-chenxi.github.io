@@ -181,4 +181,5 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
   .drawer-item { padding: 10px 8px; font-size: 15px; color: var(--front-text-secondary); border-radius: 8px; }
   .drawer-item.active { color: var(--brand-primary); font-weight: 600; background: var(--front-hover-bg); }
 }
+
 </style>
