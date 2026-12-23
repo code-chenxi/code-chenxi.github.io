@@ -239,11 +239,13 @@ function contactHref(s) {
 .heatmap img { display: block; width: 100%; min-width: 560px; }
 .profile-banner__content .author-avatar { margin: -48px auto 0; border: 4px solid var(--front-card-bg); box-shadow: 0 4px 12px var(--front-shadow-color); position: relative; }
 @media (max-width: 640px) { .life-grid { grid-template-columns: 1fr; } .prof-row__name { width: 150px; } }
-.site-intro { margin-bottom: 20px; padding: 12px 16px; background: var(--front-tint-blue); border-radius: 8px; font-size: 14px; }
-.info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
-.info-item { padding: 12px 16px; background: var(--front-soft-bg); border-radius: 8px; border-left: 3px solid var(--el-color-primary); }
-.info-item__label { font-size: 12px; color: var(--front-text-faint); margin-bottom: 4px; }
-.info-item__value { font-size: 14px; font-weight: 600; color: var(--front-text-title); }
+.site-intro { margin-bottom: 20px; padding: 16px 20px; background: linear-gradient(120deg, rgba(64,158,255,.13), rgba(168,85,247,.13)); border: 1px solid var(--front-border-light); border-radius: 14px; font-size: 14.5px; line-height: 1.85; }
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+.info-item { position: relative; padding: 18px; background: var(--front-soft-bg); border: 1px solid var(--front-border-light); border-radius: 16px; overflow: hidden; transition: all .2s ease; }
+.info-item::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, #409eff, #a855f7); }
+.info-item:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,23,42,.12); }
+.info-item__label { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--el-color-primary); margin-bottom: 7px; }
+.info-item__value { font-size: 15px; font-weight: 800; line-height: 1.55; color: var(--front-text-title); }
 .module-list__title { font-size: 14px; font-weight: 600; color: var(--front-text-title); margin-bottom: 10px; }
 .module-list__grid { display: flex; flex-wrap: wrap; gap: 9px; }
 .module-item { padding: 8px 16px; background: var(--front-hover-bg); border: 1px solid var(--front-border-light); border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--front-text-body); transition: all .2s; }
