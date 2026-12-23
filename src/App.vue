@@ -9,6 +9,7 @@ import ArchiveView from './views/ArchiveView.vue'
 import TaxonomyView from './views/TaxonomyView.vue'
 import AboutView from './views/AboutView.vue'
 import StaticPages from './views/StaticPages.vue'
+import SearchDialog from './components/SearchDialog.vue'
 import { t } from './i18n.js'
 
 // 轻量 hash 路由：GitHub Pages 静态托管下刷新不 404
@@ -56,7 +57,7 @@ function toggleTheme() {
         <TaxonomyView v-else-if="page === 'category'" kind="category" :name="param" />
         <TaxonomyView v-else-if="page === 'tag'" kind="tag" :name="param" />
         <AboutView v-else-if="page === 'about'" />
-        <StaticPages v-else-if="['column', 'series', 'moment', 'hot', 'resource', 'message', 'link', 'friend', 'search'].includes(page)" :kind="page" :name="param" />
+        <StaticPages v-else-if="['column', 'series', 'moment', 'hot', 'resource', 'message', 'link', 'friend'].includes(page)" :kind="page" :name="param" :theme="theme" />
         <div v-else class="empty-tip">{{ t('pageNotFound') }}<a href="#/" style="color: var(--el-color-primary)">{{ t('backHome') }}</a>。</div>
       </div>
       <div class="front-main__right">
@@ -65,4 +66,5 @@ function toggleTheme() {
     </div>
   </main>
   <FrontFooter />
+  <SearchDialog />
 </template>

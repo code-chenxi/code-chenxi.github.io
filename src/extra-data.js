@@ -2,10 +2,13 @@
 // 说说/资源/友链/留言改这里即可，不用动页面代码。
 
 // 说说：时间线短动态，新写一条往数组最前面加
+// 说说：images 可选，图片放 public/moments/ 下，路径写 /moments/xxx.jpg，可多张
+// datetime 精确到秒，location 为发布时 IP 定位城市
 export const moments = [
-  { date: '2026-12-23', content: '博客搬到 GitHub Pages 了。界面还是原来那套前台，文章改成 Markdown 文件，推上去自动部署，再也不用养服务器和数据库了。' , contentEn: 'The blog has moved to GitHub Pages. Same old front-end design, but posts are Markdown files now and deploy automatically. No more servers or databases to babysit.' },
-  { date: '2026-12-20', content: '车联网模拟项目开工：ESP32 模拟 T-Box，MQTT 上报车辆状态，云端远程控制闭环，最后再接 Agent 自然语言控车。' , contentEn: 'Connected-car sim project kicked off: an ESP32 plays the T-Box, MQTT reports vehicle state, the cloud closes the remote-control loop, and an agent will drive it by natural language.' },
-  { date: '2026-12-16', content: '开始系统学 FastAPI。Java 的脑子看 Python 框架，依赖注入那块最别扭，Depends 其实就是换了个写法的 @Autowired。', contentEn: 'Started learning FastAPI properly. Coming from Java, dependency injection felt strangest — Depends is really @Autowired in a different outfit.' },
+  { date: '2026-12-23', datetime: '2026-12-23 13:45:47', location: '上海', locationEn: 'Shanghai', content: '博客头像换成 GitHub 那个了，网站图标是日出，两个分开。', contentEn: 'Blog avatar is now my GitHub one; the site icon is the sunrise. Separate at last.', images: ['/avatar.png'] },
+  { date: '2026-12-23', datetime: '2026-12-23 13:27:00', location: '上海', locationEn: 'Shanghai', content: '博客搬到 GitHub Pages 了。界面还是原来那套前台，文章改成 Markdown 文件，推上去自动部署，再也不用养服务器和数据库了。' , contentEn: 'The blog has moved to GitHub Pages. Same old front-end design, but posts are Markdown files now and deploy automatically. No more servers or databases to babysit.' },
+  { date: '2026-12-20', location: '上海', locationEn: 'Shanghai', content: '车联网模拟项目开工：ESP32 模拟 T-Box，MQTT 上报车辆状态，云端远程控制闭环，最后再接 Agent 自然语言控车。' , contentEn: 'Connected-car sim project kicked off: an ESP32 plays the T-Box, MQTT reports vehicle state, the cloud closes the remote-control loop, and an agent will drive it by natural language.' },
+  { date: '2026-12-16', location: '上海', locationEn: 'Shanghai', content: '开始系统学 FastAPI。Java 的脑子看 Python 框架，依赖注入那块最别扭，Depends 其实就是换了个写法的 @Autowired。', contentEn: 'Started learning FastAPI properly. Coming from Java, dependency injection felt strangest — Depends is really @Autowired in a different outfit.' },
 ]
 
 // 资源：自己的项目与仓库（原版资源页是积分兑换下载，静态版放真实项目）

@@ -1,4 +1,5 @@
 <script setup>
+const openSearch = () => dispatchEvent(new Event('open-search'))
 import { t } from '../i18n.js'
 import { computed, ref } from 'vue'
 import { posts } from '../posts.js'
@@ -28,7 +29,7 @@ const banner = computed(() => posts[0])
     </a>
 
     <div class="search-row">
-      <input v-model="keyword" class="search-input" type="search" :placeholder="t('searchPh')" />
+      <input class="search-input" type="search" readonly :placeholder="t('searchPh')" @click="openSearch()" @focus="openSearch()" />
     </div>
 
     <ArticleCard v-for="p in list" :key="p.slug" :post="p" />
