@@ -1,6 +1,6 @@
 <script setup>
 import { t, term } from '../i18n.js'
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { posts, randomCover } from '../posts.js'
 import AuthorAvatar from '../components/AuthorAvatar.vue'
 
@@ -13,6 +13,21 @@ function jump(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 const lightbox = ref('')
+const showTop = ref(false)
+const menu = ref(null)
+function onScroll() { showTop.value = window.scrollY > 500 }
+function backTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); menu.value = null }
+function onContext(e) {
+  e.preventDefault()
+  menu.value = { x: Math.min(e.clientX, innerWidth - 210), y: Math.min(e.clientY, innerHeight - 230) }
+}
+function closeMenu() { menu.value = null }
+async function copyLink() {
+  try { await navigator.clipboard.writeText(location.href) } catch (err) {}
+  menu.value = null
+}
+onMounted(() => { addEventListener('scroll', onScroll); addEventListener('click', closeMenu) })
+onUnmounted(() => { removeEventListener('scroll', onScroll); removeEventListener('click', closeMenu) })
 const tocOpen = ref(true)
 const collapsed = ref(new Set())
 const tocTree = computed(() => {
@@ -39,7 +54,7 @@ async function onBodyClick(e) {
 </script>
 
 <template>
-  <div v-if="post" class="post-layout">
+  <div v-if="post" class="post-layout" @contextmenu="onContext">
     <aside v-if="post.toc.length > 1" class="post-toc-side" :class="{ closed: !tocOpen }">
       <button class="post-toc__title" @click="tocOpen = !tocOpen">
         <span>📑 {{ t('toc') }}</span><span class="toc-chevron" :class="{ open: tocOpen }">▾</span>
@@ -84,12 +99,25 @@ async function onBodyClick(e) {
       </a>
     </div>
     <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" /></div>
+    <button v-show="showTop" class="back-top" @click="backTop" :title="t('backTop')">↑</button>
+    <div v-if="menu" class="ctx-menu" :style="{ left: menu.x + 'px', top: menu.y + 'px' }" @click.stop>
+      <button @click="copyLink">🔗 {{ t('copyLink') }}</button>
+      <button @click="backTop">⬆️ {{ t('backTop') }}</button>
+      <button @click="tocOpen = !tocOpen; menu = null">📑 {{ t('toggleToc') }}</button>
+      <a href="#/">🏠 {{ t('home') }}</a>
+    </div>
     </div>
   </div>
   <div v-else class="empty-tip">{{ t('postNotFound') }}<a href="#/" style="color: var(--el-color-primary)">{{ t('backHome') }}</a>{{ t('look') }}</div>
 </template>
 
 <style scoped>
+.back-top { position: fixed; right: 28px; bottom: 32px; z-index: 300; width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer; background: linear-gradient(135deg,#409eff,#6366f1); color: #fff; font-size: 20px; font-weight: 700; box-shadow: 0 10px 26px rgba(64,158,255,.45); transition: all .2s; }
+.back-top:hover { transform: translateY(-3px); }
+.ctx-menu { position: fixed; z-index: 500; width: 190px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 12px; box-shadow: 0 18px 44px rgba(15,23,42,.22); padding: 6px; animation: ctx-in .15s ease; }
+@keyframes ctx-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.ctx-menu button, .ctx-menu a { display: block; width: 100%; text-align: left; border: none; background: transparent; cursor: pointer; font-size: 13.5px; color: var(--front-text-body); padding: 9px 12px; border-radius: 8px; }
+.ctx-menu button:hover, .ctx-menu a:hover { background: rgba(64,158,255,.1); color: var(--el-color-primary); }
 .post-layout { display: flex; gap: 24px; align-items: flex-start; }
 .post-toc-side { width: 248px; flex-shrink: 0; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--el-color-primary); }
 .post-toc__title { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; background: transparent; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--front-text-title); padding: 10px 12px; }
@@ -139,7 +167,13 @@ async function onBodyClick(e) {
 .post-nav__item.right { text-align: right; }
 .post-nav__item.empty { background: transparent; }
 @media (max-width: 768px) {
-  .post-layout { display: flex; gap: 24px; align-items: flex-start; }
+  .back-top { position: fixed; right: 28px; bottom: 32px; z-index: 300; width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer; background: linear-gradient(135deg,#409eff,#6366f1); color: #fff; font-size: 20px; font-weight: 700; box-shadow: 0 10px 26px rgba(64,158,255,.45); transition: all .2s; }
+.back-top:hover { transform: translateY(-3px); }
+.ctx-menu { position: fixed; z-index: 500; width: 190px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 12px; box-shadow: 0 18px 44px rgba(15,23,42,.22); padding: 6px; animation: ctx-in .15s ease; }
+@keyframes ctx-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.ctx-menu button, .ctx-menu a { display: block; width: 100%; text-align: left; border: none; background: transparent; cursor: pointer; font-size: 13.5px; color: var(--front-text-body); padding: 9px 12px; border-radius: 8px; }
+.ctx-menu button:hover, .ctx-menu a:hover { background: rgba(64,158,255,.1); color: var(--el-color-primary); }
+.post-layout { display: flex; gap: 24px; align-items: flex-start; }
 .post-toc-side { width: 248px; flex-shrink: 0; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--el-color-primary); }
 .post-toc__title { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; background: transparent; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--front-text-title); padding: 10px 12px; }
 .toc-chevron { color: var(--front-text-muted); transition: transform .25s; }

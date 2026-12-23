@@ -102,9 +102,10 @@ onMounted(() => { loadWeather(city.value); loadIp() })
     <div v-if="open" class="nav-weather__pop">
       <div class="weather-head">
         <span class="weather-title">🌤️ {{ t('weather') }}</span>
-        <div class="city-grid">
-          <button v-for="c in cities" :key="c" class="city-pill" :class="{ active: city === c }" @click="pickCity(c)">{{ c }}</button>
-        </div>
+        <span class="weather-city-now">📍 {{ city }}</span>
+      </div>
+      <div class="city-grid">
+        <button v-for="c in cities" :key="c" class="city-pill" :class="{ active: city === c }" @click="pickCity(c)">{{ c }}</button>
       </div>
       <div class="city-custom">
         <input v-model="custom" :placeholder="t('cityPh')" @keyup.enter="pickCity(custom.trim()); custom = ''" />
@@ -138,8 +139,9 @@ onMounted(() => { loadWeather(city.value); loadIp() })
 
 .weather-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .weather-title { font-size: 15px; font-weight: 600; color: var(--front-text-title); }
-.city-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
-.city-pill { border: 1px solid var(--front-border-light); background: var(--front-soft-bg); color: var(--front-text-secondary); border-radius: 16px; padding: 5px 0; font-size: 12.5px; cursor: pointer; transition: all .18s; }
+.weather-city-now { font-size: 12.5px; color: var(--front-text-muted); }
+.city-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 4px 0 12px; }
+.city-pill { border: 1px solid var(--front-border-light); background: var(--front-soft-bg); color: var(--front-text-secondary); border-radius: 9px; padding: 7px 0; font-size: 13px; cursor: pointer; transition: all .18s; }
 .city-pill:hover { border-color: var(--el-color-primary); color: var(--el-color-primary); }
 .city-pill.active { background: linear-gradient(120deg,#409eff,#6366f1); border-color: transparent; color: #fff; font-weight: 700; box-shadow: 0 3px 10px rgba(64,158,255,.35); }
 .city-custom { display: flex; gap: 8px; margin-bottom: 12px; }
