@@ -27,6 +27,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/fetch-hot.mjs
+      - run: node scripts/fetch-music.mjs
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

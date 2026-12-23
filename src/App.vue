@@ -9,6 +9,7 @@ import ArchiveView from './views/ArchiveView.vue'
 import TaxonomyView from './views/TaxonomyView.vue'
 import AboutView from './views/AboutView.vue'
 import StaticPages from './views/StaticPages.vue'
+import MusicView from './views/MusicView.vue'
 import SearchDialog from './components/SearchDialog.vue'
 import CoverPage from './components/CoverPage.vue'
 import { t } from './i18n.js'
@@ -64,6 +65,7 @@ function toggleTheme() {
         <TaxonomyView v-else-if="page === 'category'" kind="category" :name="param" />
         <TaxonomyView v-else-if="page === 'tag'" kind="tag" :name="param" />
         <AboutView v-else-if="page === 'about'" />
+        <MusicView v-else-if="page === 'music'" />
         <StaticPages v-else-if="['column', 'series', 'moment', 'hot', 'resource', 'message', 'link', 'friend'].includes(page)" :kind="page" :name="param" :theme="theme" />
         <div v-else class="empty-tip">{{ t('pageNotFound') }}<a href="#/" style="color: var(--el-color-primary)">{{ t('backHome') }}</a>。</div>
       </div>
