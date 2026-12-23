@@ -2,7 +2,7 @@
 import { t, term } from '../i18n.js'
 import { computed } from 'vue'
 import { posts } from '../posts.js'
-import SiteLogo from '../components/SiteLogo.vue'
+import AuthorAvatar from '../components/AuthorAvatar.vue'
 
 const props = defineProps({ slug: { type: String, required: true } })
 const idx = computed(() => posts.findIndex((p) => p.slug === props.slug))
@@ -15,7 +15,7 @@ const next = computed(() => posts[idx.value - 1])
   <div v-if="post" class="post-card">
     <h1 class="post-title">{{ post.title }}</h1>
     <div class="post-meta">
-      <SiteLogo :size="24" :radius="7" />
+      <AuthorAvatar :size="24" :radius="7" />
       <span>{{ t('authorName') }}</span>
       <span class="dot-sep">·</span>
       <span>{{ post.date }}</span>

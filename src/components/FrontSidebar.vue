@@ -2,7 +2,7 @@
 import { posts, categories, tags, site } from '../posts.js'
 import { t, term } from '../i18n.js'
 import SocialIcon from './SocialIcon.vue'
-import SiteLogo from './SiteLogo.vue'
+import AuthorAvatar from './AuthorAvatar.vue'
 import Icon from './Icon.vue'
 </script>
 
@@ -11,14 +11,14 @@ import Icon from './Icon.vue'
     <!-- 作者信息卡：沿用原站 FrontSidebar 的结构 -->
     <div class="sidebar-card author-card">
       <div class="author-card__avatar-wrap">
-        <SiteLogo :size="84" :radius="22" />
+        <AuthorAvatar :size="84" :radius="22" />
       </div>
       <div class="author-card__name-row">
         <h3 class="author-card__name">{{ t('authorName') }}</h3>
         <span class="author-card__status is-online"><i class="dot"></i>{{ t('online') }}</span>
       </div>
       <p class="author-card__job">{{ t('job') }}</p>
-      <p class="author-card__location"><Icon name="pin" :size="14" /> {{ t('location') }}</p>
+      <p class="author-card__location">📍 {{ t('location') }}</p>
       <p class="author-card__bio">{{ t('bio') }}</p>
       <div class="author-card__stats">
         <a class="author-card__stat" href="#/archive">

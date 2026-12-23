@@ -4,7 +4,7 @@ import { posts, columns, seriesList, site } from '../posts.js'
 import { moments, resources, linkGroups, friendLinks, messages } from '../extra-data.js'
 import { t, term, lang } from '../i18n.js'
 import Icon from '../components/Icon.vue'
-import SiteLogo from '../components/SiteLogo.vue'
+import AuthorAvatar from '../components/AuthorAvatar.vue'
 
 // 原 chenxi-blog 前台中能静态化的页面：专栏/系列/说说/热门/资源/留言/链接/友链/搜索
 const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' } })
@@ -67,7 +67,7 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
     <div v-else-if="kind === 'moment'" class="moment-list">
       <div v-for="m in moments" :key="m.date + m.content" class="moment-card">
         <div class="moment-card__head">
-          <SiteLogo :size="34" :radius="10" />
+          <AuthorAvatar :size="34" :radius="10" />
           <span class="moment-card__author">{{ t('authorName') }}</span>
           <span class="moment-card__date">{{ m.date }}</span>
         </div>
