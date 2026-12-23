@@ -33,8 +33,15 @@ function onContext(e) {
   menu.value = { x: Math.min(e.clientX, innerWidth - 210), y: Math.min(e.clientY, innerHeight - 230) }
 }
 function closeMenu() { menu.value = null }
+const toast = ref('')
+let toastTimer
+function showToast(msg) {
+  toast.value = msg
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => { toast.value = '' }, 2200)
+}
 async function copyLink() {
-  try { await navigator.clipboard.writeText(location.href) } catch (err) {}
+  try { await navigator.clipboard.writeText(location.href); showToast(t('copied')) } catch (err) { showToast(t('copyFail')) }
   menu.value = null
 }
 onMounted(() => { addEventListener('scroll', onScroll); addEventListener('click', closeMenu) })
@@ -58,7 +65,7 @@ async function onBodyClick(e) {
   if (e.target.tagName === 'IMG') { lightbox.value = e.target.src; return }
   const btn = e.target.closest('.code-copy')
   if (!btn) return
-  try { await navigator.clipboard.writeText(decodeURIComponent(btn.dataset.code)) } catch (err) {}
+  try { await navigator.clipboard.writeText(decodeURIComponent(btn.dataset.code)); showToast(t('copied')) } catch (err) { showToast(t('copyFail')) }
   btn.textContent = '已复制 ✓'
   setTimeout(() => (btn.textContent = '复制'), 1600)
 }
@@ -107,6 +114,7 @@ async function onBodyClick(e) {
         <small>{{ t('next') }}</small><span>{{ next.title }}</span>
       </a>
     </div>
+    <div v-if="toast" class="copy-toast">✅ {{ toast }}</div>
     <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img loading="lazy" decoding="async" :src="lightbox" alt="" /></div>
     <button v-show="showTop" class="back-top" @click="backTop" :title="t('backTop')">↑</button>
     <div v-if="menu" class="ctx-menu" :style="{ left: menu.x + 'px', top: menu.y + 'px' }" @click.stop>
@@ -209,4 +217,8 @@ async function onBodyClick(e) {
 .post-title { font-size: 22px; }
   .post-nav { flex-direction: column; }
 }
+.copy-toast { position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%); z-index: 999;
+  background: rgba(15,23,42,.92); color: #fff; font-size: 14px; font-weight: 700; padding: 12px 22px;
+  border-radius: 999px; box-shadow: 0 16px 38px rgba(0,0,0,.35); animation: toast-in .25s ease; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
 </style>
