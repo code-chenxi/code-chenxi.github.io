@@ -2,6 +2,9 @@
 
 ```
 ├── posts/               文章 Markdown（frontmatter 支持 slug 自定义链接）
+│   ├── tech/            技术类
+│   ├── life/            生活类
+│   ├── vehicle/         车联网类
 │   └── _templates/      文章模板
 ├── public/              静态资源（favicon、头像、封面图、站点图标、favicons/）
 ├── scripts/             构建时数据抓取（fetch-hot / fetch-music / fetch-news）
