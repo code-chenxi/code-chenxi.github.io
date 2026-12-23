@@ -310,3 +310,12 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
 .article-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(15,23,42,.14), 0 4px 10px rgba(15,23,42,.07) !important; }
 .article-card__cover img, .article-card img { transition: transform .5s ease; }
 .article-card:hover img { transform: scale(1.05); }
+
+/* 听歌队列深色毛玻璃，与沉浸舞台统一 */
+.music-list { background: rgba(15,18,32,.55) !important; border: 1px solid rgba(255,255,255,.14) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 20px !important; }
+.music-list .track-row { color: rgba(255,255,255,.88); border-bottom-color: rgba(255,255,255,.08) !important; }
+.music-list .track-row:hover { background: rgba(255,255,255,.08); }
+.music-list .track-row.active { background: linear-gradient(135deg, rgba(64,158,255,.35), rgba(168,85,247,.35)); }
+.music-list .track-artist, .music-list .empty-tip { color: rgba(255,255,255,.55) !important; }
+.music-list .track-name { color: rgba(255,255,255,.92) !important; }

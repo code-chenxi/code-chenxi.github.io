@@ -165,6 +165,11 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
         <div v-if="m.images?.length" class="moment-images" :class="'n' + Math.min(m.images.length, 3)">
           <img v-for="img in m.images" :key="img" :src="img" alt="" loading="lazy" @click="lightbox = img" />
         </div>
+        <div v-if="m.issue" class="moment-actions">
+          <button class="reply-btn" @click="toggleReply(m)">💬 {{ t('reply') }}<span v-if="m.comments"> ({{ m.comments }})</span></button>
+          <a class="reply-link" :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">#{{ m.issue }} ↗</a>
+        </div>
+        <div v-if="m.issue && openReply === m.issue" :id="'moment-reply-' + m.issue" class="moment-reply"></div>
       </div>
       <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" /></div>
     </div>
@@ -284,6 +289,7 @@ watch(() => props.theme, () => { if (guestbookStarted.value) mountGuestbook() })
 .rank--3 { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; }
 .top-badge { font-style: normal; font-size: 11px; color: #fff; background: #f56c6c; border-radius: 4px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
 .moment-foot { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--front-border-light); }
+.moment-actions { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .reply-btn { border: none; background: rgba(64,158,255,.1); color: var(--el-color-primary); font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 16px; cursor: pointer; transition: all .18s; }
 .reply-btn:hover { background: var(--el-color-primary); color: #fff; }
 .reply-link { font-size: 12px; color: var(--front-text-muted); }

@@ -139,7 +139,7 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
 .lang-btn { height: 36px; min-width: 40px; padding: 0 10px; border: 1px solid var(--front-border-light); background: transparent; border-radius: 8px; color: var(--front-text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
 .lang-btn:hover { background: var(--front-hover-bg); color: var(--el-color-primary); border-color: rgba(64,158,255,.35); }
 .lang-select { position: relative; }
-.lang-btn { display: inline-flex; align-items: center; gap: 4px; }
+.lang-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; }
 .lang-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 140px; padding: 6px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 10px; box-shadow: 0 12px 32px var(--front-shadow-color); z-index: 120; animation: lang-pop .18s ease; }
 @keyframes lang-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .lang-menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 8px 12px; border: none; background: transparent; border-radius: 7px; font-size: 14px; color: var(--front-text-secondary); cursor: pointer; }
