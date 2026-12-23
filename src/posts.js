@@ -4,7 +4,8 @@ import katex from 'katex'
 import { siteConfig } from './site-config.js'
 
 // 构建时把 posts/ 下所有 .md 打进包里
-const files = import.meta.glob('../posts/*.md', { query: '?raw', import: 'default', eager: true })
+// posts/ 按分类分子目录（tech/life/vehicle），递归读取，排除模板
+const files = import.meta.glob(['../posts/**/*.md', '!../posts/_templates/**', '!../posts/README.md'], { query: '?raw', import: 'default', eager: true })
 
 function parseFrontmatter(raw) {
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
@@ -90,7 +91,7 @@ export const posts = Object.entries(files)
     const { meta, body } = parseFrontmatter(raw)
     return {
       slug: meta.slug || fileSlug,
-      title: meta.title || slug,
+      title: meta.title || fileSlug,
       date: meta.date || '',
       category: meta.category || '未分类',
       column: meta.column || '',
