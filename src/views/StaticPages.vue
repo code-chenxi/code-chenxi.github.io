@@ -73,7 +73,7 @@ const openReply = ref(null)
 async function loadMoments() {
   if (props.kind !== 'moment') return
   try {
-    const r = await fetch('https://api.github.com/repos/code-chenxi/code-chenxi.github.io/issues?labels=moment&state=open&per_page=50')
+    const r = await fetch('https://api.github.com/repos/code-chenxi/code-chenxi.github.io/issues?labels=moment&state=open&per_page=50', { cache: 'no-store' })
     const data = await r.json()
     if (!Array.isArray(data) || !data.length) return
     moments.value = data.map((issue) => {
