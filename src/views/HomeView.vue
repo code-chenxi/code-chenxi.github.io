@@ -170,7 +170,11 @@ onUnmounted(() => clearInterval(timer))
 .moment-dots { display: flex; gap: 6px; }
 .moment-dots button { width: 7px; height: 7px; border-radius: 20px; border: none; background: var(--front-border); cursor: pointer; padding: 0; transition: all .3s; }
 .moment-dots button.active { width: 22px; background: var(--brand-grad); }
-.moment-strip__all { font-size: var(--fs-small); font-weight: 700; color: var(--brand-primary); white-space: nowrap; }
+.moment-strip__all { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 999px;
+  background: linear-gradient(120deg, #5b6cff, #8a5cf6 55%, #ff9a62); color: #fff !important;
+  font-size: var(--fs-small); font-weight: 800; white-space: nowrap; text-decoration: none;
+  box-shadow: 0 10px 22px rgba(124,92,246,.35); transition: all .22s ease; }
+.moment-strip__all:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(124,92,246,.45); }
 
 .home-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--sp-5); }
 .home-filter-clear { border: none; background: rgba(245,108,108,.12); color: #f56c6c;

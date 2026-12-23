@@ -137,7 +137,6 @@ function contactHref(s) {
     <div class="section-card">
       <div class="section-header"><h2 class="section-title">{{ t('siteStack') }}</h2></div>
       <div class="section-content">
-        <div class="site-intro" v-html="lang === 'en' ? siteConfig.siteIntroHtmlEn : siteConfig.siteIntroHtml"></div>
         <div class="info-grid">
           <div v-for="i in siteConfig.siteInfo" :key="i.label" class="info-item">
             <div class="info-item__label">{{ lang === 'en' ? i.labelEn : i.label }}</div>
@@ -243,7 +242,6 @@ function contactHref(s) {
 .heatmap img { display: block; width: 100%; min-width: 560px; }
 .profile-banner__content .author-avatar { margin: -48px auto 0; border: 4px solid var(--front-card-bg); box-shadow: 0 4px 12px var(--front-shadow-color); position: relative; }
 @media (max-width: 640px) { .life-grid { grid-template-columns: 1fr; } .prof-row__name { width: 150px; } }
-.site-intro { margin-bottom: 20px; padding: 16px 20px; background: linear-gradient(120deg, rgba(91,108,255,.13), rgba(168,85,247,.13)); border: 1px solid var(--front-border-light); border-radius: 14px; font-size: 14.5px; line-height: 1.85; }
 .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
 .info-item { position: relative; padding: 18px; background: var(--front-soft-bg); border: 1px solid var(--front-border-light); border-radius: 16px; overflow: hidden; transition: all .2s ease; }
 .info-item::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, #5b6cff, #a855f7); }
