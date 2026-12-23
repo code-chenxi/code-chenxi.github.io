@@ -8,6 +8,7 @@ import PostView from './views/PostView.vue'
 import ArchiveView from './views/ArchiveView.vue'
 import TaxonomyView from './views/TaxonomyView.vue'
 import AboutView from './views/AboutView.vue'
+import { t } from './i18n.js'
 
 // 轻量 hash 路由：GitHub Pages 静态托管下刷新不 404
 const route = ref(parse())
@@ -46,7 +47,7 @@ function toggleTheme() {
         <TaxonomyView v-else-if="page === 'category'" kind="category" :name="param" />
         <TaxonomyView v-else-if="page === 'tag'" kind="tag" :name="param" />
         <AboutView v-else-if="page === 'about'" />
-        <div v-else class="empty-tip">页面不存在，<a href="#/" style="color: var(--el-color-primary)">回首页</a>。</div>
+        <div v-else class="empty-tip">{{ t('pageNotFound') }}<a href="#/" style="color: var(--el-color-primary)">{{ t('backHome') }}</a>。</div>
       </div>
       <div class="front-main__right">
         <FrontSidebar />

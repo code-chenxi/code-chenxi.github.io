@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../i18n.js'
 import { computed, ref } from 'vue'
 import { posts } from '../posts.js'
 import ArticleCard from '../components/ArticleCard.vue'
@@ -16,22 +17,22 @@ const banner = computed(() => posts[0])
 
 <template>
   <div>
-    <!-- 轮播 Banner 位：原站是轮播图，这里用最新文章做一张大横幅 -->
+    <!-- 轮播 Banner 位：原站是轮播图，这里用{{ t('latest') }}做一张大横幅 -->
     <a v-if="banner && !keyword" class="banner-item" :href="`#/post/${banner.slug}`">
       <div class="banner-item__content">
-        <div class="banner-item__badge">最新文章</div>
+        <div class="banner-item__badge">{{ t('latest') }}</div>
         <h2 class="banner-item__title">{{ banner.title }}</h2>
         <p class="banner-item__desc">{{ banner.summary }}</p>
-        <span class="banner-item__btn">阅读全文 →</span>
+        <span class="banner-item__btn">{{ t('readMore') }}</span>
       </div>
     </a>
 
     <div class="search-row">
-      <input v-model="keyword" class="search-input" type="search" placeholder="搜索文章标题、分类、标签…" />
+      <input v-model="keyword" class="search-input" type="search" :placeholder="t('searchPh')" />
     </div>
 
     <ArticleCard v-for="p in list" :key="p.slug" :post="p" />
-    <div v-if="!list.length" class="empty-tip">没有找到相关文章，换个关键词试试。</div>
+    <div v-if="!list.length" class="empty-tip">{{ t('noResult') }}</div>
   </div>
 </template>
 

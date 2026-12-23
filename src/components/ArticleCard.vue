@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../i18n.js'
 defineProps({ post: { type: Object, required: true } })
 const gradients = [
   'linear-gradient(135deg,#409eff,#6366f1)',
@@ -19,7 +20,7 @@ function grad(slug) {
     <div class="article-card__body">
       <div class="article-card__info">
         <div class="article-card__meta">
-          <span v-if="post.top" class="meta-tag top">置顶</span>
+          <span v-if="post.top" class="meta-tag top">{{ t('top') }}</span>
           <a class="meta-tag cat" :href="`#/category/${encodeURIComponent(post.category)}`" @click.stop>{{ post.category }}</a>
           <h3 class="article-card__title">{{ post.title }}</h3>
         </div>
@@ -29,7 +30,7 @@ function grad(slug) {
           <span class="author-name">林晨曦</span>
           <span class="article-date">{{ post.date }}</span>
           <span class="dot-sep">·</span>
-          <span class="article-date">{{ post.words }} 字</span>
+          <span class="article-date">{{ post.words }} {{ t('words') }}</span>
           <span class="card-tags">
             <a v-for="t in post.tags" :key="t" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(t)}`" @click.stop>{{ t }}</a>
           </span>

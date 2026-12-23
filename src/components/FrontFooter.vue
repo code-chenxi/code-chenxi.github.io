@@ -1,5 +1,6 @@
 <script setup>
 import { site } from '../posts.js'
+import { t } from '../i18n.js'
 const year = new Date().getFullYear()
 </script>
 
@@ -7,11 +8,11 @@ const year = new Date().getFullYear()
   <footer class="front-footer">
     <div class="front-footer__inner">
       <p class="front-footer__name">{{ site.name }}</p>
-      <p class="front-footer__meta">© {{ year }} {{ site.author }} · 用 Vue 3 + Markdown 构建，托管于 GitHub Pages</p>
+      <p class="front-footer__meta">© {{ year }} {{ site.author }} · {{ t('footerBuilt') }}</p>
       <p class="front-footer__links">
-        <a href="#/">首页</a><span>·</span>
-        <a href="#/archive">归档</a><span>·</span>
-        <a href="#/about">关于</a><span>·</span>
+        <a href="#/">{{ t('home') }}</a><span>·</span>
+        <a href="#/archive">{{ t('archive') }}</a><span>·</span>
+        <a href="#/about">{{ t('about') }}</a><span>·</span>
         <a :href="site.github" target="_blank" rel="noopener">GitHub</a>
       </p>
     </div>

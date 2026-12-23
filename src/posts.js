@@ -1,4 +1,5 @@
 import { marked } from 'marked'
+import { siteConfig } from './site-config.js'
 
 // 构建时把 posts/ 下所有 .md 打进包里
 const files = import.meta.glob('../posts/*.md', { query: '?raw', import: 'default', eager: true })
@@ -54,11 +55,11 @@ export const tags = [...new Set(posts.flatMap((p) => p.tags))]
   .sort((a, b) => b.count - a.count)
 
 export const site = {
-  name: '林晨曦的部落阁',
-  author: '林晨曦',
-  job: 'Java 后端开发',
-  location: '上海',
-  bio: '记录技术、生活与折腾。车联网与 AI 应用开发双线进行中。',
+  name: siteConfig.name,
+  author: siteConfig.author,
+  job: siteConfig.job,
+  location: siteConfig.location,
+  bio: siteConfig.bio,
   github: 'https://github.com/code-chenxi',
   gitee: 'https://gitee.com/codechenxi'
 }

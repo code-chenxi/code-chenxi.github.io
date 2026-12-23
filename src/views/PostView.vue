@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../i18n.js'
 import { computed } from 'vue'
 import { posts } from '../posts.js'
 
@@ -20,7 +21,7 @@ const next = computed(() => posts[idx.value - 1])
       <span class="dot-sep">·</span>
       <a class="meta-link" :href="`#/category/${encodeURIComponent(post.category)}`">{{ post.category }}</a>
       <span class="dot-sep">·</span>
-      <span>{{ post.words }} 字</span>
+      <span>{{ post.words }} {{ t('words') }}</span>
     </div>
     <img v-if="post.cover" class="post-cover" :src="post.cover" alt="cover" />
     <div class="md-body" v-html="post.html"></div>
@@ -29,15 +30,15 @@ const next = computed(() => posts[idx.value - 1])
     </div>
     <div class="post-nav">
       <a v-if="prev" class="post-nav__item" :href="`#/post/${prev.slug}`">
-        <small>上一篇</small><span>{{ prev.title }}</span>
+        <small>{{ t('prev') }}</small><span>{{ prev.title }}</span>
       </a>
       <span v-else class="post-nav__item empty"></span>
       <a v-if="next" class="post-nav__item right" :href="`#/post/${next.slug}`">
-        <small>下一篇</small><span>{{ next.title }}</span>
+        <small>{{ t('next') }}</small><span>{{ next.title }}</span>
       </a>
     </div>
   </div>
-  <div v-else class="empty-tip">文章不存在，<a href="#/" style="color: var(--el-color-primary)">回首页</a>看看。</div>
+  <div v-else class="empty-tip">{{ t('postNotFound') }}<a href="#/" style="color: var(--el-color-primary)">{{ t('backHome') }}</a>{{ t('look') }}</div>
 </template>
 
 <style scoped>
