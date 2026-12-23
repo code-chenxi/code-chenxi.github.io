@@ -356,3 +356,15 @@ html.theme-animating *, html.theme-animating *::before, html.theme-animating *::
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#5b6cff,#8a5cf6); border-radius: 999px; border: 2px solid var(--page-bg); }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* 侧栏卡片质感：渐变描边+氛围底 */
+.sidebar-card, .author-card {
+  background: linear-gradient(160deg, rgba(91,108,255,.07), rgba(168,85,247,.05) 45%, rgba(255,154,98,.07)), var(--front-card-bg) !important;
+  border: 1px solid rgba(138,92,246,.22) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 16px 38px rgba(91,108,255,.13), inset 0 1px 0 rgba(255,255,255,.65) !important;
+}
+[data-theme='dark'] .sidebar-card, [data-theme='dark'] .author-card {
+  background: linear-gradient(160deg, rgba(91,108,255,.16), rgba(168,85,247,.12) 45%, rgba(255,154,98,.10)), var(--front-card-bg) !important;
+  box-shadow: 0 16px 38px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
