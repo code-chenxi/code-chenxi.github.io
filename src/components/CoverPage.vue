@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { t } from '../i18n.js'
 import { posts, categories, tags } from '../posts.js'
-import AuthorAvatar from './AuthorAvatar.vue'
+import SiteLogo from './SiteLogo.vue'
 
 // 封面页：照片背景 + 毛玻璃卡片，展示每日一言，点击进入博客首页
 const emit = defineEmits(['enter'])
@@ -35,7 +35,7 @@ function enter() {
     <div class="cover__bg"></div>
     <div class="cover__veil"></div>
     <div class="cover__card">
-      <div class="cover__avatar"><AuthorAvatar :size="92" :radius="46" /></div>
+      <div class="cover__avatar"><SiteLogo :size="92" :radius="24" /></div>
       <h1 class="cover__name">{{ t('siteName') }}</h1>
       <p class="cover__bio">{{ t('bio') }}</p>
       <div class="cover__quote"><span class="cover__mark">“</span>{{ quote }}<span class="cover__mark">”</span></div>
@@ -46,7 +46,6 @@ function enter() {
         <span><b>{{ tags.length }}</b> {{ t('tags') }}</span>
       </div>
     </div>
-    <p class="cover__hint">{{ t('enterBlog') }} ↓</p>
   </div>
 </template>
 
@@ -62,7 +61,7 @@ function enter() {
   animation: cover-in .8s cubic-bezier(.2,.8,.25,1) both; }
 @keyframes cover-in { from { opacity: 0; transform: translateY(26px) scale(.98); } to { opacity: 1; transform: none; } }
 .cover__avatar { display: flex; justify-content: center; }
-.cover__avatar :deep(.author-avatar) { border: 3px solid rgba(255,255,255,.85); box-shadow: 0 14px 36px rgba(0,0,0,.4); background: rgba(255,255,255,.9); }
+.cover__avatar :deep(.site-logo) { box-shadow: 0 14px 36px rgba(0,0,0,.45); }
 .cover__name { color: #fff; font-size: 38px; letter-spacing: 5px; margin: 20px 0 8px; text-shadow: 0 4px 24px rgba(0,0,0,.4); }
 .cover__bio { color: rgba(255,255,255,.82); font-size: 14.5px; line-height: 1.8; margin: 0 auto; max-width: 430px; }
 .cover__quote { color: #fff; font-size: 18px; line-height: 1.9; margin: 24px auto 6px; max-width: 470px; font-weight: 600; }
