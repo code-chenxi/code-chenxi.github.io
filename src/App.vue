@@ -29,10 +29,9 @@ onUnmounted(() => removeEventListener('hashchange', onHash))
 
 const page = computed(() => route.value[0] || 'home')
 // 封面页：从首页打开时先展示，点击进入；深链直达内页不拦
-const showCover = ref(page.value === 'home' && !sessionStorage.getItem('blog-entered'))
+const showCover = ref(page.value === 'home')
 function enterBlog() {
   showCover.value = false
-  try { sessionStorage.setItem('blog-entered', '1') } catch (e) {}
 }
 const param = computed(() => route.value[1] || '')
 const active = computed(() => (page.value === 'post' ? 'home' : page.value))

@@ -10,7 +10,9 @@ const post = computed(() => posts[idx.value])
 const prev = computed(() => posts[idx.value + 1])
 const next = computed(() => posts[idx.value - 1])
 function jump(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const el = document.getElementById(id)
+  if (!el) return
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' })
 }
 const lightbox = ref('')
 const showTop = ref(false)
@@ -55,11 +57,9 @@ async function onBodyClick(e) {
 
 <template>
   <div v-if="post" class="post-layout" @contextmenu="onContext">
-    <aside v-if="post.toc.length > 1" class="post-toc-side" :class="{ closed: !tocOpen }">
-      <button class="post-toc__title" @click="tocOpen = !tocOpen">
-        <span>📑 {{ t('toc') }}</span><span class="toc-chevron" :class="{ open: tocOpen }">▾</span>
-      </button>
-      <div v-show="tocOpen" class="toc-body">
+    <aside v-if="post.toc.length > 1" class="post-toc-side">
+      <div class="post-toc__title"><span>📑 {{ t('toc') }}</span></div>
+      <div class="toc-body">
         <div v-for="(h, i) in tocTree" :key="h.id" class="toc-section">
           <div class="toc-row">
             <button class="toc-item lv2" @click="jump(h.id)"><span class="toc-no">{{ i + 1 }}</span>{{ h.text }}</button>
@@ -103,7 +103,6 @@ async function onBodyClick(e) {
     <div v-if="menu" class="ctx-menu" :style="{ left: menu.x + 'px', top: menu.y + 'px' }" @click.stop>
       <button @click="copyLink">🔗 {{ t('copyLink') }}</button>
       <button @click="backTop">⬆️ {{ t('backTop') }}</button>
-      <button @click="tocOpen = !tocOpen; menu = null">📑 {{ t('toggleToc') }}</button>
       <a href="#/">🏠 {{ t('home') }}</a>
     </div>
     </div>
