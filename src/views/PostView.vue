@@ -39,17 +39,14 @@ async function onBodyClick(e) {
       <span class="dot-sep">·</span>
       <span>{{ post.words }} {{ t('words') }}</span>
       <span class="post-taxonomy">
-        <a class="tax-chip cat" :href="`#/category/${encodeURIComponent(post.category)}`">📁 {{ term(post.category) }}</a>
-        <a v-if="post.column" class="tax-chip col" :href="`#/column/${encodeURIComponent(post.column)}`">📚 {{ term(post.column) }}</a>
-        <a v-if="post.series" class="tax-chip col" :href="`#/series/${encodeURIComponent(post.series)}`">🧵 {{ term(post.series) }}</a>
-        <a v-for="tag in post.tags" :key="tag" class="tax-chip tag" :href="`#/tag/${encodeURIComponent(tag)}`">🏷️ {{ term(tag) }}</a>
+        <a class="tax-chip cat" :href="`#/category/${encodeURIComponent(post.category)}`">📁 {{ t('category') }} · {{ term(post.category) }}</a>
+        <a v-if="post.column" class="tax-chip col" :href="`#/column/${encodeURIComponent(post.column)}`">📚 {{ t('column') }} · {{ term(post.column) }}</a>
+        <a v-if="post.series" class="tax-chip ser" :href="`#/series/${encodeURIComponent(post.series)}`">🧵 {{ t('series') }} · {{ term(post.series) }}</a>
+        <a v-for="tag in post.tags" :key="tag" class="tax-chip tag" :href="`#/tag/${encodeURIComponent(tag)}`"># {{ term(tag) }}</a>
       </span>
     </div>
     <img class="post-cover" :src="post.cover || randomCover(post)" alt="cover" @click="lightbox = $event.target.src" @error="$event.target.style.display = 'none'" />
     <div class="md-body" v-html="post.html" @click="onBodyClick"></div>
-    <div v-if="post.tags.length" class="post-tags">
-      <a v-for="tag in post.tags" :key="tag" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(tag)}`"># {{ term(tag) }}</a>
-    </div>
     <div class="post-nav">
       <a v-if="prev" class="post-nav__item" :href="`#/post/${prev.slug}`">
         <small>{{ t('prev') }}</small><span>{{ prev.title }}</span>
@@ -75,9 +72,10 @@ async function onBodyClick(e) {
   box-shadow: var(--front-shadow-sm);
 }
 .post-taxonomy { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 6px; }
-.tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 20px; transition: all .2s; }
-.tax-chip.cat { background: rgba(64,158,255,.12); color: var(--el-color-primary); }
-.tax-chip.col { background: rgba(16,185,129,.12); color: #0a9d74; }
+.tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; transition: all .2s; }
+.tax-chip.cat { background: linear-gradient(120deg,#409eff,#6366f1); color: #fff; border-radius: 6px 14px 6px 6px; box-shadow: 0 3px 10px rgba(64,158,255,.35); }
+.tax-chip.col { background: rgba(16,185,129,.1); color: #0a9d74; border: 1.5px solid rgba(16,185,129,.45); border-radius: 4px; }
+.tax-chip.ser { background: rgba(245,158,11,.1); color: #d97706; border: 1.5px dashed rgba(245,158,11,.6); border-radius: 20px; }
 .tax-chip.tag { background: rgba(139,92,246,.12); color: #8b5cf6; }
 .tax-chip:hover { transform: translateY(-1px); filter: brightness(1.05); }
 .post-toc { background: var(--front-soft-bg); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }
@@ -112,9 +110,10 @@ async function onBodyClick(e) {
 @media (max-width: 900px) { .post-toc-side { display: none; } }
 .post-card { padding: 24px 18px; }
   .post-taxonomy { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 6px; }
-.tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 20px; transition: all .2s; }
-.tax-chip.cat { background: rgba(64,158,255,.12); color: var(--el-color-primary); }
-.tax-chip.col { background: rgba(16,185,129,.12); color: #0a9d74; }
+.tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; transition: all .2s; }
+.tax-chip.cat { background: linear-gradient(120deg,#409eff,#6366f1); color: #fff; border-radius: 6px 14px 6px 6px; box-shadow: 0 3px 10px rgba(64,158,255,.35); }
+.tax-chip.col { background: rgba(16,185,129,.1); color: #0a9d74; border: 1.5px solid rgba(16,185,129,.45); border-radius: 4px; }
+.tax-chip.ser { background: rgba(245,158,11,.1); color: #d97706; border: 1.5px dashed rgba(245,158,11,.6); border-radius: 20px; }
 .tax-chip.tag { background: rgba(139,92,246,.12); color: #8b5cf6; }
 .tax-chip:hover { transform: translateY(-1px); filter: brightness(1.05); }
 .post-toc { background: var(--front-soft-bg); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }

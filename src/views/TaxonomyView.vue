@@ -47,7 +47,7 @@ const day = (d) => d.slice(8, 10)
         <span class="current-category__count">{{ t('countTotal', filtered.length) }}</span>
       </div>
       <div v-if="!filtered.length" class="empty-tip">{{ t('emptyCategory') }}</div>
-      <div v-else class="article-list">
+      <div v-else class="article-list cat-list">
         <a v-for="p in filtered" :key="p.slug" class="article-item" :href="`#/post/${p.slug}`">
           <div class="article-item__date"><div class="date-month">{{ month(p.date) }}</div><div class="date-day">{{ day(p.date) }}</div></div>
           <div class="article-item__title">{{ p.title }}</div>
@@ -90,6 +90,13 @@ const day = (d) => d.slice(8, 10)
 .article-item:last-child { border-bottom: none; }
 .article-item:hover { transform: translateX(4px); }
 .article-item:hover .article-item__title { color: var(--el-color-primary); }
+.cat-list .article-item { border-left: 4px solid var(--el-color-primary); padding-left: 16px; margin-left: -20px; margin-right: -20px; padding-right: 20px; }
+.cat-list .article-item__date { background: linear-gradient(135deg,#409eff,#6366f1); border: none; }
+.cat-list .date-month, .cat-list .date-day { color: #fff; }
+.tag-article-list .article-item { border-bottom: 1.5px dashed rgba(139,92,246,.35); }
+.tag-article-list .article-item__date { background: rgba(139,92,246,.12); border: 1.5px solid rgba(139,92,246,.35); border-radius: 50%; }
+.tag-article-list .date-day { color: #7c3aed; }
+.tag-articles { border-top: 3px solid #8b5cf6; }
 .article-item__date { width: 60px; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--front-soft-bg); border: 1px solid var(--front-border-light); border-radius: 8px; flex-shrink: 0; }
 .date-month { font-size: 12px; color: var(--front-text-muted); line-height: 1; margin-bottom: 4px; }
 .date-day { font-size: 20px; font-weight: 700; color: var(--front-text-title); line-height: 1; font-variant-numeric: tabular-nums; }
