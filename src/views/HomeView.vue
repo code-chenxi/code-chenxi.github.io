@@ -1,15 +1,32 @@
 <script setup>
-import { t, lang } from '../i18n.js'
+import { t, lang, term } from '../i18n.js'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { posts } from '../posts.js'
+import { posts, categories, tags, columns, seriesList } from '../posts.js'
 import { moments } from '../extra-data.js'
 import ArticleCard from '../components/ArticleCard.vue'
 import AuthorAvatar from '../components/AuthorAvatar.vue'
 
 const PAGE_SIZE = 6
 const page = ref(1)
-const pageCount = computed(() => Math.max(1, Math.ceil(posts.length / PAGE_SIZE)))
-const list = computed(() => posts.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+const filter = ref({ kind: '', value: '' })
+const filtered = computed(() => {
+  const { kind, value } = filter.value
+  if (!kind) return posts
+  if (kind === 'tag') return posts.filter((p) => p.tags.includes(value))
+  return posts.filter((p) => p[kind] === value)
+})
+const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / PAGE_SIZE)))
+const list = computed(() => filtered.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+function setFilter(kind, value) {
+  filter.value = filter.value.kind === kind && filter.value.value === value ? { kind: '', value: '' } : { kind, value }
+  page.value = 1
+}
+const filterGroups = computed(() => [
+  { kind: 'category', label: '📁 ' + t('category'), items: categories.map((c) => c.name) },
+  { kind: 'column', label: '📚 ' + t('column'), items: columns.map((c) => c.name) },
+  { kind: 'series', label: '🧵 ' + t('series'), items: seriesList.map((c) => c.name) },
+  { kind: 'tag', label: '🏷️ ' + t('tag'), items: tags.map((c) => c.name) }
+])
 function goPage(p) {
   page.value = Math.min(Math.max(1, p), pageCount.value)
   window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -56,6 +73,15 @@ onUnmounted(() => clearInterval(timer))
       <div class="moment-dots">
         <button v-for="(m, i) in latestMoments" :key="i" :class="{ active: i === cur }" @click="go(i)"></button>
       </div>
+    </div>
+
+    <div class="home-filters">
+      <div v-for="g in filterGroups" :key="g.kind" class="home-filter-row">
+        <span class="home-filter-label">{{ g.label }}</span>
+        <button v-for="v in g.items" :key="v" class="home-filter-chip"
+          :class="{ active: filter.kind === g.kind && filter.value === v }" @click="setFilter(g.kind, v)">{{ term(v) }}</button>
+      </div>
+      <button v-if="filter.kind" class="home-filter-clear" @click="filter = { kind: '', value: '' }; page = 1">✕ {{ t('clearFilter') }}（{{ filtered.length }}）</button>
     </div>
 
     <ArticleCard v-for="p in list" :key="p.slug" :post="p" />
@@ -119,4 +145,14 @@ onUnmounted(() => clearInterval(timer))
   .banner-item__content { padding: 28px 22px 26px; }
   .banner-item__title { font-size: 21px; }
 }
+.home-filters { background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 18px;
+  padding: 16px 18px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 11px; box-shadow: var(--front-shadow-sm); }
+.home-filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.home-filter-label { font-size: 13px; font-weight: 800; color: var(--front-text-title); min-width: 74px; }
+.home-filter-chip { border: 1px solid var(--front-border); background: var(--front-soft-bg); color: var(--front-text-secondary);
+  font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all .2s ease; }
+.home-filter-chip:hover { border-color: var(--el-color-primary); color: var(--el-color-primary); transform: translateY(-1px); }
+.home-filter-chip.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #409eff, #a855f7); box-shadow: 0 8px 20px rgba(99,102,241,.35); }
+.home-filter-clear { align-self: flex-start; border: none; background: rgba(245,108,108,.12); color: #f56c6c;
+  font-size: 13px; font-weight: 800; padding: 7px 16px; border-radius: 999px; cursor: pointer; }
 </style>
