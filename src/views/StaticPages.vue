@@ -51,12 +51,20 @@ const hotSearchState = ref('loading')
 async function loadHotSearch() {
   if (props.kind !== 'hot') return
   try {
-    const r = await fetch('https://api.zxki.cn/api/wbrs')
+    const r = await fetch('/hot.json')
     const data = await r.json()
-    const list = Object.values(data || {}).filter(Boolean)
-    hotSearch.value = list
-    hotSearchState.value = list.length ? 'ok' : 'empty'
-  } catch { hotSearchState.value = 'empty' }
+    const list = (data.list || []).map((i) => i.word).filter(Boolean)
+    if (list.length) { hotSearch.value = list; hotSearchState.value = 'ok'; return }
+    throw new Error('empty')
+  } catch {
+    try {
+      const r = await fetch('https://api.zxki.cn/api/wbrs')
+      const data = await r.json()
+      const list = Object.values(data || {}).filter(Boolean)
+      hotSearch.value = list
+      hotSearchState.value = list.length ? 'ok' : 'empty'
+    } catch { hotSearchState.value = 'empty' }
+  }
 }
 // 说说托管在 GitHub Issues（label=moment），评论即回复；拉不到时用本地数据兜底
 const moments = ref(localMoments)
@@ -174,12 +182,15 @@ watch(() => props.theme, mountGuestbook)
     </template>
 
     <!-- 资源 -->
-    <div v-else-if="kind === 'resource'" class="card-grid">
-      <a v-for="r in resources" :key="r.name" class="group-card" :href="r.url" target="_blank" rel="noopener">
-        <div class="group-card__cover">{{ initial(r.name) }}</div>
-        <div class="group-card__name">{{ r.name }}</div>
-        <div class="group-card__meta">{{ term(r.tag) }}</div>
-        <div class="group-card__first">{{ lang === 'en' && r.descEn ? r.descEn : r.desc }}</div>
+    <div v-else-if="kind === 'resource'" class="project-grid">
+      <a v-for="(r, i) in resources" :key="r.name" class="project-card" :class="'tone-' + (i % 4)" :href="r.url" target="_blank" rel="noopener">
+        <div class="project-card__head">
+          <span class="project-card__icon">{{ initial(r.name) }}</span>
+          <span class="project-card__name">{{ r.name }}</span>
+          <span class="project-card__arrow">↗</span>
+        </div>
+        <p class="project-card__desc">{{ lang === 'en' && r.descEn ? r.descEn : r.desc }}</p>
+        <div class="project-card__foot"><span class="project-card__tag">{{ term(r.tag) }}</span><span class="project-card__host">github.com</span></div>
       </a>
     </div>
 

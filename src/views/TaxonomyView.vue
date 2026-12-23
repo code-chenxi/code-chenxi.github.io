@@ -55,15 +55,15 @@ const day = (d) => d.slice(8, 10)
       </div>
     </template>
     <template v-else>
-      <RoseChart :items="tags" :active="active" :all-label="t('all')" :all-count="posts.length"
-                 :center-value="active ? filtered.length : posts.length"
-                 :center-label="active ? term(active) : t('all')"
-                 :hint="t('roseHint')" @select="onRoseSelect" @clear="onRoseClear" />
       <div class="tag-cloud">
         <span v-for="(tag, i) in tags" :key="tag.name" class="tag-cloud-item"
               :class="{ 'tag-cloud-item--active': active === tag.name }" :style="tagStyle(tag, i)"
               @click="active = active === tag.name ? '' : tag.name">{{ term(tag.name) }}<sup>{{ tag.count }}</sup></span>
       </div>
+      <RoseChart :items="tags" :active="active" :all-label="t('all')" :all-count="posts.length"
+                 :center-value="active ? filtered.length : posts.length"
+                 :center-label="active ? term(active) : t('all')"
+                 :hint="t('roseHint')" @select="onRoseSelect" @clear="onRoseClear" />
       <div v-if="active" class="tag-articles">
         <div class="tag-articles__header">
           <span class="tag-articles__title"><Icon name="tag" :size="16" /> {{ t('articlesOf', term(active)) }}</span>
@@ -102,9 +102,13 @@ const day = (d) => d.slice(8, 10)
 .date-day { font-size: 20px; font-weight: 700; color: var(--front-text-title); line-height: 1; font-variant-numeric: tabular-nums; }
 .article-item__title { font-size: 15px; color: var(--front-text-body); line-height: 1.5; flex: 1; min-width: 0; transition: color .2s; }
 .tag-cloud { background: var(--front-card-bg); border-radius: 12px; padding: 40px 30px; box-shadow: var(--front-shadow-sm); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 22px; min-height: 200px; }
-.tag-cloud-item { cursor: pointer; user-select: none; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,.08); transition: filter .2s, transform .2s; }
+.tag-cloud-item { cursor: pointer; user-select: none; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,.08); transition: filter .2s; animation: tag-float 3.6s ease-in-out infinite; }
+@keyframes tag-float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(-1deg); } }
 .tag-cloud-item sup { font-size: 11px; margin-left: 2px; opacity: .75; }
-.tag-cloud-item:hover { filter: brightness(1.12); transform: translateY(-2px); }
+.tag-cloud-item:hover { filter: brightness(1.15); animation-play-state: paused; }
+.tag-cloud-item:nth-child(3n) { animation-delay: .6s; }
+.tag-cloud-item:nth-child(3n+1) { animation-delay: 1.2s; }
+.tag-cloud-item:nth-child(4n) { animation-duration: 4.4s; }
 .tag-cloud-item--active { filter: brightness(1.15); text-shadow: 0 2px 12px currentColor; text-decoration: underline; text-underline-offset: 5px; }
 .tag-articles { margin-top: 24px; }
 .tag-articles__header { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--front-border-light); }
