@@ -37,7 +37,7 @@ renderer.code = ({ text, lang }) => {
   const highlighted = hljs.highlight(text, { language }).value
   const lines = highlighted.split('\n').map((l) => `<span class="code-line">${l || ' '}</span>`).join('')
   const raw = encodeURIComponent(text)
-  return `<div class="code-block"><div class="code-block__head"><span class="code-block__lang">${language}</span>` +
+  return `<div class="code-block"><div class="code-block__head"><span class="mac-dots"><i></i><i></i><i></i></span><span class="code-block__lang">${language}</span>` +
     `<button class="code-copy" data-code="${raw}">复制</button></div>` +
     `<pre><code class="hljs language-${language}">${lines}</code></pre></div>`
 }

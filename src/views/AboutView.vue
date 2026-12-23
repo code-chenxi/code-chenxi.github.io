@@ -4,6 +4,7 @@ import { siteConfig, visibleSocial } from '../site-config.js'
 import { t, lang } from '../i18n.js'
 import SocialIcon from '../components/SocialIcon.vue'
 import AuthorAvatar from '../components/AuthorAvatar.vue'
+import { posts, categories, tags } from '../posts.js'
 
 const copied = ref('')
 // 以下内容与 GitHub profile README（code-chenxi/code-chenxi）保持一致
@@ -61,7 +62,18 @@ function contactHref(s) {
         <p v-if="siteConfig.location" class="profile-location">📍 {{ t('location') }}</p>
         <p class="profile-bio">{{ t('signature') }}</p>
         <div class="profile-tags">
-          <span v-for="tag in t('authorTags')" :key="tag" class="tag">{{ tag }}</span>
+          <span v-for="(tag, i) in t('authorTags')" :key="tag" class="tag" :class="'tag-c' + i">{{ tag }}</span>
+        </div>
+        <div class="profile-stats">
+          <div><b>{{ posts.length }}</b><span>{{ t('posts') }}</span></div>
+          <div><b>{{ categories.length }}</b><span>{{ t('categories') }}</span></div>
+          <div><b>{{ tags.length }}</b><span>{{ t('tags') }}</span></div>
+          <div><b>{{ posts.reduce((n, p) => n + p.words, 0).toLocaleString() }}</b><span>{{ t('words') }}</span></div>
+        </div>
+        <div class="profile-social">
+          <a href="https://github.com/code-chenxi" target="_blank" rel="noopener" class="social-btn github">🐙 GitHub</a>
+          <a href="https://gitee.com/codechenxi" target="_blank" rel="noopener" class="social-btn gitee">🔴 Gitee</a>
+          <a href="mailto:codechenxi@126.com" class="social-btn mail">✉️ codechenxi@126.com</a>
         </div>
       </div>
     </div>
@@ -92,7 +104,7 @@ function contactHref(s) {
             <div class="doing-item__name">{{ lang === 'en' ? i.en[0] : i.zh[0] }}</div>
             <div class="doing-item__desc">{{ lang === 'en' ? i.en[1] : i.zh[1] }}</div>
           </div>
-          <span class="doing-item__status">{{ lang === 'en' ? i.en[2] : i.zh[2] }}</span>
+          <span class="doing-item__status" :class="i.zh[2] === '已上线' ? 'live' : 'doing'"><i></i>{{ lang === 'en' ? i.en[2] : i.zh[2] }}</span>
         </div>
       </div>
     </div>
@@ -161,7 +173,24 @@ function contactHref(s) {
 
 <style scoped>
 .profile-banner { position: relative; background: var(--front-card-bg); border-radius: 12px; overflow: hidden; box-shadow: var(--front-shadow-sm); margin-bottom: 20px; }
-.profile-banner__bg { height: 140px; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); }
+.profile-banner__bg { height: 170px; position: relative; overflow: hidden; background: linear-gradient(120deg, #409eff, #6366f1, #a855f7, #ec4899, #409eff); background-size: 300% 300%; animation: banner-flow 14s ease infinite; }
+.profile-banner__bg::before, .profile-banner__bg::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255,255,255,.16); }
+.profile-banner__bg::before { width: 340px; height: 340px; right: -90px; top: -170px; }
+.profile-banner__bg::after { width: 200px; height: 200px; left: 6%; top: 60px; background: rgba(255,255,255,.1); }
+@keyframes banner-flow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.profile-stats { display: flex; justify-content: center; gap: 44px; margin: 22px 0 6px; flex-wrap: wrap; }
+.profile-stats div { display: flex; flex-direction: column; gap: 2px; }
+.profile-stats b { font-size: 21px; color: var(--front-text-title); }
+.profile-stats span { font-size: 12px; color: var(--front-text-muted); }
+.profile-social { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.social-btn { font-size: 13px; font-weight: 600; padding: 8px 18px; border-radius: 22px; color: #fff; transition: all .2s; }
+.social-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,.2); }
+.social-btn.github { background: #24292e; }
+.social-btn.gitee { background: #c71d23; }
+.social-btn.mail { background: linear-gradient(90deg,#409eff,#6366f1); }
+.profile-tags .tag.tag-c0 { background: rgba(64,158,255,.13); color: #409eff; }
+.profile-tags .tag.tag-c1 { background: rgba(16,185,129,.13); color: #059669; }
+.profile-tags .tag.tag-c2 { background: rgba(245,158,11,.15); color: #d97706; }
 .profile-banner__content { padding: 0 32px 32px; text-align: center; }
 .profile-avatar {
   width: 100px; height: 100px; margin: -50px auto 0; border-radius: 50%;
@@ -208,7 +237,12 @@ function contactHref(s) {
 .doing-item__main { flex: 1; min-width: 0; }
 .doing-item__name { font-weight: 600; color: var(--front-text-title); font-size: 14px; }
 .doing-item__desc { font-size: 13px; color: var(--front-text-muted); margin-top: 1px; }
-.doing-item__status { font-size: 12px; color: var(--el-color-primary); background: var(--front-tint-blue); padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.doing-item__status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+.doing-item__status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.doing-item__status.doing { color: #d97706; background: rgba(245,158,11,.14); }
+.doing-item__status.doing i { animation: status-pulse 1.4s ease-in-out infinite; }
+.doing-item__status.live { color: #059669; background: rgba(16,185,129,.14); }
+@keyframes status-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.75); } }
 .stack-chip { padding: 5px 12px; font-size: 13px; font-weight: 600; color: #fff; border-radius: 6px; letter-spacing: .02em; transition: transform .2s, box-shadow .2s; }
 .stack-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--front-shadow-color); }
 .prof-title { font-size: 14px; font-weight: 600; color: var(--front-text-title); margin: 22px 0 12px; }
