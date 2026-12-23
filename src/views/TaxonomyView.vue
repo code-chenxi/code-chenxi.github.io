@@ -101,7 +101,7 @@ const day = (d) => d.slice(8, 10)
 .date-month { font-size: 12px; color: var(--front-text-muted); line-height: 1; margin-bottom: 4px; }
 .date-day { font-size: 20px; font-weight: 700; color: var(--front-text-title); line-height: 1; font-variant-numeric: tabular-nums; }
 .article-item__title { font-size: 15px; color: var(--front-text-body); line-height: 1.5; flex: 1; min-width: 0; transition: color .2s; }
-.tag-cloud { background: var(--front-card-bg); border-radius: 12px; padding: 40px 30px; box-shadow: var(--front-shadow-sm); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 22px; min-height: 200px; }
+.tag-cloud { margin-bottom: 18px; background: var(--front-card-bg); border-radius: 12px; padding: 40px 30px; box-shadow: var(--front-shadow-sm); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 22px; min-height: 200px; }
 .tag-cloud-item { cursor: pointer; user-select: none; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,.08); transition: filter .2s; animation: tag-float 3.6s ease-in-out infinite; }
 @keyframes tag-float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(-1deg); } }
 .tag-cloud-item sup { font-size: 11px; margin-left: 2px; opacity: .75; }

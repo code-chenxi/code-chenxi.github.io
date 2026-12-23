@@ -118,8 +118,8 @@ const petals = computed(() => {
 .rose-center circle { fill: var(--front-card-bg); stroke: var(--front-border-light); }
 .rose-center__value { font-size: 24px; font-weight: 700; fill: var(--front-text-title); font-variant-numeric: tabular-nums; }
 .rose-center__label { font-size: 11px; fill: var(--front-text-muted); }
-.rose-legend { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.rose-legend__row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; cursor: pointer; font: inherit; text-align: left; transition: background .2s, border-color .2s; }
+.rose-legend { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 14px; align-content: start; }
+.rose-legend__row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 9px; border: 1px solid transparent; border-radius: 8px; background: transparent; cursor: pointer; font: inherit; text-align: left; transition: background .2s, border-color .2s; }
 .rose-legend__row:hover { background: var(--front-hover-bg); }
 .rose-legend__row--active { background: var(--front-hover-bg); border-color: rgba(64, 158, 255, .3); }
 .rose-legend__dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }

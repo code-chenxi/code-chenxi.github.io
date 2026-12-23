@@ -1,8 +1,9 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { t } from '../i18n.js'
 
-// 听歌页：网易云热歌榜（构建时抓取 music.json），播放走官方外链
+// 沉浸式听歌页：模糊封面背景 + 旋转唱片 + 同步歌词
+// 歌单构建时抓取 music.json；播放与歌词走 Meting 接口（网易云外链已 404）
 const playlists = ref([])
 const activeList = ref(0)
 const page = ref(1)
@@ -10,16 +11,20 @@ const PAGE_SIZE = 10
 const tracks = computed(() => playlists.value[activeList.value]?.tracks || [])
 const pageCount = computed(() => Math.max(1, Math.ceil(tracks.value.length / PAGE_SIZE)))
 const pageTracks = computed(() => tracks.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
-function setList(i) { activeList.value = i; page.value = 1; current.value = -1; playing.value = false; audio.value?.pause() }
-function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
 const state = ref('loading')
 const current = ref(-1)
 const playing = ref(false)
 const progress = ref(0)
 const duration = ref(0)
 const audio = ref(null)
-
+const lyrics = ref([])
+const lyricEl = ref(null)
 const cur = computed(() => tracks.value[current.value] || null)
+const activeLyric = computed(() => {
+  let idx = -1
+  lyrics.value.forEach((l, i) => { if (progress.value >= l.time) idx = i })
+  return idx
+})
 const fmt = (s) => {
   if (!isFinite(s) || s < 0) return '0:00'
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
@@ -29,19 +34,36 @@ onMounted(async () => {
   try {
     const r = await fetch('/music.json')
     const data = await r.json()
-    playlists.value = data.playlists || (data.list ? [{ name: '热歌榜', tracks: data.list }] : [])
+    playlists.value = data.playlists || []
     state.value = playlists.value.length ? 'ok' : 'empty'
   } catch { state.value = 'empty' }
 })
 onUnmounted(() => { audio.value?.pause() })
+watch(activeLyric, async () => {
+  await nextTick()
+  lyricEl.value?.querySelector('.lyric-line.active')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+})
+
+async function loadLyrics(id) {
+  lyrics.value = []
+  try {
+    const r = await fetch(`https://api.injahow.cn/meting/?server=netease&type=lrc&id=${id}`)
+    const text = await r.text()
+    lyrics.value = text.split('\n').map((line) => {
+      const m = line.match(/\[(\d+):([\d.]+)\](.*)/)
+      return m ? { time: +m[1] * 60 + +m[2], text: m[3].trim() } : null
+    }).filter((l) => l && l.text)
+  } catch { lyrics.value = [] }
+}
 
 function play(i) {
   if (current.value === i) { toggle(); return }
   current.value = i
   progress.value = 0
   const a = audio.value
-  a.src = `https://music.163.com/song/media/outer/url?id=${tracks.value[i].id}.mp3`
+  a.src = `https://api.injahow.cn/meting/?server=netease&type=url&id=${tracks.value[i].id}`
   a.play().then(() => { playing.value = true }).catch(() => { playing.value = false })
+  loadLyrics(tracks.value[i].id)
 }
 function toggle() {
   const a = audio.value
@@ -58,55 +80,66 @@ function seek(e) {
   const rect = e.currentTarget.getBoundingClientRect()
   a.currentTime = ((e.clientX - rect.left) / rect.width) * duration.value
 }
+function setList(i) { activeList.value = i; page.value = 1; current.value = -1; playing.value = false; lyrics.value = []; audio.value?.pause() }
+function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)) }
 </script>
 
 <template>
-  <div>
-    <div class="page-hero">
-      <h1 class="page-hero__title">🎵 {{ t('music') }}</h1>
-      <p class="page-hero__desc">{{ t('musicDesc') }}</p>
-    </div>
-
-    <div class="player-card">
-      <div class="player-cover" :class="{ spinning: playing }">
-        <img v-if="cur?.cover" :src="cur.cover" alt="" />
-        <span v-else>🎵</span>
-      </div>
-      <div class="player-main">
-        <div class="player-title">{{ cur ? cur.name : t('musicPick') }}</div>
-        <div class="player-artist">{{ cur ? `${cur.artist} · ${cur.album}` : t('musicDesc') }}</div>
-        <div class="player-bar" @click="seek">
-          <div class="player-bar__fill" :style="{ width: duration ? (progress / duration * 100) + '%' : '0%' }"></div>
+  <div class="music-page">
+    <div class="music-bg" :style="cur?.cover ? { backgroundImage: `url(${cur.cover})` } : {}"></div>
+    <div class="music-veil"></div>
+    <div class="music-inner">
+      <div class="music-stage">
+        <div class="vinyl-wrap">
+          <div class="vinyl" :class="{ spinning: playing }">
+            <img v-if="cur?.cover" class="vinyl-cover" :src="cur.cover" alt="" />
+            <span v-else class="vinyl-emoji">🎵</span>
+            <span class="vinyl-hole"></span>
+          </div>
+          <div class="tonearm" :class="{ on: playing }"></div>
         </div>
-        <div class="player-time"><span>{{ fmt(progress) }}</span><span>{{ fmt(duration) }}</span></div>
-        <div class="player-controls">
-          <button class="player-btn" @click="step(-1)" title="prev">⏮</button>
-          <button class="player-btn play" @click="toggle">{{ playing ? '⏸' : '▶' }}</button>
-          <button class="player-btn" @click="step(1)" title="next">⏭</button>
+        <div class="music-info">
+          <h1 class="music-title">{{ cur ? cur.name : t('musicPick') }}</h1>
+          <p class="music-artist">{{ cur ? `${cur.artist} · ${cur.album}` : t('musicDesc') }}</p>
+          <div ref="lyricEl" class="lyrics">
+            <p v-if="!cur" class="lyric-line">🎵</p>
+            <p v-else-if="!lyrics.length" class="lyric-line">{{ t('lyricLoading') }}</p>
+            <p v-for="(l, i) in lyrics" :key="i" class="lyric-line" :class="{ active: i === activeLyric }">{{ l.text }}</p>
+          </div>
+          <div class="player-bar" @click="seek">
+            <div class="player-bar__fill" :style="{ width: duration ? (progress / duration * 100) + '%' : '0%' }"></div>
+          </div>
+          <div class="player-time"><span>{{ fmt(progress) }}</span><span>{{ fmt(duration) }}</span></div>
+          <div class="player-controls">
+            <button class="player-btn" @click="step(-1)">⏮</button>
+            <button class="player-btn play" @click="toggle">{{ playing ? '⏸' : '▶' }}</button>
+            <button class="player-btn" @click="step(1)">⏭</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="news-filters">
-      <button v-for="(pl, i) in playlists" :key="pl.name" class="news-filter" :class="{ active: i === activeList }" @click="setList(i)">{{ pl.name }}</button>
-    </div>
-    <div class="list-card">
-      <p v-if="state === 'loading'" class="empty-tip">{{ t('loading') }}</p>
-      <p v-else-if="state === 'empty'" class="empty-tip">{{ t('musicEmpty') }}</p>
-      <button v-for="(tr, i) in pageTracks" :key="tr.id" class="track-row"  :class="{ active: (page - 1) * PAGE_SIZE + i === current }" @click="play((page - 1) * PAGE_SIZE + i)">
-        <span class="rank" :class="'rank--' + (i + 1)">{{ (page - 1) * PAGE_SIZE + i === current && playing ? '♪' : (page - 1) * PAGE_SIZE + i + 1 }}</span>
-        <img v-if="tr.cover" class="track-cover" :src="tr.cover" alt="" loading="lazy" />
-        <span class="track-main">
-          <span class="track-name">{{ tr.name }}</span>
-          <span class="track-artist">{{ tr.artist }} · {{ tr.album }}</span>
-        </span>
-        <span class="track-play">{{ (page - 1) * PAGE_SIZE + i === current && playing ? '⏸' : '▶' }}</span>
-      </button>
-    </div>
-    <div v-if="pageCount > 1" class="pagination">
-      <button class="page-btn" :disabled="page === 1" @click="goto(page - 1)">‹</button>
-      <button v-for="p in pageCount" :key="p" class="page-btn" :class="{ active: p === page }" @click="goto(p)">{{ p }}</button>
-      <button class="page-btn" :disabled="page === pageCount" @click="goto(page + 1)">›</button>
+      <div class="news-filters">
+        <button v-for="(pl, i) in playlists" :key="pl.name" class="news-filter" :class="{ active: i === activeList }" @click="setList(i)">{{ pl.name }}</button>
+      </div>
+      <div class="list-card music-list">
+        <p v-if="state === 'loading'" class="empty-tip">{{ t('loading') }}</p>
+        <p v-else-if="state === 'empty'" class="empty-tip">{{ t('musicEmpty') }}</p>
+        <button v-for="(tr, i) in pageTracks" :key="tr.id" class="track-row"
+          :class="{ active: (page - 1) * PAGE_SIZE + i === current }" @click="play((page - 1) * PAGE_SIZE + i)">
+          <span class="rank" :class="'rank--' + ((page - 1) * PAGE_SIZE + i + 1)">{{ (page - 1) * PAGE_SIZE + i === current && playing ? '♪' : (page - 1) * PAGE_SIZE + i + 1 }}</span>
+          <img v-if="tr.cover" class="track-cover" :src="tr.cover" alt="" loading="lazy" />
+          <span class="track-main">
+            <span class="track-name">{{ tr.name }}</span>
+            <span class="track-artist">{{ tr.artist }} · {{ tr.album }}</span>
+          </span>
+          <span class="track-play">{{ (page - 1) * PAGE_SIZE + i === current && playing ? '⏸' : '▶' }}</span>
+        </button>
+      </div>
+      <div v-if="pageCount > 1" class="pagination">
+        <button class="page-btn" :disabled="page === 1" @click="goto(page - 1)">‹</button>
+        <button v-for="p in pageCount" :key="p" class="page-btn" :class="{ active: p === page }" @click="goto(p)">{{ p }}</button>
+        <button class="page-btn" :disabled="page === pageCount" @click="goto(page + 1)">›</button>
+      </div>
     </div>
     <audio ref="audio" @timeupdate="progress = audio.currentTime" @loadedmetadata="duration = audio.duration"
       @ended="step(1)" @pause="playing = false" @play="playing = true"></audio>
@@ -114,25 +147,44 @@ function seek(e) {
 </template>
 
 <style scoped>
-.player-card { display: flex; gap: 26px; align-items: center; padding: 28px; border-radius: 20px; margin-bottom: 18px; color: #fff;
-  background: linear-gradient(120deg, rgba(11,30,63,.88), rgba(59,47,110,.82)), url('/cover-bg.jpg') center 60%/cover no-repeat;
-  box-shadow: 0 20px 44px rgba(15,23,42,.28); }
-.player-cover { flex-shrink: 0; width: 148px; height: 148px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;
-  font-size: 52px; background: rgba(255,255,255,.14); border: 6px solid rgba(255,255,255,.22); box-shadow: 0 16px 36px rgba(0,0,0,.4); }
-.player-cover img { width: 100%; height: 100%; object-fit: cover; }
-.player-cover.spinning img { animation: disc-spin 14s linear infinite; }
-@keyframes disc-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-.player-main { flex: 1; min-width: 0; }
-.player-title { font-size: 25px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.player-artist { font-size: 14px; color: rgba(255,255,255,.78); margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.player-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,.25); margin-top: 22px; cursor: pointer; overflow: hidden; }
+.music-page { position: relative; border-radius: 24px; overflow: hidden; padding: 34px 30px 26px; isolation: isolate; }
+.music-bg { position: absolute; inset: -40px; z-index: -2; background: url('/cover-bg.jpg') center/cover no-repeat;
+  filter: blur(34px) saturate(1.25); transform: scale(1.08); transition: background-image .6s ease; }
+.music-veil { position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, rgba(8,12,28,.72), rgba(28,18,54,.78)); }
+.music-stage { display: flex; gap: 44px; align-items: center; color: #fff; margin-bottom: 30px; }
+.vinyl-wrap { position: relative; flex-shrink: 0; }
+.vinyl { position: relative; width: 300px; height: 300px; border-radius: 50%;
+  background: repeating-radial-gradient(circle, #111 0 2px, #1d1d22 2px 4px);
+  box-shadow: 0 34px 70px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.06);
+  display: flex; align-items: center; justify-content: center; }
+.vinyl.spinning { animation: vinyl-spin 9s linear infinite; }
+@keyframes vinyl-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.vinyl-cover { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 5px solid rgba(255,255,255,.18); }
+.vinyl-emoji { font-size: 84px; }
+.vinyl-hole { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #0b0f1e; border: 3px solid rgba(255,255,255,.35); }
+.tonearm { position: absolute; top: -8px; right: -16px; width: 118px; height: 10px; border-radius: 999px;
+  background: linear-gradient(90deg, #d7dbe6, #8b93a7); transform-origin: right center; transform: rotate(-38deg);
+  transition: transform .8s ease; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
+.tonearm::after { content: ''; position: absolute; right: -13px; top: -9px; width: 28px; height: 28px; border-radius: 50%;
+  background: radial-gradient(circle, #e8ecf5, #7c8499); }
+.tonearm.on { transform: rotate(-16deg); }
+.music-info { flex: 1; min-width: 0; }
+.music-title { margin: 0; font-size: 34px; font-weight: 800; line-height: 1.25; }
+.music-artist { margin: 8px 0 0; font-size: 15px; color: rgba(255,255,255,.75); }
+.lyrics { height: 168px; overflow-y: auto; margin: 20px 0 6px; padding-right: 8px; scrollbar-width: none;
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); }
+.lyrics::-webkit-scrollbar { display: none; }
+.lyric-line { margin: 0; padding: 7px 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.48); transition: all .3s ease; }
+.lyric-line.active { color: #fff; font-size: 19px; font-weight: 800; text-shadow: 0 4px 22px rgba(125,211,252,.65); }
+.player-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,.25); margin-top: 18px; cursor: pointer; overflow: hidden; }
 .player-bar__fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7dd3fc, #a855f7); transition: width .3s linear; }
 .player-time { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,.7); margin-top: 7px; font-family: 'JetBrains Mono', Consolas, monospace; }
-.player-controls { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
-.player-btn { border: none; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; font-size: 18px; color: #fff;
+.player-controls { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.player-btn { border: none; cursor: pointer; width: 48px; height: 48px; border-radius: 50%; font-size: 18px; color: #fff;
   background: rgba(255,255,255,.16); transition: all .2s ease; }
 .player-btn:hover { background: rgba(255,255,255,.3); transform: translateY(-2px); }
-.player-btn.play { width: 60px; height: 60px; font-size: 23px; background: linear-gradient(135deg, #409eff, #a855f7); box-shadow: 0 14px 32px rgba(99,102,241,.55); }
+.player-btn.play { width: 64px; height: 64px; font-size: 24px; background: linear-gradient(135deg, #409eff, #a855f7); box-shadow: 0 14px 32px rgba(99,102,241,.55); }
+.music-list { background: rgba(255,255,255,.94); }
 .track-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: none; background: transparent;
   padding: 11px 14px; border-radius: 13px; cursor: pointer; }
 .track-row:hover { background: var(--front-hover-bg); }
@@ -145,5 +197,10 @@ function seek(e) {
 .track-play { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   font-size: 13px; color: var(--front-text-muted); background: var(--front-soft-bg); }
 .track-row.active .track-play { color: #fff; background: linear-gradient(135deg, #409eff, #a855f7); }
-@media (max-width: 640px) { .player-card { flex-direction: column; text-align: center; } .player-controls { justify-content: center; } }
+@media (max-width: 860px) {
+  .music-stage { flex-direction: column; text-align: center; }
+  .player-controls { justify-content: center; }
+  .vinyl { width: 240px; height: 240px; }
+  .vinyl-cover { width: 132px; height: 132px; }
+}
 </style>
