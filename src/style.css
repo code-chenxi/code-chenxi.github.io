@@ -476,7 +476,7 @@ a.article-card:hover, .project-card:hover, .link-card:hover, .group-card:hover,
   transition: all .22s ease; }
 .load-more-btn:hover { transform: translateY(-2px); color: #fff; background: var(--brand-grad); box-shadow: var(--card-shadow-hover); }
 /* 分类/标签列表卡与当前分类条并入卡片语言 */
-.article-list, .tag-articles, .current-category, .tag-cloud {
+.article-list, .tag-articles, .current-category {
   background: var(--card-surface) !important; border: 1px solid var(--card-border) !important;
   border-radius: var(--card-radius) !important; box-shadow: var(--card-shadow) !important;
 }
@@ -535,3 +535,11 @@ a.article-card:hover, .project-card:hover, .link-card:hover, .group-card:hover,
   box-shadow: 0 6px 14px rgba(124,92,246,.45); }
 [data-theme='dark'] .toc-item.active { color: #c4b5fd !important;
   background: linear-gradient(90deg, rgba(91,108,255,.34), rgba(168,85,247,.24), rgba(255,154,98,.14)) !important; }
+
+/* 侧栏标签云：去嵌套卡，彩色胶囊 */
+.sidebar-card .tag-cloud { background: none !important; border: none !important; box-shadow: none !important; padding: 2px 0 0; gap: 9px; }
+.sidebar-card .tag-chip { color: #fff !important; font-weight: 800; padding: 7px 14px;
+  background: linear-gradient(135deg, #5b6cff, #8a5cf6); box-shadow: 0 8px 18px rgba(124,92,246,.32); }
+.sidebar-card .tag-chip:nth-child(3n+2) { background: linear-gradient(135deg, #8a5cf6, #ec4899); box-shadow: 0 8px 18px rgba(236,72,153,.30); }
+.sidebar-card .tag-chip:nth-child(3n) { background: linear-gradient(135deg, #f59e0b, #ff9a62); box-shadow: 0 8px 18px rgba(245,158,11,.32); }
+.sidebar-card .tag-chip:hover { transform: translateY(-2px) scale(1.04); }
