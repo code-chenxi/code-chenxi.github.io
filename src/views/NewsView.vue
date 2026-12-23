@@ -7,8 +7,14 @@ const items = ref([])
 const updated = ref('')
 const state = ref('loading')
 const filter = ref('all')
+const page = ref(1)
+const PAGE_SIZE = 10
 const sources = computed(() => ['all', ...new Set(items.value.map((i) => i.source))])
-const shown = computed(() => filter.value === 'all' ? items.value : items.value.filter((i) => i.source === filter.value))
+const filtered = computed(() => filter.value === 'all' ? items.value : items.value.filter((i) => i.source === filter.value))
+const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / PAGE_SIZE)))
+const shown = computed(() => filtered.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+function setFilter(s) { filter.value = s; page.value = 1 }
+function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)); window.scrollTo({ top: 0, behavior: 'smooth' }) }
 const fmtTime = (s) => {
   if (!s) return ''
   const d = new Date(s)
@@ -32,7 +38,7 @@ onMounted(async () => {
       <p class="page-hero__desc">{{ t('aiNewsDesc') }}<span v-if="updated"> · {{ t('updatedAt') }} {{ fmtTime(updated) }}</span></p>
     </div>
     <div class="news-filters">
-      <button v-for="s in sources" :key="s" class="news-filter" :class="{ active: filter === s }" @click="filter = s">
+      <button v-for="s in sources" :key="s" class="news-filter" :class="{ active: filter === s }" @click="setFilter(s)">
         {{ s === 'all' ? t('all') : s }}
       </button>
     </div>
@@ -40,7 +46,7 @@ onMounted(async () => {
       <p v-if="state === 'loading'" class="empty-tip">{{ t('loading') }}</p>
       <p v-else-if="state === 'empty'" class="empty-tip">{{ t('newsEmpty') }}</p>
       <a v-for="(n, i) in shown" :key="n.url + i" class="news-row" :href="n.url" target="_blank" rel="noopener">
-        <span class="rank" :class="'rank--' + (i + 1)">{{ i + 1 }}</span>
+        <span class="rank" :class="'rank--' + ((page - 1) * PAGE_SIZE + i + 1)">{{ (page - 1) * PAGE_SIZE + i + 1 }}</span>
         <span class="news-main">
           <span class="news-title">{{ n.title }}</span>
           <span class="news-meta">
@@ -51,6 +57,11 @@ onMounted(async () => {
         </span>
         <span class="news-arrow">↗</span>
       </a>
+    </div>
+    <div v-if="pageCount > 1" class="pagination">
+      <button class="page-btn" :disabled="page === 1" @click="goto(page - 1)">‹</button>
+      <button v-for="p in pageCount" :key="p" class="page-btn" :class="{ active: p === page }" @click="goto(p)">{{ p }}</button>
+      <button class="page-btn" :disabled="page === pageCount" @click="goto(page + 1)">›</button>
     </div>
   </div>
 </template>
