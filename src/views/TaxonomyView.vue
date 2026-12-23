@@ -82,15 +82,15 @@ const day = (d) => d.slice(8, 10)
 </template>
 
 <style scoped>
-.current-category { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 16px 20px; background: var(--front-card-bg); border-radius: 10px; box-shadow: var(--front-shadow-sm); border-bottom: 2px solid var(--el-color-primary); }
+.current-category { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 16px 20px; background: var(--front-card-bg); border-radius: 10px; box-shadow: var(--front-shadow-sm); border-bottom: 2px solid var(--brand-primary); }
 .current-category__title { font-size: 18px; font-weight: 700; color: var(--front-text-title); }
 .current-category__count { font-size: 12px; color: var(--front-text-muted); background: var(--front-hover-bg); padding: 4px 12px; border-radius: 12px; }
 .article-list, .tag-articles { background: var(--front-card-bg); border-radius: 12px; padding: 0 20px; box-shadow: var(--front-shadow-sm); }
 .article-item { display: flex; align-items: center; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--front-border-light); transition: transform .2s; }
 .article-item:last-child { border-bottom: none; }
 .article-item:hover { transform: translateX(4px); }
-.article-item:hover .article-item__title { color: var(--el-color-primary); }
-.cat-list .article-item { border-left: 4px solid var(--el-color-primary); padding-left: 16px; margin-left: -20px; margin-right: -20px; padding-right: 20px; }
+.article-item:hover .article-item__title { color: var(--brand-primary); }
+.cat-list .article-item { border-left: 4px solid var(--brand-primary); padding-left: 16px; margin-left: -20px; margin-right: -20px; padding-right: 20px; }
 .cat-list .article-item__date { background: linear-gradient(135deg,#5b6cff,#8a5cf6); border: none; }
 .cat-list .date-month, .cat-list .date-day { color: #fff; }
 .tag-article-list .article-item { border-bottom: 1.5px dashed rgba(139,92,246,.35); }
@@ -114,7 +114,7 @@ const day = (d) => d.slice(8, 10)
 .tag-articles__header { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--front-border-light); }
 .tag-articles__title { font-size: 15px; color: var(--front-text-title); font-weight: 600; }
 .clear-btn { border: none; background: transparent; color: var(--front-text-muted); font-size: 13px; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
-.clear-btn:hover { color: var(--el-color-primary); background: var(--front-hover-bg); }
+.clear-btn:hover { color: var(--brand-primary); background: var(--front-hover-bg); }
 .tag-article-list { padding-bottom: 8px; }
 @media (max-width: 768px) {
   .current-category { padding: 12px 14px; }

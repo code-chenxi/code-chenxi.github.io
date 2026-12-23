@@ -124,7 +124,7 @@ async function onBodyClick(e) {
     </div>
     </div>
   </div>
-  <div v-else class="empty-tip">{{ t('postNotFound') }}<a href="#/" style="color: var(--el-color-primary)">{{ t('backHome') }}</a>{{ t('look') }}</div>
+  <div v-else class="empty-tip">{{ t('postNotFound') }}<a href="#/" style="color: var(--brand-primary)">{{ t('backHome') }}</a>{{ t('look') }}</div>
 </template>
 
 <style scoped>
@@ -133,9 +133,9 @@ async function onBodyClick(e) {
 .ctx-menu { position: fixed; z-index: 500; width: 190px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 12px; box-shadow: 0 18px 44px rgba(15,23,42,.22); padding: 6px; animation: ctx-in .15s ease; }
 @keyframes ctx-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 .ctx-menu button, .ctx-menu a { display: block; width: 100%; text-align: left; border: none; background: transparent; cursor: pointer; font-size: 13.5px; color: var(--front-text-body); padding: 9px 12px; border-radius: 8px; }
-.ctx-menu button:hover, .ctx-menu a:hover { background: rgba(91,108,255,.1); color: var(--el-color-primary); }
+.ctx-menu button:hover, .ctx-menu a:hover { background: rgba(91,108,255,.1); color: var(--brand-primary); }
 .post-layout { display: flex; gap: 24px; align-items: flex-start; }
-.post-toc-side { width: 248px; flex-shrink: 0; align-self: flex-start; height: fit-content; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--el-color-primary); }
+.post-toc-side { width: 248px; flex-shrink: 0; align-self: flex-start; height: fit-content; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--brand-primary); }
 .post-toc__title { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; background: transparent; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--front-text-title); padding: 10px 12px; }
 .toc-chevron { color: var(--front-text-muted); transition: transform .25s; }
 .toc-chevron.open { transform: rotate(180deg); }
@@ -143,10 +143,10 @@ async function onBodyClick(e) {
 .toc-row { display: flex; align-items: center; }
 .toc-item { flex: 1; min-width: 0; text-align: left; border: none; background: transparent; cursor: pointer; border-radius: 8px; color: var(--front-text-secondary); transition: all .18s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toc-item.lv2 { font-size: 14px; font-weight: 600; color: var(--front-text-title); padding: 9px 10px; display: flex; align-items: center; gap: 9px; }
-.toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(91,108,255,.12); color: var(--el-color-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(91,108,255,.12); color: var(--brand-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .toc-item.lv3 { display: block; width: 100%; font-size: 13px; padding: 7px 10px 7px 39px; position: relative; }
 .toc-item.lv3::before { content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1.5px; background: var(--front-border-light); }
-.toc-item:hover { background: rgba(91,108,255,.08); color: var(--el-color-primary); transform: translateX(2px); }
+.toc-item:hover { background: rgba(91,108,255,.08); color: var(--brand-primary); transform: translateX(2px); }
 .toc-fold { border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px; transition: transform .25s; }
 .toc-fold.open { transform: rotate(180deg); }
 .post-layout .post-card { flex: 1; min-width: 0; }
@@ -169,7 +169,7 @@ async function onBodyClick(e) {
   background: linear-gradient(135deg, #5b6cff, #8a5cf6);
   display: inline-flex; align-items: center; justify-content: center;
 }
-.meta-link { color: var(--el-color-primary); }
+.meta-link { color: var(--brand-primary); }
 .lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; animation: lb-fade .2s ease; }
 .lightbox img { max-width: 94vw; max-height: 94vh; border-radius: 12px; box-shadow: 0 24px 64px rgba(0,0,0,.5); }
 @keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -188,9 +188,9 @@ async function onBodyClick(e) {
 .ctx-menu { position: fixed; z-index: 500; width: 190px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 12px; box-shadow: 0 18px 44px rgba(15,23,42,.22); padding: 6px; animation: ctx-in .15s ease; }
 @keyframes ctx-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 .ctx-menu button, .ctx-menu a { display: block; width: 100%; text-align: left; border: none; background: transparent; cursor: pointer; font-size: 13.5px; color: var(--front-text-body); padding: 9px 12px; border-radius: 8px; }
-.ctx-menu button:hover, .ctx-menu a:hover { background: rgba(91,108,255,.1); color: var(--el-color-primary); }
+.ctx-menu button:hover, .ctx-menu a:hover { background: rgba(91,108,255,.1); color: var(--brand-primary); }
 .post-layout { display: flex; gap: 24px; align-items: flex-start; }
-.post-toc-side { width: 248px; flex-shrink: 0; align-self: flex-start; height: fit-content; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--el-color-primary); }
+.post-toc-side { width: 248px; flex-shrink: 0; align-self: flex-start; height: fit-content; position: sticky; top: 84px; background: var(--front-card-bg); border-radius: 14px; box-shadow: var(--front-shadow-sm); padding: 8px; max-height: calc(100vh - 110px); overflow-y: auto; border-top: 3px solid var(--brand-primary); }
 .post-toc__title { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; background: transparent; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--front-text-title); padding: 10px 12px; }
 .toc-chevron { color: var(--front-text-muted); transition: transform .25s; }
 .toc-chevron.open { transform: rotate(180deg); }
@@ -198,10 +198,10 @@ async function onBodyClick(e) {
 .toc-row { display: flex; align-items: center; }
 .toc-item { flex: 1; min-width: 0; text-align: left; border: none; background: transparent; cursor: pointer; border-radius: 8px; color: var(--front-text-secondary); transition: all .18s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toc-item.lv2 { font-size: 14px; font-weight: 600; color: var(--front-text-title); padding: 9px 10px; display: flex; align-items: center; gap: 9px; }
-.toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(91,108,255,.12); color: var(--el-color-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(91,108,255,.12); color: var(--brand-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .toc-item.lv3 { display: block; width: 100%; font-size: 13px; padding: 7px 10px 7px 39px; position: relative; }
 .toc-item.lv3::before { content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1.5px; background: var(--front-border-light); }
-.toc-item:hover { background: rgba(91,108,255,.08); color: var(--el-color-primary); transform: translateX(2px); }
+.toc-item:hover { background: rgba(91,108,255,.08); color: var(--brand-primary); transform: translateX(2px); }
 .toc-fold { border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px; transition: transform .25s; }
 .toc-fold.open { transform: rotate(180deg); }
 .post-layout .post-card { flex: 1; min-width: 0; }

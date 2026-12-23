@@ -25,9 +25,9 @@ const year = new Date().getFullYear()
   background: var(--front-card-bg);
   padding: 28px 16px 34px; text-align: center;
 }
-.front-footer__name { font-size: 15px; font-weight: 700; color: var(--el-color-primary); letter-spacing: 1px; }
+.front-footer__name { font-size: 15px; font-weight: 700; color: var(--brand-primary); letter-spacing: 1px; }
 .front-footer__meta { font-size: 13px; color: var(--front-text-muted); margin-top: 8px; }
 .front-footer__links { margin-top: 10px; font-size: 13px; color: var(--front-text-faint); display: flex; gap: 8px; justify-content: center; }
 .front-footer__links a { color: var(--front-text-secondary); }
-.front-footer__links a:hover { color: var(--el-color-primary); }
+.front-footer__links a:hover { color: var(--brand-primary); }
 </style>

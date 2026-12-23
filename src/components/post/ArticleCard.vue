@@ -68,7 +68,7 @@ function grad(slug) {
 [data-theme='dark'] .meta-tag.top { background: #3a2326; border-color: #6b3438; }
 .meta-tag.cat { color: var(--front-tint-blue-text); background: var(--front-tint-blue); }
 .article-card__title { font-size: 17px; font-weight: 600; color: var(--front-text-title); line-height: 1.4; }
-.article-card:hover .article-card__title { color: var(--el-color-primary); }
+.article-card:hover .article-card__title { color: var(--brand-primary); }
 .article-card__summary {
   font-size: 14px; color: var(--front-text-secondary); line-height: 1.75; flex: 1;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;

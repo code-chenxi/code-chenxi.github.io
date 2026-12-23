@@ -182,7 +182,7 @@ function contactHref(s) {
   color: #fff; font-size: 40px; font-weight: 700; display: flex; align-items: center; justify-content: center;
 }
 .profile-name { font-size: 26px; font-weight: 700; color: var(--front-text-title); margin: 12px 0 4px; }
-.profile-title { font-size: 14px; color: var(--el-color-primary); font-weight: 500; }
+.profile-title { font-size: 14px; color: var(--brand-primary); font-weight: 500; }
 .profile-location { font-size: 13px; color: var(--front-text-muted); margin-top: 8px; }
 .profile-bio { font-size: 14px; color: var(--front-text-muted); margin: 10px 0 16px; line-height: 1.6; }
 .profile-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
@@ -194,8 +194,8 @@ function contactHref(s) {
 .section-content { font-size: 14px; color: var(--front-text-secondary); line-height: 1.8; }
 .section-content :deep(p) { margin: 0 0 12px; }
 .section-content :deep(p:last-child) { margin-bottom: 0; }
-.section-content :deep(b), .section-content :deep(strong) { color: var(--el-color-primary); font-weight: 600; }
-.section-content :deep(a) { color: var(--el-color-primary); }
+.section-content :deep(b), .section-content :deep(strong) { color: var(--brand-primary); font-weight: 600; }
+.section-content :deep(a) { color: var(--brand-primary); }
 .section-content :deep(a:hover) { text-decoration: underline; }
 .skill-group { margin-bottom: 18px; }
 .skill-group:last-child { margin-bottom: 0; }
@@ -248,7 +248,7 @@ function contactHref(s) {
 .info-item { position: relative; padding: 18px; background: var(--front-soft-bg); border: 1px solid var(--front-border-light); border-radius: 16px; overflow: hidden; transition: all .2s ease; }
 .info-item::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, #5b6cff, #a855f7); }
 .info-item:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,23,42,.12); }
-.info-item__label { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--el-color-primary); margin-bottom: 7px; }
+.info-item__label { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--brand-primary); margin-bottom: 7px; }
 .info-item__value { font-size: 15px; font-weight: 800; line-height: 1.55; color: var(--front-text-title); }
 .module-list__title { font-size: 14px; font-weight: 600; color: var(--front-text-title); margin-bottom: 10px; }
 .module-list__grid { display: flex; flex-wrap: wrap; gap: 9px; }

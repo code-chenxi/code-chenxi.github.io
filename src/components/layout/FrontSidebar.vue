@@ -103,7 +103,7 @@ import Icon from '../common/Icon.vue'
 .author-card__stat { flex: 1; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
 .author-card__stat-num { font-size: 18px; font-weight: 700; color: var(--front-text-title); }
 .author-card__stat-label { font-size: 12px; color: var(--front-text-muted); }
-.author-card__stat:hover .author-card__stat-num { color: var(--el-color-primary); }
+.author-card__stat:hover .author-card__stat-num { color: var(--brand-primary); }
 .author-card__stat-divider { width: 1px; height: 28px; background: var(--front-border-light); }
 .author-card__social { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
 .notice-item { font-size: 13.5px; color: var(--front-text-secondary); line-height: 1.8; }
@@ -112,7 +112,7 @@ import Icon from '../common/Icon.vue'
   padding: 8px 10px; border-radius: 8px; font-size: 14px; color: var(--front-text-secondary);
   transition: all 0.2s;
 }
-.cat-row:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
+.cat-row:hover { background: var(--front-hover-bg); color: var(--brand-primary); }
 .cat-count { font-size: 12px; background: var(--front-soft-bg); padding: 1px 8px; border-radius: 999px; color: var(--front-text-muted); }
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
 </style>

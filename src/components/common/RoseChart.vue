@@ -85,9 +85,9 @@ const petals = computed(() => {
     <div class="rose-legend">
       <button type="button" class="rose-legend__row" :class="{ 'rose-legend__row--active': !hasActive }"
               @click="emit('clear')">
-        <span class="rose-legend__dot" style="background: var(--el-color-primary)"></span>
+        <span class="rose-legend__dot" style="background: var(--brand-primary)"></span>
         <span class="rose-legend__name rose-legend__name--all"><Icon name="grid" :size="14" /> {{ allLabel }}</span>
-        <span class="rose-legend__bar"><i style="width: 100%; background: var(--el-color-primary)"></i></span>
+        <span class="rose-legend__bar"><i style="width: 100%; background: var(--brand-primary)"></i></span>
         <span class="rose-legend__count">{{ allCount ?? total }}</span>
       </button>
       <button v-for="p in petals" :key="p.name" type="button" class="rose-legend__row"
