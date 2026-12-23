@@ -197,6 +197,13 @@ onUnmounted(() => clearInterval(timer))
   .article-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  .hero { border-radius: 22px; }
+  .hero__cover { min-height: 148px; }
+  .hero__glyph { font-size: 72px; }
+  .hero__text { padding: 22px 20px 24px; }
+  .hero__title { font-size: 25px; margin: 14px 0 10px; }
+  .hero__desc { font-size: 14px; }
+  .hero__btn { padding: 11px 24px; min-height: 44px; }
   .moment-strip { flex-wrap: wrap; gap: var(--sp-3); padding: 14px 16px; }
   .moment-slide { flex-basis: 100%; order: 3; }
   .moment-strip__side { flex-direction: row; align-items: center; margin-left: auto; }

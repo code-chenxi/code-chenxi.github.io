@@ -295,9 +295,18 @@ onMounted(() => { loadMoments(); loadHotSearch() })
 .search-box input { width: 100%; box-sizing: border-box; border: 1px solid var(--front-border); border-radius: 8px; padding: 12px 16px; font-size: 15px; background: var(--front-soft-bg); color: var(--front-text-body); outline: none; }
 .search-box input:focus { border-color: var(--brand-primary); }
 @media (max-width: 768px) {
-  .card-grid { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr; gap: 12px; }
   .list-card { padding: 4px 14px; }
-  .row-item { gap: 10px; }
+  .row-item { gap: 10px; min-height: 48px; }
   .row-item__date { display: none; }
+  .moment-list { padding-left: 24px; gap: 14px; }
+  .moment-list::before { left: 7px; }
+  .moment-card { padding: 16px; }
+  .moment-card::before { left: -23px; top: 22px; }
+  .moment-card__head { flex-wrap: wrap; }
+  .moment-card__date { margin-left: 0; flex-basis: 100%; padding-left: 44px; margin-top: -6px; }
+  .reply-btn { min-height: 40px; padding: 8px 18px; }
+  .back-btn { min-height: 40px; }
+  .detail-head { padding: 14px 14px 4px; }
 }
 </style>

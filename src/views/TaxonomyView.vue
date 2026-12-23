@@ -126,6 +126,8 @@ const day = (d) => d.slice(8, 10)
   .article-item { gap: 12px; }
   .article-item__date { width: 48px; height: 48px; }
   .date-day { font-size: 16px; }
-  .tag-cloud { padding: 24px 14px; gap: 12px 16px; }
+  .tag-cloud { padding: 22px 12px; gap: 10px 14px; min-height: 0; zoom: .78; }
+  .article-item { padding: 13px 0; min-height: 44px; }
+  .cat-list .article-item { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
 }
 </style>

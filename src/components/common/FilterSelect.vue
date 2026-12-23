@@ -95,4 +95,10 @@ onUnmounted(() => document.removeEventListener('click', onDoc))
 .tick { font-weight: 900; }
 .fs-pop-enter-active, .fs-pop-leave-active { transition: all .18s ease; transform-origin: top left; }
 .fs-pop-enter-from, .fs-pop-leave-to { opacity: 0; transform: translateY(-6px) scale(.97); }
+@media (max-width: 640px) {
+  .filter-select { flex: 1 1 calc(50% - 8px); }
+  .filter-select__btn { width: 100%; justify-content: space-between; min-height: 44px; padding: 10px 14px; }
+  .filter-select__panel { min-width: 0; width: max(100%, 180px); max-width: calc(100vw - 32px); }
+  .filter-select__panel button { padding: 12px 14px; }
+}
 </style>

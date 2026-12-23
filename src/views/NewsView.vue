@@ -85,4 +85,12 @@ onMounted(async () => {
 .sk-row { height: 54px; border-radius: 14px; margin-bottom: 12px;
   background: linear-gradient(90deg, rgba(124,92,246,.10) 25%, rgba(124,92,246,.22) 50%, rgba(124,92,246,.10) 75%);
   background-size: 200% 100%; animation: sk-shine 1.4s infinite; }
+@media (max-width: 768px) {
+  .news-filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px 12px; padding: 2px 12px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .news-filters::-webkit-scrollbar { display: none; }
+  .news-filter { flex-shrink: 0; min-height: 42px; padding: 9px 16px; }
+  .news-row { padding: 14px 8px; gap: 11px; }
+  .news-title { font-size: 15px; }
+  .news-arrow { display: none; }
+}
 </style>
