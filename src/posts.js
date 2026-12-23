@@ -135,5 +135,6 @@ export const site = {
   location: siteConfig.location,
   bio: siteConfig.bio,
   github: 'https://github.com/code-chenxi',
-  gitee: 'https://gitee.com/codechenxi'
+  gitee: 'https://gitee.com/codechenxi',
+  email: 'codechenxi@126.com'
 }
