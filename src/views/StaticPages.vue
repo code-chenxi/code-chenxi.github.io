@@ -49,6 +49,10 @@ async function loadHotSearch() {
 }
 // 说说托管在 GitHub Issues（label=moment），评论即回复；拉不到时用本地数据兜底
 const moments = ref(localMoments)
+const shown = ref(10)
+const pagedMoments = computed(() => moments.value.slice(0, shown.value))
+const pagedHot = computed(() => hotSearch.value.slice(0, shown.value))
+const pagedDetail = computed(() => (detail.value?.posts || []).slice(0, shown.value))
 const openReply = ref(null)
 async function loadMoments() {
   if (props.kind !== 'moment') return
@@ -108,18 +112,19 @@ onMounted(() => { loadMoments(); loadHotSearch() })
         <span v-if="detail" class="detail-meta">{{ t('countTotal', detail.count) }} · {{ t('latestUpdate') }} {{ detail.latest }}</span>
       </div>
       <template v-if="detail">
-        <a v-for="(p, i) in detail.posts" :key="p.slug" class="row-item" :href="`#/post/${p.slug}`">
+        <a v-for="(p, i) in pagedDetail" :key="p.slug" class="row-item" :href="`#/post/${p.slug}`">
           <span class="row-item__no">{{ kind === 'series' ? t('chapter', i + 1) : p.date }}</span>
           <span class="row-item__title">{{ p.title }}</span>
           <span class="row-item__date">{{ p.date }}</span>
         </a>
       </template>
-      <div v-else class="empty-tip">{{ t('pageNotFound') }}</div>
+      <button v-if="detail && shown < detail.posts.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ detail.posts.length - shown }}）</button>
+      <div v-else-if="!detail" class="empty-tip">{{ t('pageNotFound') }}</div>
     </div>
 
     <!-- 说说 -->
     <div v-else-if="kind === 'moment'" class="moment-list">
-      <div v-for="m in moments" :key="m.date + m.content" class="moment-card">
+      <div v-for="m in pagedMoments" :key="m.date + m.content" class="moment-card">
         <div class="moment-card__head">
           <AuthorAvatar :size="34" :radius="10" />
           <span class="moment-card__author">{{ t('authorName') }}</span>
@@ -135,7 +140,8 @@ onMounted(() => { loadMoments(); loadHotSearch() })
         </div>
         <IssueComments v-if="m.issue && openReply === m.issue" :issue="m.issue" />
       </div>
-      <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" /></div>
+      <button v-if="shown < moments.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ moments.length - shown }}）</button>
+      <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" loading="lazy" decoding="async" /></div>
     </div>
 
     <!-- 热门 -->
@@ -145,11 +151,12 @@ onMounted(() => { loadMoments(); loadHotSearch() })
       <p v-if="hotSearchState === 'loading'" class="empty-tip">{{ t('loading') }}</p>
       <p v-else-if="hotSearchState === 'empty'" class="empty-tip">{{ t('hotSearchEmpty') }}</p>
       <div class="hot-list">
-        <a v-for="(w, i) in hotSearch" :key="i" class="hot-item" :class="{ top3: i < 3 }" :href="`https://s.weibo.com/weibo?q=${encodeURIComponent(w)}`" target="_blank" rel="noopener">
+        <a v-for="(w, i) in pagedHot" :key="i" class="hot-item" :class="{ top3: i < 3 }" :href="`https://s.weibo.com/weibo?q=${encodeURIComponent(w)}`" target="_blank" rel="noopener">
           <span class="rank">{{ i + 1 }}</span>
           <span class="hot-item__title">{{ w }}</span><span class="link-arrow">↗</span>
         </a>
       </div>
+      <button v-if="shown < hotSearch.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ hotSearch.length - shown }}）</button>
     </div>
     </template>
 

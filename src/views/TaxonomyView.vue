@@ -26,6 +26,9 @@ const onRoseSelect = (name) => {
   else active.value = active.value === name ? '' : name
 }
 const onRoseClear = () => { active.value = isCat.value ? 'all' : '' }
+const shown = ref(10)
+watch(active, () => { shown.value = 10 })
+const paged = computed(() => filtered.value.slice(0, shown.value))
 const month = (d) => t('month', Number(d.slice(5, 7)))
 const day = (d) => d.slice(8, 10)
 </script>
@@ -48,7 +51,7 @@ const day = (d) => d.slice(8, 10)
       </div>
       <div v-if="!filtered.length" class="empty-tip">{{ t('emptyCategory') }}</div>
       <div v-else class="article-list cat-list">
-        <a v-for="p in filtered" :key="p.slug" class="article-item" :href="`#/post/${p.slug}`">
+        <a v-for="p in paged" :key="p.slug" class="article-item" :href="`#/post/${p.slug}`">
           <div class="article-item__date"><div class="date-month">{{ month(p.date) }}</div><div class="date-day">{{ day(p.date) }}</div></div>
           <div class="article-item__title">{{ p.title }}</div>
         </a>
@@ -71,13 +74,14 @@ const day = (d) => d.slice(8, 10)
         </div>
         <div v-if="!filtered.length" class="empty-tip">{{ t('emptyTag') }}</div>
         <div v-else class="tag-article-list">
-          <a v-for="p in filtered" :key="p.slug" class="article-item" :href="`#/post/${p.slug}`">
+          <a v-for="p in paged" :key="p.slug" class="article-item" :href="`#/post/${p.slug}`">
             <div class="article-item__date"><div class="date-month">{{ month(p.date) }}</div><div class="date-day">{{ day(p.date) }}</div></div>
             <div class="article-item__title">{{ p.title }}</div>
           </a>
         </div>
       </div>
     </template>
+    <button v-if="shown < filtered.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ filtered.length - shown }}）</button>
   </div>
 </template>
 
