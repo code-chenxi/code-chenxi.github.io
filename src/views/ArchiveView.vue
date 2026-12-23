@@ -1,44 +1,111 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { posts } from '../posts.js'
+import { t } from '../i18n.js'
 
-const years = computed(() => {
+const yearGroups = computed(() => {
   const map = new Map()
-  for (const p of posts) {
-    const y = (p.date || '').slice(0, 4) || '未知'
+  for (const p of [...posts].sort((a, b) => b.date.localeCompare(a.date))) {
+    const y = p.date.slice(0, 4) || '—'
     if (!map.has(y)) map.set(y, [])
     map.get(y).push(p)
   }
-  return [...map.entries()].sort((a, b) => b[0].localeCompare(a[0]))
+  return [...map.entries()].map(([year, items]) => ({ year, items }))
 })
+const latestDate = computed(() => posts.reduce((m, p) => (p.date > m ? p.date : m), ''))
+const activeYear = ref('')
+function scrollToYear(y) { document.getElementById(`archive-year-${y}`)?.scrollIntoView({ behavior: 'smooth' }) }
+let observer
+onMounted(() => {
+  activeYear.value = yearGroups.value[0]?.year || ''
+  observer = new IntersectionObserver(
+    (es) => es.forEach((e) => { if (e.isIntersecting) activeYear.value = e.target.dataset.year }),
+    { rootMargin: '-80px 0px -70% 0px' })
+  document.querySelectorAll('.year-section').forEach((el) => observer.observe(el))
+})
+onUnmounted(() => observer?.disconnect())
+const month = (d) => t('month', Number(d.slice(5, 7)))
+const day = (d) => d.slice(8, 10)
 </script>
 
 <template>
   <div>
-    <h2 class="page-title">归档 <small>共 {{ posts.length }} 篇</small></h2>
-    <div v-for="[year, list] in years" :key="year" class="archive-card">
-      <h3 class="archive-year">{{ year }} <small>{{ list.length }} 篇</small></h3>
-      <a v-for="p in list" :key="p.slug" class="archive-row" :href="`#/post/${p.slug}`">
-        <span class="archive-date">{{ p.date.slice(5) }}</span>
-        <span class="archive-title">{{ p.title }}</span>
-        <span class="tag-chip">{{ p.category }}</span>
-      </a>
+    <div class="page-hero">
+      <h1 class="page-hero__title">📁 {{ t('archive') }}</h1>
+      <p class="page-hero__desc">{{ t('archiveDesc') }}</p>
     </div>
-    <div v-if="!posts.length" class="empty-tip">还没有文章。</div>
+    <div class="archive-stats">
+      <div class="stat-card"><div class="stat-card__num">{{ posts.length }}</div><div class="stat-card__label">{{ t('statArticles') }}</div></div>
+      <div class="stat-card"><div class="stat-card__num">{{ yearGroups.length }}</div><div class="stat-card__label">{{ t('statYears') }}</div></div>
+      <div class="stat-card"><div class="stat-card__num">{{ latestDate }}</div><div class="stat-card__label">{{ t('statLatest') }}</div></div>
+    </div>
+    <div class="archive-layout">
+      <aside class="year-nav">
+        <div v-for="g in yearGroups" :key="g.year" class="year-nav__item"
+             :class="{ 'is-active': activeYear === g.year }" @click="scrollToYear(g.year)">
+          <span class="year-nav__year">{{ g.year }}</span>
+          <span class="year-nav__count">{{ t('postsCount', g.items.length) }}</span>
+        </div>
+      </aside>
+      <div class="archive-timeline">
+        <section v-for="g in yearGroups" :id="`archive-year-${g.year}`" :key="g.year" class="year-section" :data-year="g.year">
+          <div class="year-section__head">
+            <span class="year-section__num">{{ g.year }}</span>
+            <span class="year-section__total">{{ t('groupTotal', g.items.length) }}</span>
+            <div class="year-section__line"></div>
+          </div>
+          <a v-for="p in g.items" :key="p.slug" class="archive-item" :href="`#/post/${p.slug}`">
+            <div class="archive-item__date"><div class="date-month">{{ month(p.date) }}</div><div class="date-day">{{ day(p.date) }}</div></div>
+            <div class="archive-item__body">
+              <div class="archive-item__title">{{ p.title }}</div>
+              <div class="archive-item__meta"><span class="meta-tag">{{ p.category }}</span><span class="meta-date">{{ p.date }}</span></div>
+            </div>
+            <span class="archive-item__arrow">›</span>
+          </a>
+        </section>
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.archive-card { background: var(--front-card-bg); border-radius: 12px; padding: 22px 24px; box-shadow: var(--front-shadow-sm); margin-bottom: 16px; }
-.archive-year { font-size: 18px; color: var(--front-text-title); margin-bottom: 12px; }
-.archive-year small { font-size: 13px; color: var(--front-text-muted); font-weight: 400; margin-left: 6px; }
-.archive-row {
-  display: flex; align-items: center; gap: 14px; padding: 10px 8px; border-radius: 8px;
-  border-bottom: 1px dashed var(--front-border-light); transition: background 0.2s;
+.archive-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+.stat-card { padding: 16px 18px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 14px; box-shadow: var(--front-shadow-sm); text-align: center; }
+.stat-card__num { font-size: 24px; font-weight: 800; color: var(--el-color-primary); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat-card__label { margin-top: 4px; font-size: 12px; color: var(--front-text-faint); letter-spacing: 2px; }
+.archive-layout { display: flex; gap: 20px; align-items: flex-start; }
+.year-nav { width: 110px; flex-shrink: 0; position: sticky; top: 80px; display: flex; flex-direction: column; gap: 4px; }
+.year-nav__item { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-left: 3px solid transparent; border-radius: 0 10px 10px 0; cursor: pointer; transition: all .2s; }
+.year-nav__item:hover { background: var(--front-hover-bg); }
+.year-nav__item.is-active { border-left-color: var(--el-color-primary); background: var(--front-hover-bg); }
+.year-nav__item.is-active .year-nav__year { color: var(--el-color-primary); font-weight: 700; }
+.year-nav__year { font-size: 15px; color: var(--front-text-body); font-variant-numeric: tabular-nums; }
+.year-nav__count { font-size: 11px; color: var(--front-text-faint); }
+.archive-timeline { flex: 1; min-width: 0; }
+.year-section { margin-bottom: 28px; scroll-margin-top: 76px; }
+.year-section__head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.year-section__num { font-size: 26px; font-weight: 800; color: var(--front-text-title); font-variant-numeric: tabular-nums; }
+.year-section__total { font-size: 12px; color: var(--front-text-faint); }
+.year-section__line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--front-border), transparent); }
+.archive-item { display: flex; align-items: center; gap: 16px; padding: 13px 16px; margin-bottom: 10px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 12px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.archive-item:hover { transform: translateX(4px); box-shadow: 0 6px 18px var(--front-shadow-color); border-color: rgba(64,158,255,.35); }
+.archive-item:hover .archive-item__title { color: var(--el-color-primary); }
+.archive-item:hover .archive-item__arrow { opacity: 1; transform: translateX(0); }
+.archive-item__date { width: 56px; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--front-hover-bg); border-radius: 12px; flex-shrink: 0; }
+.date-month { font-size: 11px; color: var(--front-text-muted); line-height: 1; margin-bottom: 4px; }
+.date-day { font-size: 20px; font-weight: 700; color: var(--front-text-title); line-height: 1; font-variant-numeric: tabular-nums; }
+.archive-item__body { flex: 1; min-width: 0; }
+.archive-item__title { font-size: 15px; font-weight: 600; color: var(--front-text-body); line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color .2s; }
+.archive-item__meta { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.meta-tag { font-size: 11px; padding: 1px 9px; border: 1px solid rgba(64,158,255,.4); color: var(--el-color-primary); border-radius: 999px; }
+.meta-date { font-size: 12px; color: var(--front-text-faint); font-variant-numeric: tabular-nums; }
+.archive-item__arrow { flex-shrink: 0; font-size: 20px; color: var(--el-color-primary); opacity: 0; transform: translateX(-4px); transition: all .2s; }
+@media (max-width: 768px) {
+  .archive-layout { flex-direction: column; }
+  .year-nav { position: static; width: 100%; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .year-nav__item { flex-shrink: 0; border-left: none; border-bottom: 3px solid transparent; border-radius: 8px; }
+  .year-nav__item.is-active { border-bottom-color: var(--el-color-primary); }
+  .stat-card__num { font-size: 18px; }
+  .archive-item__title { white-space: normal; }
 }
-.archive-row:last-child { border-bottom: none; }
-.archive-row:hover { background: var(--front-hover-bg); }
-.archive-date { font-size: 13px; color: var(--front-text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
-.archive-title { flex: 1; font-size: 14.5px; color: var(--front-text-body); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.archive-row:hover .archive-title { color: var(--el-color-primary); }
 </style>
