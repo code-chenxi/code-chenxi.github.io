@@ -1,6 +1,6 @@
 <script setup>
 import { t, term } from '../i18n.js'
-import SiteLogo from './SiteLogo.vue'
+import AuthorAvatar from './AuthorAvatar.vue'
 defineProps({ post: { type: Object, required: true } })
 const gradients = [
   'linear-gradient(135deg,#409eff,#6366f1)',
@@ -27,7 +27,7 @@ function grad(slug) {
         </div>
         <p class="article-card__summary">{{ post.summary }}</p>
         <div class="article-card__footer">
-          <SiteLogo :size="22" :radius="6" />
+          <AuthorAvatar :size="22" :radius="6" />
           <span class="author-name">{{ t('authorName') }}</span>
           <span class="article-date">{{ post.date }}</span>
           <span class="dot-sep">·</span>

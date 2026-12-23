@@ -3,10 +3,36 @@ import { ref } from 'vue'
 import { siteConfig, visibleSocial } from '../site-config.js'
 import { t, lang } from '../i18n.js'
 import SocialIcon from '../components/SocialIcon.vue'
-import SiteLogo from '../components/SiteLogo.vue'
-import Icon from '../components/Icon.vue'
+import AuthorAvatar from '../components/AuthorAvatar.vue'
 
 const copied = ref('')
+// 以下内容与 GitHub profile README（code-chenxi/code-chenxi）保持一致
+const life = [
+  { emoji: '🎧', zh: ['听歌', '写代码时挂着 Spotify，歌单跟着心情走'], en: ['Music', 'Spotify on while coding, playlists follow the mood'] },
+  { emoji: '📖', zh: ['阅读', '《Python 编程：从入门到实践》、FastAPI 官方文档，边读边记笔记'], en: ['Reading', 'Python Crash Course and the FastAPI docs, notes as I go'] },
+  { emoji: '🍵', zh: ['喝茶', '工位常备一杯茶，提神也静心'], en: ['Tea', 'A cup of tea always on the desk'] },
+  { emoji: '☕', zh: ['喝咖啡', '赶进度的时候靠咖啡续命'], en: ['Coffee', 'Coffee keeps deadlines alive'] },
+  { emoji: '🍳', zh: ['下厨', '配方实测入库，见做饭仓库 chenxi-kitchen'], en: ['Cooking', 'Tested recipes go into the chenxi-kitchen repo'] }
+]
+const doing = [
+  { emoji: '🤖', zh: ['AI 应用开发', '12 周 Python Agent 计划：工具调用、流式、审批、RAG、MCP', '进行中'], en: ['AI apps', '12-week Python Agent plan: tools, streaming, approval, RAG, MCP', 'In progress'] },
+  { emoji: '📚', zh: ['学习工作台', '思维导图、双份笔记、Notebook 代码区、全站索引', '已上线'], en: ['Study workbench', 'Mind maps, dual notes, notebook code area, site index', 'Live'] },
+  { emoji: '🚙', zh: ['车联网模拟', '模拟 T-Box 经 MQTT 上报，Vue 3 车机界面，远程控制', '进行中'], en: ['Telematics sim', 'Simulated T-Box over MQTT, Vue 3 cockpit UI, remote control', 'In progress'] },
+  { emoji: '🍳', zh: ['做饭仓库', '实测配方平铺入库，攒够 10 道发版', '进行中'], en: ['Recipe repo', 'Tested recipes, flat files; release at ten dishes', 'In progress'] }
+]
+const stack = [
+  { zh: '语言', en: 'Languages', items: [['Java', '#ed8b00'], ['Python', '#3776ab'], ['TypeScript', '#3178c6'], ['SQL', '#336791']] },
+  { zh: '后端', en: 'Backend', items: [['Spring Boot', '#6db33f'], ['FastAPI', '#009688'], ['REST API', '#009688'], ['Pydantic', '#e92063']] },
+  { zh: '前端', en: 'Frontend', items: [['Vue 3', '#4fc08d'], ['Vite', '#646cff'], ['HTML5', '#e34f26'], ['CSS3', '#1572b6']] },
+  { zh: '数据 / 工具与协议', en: 'Data / Tools & Protocols', items: [['MySQL', '#4479a1'], ['PostgreSQL', '#4169e1'], ['Redis', '#dc382d'], ['SQLite', '#003b57'], ['MQTT', '#660066'], ['Docker', '#2496ed'], ['Git', '#f05032'], ['GitHub Actions', '#2088ff']] }
+]
+const proficiency = [
+  { zh: '☕ Java / Spring Boot', en: '☕ Java / Spring Boot', pct: 80, color: '#ed8b00' },
+  { zh: '🐘 MySQL / PostgreSQL', en: '🐘 MySQL / PostgreSQL', pct: 70, color: '#4169e1' },
+  { zh: '⚡ Redis / MQTT / Docker', en: '⚡ Redis / MQTT / Docker', pct: 60, color: '#dc382d' },
+  { zh: '🖖 Vue 3 / TypeScript', en: '🖖 Vue 3 / TypeScript', pct: 50, color: '#4fc08d' },
+  { zh: '🐍 Python / FastAPI 🌱 学习中', en: '🐍 Python / FastAPI 🌱 learning', pct: 50, color: '#3776ab' }
+]
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text) } catch (e) {
     const ta = document.createElement('textarea')
@@ -29,10 +55,10 @@ function contactHref(s) {
     <div class="profile-banner">
       <div class="profile-banner__bg"></div>
       <div class="profile-banner__content">
-        <SiteLogo :size="96" :radius="26" />
+        <AuthorAvatar :size="96" :radius="26" />
         <h1 class="profile-name">{{ t('authorName') }}</h1>
         <p class="profile-title">{{ t('job') }}</p>
-        <p v-if="siteConfig.location" class="profile-location"><Icon name="pin" :size="14" /> {{ t('location') }}</p>
+        <p v-if="siteConfig.location" class="profile-location">📍 {{ t('location') }}</p>
         <p class="profile-bio">{{ t('signature') }}</p>
         <div class="profile-tags">
           <span v-for="tag in t('authorTags')" :key="tag" class="tag">{{ tag }}</span>
@@ -41,24 +67,63 @@ function contactHref(s) {
     </div>
 
     <div class="section-card">
-      <div class="section-header"><span class="section-icon"><Icon name="user" :size="20" /></span><h2 class="section-title">{{ t('aboutMe') }}</h2></div>
+      <div class="section-header"><h2 class="section-title">{{ t('aboutMe') }}</h2></div>
       <div class="section-content" v-html="lang === 'en' ? siteConfig.aboutHtmlEn : siteConfig.aboutHtml"></div>
     </div>
 
+
     <div class="section-card">
-      <div class="section-header"><span class="section-icon"><Icon name="wrench" :size="20" /></span><h2 class="section-title">{{ t('myStack') }}</h2></div>
-      <div class="section-content">
-        <div v-for="g in siteConfig.skillGroups" :key="g.title" class="skill-group">
-          <div class="skill-group__title">{{ lang === 'en' ? g.titleEn : g.title }}</div>
-          <div class="skill-list">
-            <span v-for="i in g.items" :key="i.name" class="skill-item" :class="`skill-item--${i.color}`">{{ i.name }}</span>
-          </div>
+      <div class="section-header"><h2 class="section-title">{{ lang === 'en' ? 'Life' : '生活' }}</h2></div>
+      <div class="life-grid">
+        <div v-for="i in life" :key="i.emoji" class="life-item">
+          <span class="life-item__emoji">{{ i.emoji }}</span>
+          <div><div class="life-item__name">{{ lang === 'en' ? i.en[0] : i.zh[0] }}</div>
+          <div class="life-item__desc">{{ lang === 'en' ? i.en[1] : i.zh[1] }}</div></div>
         </div>
       </div>
     </div>
 
     <div class="section-card">
-      <div class="section-header"><span class="section-icon"><Icon name="file" :size="20" /></span><h2 class="section-title">{{ t('siteStack') }}</h2></div>
+      <div class="section-header"><h2 class="section-title">{{ lang === 'en' ? 'Currently' : '当前在做' }}</h2></div>
+      <div class="doing-list">
+        <div v-for="i in doing" :key="i.emoji" class="doing-item">
+          <span class="doing-item__emoji">{{ i.emoji }}</span>
+          <div class="doing-item__main">
+            <div class="doing-item__name">{{ lang === 'en' ? i.en[0] : i.zh[0] }}</div>
+            <div class="doing-item__desc">{{ lang === 'en' ? i.en[1] : i.zh[1] }}</div>
+          </div>
+          <span class="doing-item__status">{{ lang === 'en' ? i.en[2] : i.zh[2] }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header"><h2 class="section-title">{{ t('myStack') }}</h2></div>
+      <div class="section-content">
+        <div v-for="g in stack" :key="g.zh" class="skill-group">
+          <div class="skill-group__title">{{ lang === 'en' ? g.en : g.zh }}</div>
+          <div class="skill-list">
+            <span v-for="i in g.items" :key="i[0]" class="stack-chip" :style="{ background: i[1] }">{{ i[0] }}</span>
+          </div>
+        </div>
+        <div class="prof-title">{{ lang === 'en' ? 'Proficiency (self-rated)' : '熟练度（自评）' }}</div>
+        <div v-for="p in proficiency" :key="p.zh" class="prof-row">
+          <span class="prof-row__name">{{ lang === 'en' ? p.en : p.zh }}</span>
+          <span class="prof-bar"><i :style="{ width: p.pct + '%', background: p.color }"></i></span>
+          <span class="prof-row__pct">{{ p.pct }}%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header"><h2 class="section-title">{{ lang === 'en' ? 'GitHub Contributions' : '贡献热力图' }}</h2></div>
+      <a class="heatmap" href="https://github.com/code-chenxi" target="_blank" rel="noopener">
+        <img src="https://ghchart.rshah.org/409eff/code-chenxi" alt="code-chenxi GitHub contribution chart" loading="lazy" />
+      </a>
+    </div>
+
+    <div class="section-card">
+      <div class="section-header"><h2 class="section-title">{{ t('siteStack') }}</h2></div>
       <div class="section-content">
         <div class="site-intro" v-html="lang === 'en' ? siteConfig.siteIntroHtmlEn : siteConfig.siteIntroHtml"></div>
         <div class="info-grid">
@@ -75,7 +140,7 @@ function contactHref(s) {
     </div>
 
     <div v-if="visibleSocial.length" class="section-card">
-      <div class="section-header"><span class="section-icon"><Icon name="mail" :size="20" /></span><h2 class="section-title">{{ t('contactMe') }}</h2></div>
+      <div class="section-header"><h2 class="section-title">{{ t('contactMe') }}</h2></div>
       <div class="contact-grid">
         <template v-for="s in visibleSocial" :key="s.type">
           <a v-if="contactHref(s)" class="contact-item" :href="contactHref(s)" target="_blank" rel="noopener">
@@ -131,6 +196,31 @@ function contactHref(s) {
 .skill-item--orange { background: rgba(230,162,60,.12); color: #d98e1f; }
 .skill-item--purple { background: rgba(144,147,199,.14); color: #7c80b8; }
 .skill-item--pink { background: rgba(255,105,180,.1); color: #f0529e; }
+.life-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.life-item { display: flex; gap: 12px; padding: 14px 16px; background: var(--front-soft-bg); border-radius: 10px; }
+.life-item__emoji { font-size: 22px; line-height: 1.3; }
+.life-item__name { font-weight: 600; color: var(--front-text-title); font-size: 14px; }
+.life-item__desc { font-size: 13px; color: var(--front-text-muted); margin-top: 2px; line-height: 1.6; }
+.doing-list { display: flex; flex-direction: column; }
+.doing-item { display: flex; align-items: center; gap: 14px; padding: 13px 4px; border-bottom: 1px solid var(--front-border-light); }
+.doing-item:last-child { border-bottom: none; }
+.doing-item__emoji { font-size: 22px; }
+.doing-item__main { flex: 1; min-width: 0; }
+.doing-item__name { font-weight: 600; color: var(--front-text-title); font-size: 14px; }
+.doing-item__desc { font-size: 13px; color: var(--front-text-muted); margin-top: 1px; }
+.doing-item__status { font-size: 12px; color: var(--el-color-primary); background: var(--front-tint-blue); padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.stack-chip { padding: 5px 12px; font-size: 13px; font-weight: 600; color: #fff; border-radius: 6px; letter-spacing: .02em; transition: transform .2s, box-shadow .2s; }
+.stack-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--front-shadow-color); }
+.prof-title { font-size: 14px; font-weight: 600; color: var(--front-text-title); margin: 22px 0 12px; }
+.prof-row { display: flex; align-items: center; gap: 14px; padding: 7px 0; }
+.prof-row__name { width: 220px; flex-shrink: 0; font-size: 13.5px; color: var(--front-text-secondary); }
+.prof-bar { flex: 1; height: 8px; border-radius: 20px; background: var(--front-soft-bg); overflow: hidden; }
+.prof-bar i { display: block; height: 100%; border-radius: 20px; }
+.prof-row__pct { width: 42px; text-align: right; font-size: 13px; font-weight: 600; color: var(--front-text-title); }
+.heatmap { display: block; background: #fff; border: 1px solid var(--front-border-light); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.heatmap img { display: block; width: 100%; min-width: 560px; }
+.profile-banner__content .author-avatar { margin: -48px auto 0; border: 4px solid var(--front-card-bg); box-shadow: 0 4px 12px var(--front-shadow-color); position: relative; }
+@media (max-width: 640px) { .life-grid { grid-template-columns: 1fr; } .prof-row__name { width: 150px; } }
 .site-intro { margin-bottom: 20px; padding: 12px 16px; background: var(--front-tint-blue); border-radius: 8px; font-size: 14px; }
 .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
 .info-item { padding: 12px 16px; background: var(--front-soft-bg); border-radius: 8px; border-left: 3px solid var(--el-color-primary); }
