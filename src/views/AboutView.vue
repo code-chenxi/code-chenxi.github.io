@@ -151,23 +151,6 @@ function contactHref(s) {
       </div>
     </div>
 
-    <div v-if="visibleSocial.length" class="section-card">
-      <div class="section-header"><h2 class="section-title">{{ t('contactMe') }}</h2></div>
-      <div class="contact-grid">
-        <template v-for="s in visibleSocial" :key="s.type">
-          <a v-if="contactHref(s)" class="contact-item" :href="contactHref(s)" target="_blank" rel="noopener">
-            <span class="social-link" :class="`social-link--${s.type}`"><SocialIcon :type="s.type" /></span>
-            <span class="contact-item__name">{{ lang === 'en' && s.nameEn ? s.nameEn : s.name }}</span>
-            <span class="contact-item__sub">{{ s.sub }}</span>
-          </a>
-          <div v-else class="contact-item" :title="t('copy')" @click="copyText(s.value)">
-            <span class="social-link" :class="`social-link--${s.type}`"><SocialIcon :type="s.type" /></span>
-            <span class="contact-item__name">{{ lang === 'en' && s.nameEn ? s.nameEn : s.name }}</span>
-            <span class="contact-item__sub">{{ copied === s.value ? t('copied') : s.sub }}</span>
-          </div>
-        </template>
-      </div>
-    </div>
   </div>
 </template>
 

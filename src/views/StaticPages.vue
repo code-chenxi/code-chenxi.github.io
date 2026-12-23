@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { posts, columns, seriesList, site } from '../posts.js'
-import { moments, resources, linkGroups, friendLinks, messages } from '../extra-data.js'
+import { moments as localMoments, resources, linkGroups, friendLinks, messages } from '../extra-data.js'
 import { t, term, lang } from '../i18n.js'
 import Icon from '../components/Icon.vue'
 import AuthorAvatar from '../components/AuthorAvatar.vue'
@@ -38,7 +38,49 @@ function mountGuestbook() {
   script.async = true
   guestbookEl.value.appendChild(script)
 }
-onMounted(mountGuestbook)
+// 说说托管在 GitHub Issues（label=moment），评论即回复；拉不到时用本地数据兜底
+const moments = ref(localMoments)
+const openReply = ref(null)
+async function loadMoments() {
+  if (props.kind !== 'moment') return
+  try {
+    const r = await fetch('https://api.github.com/repos/code-chenxi/code-chenxi.github.io/issues?labels=moment&state=open&per_page=50')
+    const data = await r.json()
+    if (!Array.isArray(data) || !data.length) return
+    moments.value = data.map((issue) => {
+      const meta = {}
+      const m = (issue.body || '').match(/<!-- moment-meta([\s\S]*?)-->/)
+      if (m) for (const line of m[1].trim().split('\n')) {
+        const i = line.indexOf(':')
+        if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim()
+      }
+      return {
+        issue: issue.number, comments: issue.comments,
+        content: (issue.body || '').replace(/<!-- moment-meta[\s\S]*?-->/, '').trim(),
+        datetime: meta.datetime, date: meta.date || issue.created_at.slice(0, 10),
+        location: meta.location, images: meta.images ? meta.images.split(',').map((x) => x.trim()) : []
+      }
+    }).sort((a, b) => (b.datetime || b.date).localeCompare(a.datetime || a.date))
+  } catch (e) { /* 本地兜底 */ }
+}
+function toggleReply(m, el) {
+  openReply.value = openReply.value === m.issue ? null : m.issue
+  if (openReply.value !== m.issue) return
+  setTimeout(() => {
+    const box = document.getElementById('moment-reply-' + m.issue)
+    if (!box || box.dataset.mounted) return
+    box.dataset.mounted = '1'
+    const script = document.createElement('script')
+    script.src = 'https://utteranc.es/client.js'
+    script.setAttribute('repo', 'code-chenxi/code-chenxi.github.io')
+    script.setAttribute('issue-number', String(m.issue))
+    script.setAttribute('theme', props.theme === 'dark' ? 'github-dark' : 'github-light')
+    script.setAttribute('crossorigin', 'anonymous')
+    script.async = true
+    box.appendChild(script)
+  }, 50)
+}
+onMounted(() => { mountGuestbook(); loadMoments() })
 watch(() => props.theme, mountGuestbook)
 </script>
 
@@ -191,6 +233,11 @@ watch(() => props.theme, mountGuestbook)
 .rank--2 { background: linear-gradient(135deg, #94a3b8, #64748b); color: #fff; }
 .rank--3 { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; }
 .top-badge { font-style: normal; font-size: 11px; color: #fff; background: #f56c6c; border-radius: 4px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
+.moment-foot { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--front-border-light); }
+.reply-btn { border: none; background: rgba(64,158,255,.1); color: var(--el-color-primary); font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 16px; cursor: pointer; transition: all .18s; }
+.reply-btn:hover { background: var(--el-color-primary); color: #fff; }
+.reply-link { font-size: 12px; color: var(--front-text-muted); }
+.moment-reply { margin-top: 10px; min-height: 120px; }
 .moment-list { display: flex; flex-direction: column; gap: 16px; }
 .moment-card { background: var(--front-card-bg); border-radius: 12px; padding: 18px 20px; box-shadow: var(--front-shadow-sm); }
 .moment-card.flat { box-shadow: none; border: 1px solid var(--front-border-light); margin-top: 14px; }
