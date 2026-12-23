@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { posts, columns, seriesList, site } from '../posts.js'
 import { moments, resources, linkGroups, friendLinks, messages } from '../extra-data.js'
-import { t } from '../i18n.js'
+import { t, term, lang } from '../i18n.js'
 import Icon from '../components/Icon.vue'
 import SiteLogo from '../components/SiteLogo.vue'
 
@@ -36,7 +36,7 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
 <template>
   <div>
     <div class="page-hero">
-      <h1 class="page-hero__title"><Icon :name="meta[0]" :size="26" /> {{ isDetail ? name : t(meta[1]) }}</h1>
+      <h1 class="page-hero__title"><Icon :name="meta[0]" :size="26" /> {{ isDetail ? term(name) : t(meta[1]) }}</h1>
       <p class="page-hero__desc">{{ t(meta[2]) }}</p>
     </div>
 
@@ -44,7 +44,7 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
     <div v-if="(kind === 'column' || kind === 'series') && !isDetail" class="card-grid">
       <a v-for="g in groups" :key="g.name" class="group-card" :href="`#/${kind}/${encodeURIComponent(g.name)}`">
         <div class="group-card__cover"><Icon :name="meta[0]" :size="26" /></div>
-        <div class="group-card__name">{{ g.name }}</div>
+        <div class="group-card__name">{{ term(g.name) }}</div>
         <div class="group-card__meta">{{ t('countTotal', g.count) }} · {{ t('latestUpdate') }} {{ g.latest }}</div>
         <div class="group-card__first">{{ g.posts[0]?.title }}</div>
       </a>
@@ -68,10 +68,10 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
       <div v-for="m in moments" :key="m.date + m.content" class="moment-card">
         <div class="moment-card__head">
           <SiteLogo :size="34" :radius="10" />
-          <span class="moment-card__author">{{ site.author }}</span>
+          <span class="moment-card__author">{{ t('authorName') }}</span>
           <span class="moment-card__date">{{ m.date }}</span>
         </div>
-        <p class="moment-card__body">{{ m.content }}</p>
+        <p class="moment-card__body">{{ lang === 'en' && m.contentEn ? m.contentEn : m.content }}</p>
       </div>
     </div>
 
@@ -80,7 +80,7 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
       <a v-for="(p, i) in hot" :key="p.slug" class="row-item" :href="`#/post/${p.slug}`">
         <span class="rank" :class="'rank--' + (i + 1)">{{ i + 1 }}</span>
         <span class="row-item__title">{{ p.title }}<em v-if="p.top" class="top-badge">{{ t('top') }}</em></span>
-        <span class="row-item__date">{{ p.category }} · {{ p.date }}</span>
+        <span class="row-item__date">{{ term(p.category) }} · {{ p.date }}</span>
       </a>
     </div>
 
@@ -89,8 +89,8 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
       <a v-for="r in resources" :key="r.name" class="group-card" :href="r.url" target="_blank" rel="noopener">
         <div class="group-card__cover">{{ initial(r.name) }}</div>
         <div class="group-card__name">{{ r.name }}</div>
-        <div class="group-card__meta">{{ r.tag }}</div>
-        <div class="group-card__first">{{ r.desc }}</div>
+        <div class="group-card__meta">{{ term(r.tag) }}</div>
+        <div class="group-card__first">{{ lang === 'en' && r.descEn ? r.descEn : r.desc }}</div>
       </a>
     </div>
 
@@ -100,18 +100,18 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
       <div v-if="!messages.length" class="empty-tip">{{ t('noMessages') }}</div>
       <div v-for="m in messages" :key="m.date + m.name" class="moment-card flat">
         <div class="moment-card__head"><span class="moment-card__author">{{ m.name }}</span><span class="moment-card__date">{{ m.date }}</span></div>
-        <p class="moment-card__body">{{ m.content }}</p>
+        <p class="moment-card__body">{{ lang === 'en' && m.contentEn ? m.contentEn : m.content }}</p>
       </div>
     </div>
 
     <!-- 链接（网址导航） -->
     <template v-else-if="kind === 'link'">
       <div v-for="g in linkGroups" :key="g.group" class="link-group">
-        <h2 class="link-group__title">{{ g.group }}</h2>
+        <h2 class="link-group__title">{{ term(g.group) }}</h2>
         <div class="card-grid">
           <a v-for="l in g.links" :key="l.name" class="group-card small" :href="l.url" target="_blank" rel="noopener">
-            <div class="group-card__name">{{ l.name }}</div>
-            <div class="group-card__first">{{ l.desc }}</div>
+            <div class="group-card__name">{{ term(l.name) }}</div>
+            <div class="group-card__first">{{ lang === 'en' && l.descEn ? l.descEn : l.desc }}</div>
           </a>
         </div>
       </div>
@@ -128,7 +128,7 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
       </div>
       <div v-else class="list-card pad">
         <div class="empty-tip">{{ t('noFriends') }}</div>
-        <p class="site-info"><b>{{ t('siteInfo') }}</b>：{{ site.name }} · https://code-chenxi.github.io/ · {{ site.author }}</p>
+        <p class="site-info"><b>{{ t('siteInfo') }}</b>：{{ t('siteName') }} · https://code-chenxi.github.io/ · {{ t('authorName') }}</p>
         <a class="cta-btn" href="https://github.com/code-chenxi/code-chenxi.github.io/issues/new?title=%E7%94%B3%E8%AF%B7%E5%8F%8B%E9%93%BE%EF%BC%9A" target="_blank" rel="noopener">{{ t('applyFriend') }} →</a>
       </div>
     </div>
@@ -142,7 +142,7 @@ const initial = (name) => name.trim().charAt(0).toUpperCase()
         <div v-if="!results.length" class="empty-tip">{{ t('noResult') }}</div>
         <a v-for="p in results" :key="p.slug" class="row-item" :href="`#/post/${p.slug}`">
           <span class="row-item__title">{{ p.title }}</span>
-          <span class="row-item__date">{{ p.category }} · {{ p.date }}</span>
+          <span class="row-item__date">{{ term(p.category) }} · {{ p.date }}</span>
         </a>
       </div>
     </div>

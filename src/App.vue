@@ -31,9 +31,17 @@ const active = computed(() => (page.value === 'post' ? 'home' : page.value))
 
 const theme = ref(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
 function toggleTheme() {
-  theme.value = theme.value === 'dark' ? 'light' : 'dark'
-  document.documentElement.dataset.theme = theme.value
-  try { localStorage.setItem('blog-theme', theme.value) } catch (e) {}
+  const apply = () => {
+    theme.value = theme.value === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme.value
+    try { localStorage.setItem('blog-theme', theme.value) } catch (e) {}
+  }
+  const root = document.documentElement
+  root.classList.add('theme-animating')
+  setTimeout(() => root.classList.remove('theme-animating'), 600)
+  // 支持 View Transition 的浏览器整页交叉淡化，不支持的走 CSS 颜色过渡
+  if (document.startViewTransition) document.startViewTransition(apply)
+  else apply()
 }
 </script>
 

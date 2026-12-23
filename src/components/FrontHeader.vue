@@ -1,37 +1,37 @@
 <script setup>
 import { ref } from 'vue'
 import { site } from '../posts.js'
-import { t, lang, toggleLang } from '../i18n.js'
+import { t, lang, setLang } from '../i18n.js'
 import SiteLogo from './SiteLogo.vue'
-import Icon from './Icon.vue'
 
 const { active } = defineProps({ active: { type: String, default: 'home' }, theme: { type: String, default: 'light' } })
 defineEmits(['toggle-theme'])
 
 // 父子菜单：照原 chenxi-blog 的归档/关于下拉思路，把能静态化的页面分组收纳
 const nav = [
-  { key: 'home', href: '#/' },
-  { key: 'navArticles', children: [
-    { key: 'archive', href: '#/archive', icon: 'archive' }, { key: 'category', href: '#/category', icon: 'folder' },
-    { key: 'tag', href: '#/tag', icon: 'tag' }, { key: 'hot', href: '#/hot', icon: 'flame' }
+  { key: 'home', emoji: '🏠', href: '#/' },
+  { key: 'navArticles', emoji: '📝', children: [
+    { key: 'archive', emoji: '🗂️', href: '#/archive', icon: 'archive' }, { key: 'category', emoji: '📁', href: '#/category', icon: 'folder' },
+    { key: 'tag', emoji: '🏷️', href: '#/tag', icon: 'tag' }, { key: 'hot', emoji: '🔥', href: '#/hot', icon: 'flame' }
   ] },
-  { key: 'navColumns', children: [
-    { key: 'column', href: '#/column', icon: 'book' }, { key: 'series', href: '#/series', icon: 'layers' }
+  { key: 'navColumns', emoji: '📚', children: [
+    { key: 'column', emoji: '📚', href: '#/column', icon: 'book' }, { key: 'series', emoji: '🗂️', href: '#/series', icon: 'layers' }
   ] },
-  { key: 'navMoments', children: [
-    { key: 'moment', href: '#/moment', icon: 'moment' }, { key: 'message', href: '#/message', icon: 'message' }
+  { key: 'navMoments', emoji: '💭', children: [
+    { key: 'moment', emoji: '💭', href: '#/moment', icon: 'moment' }, { key: 'message', emoji: '💬', href: '#/message', icon: 'message' }
   ] },
-  { key: 'navResources', children: [
-    { key: 'resource', href: '#/resource', icon: 'wrench' }, { key: 'link', href: '#/link', icon: 'link' },
-    { key: 'friend', href: '#/friend', icon: 'users' }
+  { key: 'navResources', emoji: '🧰', children: [
+    { key: 'resource', emoji: '🧰', href: '#/resource', icon: 'wrench' }, { key: 'link', emoji: '🔗', href: '#/link', icon: 'link' },
+    { key: 'friend', emoji: '🤝', href: '#/friend', icon: 'users' }
   ] },
-  { key: 'about', children: [
-    { key: 'about', href: '#/about', icon: 'user' },
-    { key: 'repo', href: 'https://github.com/code-chenxi/code-chenxi.github.io', icon: 'link', external: true }
+  { key: 'about', emoji: '👤', children: [
+    { key: 'about', emoji: '👤', href: '#/about', icon: 'user' },
+    { key: 'repo', emoji: '🐙', href: 'https://github.com/code-chenxi/code-chenxi.github.io', icon: 'link', external: true }
   ] }
 ]
 const childActive = (n) => n.children?.some((c) => c.key === active)
 const drawer = ref(false)
+const langOpen = ref(false)
 </script>
 
 <template>
@@ -39,18 +39,18 @@ const drawer = ref(false)
     <div class="front-header__inner">
       <a class="logo-text" href="#/">
         <SiteLogo :size="30" />
-        <span class="logo-name">{{ site.name }}</span>
+        <span class="logo-name">{{ t('siteName') }}</span>
       </a>
       <nav class="front-header__nav">
         <template v-for="n in nav" :key="n.key">
-          <a v-if="!n.children" class="nav-item" :class="{ active: active === n.key }" :href="n.href">{{ t(n.key) }}</a>
+          <a v-if="!n.children" class="nav-item" :class="{ active: active === n.key }" :href="n.href">{{ n.emoji }} {{ t(n.key) }}</a>
           <div v-else class="nav-group">
-            <span class="nav-item nav-item--parent" :class="{ active: childActive(n) }">{{ t(n.key) }}<i class="nav-caret">▾</i></span>
+            <span class="nav-item nav-item--parent" :class="{ active: childActive(n) }">{{ n.emoji }} {{ t(n.key) }}<i class="nav-caret">▾</i></span>
             <div class="nav-dropdown">
               <a v-for="c in n.children" :key="c.key + c.href" class="nav-dropdown__item"
                  :class="{ active: active === c.key && !c.external }" :href="c.href"
                  :target="c.external ? '_blank' : undefined" :rel="c.external ? 'noopener' : undefined">
-                <Icon :name="c.icon" :size="16" />{{ t(c.key) }}
+                <span class="nav-emoji">{{ c.emoji }}</span>{{ t(c.key) }}
               </a>
             </div>
           </div>
@@ -60,7 +60,13 @@ const drawer = ref(false)
         <a class="icon-btn" :title="t('search')" href="#/search">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </a>
-        <button class="lang-btn" :title="lang === 'zh' ? 'Switch to English' : '切换到中文'" @click="toggleLang">{{ lang === 'zh' ? 'EN' : '中' }}</button>
+        <div class="lang-select">
+          <button class="lang-btn" @click="langOpen = !langOpen">🌐 {{ lang === 'zh' ? '中文' : 'English' }}<i class="nav-caret">▾</i></button>
+          <div v-if="langOpen" class="lang-menu">
+            <button :class="{ active: lang === 'zh' }" @click="setLang('zh'); langOpen = false">中文<span v-if="lang === 'zh'">✓</span></button>
+            <button :class="{ active: lang === 'en' }" @click="setLang('en'); langOpen = false">English<span v-if="lang === 'en'">✓</span></button>
+          </div>
+        </div>
         <button class="icon-btn" :title="theme === 'dark' ? t('toLight') : t('toDark')" @click="$emit('toggle-theme')">
           <svg v-if="theme !== 'dark'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -72,13 +78,13 @@ const drawer = ref(false)
     </div>
     <nav v-if="drawer" class="front-header__drawer">
       <template v-for="n in nav" :key="n.key">
-        <a v-if="!n.children" class="drawer-item" :class="{ active: active === n.key }" :href="n.href" @click="drawer = false">{{ t(n.key) }}</a>
+        <a v-if="!n.children" class="drawer-item" :class="{ active: active === n.key }" :href="n.href" @click="drawer = false">{{ n.emoji }} {{ t(n.key) }}</a>
         <template v-else>
-          <div class="drawer-group">{{ t(n.key) }}</div>
+          <div class="drawer-group">{{ n.emoji }} {{ t(n.key) }}</div>
           <a v-for="c in n.children" :key="c.key + c.href" class="drawer-item drawer-item--child"
              :class="{ active: active === c.key && !c.external }" :href="c.href"
              :target="c.external ? '_blank' : undefined" :rel="c.external ? 'noopener' : undefined"
-             @click="drawer = false"><Icon :name="c.icon" :size="16" /> {{ t(c.key) }}</a>
+             @click="drawer = false">{{ c.emoji }} {{ t(c.key) }}</a>
         </template>
       </template>
     </nav>
@@ -132,6 +138,13 @@ const drawer = ref(false)
 .icon-btn:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
 .lang-btn { height: 36px; min-width: 40px; padding: 0 10px; border: 1px solid var(--front-border-light); background: transparent; border-radius: 8px; color: var(--front-text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
 .lang-btn:hover { background: var(--front-hover-bg); color: var(--el-color-primary); border-color: rgba(64,158,255,.35); }
+.lang-select { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 4px; }
+.lang-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 140px; padding: 6px; background: var(--front-card-bg); border: 1px solid var(--front-border-light); border-radius: 10px; box-shadow: 0 12px 32px var(--front-shadow-color); z-index: 120; animation: lang-pop .18s ease; }
+@keyframes lang-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.lang-menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 8px 12px; border: none; background: transparent; border-radius: 7px; font-size: 14px; color: var(--front-text-secondary); cursor: pointer; }
+.lang-menu button:hover { background: var(--front-hover-bg); color: var(--el-color-primary); }
+.lang-menu button.active { color: var(--el-color-primary); font-weight: 600; }
 .menu-btn { display: none; }
 .front-header__drawer { display: none; }
 @media (max-width: 768px) {

@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import Icon from './Icon.vue'
+import { term } from '../i18n.js'
 
 // 南丁格尔玫瑰图：每个条目角度相等，花瓣半径编码数量。
 // 手写 SVG，不引图表库；点击花瓣/图例筛选，点击中心恢复全部。
@@ -67,10 +68,10 @@ const petals = computed(() => {
            :class="{ 'rose-petal--active': active === p.name, 'rose-petal--dim': hasActive && active !== p.name }"
            :style="{ '--dx': p.dx + 'px', '--dy': p.dy + 'px' }"
            @click="emit('select', p.name)">
-          <title>{{ p.name }} · {{ p.count }} ({{ p.percent }}%)</title>
+          <title>{{ term(p.name) }} · {{ p.count }} ({{ p.percent }}%)</title>
           <path :d="p.path" :fill="p.color" />
           <text :x="p.labelX" :y="p.labelY" class="rose-petal__label" text-anchor="middle">
-            {{ p.name }} {{ p.count }}
+            {{ term(p.name) }} {{ p.count }}
           </text>
         </g>
         <g class="rose-center" @click="emit('clear')">
@@ -93,7 +94,7 @@ const petals = computed(() => {
               :class="{ 'rose-legend__row--active': active === p.name }"
               @click="emit('select', p.name)">
         <span class="rose-legend__dot" :style="{ background: p.color }"></span>
-        <span class="rose-legend__name">{{ p.name }}</span>
+        <span class="rose-legend__name">{{ term(p.name) }}</span>
         <span class="rose-legend__bar"><i :style="{ width: p.percent + '%', background: p.color }"></i></span>
         <span class="rose-legend__count">{{ p.count }} · {{ p.percent }}%</span>
       </button>

@@ -52,7 +52,7 @@ body {
   font-feature-settings: 'kern' 1, 'liga' 1;
   background: var(--page-bg);
   color: var(--front-text-body);
-  transition: background 0.25s, color 0.25s;
+  transition: background 0.45s ease, color 0.45s ease;
 }
 h1, h2, h3, h4 { letter-spacing: 0.005em; }
 button, input { font-family: inherit; }
@@ -130,3 +130,10 @@ a { color: inherit; text-decoration: none; }
 .social-link--github:hover { background: #24292f; }
 .social-link--gitee:hover { background: #c71d23; }
 .social-link--email:hover { background: #409eff; }
+
+/* 主题切换动画：切换期间全站颜色类属性平滑过渡 */
+html.theme-animating *, html.theme-animating *::before, html.theme-animating *::after {
+  transition: background-color .45s ease, background .45s ease, color .45s ease,
+    border-color .45s ease, box-shadow .45s ease, fill .45s ease, stroke .45s ease !important;
+}
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }

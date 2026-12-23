@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { posts, categories, tags } from '../posts.js'
-import { t } from '../i18n.js'
+import { t, term } from '../i18n.js'
 import RoseChart from '../components/RoseChart.vue'
 import Icon from '../components/Icon.vue'
 
@@ -40,10 +40,10 @@ const day = (d) => d.slice(8, 10)
     <template v-if="isCat">
       <RoseChart :items="categories" :active="active" :all-label="t('all')" :all-count="posts.length"
                  :center-value="filtered.length"
-                 :center-label="active === 'all' ? t('all') : active"
+                 :center-label="active === 'all' ? t('all') : term(active)"
                  :hint="t('roseHint')" @select="onRoseSelect" @clear="onRoseClear" />
       <div class="current-category">
-        <h2 class="current-category__title"><Icon name="folder" :size="18" /> {{ active === 'all' ? t('all') : active }}</h2>
+        <h2 class="current-category__title"><Icon name="folder" :size="18" /> {{ active === 'all' ? t('all') : term(active) }}</h2>
         <span class="current-category__count">{{ t('countTotal', filtered.length) }}</span>
       </div>
       <div v-if="!filtered.length" class="empty-tip">{{ t('emptyCategory') }}</div>
@@ -57,16 +57,16 @@ const day = (d) => d.slice(8, 10)
     <template v-else>
       <RoseChart :items="tags" :active="active" :all-label="t('all')" :all-count="posts.length"
                  :center-value="active ? filtered.length : posts.length"
-                 :center-label="active || t('all')"
+                 :center-label="active ? term(active) : t('all')"
                  :hint="t('roseHint')" @select="onRoseSelect" @clear="onRoseClear" />
       <div class="tag-cloud">
         <span v-for="(tag, i) in tags" :key="tag.name" class="tag-cloud-item"
               :class="{ 'tag-cloud-item--active': active === tag.name }" :style="tagStyle(tag, i)"
-              @click="active = active === tag.name ? '' : tag.name">{{ tag.name }}<sup>{{ tag.count }}</sup></span>
+              @click="active = active === tag.name ? '' : tag.name">{{ term(tag.name) }}<sup>{{ tag.count }}</sup></span>
       </div>
       <div v-if="active" class="tag-articles">
         <div class="tag-articles__header">
-          <span class="tag-articles__title"><Icon name="tag" :size="16" /> {{ t('articlesOf', active) }}</span>
+          <span class="tag-articles__title"><Icon name="tag" :size="16" /> {{ t('articlesOf', term(active)) }}</span>
           <button class="clear-btn" @click="active = ''">{{ t('clear') }}</button>
         </div>
         <div v-if="!filtered.length" class="empty-tip">{{ t('emptyTag') }}</div>
