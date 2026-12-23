@@ -37,6 +37,9 @@ export const posts = Object.entries(files)
       title: meta.title || slug,
       date: meta.date || '',
       category: meta.category || '未分类',
+      column: meta.column || '',
+      series: meta.series || '',
+      seriesOrder: Number(meta.seriesOrder) || 0,
       tags: Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : [],
       cover: meta.cover || '',
       summary: meta.summary || excerpt(body),
@@ -53,6 +56,18 @@ export const categories = [...new Set(posts.map((p) => p.category))]
 export const tags = [...new Set(posts.flatMap((p) => p.tags))]
   .map((name) => ({ name, count: posts.filter((p) => p.tags.includes(name)).length }))
   .sort((a, b) => b.count - a.count)
+
+// 专栏/系列：由文章 frontmatter 的 column / series 字段聚合
+const groupBy = (key) => [...new Set(posts.map((p) => p[key]).filter(Boolean))]
+  .map((name) => ({
+    name,
+    posts: posts.filter((p) => p[key] === name)
+      .sort((a, b) => (a.seriesOrder - b.seriesOrder) || a.date.localeCompare(b.date)),
+    count: posts.filter((p) => p[key] === name).length,
+    latest: posts.filter((p) => p[key] === name).map((p) => p.date).sort().pop() || ''
+  }))
+export const columns = groupBy('column')
+export const seriesList = groupBy('series')
 
 export const site = {
   name: siteConfig.name,

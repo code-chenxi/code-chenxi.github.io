@@ -1,4 +1,7 @@
 ---
+column: Python Agent
+series: FastAPI 学习笔记
+seriesOrder: 1
 title: FastAPI 依赖注入：用 Spring 的脑子理解 Depends
 date: 2026-12-16
 category: 技术

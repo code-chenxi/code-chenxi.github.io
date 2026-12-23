@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { posts, categories, tags } from '../posts.js'
 import { t } from '../i18n.js'
+import RoseChart from '../components/RoseChart.vue'
 
 const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' } })
 const isCat = computed(() => props.kind === 'category')
@@ -17,6 +18,12 @@ const tagStyle = (tag, i) => {
   const max = Math.max(...tags.map((x) => x.count), 1)
   return { fontSize: 14 + Math.round((tag.count / max) * 12) + 'px', color: cloudColors[i % cloudColors.length], fontWeight: tag.count >= max ? 700 : 500 }
 }
+// 玫瑰图点选：分类再点一次回到全部，标签再点一次取消
+const onRoseSelect = (name) => {
+  if (isCat.value) active.value = active.value === name ? 'all' : name
+  else active.value = active.value === name ? '' : name
+}
+const onRoseClear = () => { active.value = isCat.value ? 'all' : '' }
 const month = (d) => t('month', Number(d.slice(5, 7)))
 const day = (d) => d.slice(8, 10)
 </script>
@@ -29,11 +36,10 @@ const day = (d) => d.slice(8, 10)
       <p class="page-hero__desc">{{ t(isCat ? 'categoryDesc' : 'tagDesc') }}</p>
     </div>
     <template v-if="isCat">
-      <div class="category-tabs"><div class="category-tabs__list">
-        <span class="category-tab" :class="{ 'category-tab--active': active === 'all' }" @click="active = 'all'">🗂 {{ t('all') }}</span>
-        <span v-for="c in categories" :key="c.name" class="category-tab"
-              :class="{ 'category-tab--active': active === c.name }" @click="active = c.name">📁 {{ c.name }}<small>{{ c.count }}</small></span>
-      </div></div>
+      <RoseChart :items="categories" :active="active" :all-label="t('all')" :all-count="posts.length"
+                 :center-value="filtered.length"
+                 :center-label="active === 'all' ? t('all') : active"
+                 :hint="t('roseHint')" @select="onRoseSelect" @clear="onRoseClear" />
       <div class="current-category">
         <h2 class="current-category__title">🗂 {{ active === 'all' ? t('all') : active }}</h2>
         <span class="current-category__count">{{ t('countTotal', filtered.length) }}</span>
@@ -47,6 +53,10 @@ const day = (d) => d.slice(8, 10)
       </div>
     </template>
     <template v-else>
+      <RoseChart :items="tags" :active="active" :all-label="t('all')" :all-count="posts.length"
+                 :center-value="active ? filtered.length : posts.length"
+                 :center-label="active || t('all')"
+                 :hint="t('roseHint')" @select="onRoseSelect" @clear="onRoseClear" />
       <div class="tag-cloud">
         <span v-for="(tag, i) in tags" :key="tag.name" class="tag-cloud-item"
               :class="{ 'tag-cloud-item--active': active === tag.name }" :style="tagStyle(tag, i)"
@@ -70,12 +80,6 @@ const day = (d) => d.slice(8, 10)
 </template>
 
 <style scoped>
-.category-tabs { background: var(--front-card-bg); border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; box-shadow: var(--front-shadow-sm); overflow-x: auto; }
-.category-tabs__list { display: flex; gap: 8px; white-space: nowrap; }
-.category-tab { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 20px; font-size: 13px; color: var(--front-text-secondary); cursor: pointer; transition: all .2s; border: 1px solid transparent; }
-.category-tab small { font-size: 11px; color: var(--front-text-faint); }
-.category-tab:hover { color: var(--el-color-primary); background: var(--front-hover-bg); }
-.category-tab--active { color: var(--el-color-primary); background: var(--front-hover-bg); border-color: rgba(64,158,255,.25); font-weight: 600; }
 .current-category { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding: 16px 20px; background: var(--front-card-bg); border-radius: 10px; box-shadow: var(--front-shadow-sm); border-bottom: 2px solid var(--el-color-primary); }
 .current-category__title { font-size: 18px; font-weight: 700; color: var(--front-text-title); }
 .current-category__count { font-size: 12px; color: var(--front-text-muted); background: var(--front-hover-bg); padding: 4px 12px; border-radius: 12px; }
