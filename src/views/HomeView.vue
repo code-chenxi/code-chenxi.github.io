@@ -1,7 +1,7 @@
 <script setup>
 import { t, lang, term } from '../i18n.js'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { posts, categories, tags, columns, seriesList } from '../posts.js'
+import { posts, categories, tags, columns, seriesList, randomCover } from '../posts.js'
 import { moments } from '../extra-data.js'
 import ArticleCard from '../components/post/ArticleCard.vue'
 import AuthorAvatar from '../components/common/AuthorAvatar.vue'
@@ -33,6 +33,7 @@ function goPage(p) {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 const banner = computed(() => posts[0])
+const heroCoverFailed = ref(false)
 // 说说轮播：最近三条，4 秒自动切换
 const latestMoments = moments.slice(0, 3)
 const cur = ref(0)
@@ -47,33 +48,52 @@ onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
-  <div>
-    <!-- 轮播 Banner 位：原站是轮播图，这里用{{ t('latest') }}做一张大横幅 -->
-    <a v-if="banner" class="banner-item" :href="`#/post/${banner.slug}`">
-      <div class="banner-item__content">
-        <div class="banner-item__badge">{{ t('latest') }}</div>
-        <h2 class="banner-item__title">{{ banner.title }}</h2>
-        <p class="banner-item__desc">{{ banner.summary }}</p>
-        <span class="banner-item__btn">{{ t('readMore') }}</span>
+  <div class="home">
+    <!-- 头条：杂志分栏 -->
+    <a v-if="banner" class="hero" :href="`#/post/${banner.slug}`">
+      <div class="hero__text">
+        <span class="hero__eyebrow">✨ {{ t('latest') }}</span>
+        <h2 class="hero__title">{{ banner.title }}</h2>
+        <p class="hero__desc">{{ banner.summary }}</p>
+        <div class="hero__meta">
+          <span>{{ banner.date }}</span><span class="dot">·</span>
+          <span>{{ term(banner.category) }}</span><span class="dot">·</span>
+          <span>{{ banner.words }} {{ t('words') }}</span>
+        </div>
+        <span class="hero__btn">{{ t('readMore') }}</span>
+      </div>
+      <div class="hero__cover">
+        <img v-if="!heroCoverFailed" :src="banner.cover || randomCover(banner)" alt="" loading="eager" decoding="async" @error="heroCoverFailed = true" />
+        <span v-else class="hero__glyph">{{ banner.title.replace(/^[【\[（(\s]+/, '').slice(0, 1) }}</span>
       </div>
     </a>
 
-    <div class="moment-carousel">
-      <div class="moment-carousel__head">
-        <span>💭 {{ t('moment') }}</span>
-        <a href="#/moment">{{ t('viewAll') }} →</a>
-      </div>
+    <!-- 说说条 -->
+    <div class="moment-strip">
+      <span class="moment-strip__label">💭 {{ t('moment') }}</span>
       <a href="#/moment" class="moment-slide" :key="cur">
-        <AuthorAvatar :size="34" :radius="10" />
+        <AuthorAvatar :size="30" :radius="9" />
         <span class="moment-slide__main">
           <span class="moment-slide__text">{{ lang === 'en' && latestMoments[cur].contentEn ? latestMoments[cur].contentEn : latestMoments[cur].content }}</span>
           <span class="moment-slide__meta">{{ latestMoments[cur].datetime || latestMoments[cur].date }}<span v-if="latestMoments[cur].location"> · 📍{{ lang === 'en' ? (latestMoments[cur].locationEn || latestMoments[cur].location) : latestMoments[cur].location }}</span></span>
         </span>
         <img loading="lazy" decoding="async" v-if="latestMoments[cur].images?.length" class="moment-slide__img" :src="latestMoments[cur].images[0]" alt="" />
       </a>
-      <div class="moment-dots">
-        <button v-for="(m, i) in latestMoments" :key="i" :class="{ active: i === cur }" @click="go(i)"></button>
+      <div class="moment-strip__side">
+        <div class="moment-dots">
+          <button v-for="(m, i) in latestMoments" :key="i" :class="{ active: i === cur }" @click="go(i)" :aria-label="'moment ' + (i + 1)"></button>
+        </div>
+        <a class="moment-strip__all" href="#/moment">{{ t('viewAll') }} →</a>
       </div>
+    </div>
+
+    <!-- 文章区 -->
+    <div class="section-head">
+      <div>
+        <div class="section-head__eyebrow">Articles</div>
+        <h2 class="section-head__title">📝 {{ t('navArticles') }}</h2>
+      </div>
+      <a class="section-head__more" href="#/archive">{{ t('archive') }} →</a>
     </div>
 
     <div class="home-filters">
@@ -83,7 +103,9 @@ onUnmounted(() => clearInterval(timer))
       <button v-if="filter.kind" class="home-filter-clear" @click="filter = { kind: '', value: '' }; page = 1">✕ {{ t('clearFilter') }}（{{ filtered.length }}）</button>
     </div>
 
-    <ArticleCard v-for="p in list" :key="p.slug" :post="p" />
+    <div class="article-grid">
+      <ArticleCard v-for="p in list" :key="p.slug" :post="p" />
+    </div>
     <div v-if="!list.length" class="empty-tip">{{ t('noResult') }}</div>
     <nav v-if="pageCount > 1" class="pagination">
       <button class="page-btn" :disabled="page === 1" @click="goPage(page - 1)">‹ {{ t('prevPage') }}</button>
@@ -94,68 +116,86 @@ onUnmounted(() => clearInterval(timer))
 </template>
 
 <style scoped>
-.banner-item {
-  display: block; border-radius: 12px; overflow: hidden; margin-bottom: 20px;
-  background: linear-gradient(120deg, rgba(24, 38, 66, 0.92), rgba(91, 108, 255, 0.75) 60%, rgba(124, 92, 246, 0.8));
-  box-shadow: var(--front-shadow-sm); transition: transform 0.2s, box-shadow 0.2s;
+.hero {
+  display: grid; grid-template-columns: 1.15fr .85fr; overflow: hidden;
+  border-radius: 26px; color: #fff; position: relative;
+  background: linear-gradient(125deg, #1d2447 0%, #5b6cff 58%, #8a5cf6 100%);
+  box-shadow: 0 24px 52px rgba(64,52,140,.28);
+  transition: transform .25s ease, box-shadow .25s ease;
 }
-.banner-item:hover { transform: translateY(-2px); box-shadow: 0 6px 18px var(--front-shadow-color); }
-.banner-item__content { padding: 44px 40px 40px; color: #fff; }
-.banner-item__badge {
-  display: inline-block; font-size: 12px; padding: 3px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22); backdrop-filter: blur(4px); margin-bottom: 14px;
+.hero:hover { transform: translateY(-3px); box-shadow: 0 30px 60px rgba(64,52,140,.34); }
+.hero__text { padding: 40px 40px 36px; display: flex; flex-direction: column; align-items: flex-start; position: relative; z-index: 1; }
+.hero__eyebrow {
+  font-size: var(--fs-mini); font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(6px);
 }
-.banner-item__title { font-size: 28px; font-weight: 700; line-height: 1.35; margin-bottom: 10px; }
-.banner-item__desc {
-  font-size: 14.5px; line-height: 1.75; color: rgba(255, 255, 255, 0.88); max-width: 640px;
+.hero__title { font-size: var(--fs-display); font-weight: 800; line-height: 1.28; letter-spacing: -.015em; margin: 18px 0 12px; }
+.hero__desc {
+  font-size: 15px; line-height: 1.8; color: rgba(255,255,255,.88);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.banner-item__btn {
-  display: inline-block; margin-top: 18px; padding: 7px 20px; border-radius: 999px;
-  background: #fff; color: #2f7fd6; font-size: 13.5px; font-weight: 600;
+.hero__meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; font-size: var(--fs-small); font-weight: 600; color: rgba(255,255,255,.75); }
+.hero__btn {
+  margin-top: auto; padding-top: 0; transform: translateY(0);
+  display: inline-block; margin-top: 24px; padding: 11px 26px; border-radius: 999px;
+  background: #fff; color: #4c5ce0; font-size: 14px; font-weight: 800;
+  box-shadow: 0 12px 28px rgba(20,16,48,.28); transition: transform .2s;
 }
-.pagination { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 26px 0 8px; flex-wrap: wrap; }
-.page-btn { border: 1px solid var(--front-border-light); background: var(--front-card-bg); color: var(--front-text-secondary); border-radius: 10px; padding: 8px 16px; font-size: 13.5px; cursor: pointer; transition: all .18s; }
-.page-btn.num { min-width: 38px; padding: 8px 0; font-weight: 600; }
-.page-btn:hover:not(:disabled) { border-color: var(--brand-primary); color: var(--brand-primary); transform: translateY(-1px); }
-.page-btn.active { background: linear-gradient(120deg,#5b6cff,#8a5cf6); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(91,108,255,.35); }
-.page-btn:disabled { opacity: .4; cursor: not-allowed; }
-.moment-carousel { background: var(--front-card-bg); border-radius: 12px; box-shadow: var(--front-shadow-sm); padding: 16px 20px 12px; margin-bottom: 16px; }
-.moment-carousel__head { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; color: var(--front-text-title); margin-bottom: 12px; }
-.moment-carousel__head a { font-size: 12.5px; font-weight: 500; color: var(--brand-primary); }
-.moment-slide { display: flex; gap: 14px; align-items: center; animation: moment-in .45s ease both; min-height: 64px; }
-@keyframes moment-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
-.moment-slide__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.moment-slide__text { font-size: 14.5px; line-height: 1.7; color: var(--front-text-body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.moment-slide__meta { font-size: 12px; color: var(--front-text-muted); }
-.moment-slide__img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
-.moment-dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+.hero:hover .hero__btn { transform: translateX(4px); }
+.hero__cover { position: relative; min-height: 300px; overflow: hidden;
+  background: linear-gradient(150deg, rgba(255,154,98,.55), rgba(138,92,246,.55)); }
+.hero__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.hero:hover .hero__cover img { transform: scale(1.05); }
+.hero__glyph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 110px; font-weight: 800; color: rgba(255,255,255,.85); text-shadow: 0 10px 36px rgba(0,0,0,.3); }
+.hero__cover::after { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(91,108,255,.45), transparent 45%), linear-gradient(0deg, rgba(29,36,71,.25), transparent 55%); }
+
+.moment-strip {
+  display: flex; align-items: center; gap: var(--sp-5);
+  margin-top: var(--sp-5); padding: 16px 20px;
+  background: linear-gradient(160deg, rgba(91,108,255,.07), rgba(255,154,98,.07)), var(--front-card-bg);
+  border: 1px solid rgba(138,92,246,.22); border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(64,52,140,.1);
+}
+.moment-strip__label { font-size: 15px; font-weight: 800; color: var(--front-text-title); white-space: nowrap; }
+.moment-slide { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; animation: moment-in .45s ease both; }
+@keyframes moment-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.moment-slide__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.moment-slide__text { font-size: 14.5px; line-height: 1.65; color: var(--front-text-body);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.moment-slide__meta { font-size: var(--fs-mini); color: var(--front-text-muted); }
+.moment-slide__img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; flex-shrink: 0; }
+.moment-strip__side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+.moment-dots { display: flex; gap: 6px; }
 .moment-dots button { width: 7px; height: 7px; border-radius: 20px; border: none; background: var(--front-border); cursor: pointer; padding: 0; transition: all .3s; }
-.moment-dots button.active { width: 22px; background: var(--brand-primary); }
-.search-input {
-  width: 100%; padding: 11px 16px; border-radius: 10px; font-size: 14px;
-  border: 1px solid var(--front-border-light); background: var(--front-card-bg);
-  color: var(--front-text-body); outline: none; box-shadow: var(--front-shadow-sm);
-  transition: border-color 0.2s;
+.moment-dots button.active { width: 22px; background: var(--brand-grad); }
+.moment-strip__all { font-size: var(--fs-small); font-weight: 700; color: var(--brand-primary); white-space: nowrap; }
+
+.home-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--sp-5); }
+.home-filter-clear { border: none; background: rgba(245,108,108,.12); color: #f56c6c;
+  font-size: 13px; font-weight: 800; padding: 9px 18px; border-radius: 999px; cursor: pointer; min-height: 40px; }
+
+.article-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-5); align-items: stretch; }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 8px; margin: var(--sp-8) 0 var(--sp-2); flex-wrap: wrap; }
+.page-btn { min-width: 42px; height: 42px; padding: 0 16px; border-radius: 13px; border: 1px solid var(--front-border);
+  background: var(--front-card-bg); color: var(--front-text-secondary); font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s ease; }
+.page-btn:hover:not(:disabled) { border-color: var(--brand-primary); color: var(--brand-primary); transform: translateY(-2px); }
+.page-btn.active { color: #fff; border-color: transparent; background: var(--brand-grad); box-shadow: 0 10px 24px rgba(124,92,246,.35); }
+.page-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero__cover { min-height: 190px; order: -1; }
+  .hero__glyph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 110px; font-weight: 800; color: rgba(255,255,255,.85); text-shadow: 0 10px 36px rgba(0,0,0,.3); }
+.hero__cover::after { background: linear-gradient(0deg, rgba(91,108,255,.5), transparent 55%); }
+  .hero__text { padding: 26px 24px 28px; }
+  .article-grid { grid-template-columns: 1fr; }
 }
-.search-input:focus { border-color: var(--brand-primary); }
-.search-input::placeholder { color: var(--front-text-faint); }
-@media (max-width: 768px) {
-  .banner-item__content { padding: 28px 22px 26px; }
-  .banner-item__title { font-size: 21px; }
+@media (max-width: 560px) {
+  .moment-strip { flex-wrap: wrap; gap: var(--sp-3); padding: 14px 16px; }
+  .moment-slide { flex-basis: 100%; order: 3; }
+  .moment-strip__side { flex-direction: row; align-items: center; margin-left: auto; }
+  .home-filters { gap: 8px; }
 }
-.home-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
-.home-filter-select { display: inline-flex; align-items: center; gap: 9px; background: var(--front-card-bg);
-  border: 1px solid var(--front-border-light); border-radius: 999px; padding: 7px 8px 7px 16px;
-  box-shadow: 0 6px 18px rgba(15,23,42,.07); font-size: 13.5px; font-weight: 800; color: var(--front-text-title); }
-.home-filter-select select { border: none; outline: none; background: var(--front-soft-bg); color: var(--front-text-body);
-  font-size: 13.5px; font-weight: 700; padding: 7px 28px 7px 12px; border-radius: 999px; cursor: pointer; max-width: 170px; }
-.home-filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.home-filter-label { font-size: 13px; font-weight: 800; color: var(--front-text-title); min-width: 74px; }
-.home-filter-chip { border: 1px solid var(--front-border); background: var(--front-soft-bg); color: var(--front-text-secondary);
-  font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all .2s ease; }
-.home-filter-chip:hover { border-color: var(--brand-primary); color: var(--brand-primary); transform: translateY(-1px); }
-.home-filter-chip.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #5b6cff, #a855f7); box-shadow: 0 8px 20px rgba(124,92,246,.35); }
-.home-filter-clear { align-self: flex-start; border: none; background: rgba(245,108,108,.12); color: #f56c6c;
-  font-size: 13px; font-weight: 800; padding: 7px 16px; border-radius: 999px; cursor: pointer; }
 </style>
