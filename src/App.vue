@@ -71,7 +71,15 @@ function toggleTheme() {
         <MusicView v-else-if="page === 'music'" />
         <NewsView v-else-if="page === 'news'" />
         <StaticPages v-else-if="['column', 'series', 'moment', 'hot', 'resource', 'message', 'link', 'friend'].includes(page)" :kind="page" :name="param" :theme="theme" />
-        <div v-else class="empty-tip">{{ t('pageNotFound') }}<a href="#/" style="color: var(--el-color-primary)">{{ t('backHome') }}</a>。</div>
+        <div v-else class="not-found">
+          <div class="not-found__code">404</div>
+          <h2>{{ t('pageNotFound') }}</h2>
+          <p>{{ t('notFoundDesc') }}</p>
+          <div class="not-found__actions">
+            <a class="not-found__btn primary" href="#/">🏠 {{ t('backHome') }}</a>
+            <a class="not-found__btn" href="#/archive">📅 {{ t('archive') }}</a>
+          </div>
+        </div>
       </div>
       <div v-if="page !== 'post' && page !== 'music'" class="front-main__right">
         <FrontSidebar />
