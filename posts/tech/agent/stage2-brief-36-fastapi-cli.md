@@ -1,6 +1,6 @@
 ---
 title: "FastAPI CLI（清单 阶段2 36-fastapi-cli）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习

@@ -1,6 +1,6 @@
 ---
 title: "云部署（清单 阶段3 06-cloud）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, Agent, RAG]
 column: Python Agent 学习

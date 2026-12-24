@@ -1,6 +1,6 @@
 ---
 title: "配置与环境变量 ⭐（清单 阶段2 27-settings）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习

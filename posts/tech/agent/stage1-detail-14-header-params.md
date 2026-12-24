@@ -1,6 +1,6 @@
 ---
 title: "请求头参数（清单 阶段1 14-header-params）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习

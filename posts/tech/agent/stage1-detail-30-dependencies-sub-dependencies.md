@@ -1,6 +1,6 @@
 ---
 title: "子依赖（清单 阶段1 30-dependencies-sub-dependencies）⭐"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习

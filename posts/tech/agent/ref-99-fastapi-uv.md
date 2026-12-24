@@ -1,6 +1,6 @@
 ---
 title: "FastAPI 与 uv 日常命令速查"
-date: 2026-12-23
+date: 2026-12-16
 category: 技术
 tags: [FastAPI, Python, 参考]
 column: Python Agent 学习

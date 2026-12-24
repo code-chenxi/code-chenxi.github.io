@@ -1,6 +1,6 @@
 ---
 title: "表单模型（清单 阶段1 21-request-form-models）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习

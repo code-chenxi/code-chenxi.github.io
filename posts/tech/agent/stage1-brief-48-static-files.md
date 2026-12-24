@@ -1,6 +1,6 @@
 ---
 title: "静态文件：挂载图片、CSS 与上传目录（清单 阶段1 48-static-files）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习

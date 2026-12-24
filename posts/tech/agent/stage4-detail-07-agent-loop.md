@@ -1,6 +1,6 @@
 ---
 title: "Agent Loop 与工具注册（清单 阶段4 07-agent-loop）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
