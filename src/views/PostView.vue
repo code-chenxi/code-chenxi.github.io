@@ -1,6 +1,7 @@
 <script setup>
 import { t, term } from '../i18n.js'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import GiscusComments from '../components/common/GiscusComments.vue'
 import { posts, randomCover } from '../posts.js'
 import AuthorAvatar from '../components/common/AuthorAvatar.vue'
 
@@ -113,6 +114,9 @@ async function onBodyClick(e) {
       <a v-if="next" class="post-nav__item right" :href="`#/post/${next.slug}`">
         <small>{{ t('next') }}</small><span>{{ next.title }}</span>
       </a>
+    </div>
+    <div class="post-comments">
+      <GiscusComments :key="post.slug" :term="`post-${post.slug}`" category="Show and tell" category-id="DIC_kwDOWeS78c4DOOgn" />
     </div>
     <div v-if="toast" class="copy-toast">✅ {{ toast }}</div>
     <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img loading="lazy" decoding="async" :src="lightbox" alt="" /></div>

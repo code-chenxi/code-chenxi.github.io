@@ -5,7 +5,7 @@ import { moments as localMoments, resources, linkGroups, friendLinks, messages }
 import { t, term, lang } from '../i18n.js'
 import Icon from '../components/common/Icon.vue'
 import AuthorAvatar from '../components/common/AuthorAvatar.vue'
-import IssueComments from '../components/common/IssueComments.vue'
+import GiscusComments from '../components/common/GiscusComments.vue'
 import Pagination from '../components/common/Pagination.vue'
 
 // 原 chenxi-blog 前台中能静态化的页面：专栏/系列/说说/热门/资源/留言/链接/友链/搜索
@@ -157,7 +157,7 @@ onMounted(() => { loadMoments(); loadHotSearch() })
           <button class="reply-btn" @click="toggleReply(m)">💬 {{ t('reply') }}<span v-if="m.comments"> ({{ m.comments }})</span></button>
           <a class="reply-link" :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">#{{ m.issue }} ↗</a>
         </div>
-        <IssueComments v-if="m.issue && openReply === m.issue" :issue="m.issue" />
+        <GiscusComments v-if="m.issue && openReply === m.issue" :term="`moment-${m.issue}`" category="Ideas" category-id="DIC_kwDOWeS78c4DOOgm" />
       </div>
       <button v-if="shown < moments.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ moments.length - shown }}）</button>
       <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" loading="lazy" decoding="async" /></div>
@@ -195,7 +195,7 @@ onMounted(() => { loadMoments(); loadHotSearch() })
     <!-- 留言：站内渲染 GitHub Issue #28 评论 -->
     <div v-else-if="kind === 'message'" class="list-card pad">
       <p class="guestbook-tip">💬 {{ t('guestbookTip') }}</p>
-      <IssueComments :issue="28" />
+      <GiscusComments term="guestbook" category="General" category-id="DIC_kwDOWeS78c4DOOgk" />
     </div>
 
     <!-- 链接（网址导航） -->
