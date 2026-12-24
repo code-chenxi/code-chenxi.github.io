@@ -1,6 +1,6 @@
 <script setup>
 import { t, term } from '../i18n.js'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import GiscusComments from '../components/common/GiscusComments.vue'
 import { posts, randomCover } from '../posts.js'
 import AuthorAvatar from '../components/common/AuthorAvatar.vue'
@@ -11,6 +11,7 @@ const post = computed(() => posts[idx.value])
 const prev = computed(() => posts[idx.value + 1])
 const next = computed(() => posts[idx.value - 1])
 function jump(id) {
+  expandTocTo(id)
   const el = document.getElementById(id)
   if (!el) return
   window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' })
@@ -48,15 +49,50 @@ async function copyLink() {
 onMounted(() => { addEventListener('scroll', onScroll); addEventListener('click', closeMenu) })
 onUnmounted(() => { removeEventListener('scroll', onScroll); removeEventListener('click', closeMenu) })
 const tocOpen = ref(true)
+// Multi-level TOC: every parent entry folds its subtree. Branches
+// start collapsed; scrolling expands the path to the active heading.
 const collapsed = ref(new Set())
-const tocTree = computed(() => {
-  const tree = []
+const tocMeta = computed(() => {
+  const parent = new Map()
+  const hasChildren = new Set()
+  const sectionNo = new Map()
+  const stack = []
+  let no = 0
   for (const h of post.value?.toc || []) {
-    if (h.level === 2 || !tree.length) tree.push({ ...h, children: [] })
-    else tree[tree.length - 1].children.push(h)
+    while (stack.length && stack[stack.length - 1].level >= h.level) stack.pop()
+    const p = stack[stack.length - 1]
+    parent.set(h.id, p ? p.id : null)
+    if (p) hasChildren.add(p.id)
+    if (h.level === 2) sectionNo.set(h.id, ++no)
+    stack.push(h)
   }
-  return tree
+  return { parent, hasChildren, sectionNo }
 })
+function tocAncestors(id) {
+  const out = []
+  let p = tocMeta.value.parent.get(id)
+  while (p) { out.push(p); p = tocMeta.value.parent.get(p) }
+  return out
+}
+function expandTocTo(id) {
+  if (!id) return
+  const next = new Set(collapsed.value)
+  for (const a of tocAncestors(id)) next.delete(a)
+  if (tocMeta.value.hasChildren.has(id)) next.delete(id)
+  collapsed.value = next
+}
+function resetToc() {
+  collapsed.value = new Set(tocMeta.value.hasChildren)
+  expandTocTo(activeId.value)
+}
+watch(() => props.slug, () => { activeId.value = ''; resetToc() })
+watch(activeId, (id) => expandTocTo(id))
+onMounted(resetToc)
+const visibleToc = computed(() =>
+  (post.value?.toc || []).filter(
+    (h) => !tocAncestors(h.id).some((a) => collapsed.value.has(a)),
+  ),
+)
 function toggleSection(id) {
   const next = new Set(collapsed.value)
   next.has(id) ? next.delete(id) : next.add(id)
@@ -77,14 +113,10 @@ async function onBodyClick(e) {
     <aside v-if="post.toc.length > 1" class="post-toc-side">
       <div class="post-toc__title"><span>📑 {{ t('toc') }}</span></div>
       <div class="toc-body">
-        <div v-for="(h, i) in tocTree" :key="h.id" class="toc-section">
-          <div class="toc-row">
-            <button class="toc-item lv2" :class="{ active: activeId === h.id }" @click="jump(h.id)"><span class="toc-no">{{ i + 1 }}</span>{{ h.text }}</button>
-            <button v-if="h.children.length" class="toc-fold" :class="{ open: !collapsed.has(h.id) }" @click="toggleSection(h.id)">▾</button>
-          </div>
-          <div v-show="!collapsed.has(h.id)" class="toc-children">
-            <button v-for="c in h.children" :key="c.id" class="toc-item" :class="['lv' + c.level, { active: activeId === c.id }]" @click="jump(c.id)">{{ c.text }}</button>
-          </div>
+        <div v-for="h in visibleToc" :key="h.id" class="toc-row" :style="{ marginLeft: (h.level - 2) * 14 + 'px' }">
+          <button v-if="tocMeta.hasChildren.has(h.id)" class="toc-fold" :class="{ open: !collapsed.has(h.id) }" :aria-expanded="!collapsed.has(h.id)" @click="toggleSection(h.id)">▾</button>
+          <span v-else class="toc-fold-spacer"></span>
+          <button class="toc-item" :class="['lv' + h.level, { active: activeId === h.id }]" @click="jump(h.id)"><span v-if="h.level === 2" class="toc-no">{{ tocMeta.sectionNo.get(h.id) }}</span>{{ h.text }}</button>
         </div>
       </div>
     </aside>
@@ -148,11 +180,13 @@ async function onBodyClick(e) {
 .toc-item { flex: 1; min-width: 0; text-align: left; border: none; background: transparent; cursor: pointer; border-radius: 8px; color: var(--front-text-secondary); transition: all .18s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toc-item.lv2 { font-size: 14px; font-weight: 600; color: var(--front-text-title); padding: 9px 10px; display: flex; align-items: center; gap: 9px; }
 .toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(91,108,255,.12); color: var(--brand-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-.toc-children .toc-item { display: block; width: 100%; font-size: 13px; padding: 7px 10px 7px 39px; position: relative; }
-.toc-children .toc-item::before { content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1.5px; background: var(--front-border-light); }
+.toc-item.lv3, .toc-item.lv4, .toc-item.lv5 { font-size: 13px; padding: 7px 10px; display: block; }
+.toc-item.lv4, .toc-item.lv5 { font-size: 12.5px; }
+.toc-fold-spacer { flex: none; width: 24px; }
+
 .toc-item:hover { background: rgba(91,108,255,.08); color: var(--brand-primary); transform: translateX(2px); }
-.toc-fold { border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px; transition: transform .25s; }
-.toc-fold.open { transform: rotate(180deg); }
+.toc-fold { flex: none; width: 24px; border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px 2px; transition: transform .25s; transform: rotate(-90deg); }
+.toc-fold.open { transform: rotate(0deg); }
 .post-layout .post-card { flex: 1; min-width: 0; }
 @media (max-width: 900px) {
   .post-layout { flex-direction: column; gap: 14px; align-items: stretch; }
@@ -160,7 +194,7 @@ async function onBodyClick(e) {
   .post-toc-side { display: block; width: 100%; position: static; max-height: none; padding: 6px 8px; }
   .toc-body { max-height: 196px; overflow-y: auto; overscroll-behavior: contain; }
   .toc-item.lv2 { padding: 10px; }
-  .toc-children .toc-item { padding-top: 9px; padding-bottom: 9px; }
+  .toc-item.lv3, .toc-item.lv4, .toc-item.lv5 { padding-top: 9px; padding-bottom: 9px; }
 }
 .post-card {
   background: var(--front-card-bg); border-radius: 12px; padding: 36px 40px;
@@ -218,11 +252,13 @@ async function onBodyClick(e) {
 .toc-item { flex: 1; min-width: 0; text-align: left; border: none; background: transparent; cursor: pointer; border-radius: 8px; color: var(--front-text-secondary); transition: all .18s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toc-item.lv2 { font-size: 14px; font-weight: 600; color: var(--front-text-title); padding: 9px 10px; display: flex; align-items: center; gap: 9px; }
 .toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(91,108,255,.12); color: var(--brand-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-.toc-children .toc-item { display: block; width: 100%; font-size: 13px; padding: 7px 10px 7px 39px; position: relative; }
-.toc-children .toc-item::before { content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1.5px; background: var(--front-border-light); }
+.toc-item.lv3, .toc-item.lv4, .toc-item.lv5 { font-size: 13px; padding: 7px 10px; display: block; }
+.toc-item.lv4, .toc-item.lv5 { font-size: 12.5px; }
+.toc-fold-spacer { flex: none; width: 24px; }
+
 .toc-item:hover { background: rgba(91,108,255,.08); color: var(--brand-primary); transform: translateX(2px); }
-.toc-fold { border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px; transition: transform .25s; }
-.toc-fold.open { transform: rotate(180deg); }
+.toc-fold { flex: none; width: 24px; border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px 2px; transition: transform .25s; transform: rotate(-90deg); }
+.toc-fold.open { transform: rotate(0deg); }
 .post-layout .post-card { flex: 1; min-width: 0; }
 @media (max-width: 900px) {
   .post-layout { flex-direction: column; gap: 14px; align-items: stretch; }
@@ -230,7 +266,7 @@ async function onBodyClick(e) {
   .post-toc-side { display: block; width: 100%; position: static; max-height: none; padding: 6px 8px; }
   .toc-body { max-height: 196px; overflow-y: auto; overscroll-behavior: contain; }
   .toc-item.lv2 { padding: 10px; }
-  .toc-children .toc-item { padding-top: 9px; padding-bottom: 9px; }
+  .toc-item.lv3, .toc-item.lv4, .toc-item.lv5 { padding-top: 9px; padding-bottom: 9px; }
 }
 .post-card { padding: 24px 18px; }
   .post-taxonomy { display: flex; flex-direction: column; gap: 8px; margin: -8px 0 24px; }
