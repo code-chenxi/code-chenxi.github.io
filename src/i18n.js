@@ -5,7 +5,7 @@ const dict = {
   zh: {
     home: '首页', archive: '归档', category: '分类', tag: '标签', about: '关于',
     online: '在线', posts: '文章', categories: '分类', tags: '标签', notice: '公告',
-    noticeText: '博客刚搬到 GitHub Pages，文章陆续补齐中。',
+    noticeText: '博客刚搬到 GitHub Pages，文章陆续补齐中。', noticeWelcome: '🎉 欢迎来到林晨曦的部落阁',
     latest: '最新文章', readMore: '阅读全文 →', searchPh: '搜文章、专栏、系列、分类、标签、说说、项目…',
     noResult: '没有找到相关文章，换个关键词试试。', top: '置顶', words: '字',
     prev: '上一篇', next: '下一篇', postNotFound: '文章不存在，', backHome: '回首页', look: '看看。',
@@ -43,7 +43,7 @@ const dict = {
   en: {
     home: 'Home', archive: 'Archive', category: 'Categories', tag: 'Tags', about: 'About',
     online: 'Online', posts: 'Posts', categories: 'Categories', tags: 'Tags', notice: 'Notice',
-    noticeText: 'Just moved to GitHub Pages. More posts are on the way.',
+    noticeText: 'Just moved to GitHub Pages. More posts are on the way.', noticeWelcome: "🎉 Welcome to Chenxi's Blog",
     latest: 'Latest post', readMore: 'Read more →', searchPh: 'Search posts, columns, series, categories, tags, moments, projects…',
     noResult: 'No posts found. Try another keyword.', top: 'Pinned', words: 'words',
     prev: 'Previous', next: 'Next', postNotFound: 'Post not found, ', backHome: 'Back home', look: '.',

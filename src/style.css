@@ -1,3 +1,7 @@
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 800; font-display: swap; src: url('/fonts/jetbrains-mono-latin-800-normal.woff2') format('woff2'); }
 /* 晨曦设计系统：日出靛蓝→紫→琥珀，延续 Logo；去 Element 味 */
 :root {
   --brand: #5b6cff;
@@ -67,8 +71,8 @@
 html, body { overflow-x: clip; }
 body {
   /* 字体栈沿用原站 plus-ui：MiSans/鸿蒙优先，英文 Inter 优先，系统字体兜底，无在线字体依赖 */
-  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'MiSans', 'HarmonyOS Sans SC',
-    'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  font-family: 'JetBrains Mono', 'MiSans', 'HarmonyOS Sans SC', 'PingFang SC', 'Hiragino Sans GB',
+    'Source Han Sans SC', 'Noto Sans SC', 'Microsoft YaHei', -apple-system, sans-serif;
   font-size: var(--fs-body);
   line-height: 1.7;
   letter-spacing: 0.01em;
@@ -85,7 +89,7 @@ body {
   transition: background 0.45s ease, color 0.45s ease;
 }
 h1, h2, h3, h4 { letter-spacing: 0.005em; }
-button, input { font-family: inherit; }
+button, input, select, textarea { font-family: inherit; }
 a { color: inherit; text-decoration: none; }
 .front-main { padding: var(--sp-8) 0 var(--sp-12); min-height: 72vh; }
 .front-main__inner { max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-6); display: flex; gap: var(--sp-8); align-items: flex-start; }

@@ -49,11 +49,12 @@ import Icon from '../common/Icon.vue'
 
     <!-- 公告 -->
     <div class="sidebar-card notice-card">
-      <div class="sidebar-card__title">
-        <Icon name="bell" :size="18" />
+      <div class="sidebar-card__title notice-title">
+        <span>📣</span>
         <span>{{ t('notice') }}</span>
       </div>
       <p class="notice-item">{{ t('noticeText') }}</p>
+      <div class="notice-welcome">{{ t('noticeWelcome') }}</div>
     </div>
 
     <!-- 分类 -->
@@ -116,4 +117,10 @@ import Icon from '../common/Icon.vue'
 .cat-row:hover { background: var(--front-hover-bg); color: var(--brand-primary); }
 .cat-count { font-size: 12px; background: var(--front-soft-bg); padding: 1px 8px; border-radius: 999px; color: var(--front-text-muted); }
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.notice-title { font-size: 17px; font-weight: 900; }
+.notice-welcome { margin-top: 14px; padding: 11px 14px; border-radius: 12px; text-align: center;
+  font-size: 13.5px; font-weight: 800; color: #6d4ce0;
+  background: linear-gradient(120deg, rgba(91,108,255,.14), rgba(255,154,98,.16));
+  border: 1px solid rgba(138,92,246,.22); }
 </style>
