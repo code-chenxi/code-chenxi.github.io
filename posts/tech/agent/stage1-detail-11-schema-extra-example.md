@@ -30,10 +30,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/schema-extra-exam
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/schema-extra-example/)。增补内容单独标注，不与官方混排。
-
 你可以为你的应用将接收的数据声明示例。
 
 这里有几种实现方式。
@@ -396,7 +392,7 @@ OpenAPI 还在规范的其他部分添加了 `example` 和 `examples` 字段：
 
 简而言之，**升级到 FastAPI 0.99.0 或更高版本**，一切会更**简单、一致、直观**，你也不必了解这些历史细节。😎
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -408,13 +404,13 @@ class AgentRequest(BaseModel):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">temperature: float = Field(0.7, ge=0, le=2)</span>
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 给 AgentRequest 配 calc 示例后，/docs 试调零门槛，演示项目时直接点。
 - 以后工具参数模型各配一个示例，等于给每个工具写了最小用法说明。
 - 示例数据用假数据：text 用 calc 表达式，别把真实对话粘进去。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -422,7 +418,7 @@ class AgentRequest(BaseModel):<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 模型级示例写在哪？
    <details><summary>看答案</summary>

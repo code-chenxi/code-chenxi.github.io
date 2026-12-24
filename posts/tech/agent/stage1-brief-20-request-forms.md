@@ -51,7 +51,7 @@ from fastapi import FastAPI, Form
 - 关于 "表单字段"
 - 小结
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -64,19 +64,19 @@ def login(<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">return {&quot;username&quot;: username, &quot;token_type&quot;: &quot;bearer&quot;}</span>
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 现在 `/agent` 是 JSON 接口，保持不变；将来加登录时，`POST /login` 按 OAuth2 规范必须是表单，这节是前置。
 - 若做一个无 JS 的极简调试页（原生 form 提交 prompt），后端就得收表单；正式前端仍走 JSON。
 - 类比 Spring：`@ModelAttribute` 绑表单、`@RequestBody` 绑 JSON，FastAPI 的 `Form()` 对应前者。
 - 表单字段多起来就该升级成表单模型（下一节 21），别在函数签名里堆十几个 `Form()`。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/request-forms/
 下一节 21-request-form-models 把一堆 Form 字段收进一个模型。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -84,7 +84,7 @@ def login(<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 表单接口用 `json=` 发送会怎样，为什么？
 2. 没装 python-multipart 时表单接口会怎样？

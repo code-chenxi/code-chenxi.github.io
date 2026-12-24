@@ -61,7 +61,7 @@ FastAPI 支持那些在完成后执行一些额外步骤的依赖项。
 - 将装饰后的函数用作依赖项
 - 在带有 `yield` 的依赖中使用上下文管理器
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -87,18 +87,18 @@ def get_tx():<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;close()
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 将来数据库会话、模型客户端连接、文件句柄都用 yield 依赖管理，一请求一获取一释放。
 - Agent 执行的事务边界：工具写操作成功才提交会话记录，失败回滚，避免半截状态。
 - 示例用事件列表验证顺序：opened → handler → closed，异常路径同样 closed，可搬进项目测试。
 - 与 41 节 SQL 数据库衔接：那里的 `get_db` 正是本节形态，先学机制再接真库。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-with-yield/，下一节 34 安全总览。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -106,7 +106,7 @@ def get_tx():<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. yield 后的代码在什么时候执行？
 2. 接口抛异常时资源还释放吗，靠什么保证？

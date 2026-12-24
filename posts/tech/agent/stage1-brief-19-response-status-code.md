@@ -52,7 +52,7 @@ async def create_item(name: str):
 - 状态码名称快捷方式
 - 更改默认状态码
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -67,19 +67,19 @@ def delete_task(task_id: int):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;...
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 现在 `/agent` 无论成败细节都回 200 或抛 422；将来「提交 Agent 任务」应回 202 + 任务 id，轮询接口再回结果。
 - 新增「创建会话/保存待办」类接口时回 201，删除会话回 204，前端按码分发不用解析文案。
 - 工具执行失败目前抛 422；要区分「模型输出不合法」（422）与「工具内部崩了」（500 或业务码），状态码就是分界线。
 - 类比 Spring：`@ResponseStatus(HttpStatus.CREATED)` 或返回 `ResponseEntity`，FastAPI 的 `status_code=` 是前者，注入 `Response` 近似后者。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/response-status-code/
 状态码全表不必背，记住 200/201/202/204、400/401/403/404/409/422、500 即可。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -87,7 +87,7 @@ def delete_task(task_id: int):<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 创建资源成功为什么不用默认的 200？
 2. 204 响应里能带 JSON 返回体吗？

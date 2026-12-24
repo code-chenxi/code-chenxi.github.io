@@ -53,7 +53,7 @@ summary: "只校验、不要返回值的依赖放进装饰器 dependencies=[...]
 - 为一组路径操作定义依赖项
 - 全局依赖项
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -70,18 +70,18 @@ def verify_key(x_key: Annotated[str | None, Header()] = None):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return [{&quot;name&quot;: &quot;item-1&quot;}]
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 工具管理、会话删除等敏感接口加装饰器校验，不污染业务签名。
 - admin 组接口用路由器级依赖统一拦，新增接口自动受保护，不怕漏加。
 - 需要当前用户数据的接口仍用参数依赖；只判放行的用装饰器，两者可同接口并存。
 - 校验错误码保持一致：凭证问题 401/403 按 30 节分工，别每个依赖自创。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-in-path-operation-decorators/ 下一节 32 把依赖提到应用全局。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -89,7 +89,7 @@ def verify_key(x_key: Annotated[str | None, Header()] = None):<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 装饰器依赖与参数依赖的核心区别？
 2. 列表里第一个依赖抛错，第二个还执行吗？

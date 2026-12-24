@@ -62,7 +62,7 @@ app = FastAPI()
 - `response_model_include` 和 `response_model_exclude`
 - 总结
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -80,13 +80,13 @@ def create_user(user: UserIn):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return user  # password 被响应模型过滤掉
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - /agent 的响应应声明 AgentResponse 模型（tool/args/result），内部调试字段不会误发给调用方。
 - 以后用户体系里密码、API Key 只进请求模型，响应模型绝不声明，这是防泄露的硬规矩。
 - health 接口也可声明响应模型，让监控方有稳定契约。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -94,7 +94,7 @@ def create_user(user: UserIn):<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 返回对象含 password 但响应模型没声明，会泄露吗？
    <details><summary>看答案</summary>

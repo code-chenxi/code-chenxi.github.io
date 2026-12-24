@@ -54,7 +54,7 @@ summary: "同一个资源按用途拆多个模型：入参收密码、出参不�
 - 任意 `dict` 的响应
 - 小结
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -73,19 +73,19 @@ def create_user(user: UserIn):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return save_user(user)   # 返回对象含哈希也无妨，会被过滤
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 现在 `/agent` 返回裸 `dict`，字段全靠手写；下一步应拆 `AgentRequest`（入）与 `AgentResponse`（出），内部调试字段（如原始模型输出）只进不出。
 - 工具调用结果里若带密钥、内部路径，靠出参模型过滤比在每个 return 处手动删字段可靠。
 - Agent 回复可能是「文本」或「工具调用」两种结构，正适合 Union 响应 + `Literal` 判别字段。
 - 类比 Spring：入参 DTO、出参 VO、实体 Entity 三分，`response_model` 相当于框架自动做的 VO 转换。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/extra-models/
 下一节 19-response-status-code 讲创建成功为什么该回 201 而不是 200。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -93,7 +93,7 @@ def create_user(user: UserIn):<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 函数返回的对象带 `hashed_password`，但 `response_model=UserOut` 没这个字段，响应里会有它吗？
 2. 为什么不能只用一个 `User` 模型同时当入参和出参？

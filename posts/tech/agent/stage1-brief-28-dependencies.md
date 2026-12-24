@@ -59,7 +59,7 @@ summary: "依赖就是一个普通函数，框架在调用接口前先执行它�
 - 简单而强大
 - 与 **OpenAPI** 集成
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -80,19 +80,19 @@ def verify_token(x_token: Annotated[str | None, Header()] = None):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return x_token
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 将来每个接口都要的「当前用户、配额检查、模型配置」都做成依赖，接口函数只写业务。
 - 工具清单、会话列表的分页参数抽成公共依赖，避免每处复制 skip/limit 定义。
 - 鉴权依赖是安全章节的地基：先学会注入，35 节起把 verify_token 换成 OAuth2 正式实现。
 - 测试时可覆盖依赖（阶段2 testing-dependencies），把真实鉴权/模型换成假实现，接口测试不依赖外部服务。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies/
 下一节 29 讲类作为依赖，30 讲依赖套依赖。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -100,7 +100,7 @@ def verify_token(x_token: Annotated[str | None, Header()] = None):<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 依赖函数抛 HTTPException 时，接口函数还会执行吗？
 2. 依赖里的 Query 校验失败回什么？

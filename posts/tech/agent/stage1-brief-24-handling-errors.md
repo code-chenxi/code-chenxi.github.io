@@ -57,7 +57,7 @@ summary: "业务错误抛 HTTPException，领域错误用自定义异常 + 处�
 - 使用 `RequestValidationError` 的请求体
 - 复用 **FastAPI** 的异常处理器
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -76,19 +76,19 @@ async def quota_handler(request: Request, exc: QuotaExceeded):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content={&quot;detail&quot;: &quot;配额用完&quot;, &quot;code&quot;: &quot;quota_exceeded&quot;})
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 现在 `/agent` 已在抛 422（模型输出不合法、未知工具、工具执行失败），本节是把这套做法规范化：给每类错误加 `code`。
 - 工具执行失败要分层：参数不对是 422，工具内部崩溃应记录日志并回 500 或专用业务码，不要一律压成 422。
 - 将来接真实模型后，限流/配额用自定义异常映射 429，模型超时映射 504，前端按 code 提示重试。
 - 类比 Spring：`@ControllerAdvice` + `@ExceptionHandler` 就是 exception_handler，`ResponseStatusException` 近似 HTTPException。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/handling-errors/
 错误格式一旦对外发布就别乱改，调用方都按它写了分支。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -96,7 +96,7 @@ async def quota_handler(request: Request, exc: QuotaExceeded):<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. `detail` 用 dict 比纯字符串好在哪？
 2. 自定义异常处理器解决什么问题？

@@ -31,10 +31,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-param-model
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/query-param-models/)。增补内容单独标注，不与官方混排。
-
 如果你有一组具有相关性的**查询参数**，你可以创建一个 **Pydantic 模型**来声明它们。
 
 这将允许你在**多个地方**去**复用模型**，并且一次性为所有参数声明验证和元数据。😎
@@ -209,7 +205,7 @@ OpenAPI 会逐一列出这组参数的字段，并将它们标记为可选。
 >
 > 剧透警告：你也可以使用 Pydantic 模型来声明 cookie 和 headers，但你将在本教程的后面部分阅读到这部分内容。🤫
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -228,13 +224,13 @@ def list_calls(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,2
 &nbsp;&nbsp;&nbsp;&nbsp;return params.model_dump()
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - Agent 调用历史、会话列表、工具列表将来都用同一套分页参数，抽 PageParams 模型复用正合适。
 - extra='forbid' 能抓出调用方把 limit 拼成 limt 的错误，而不是默默返回默认 10 条让人困惑。
 - 排序字段 order_by 若限定取值，可在模型里用 Literal['time','tool'] 约束。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -242,7 +238,7 @@ def list_calls(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,2
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 查询参数模型怎么注入函数？
    <details><summary>看答案</summary>

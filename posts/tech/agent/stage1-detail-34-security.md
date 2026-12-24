@@ -33,10 +33,6 @@ summary: "能区分认证与授权，以及 401/403 的分工。认清 OAuth2 �
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/security/)。增补内容单独标注，不与官方混排。
-
 有许多方法可以处理安全性、身份认证和授权等问题。
 
 而且这通常是一个复杂而「困难」的话题。
@@ -133,7 +129,7 @@ FastAPI 在 `fastapi.security` 模块中为每个安全方案提供了几种工�
 
 而且你还将看到它如何自动地被集成到交互式文档系统中。
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -152,14 +148,14 @@ def me_api_key(key: Annotated[str, Depends(api_key_scheme)]):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;...
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 当前 `/agent` 无鉴权，只适合本地演示；对外前按 OAuth2 + JWT 路线加登录与当前用户，配额与工具权限建在身份之上。
 - 若 Agent 被其他服务调用，另开 API Key 通道并限权限范围，别把用户 token 当服务凭证混用。
 - 工具授权分层：只读工具登录可用，写操作工具加权限层依赖（30 节），高危工具再加确认流程。
 - 本节示例的 `check_token` 是演示校验，38 节换成 JWT 验签后才是正式形态。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -167,7 +163,7 @@ def me_api_key(key: Annotated[str, Depends(api_key_scheme)]):<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 官方链接：https://fastapi.tiangolo.com/tutorial/security/
 

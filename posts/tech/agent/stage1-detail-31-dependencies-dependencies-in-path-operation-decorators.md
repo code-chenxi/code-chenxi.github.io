@@ -33,10 +33,6 @@ summary: "会把纯校验依赖放进装饰器 dependencies 列表。理解执�
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-in-path-operation-decorators/)。增补内容单独标注，不与官方混排。
-
 有时，我们并不需要在*路径操作函数*中使用依赖项的返回值。
 
 或者说，有些依赖项不返回值。
@@ -179,7 +175,7 @@ async def read_items():
 
 接下来，我们将学习如何为 `FastAPI` 应用程序添加全局依赖项，创建应用于每个*路径操作*的依赖项。
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -196,14 +192,14 @@ def verify_key(x_key: Annotated[str | None, Header()] = None):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return [{&quot;name&quot;: &quot;item-1&quot;}]
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 敏感操作接口（删除会话、改工具配置）加装饰器校验，业务签名不被污染。
 - admin 组用路由器级依赖统一拦，配合 30 节的权限层子依赖做角色判断。
 - `/agent` 若只需校验配额放行用装饰器；需要当前用户数据做个性化时用参数依赖，两者按需组合。
 - 错误码保持分工一致：凭证无效与权限不足按 30 节规则，别每个依赖自创一套。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -211,7 +207,7 @@ def verify_key(x_key: Annotated[str | None, Header()] = None):<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-in-path-operation-decorators/
 
