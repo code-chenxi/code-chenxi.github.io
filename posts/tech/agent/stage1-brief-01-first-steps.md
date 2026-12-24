@@ -14,6 +14,69 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/first-steps/"
 
 最小 FastAPI 应用就三件事：建 `FastAPI()` 实例、用装饰器把函数绑到路径+方法、返回能转 JSON 的值。剩下全是往这骨架上加参数与校验。
 
+## 前置准备（Windows）
+
+先在自己的 Windows 电脑上把环境装好、把官方最小示例跑起来，再看后面的讲解。顺序按官方教程来。
+
+**第 1 步：确认 Python 已装。** 打开 PowerShell，运行：
+
+```powershell
+python --version
+```
+
+能看到版本号（3.8 以上）就行。看不到就先去 python.org 装 Python，安装时勾选 Add python.exe to PATH。
+
+**第 2 步：建虚拟环境并激活。** 在放代码的文件夹里运行：
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+激活成功后命令行前面会出现 `(.venv)`。如果 PowerShell 报脚本被禁用，先运行一次 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 再激活。
+
+**第 3 步：安装 FastAPI。**
+
+```powershell
+pip install "fastapi[standard]"
+```
+
+`[standard]` 是官方推荐装法，带上 `fastapi` 命令行等常用依赖。
+
+**第 4 步：写官方最小示例 `main.py`。**
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+
+@app.get("/")
+def read_root():
+    return {"Hello": "World"}
+
+
+@app.get("/items/{item_id}")
+def read_item(item_id: int, q: str | None = None):
+    return {"item_id": item_id, "q": q}
+```
+
+**第 5 步：启动开发服务器。**
+
+```powershell
+fastapi dev main.py
+```
+
+看到 Uvicorn running on http://127.0.0.1:8000 就是起来了。改代码会自动重启，停服务器按 Ctrl+C。
+
+**第 6 步：浏览器验证。**
+
+- 打开 http://127.0.0.1:8000 ，看到 `{"Hello":"World"}`
+- 打开 http://127.0.0.1:8000/items/5?q=somequery ，看到 `{"item_id":5,"q":"somequery"}`
+- 打开 http://127.0.0.1:8000/docs ，这是自动生成的交互式 API 文档（Swagger UI），就是下面官方示意图里的样子；http://127.0.0.1:8000/redoc 是备选文档
+
+三个地址都对，前置就完成了。后面每一节的代码都在这个环境里改 `main.py` 继续跑。
+
 ## 本节目标
 
 - 能独立写出最小应用并用 TestClient 调通
