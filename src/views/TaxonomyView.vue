@@ -4,6 +4,7 @@ import { posts, categories, tags } from '../posts.js'
 import { t, term } from '../i18n.js'
 import RoseChart from '../components/common/RoseChart.vue'
 import Icon from '../components/common/Icon.vue'
+import Pagination from '../components/common/Pagination.vue'
 
 const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' } })
 const isCat = computed(() => props.kind === 'category')
@@ -26,9 +27,15 @@ const onRoseSelect = (name) => {
   else active.value = active.value === name ? '' : name
 }
 const onRoseClear = () => { active.value = isCat.value ? 'all' : '' }
-const shown = ref(10)
-watch(active, () => { shown.value = 10 })
-const paged = computed(() => filtered.value.slice(0, shown.value))
+const PAGE_SIZE = 20
+const page = ref(1)
+watch(active, () => { page.value = 1 })
+const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / PAGE_SIZE)))
+const paged = computed(() => filtered.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+function goPage(p) {
+  page.value = Math.min(Math.max(1, p), pageCount.value)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 const month = (d) => t('month', Number(d.slice(5, 7)))
 const day = (d) => d.slice(8, 10)
 </script>
@@ -81,7 +88,7 @@ const day = (d) => d.slice(8, 10)
         </div>
       </div>
     </template>
-    <button v-if="shown < filtered.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ filtered.length - shown }}）</button>
+    <Pagination :page="page" :page-count="pageCount" @change="goPage" />
   </div>
 </template>
 
