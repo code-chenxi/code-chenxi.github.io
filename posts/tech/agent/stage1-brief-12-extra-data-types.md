@@ -1,5 +1,5 @@
 ---
-title: "额外数据类型（清单 阶段1 12-extra-data-types）"
+title: "额外数据类型"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,11 +10,17 @@ slug: stage1-brief-12-extra-data-types
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 12-extra-data-types</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/extra-data-types/">https://fastapi.tiangolo.com/tutorial/extra-data-types/</a></small>
 
 除了 str/int/float，字段还能直接标 UUID、datetime、date、timedelta、Decimal 等类型，解析与序列化全自动，非法格式 422。
 
-## 核心要点
+## 本节目标
+
+- 能用 UUID/datetime/timedelta 声明字段
+- 知道金额用 Decimal 的原因
+- 知道这些类型跨参数位置通用
+
+## 核心要点速览
 
 - **`UUID` 字段**：校验 UUID 格式并转 UUID 对象，做资源 id 比 str 严谨；传非法串 422。
 - **`datetime` / `date` / `time`**：接受 ISO 8601 字符串（如 2026-12-18T10:00:00），转成时间对象，返回时自动转回 ISO 字符串。
@@ -24,7 +30,9 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 - **`frozenset` / `set`**：集合字段去重（第10节）；**`Path`** 类型可表示文件路径（注意与 fastapi.Path 撞名，导入时改名）。
 - **这些类型在路径/查询/请求体/响应里通用**，规则一致，学会一处处处可用。
 
-## 最小示例
+## 分段学
+
+### 看图学示例
 
 ```python
 from datetime import datetime, timedelta
@@ -41,13 +49,31 @@ def create(rec: CallRecord):
     return {"call_id": str(rec.call_id), "started_at": rec.started_at.isoformat()}
 ```
 
+<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
+<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
+from datetime import datetime, timedelta<br>
+from uuid import UUID<br>
+from pydantic import BaseModel<br>
+<br>
+class CallRecord(BaseModel):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">call_id: UUID</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">started_at: datetime</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">timeout: timedelta = timedelta(seconds=30)</span><br>
+<br>
+@app.post(&quot;/calls&quot;)<br>
+def create(rec: CallRecord):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;call_id&quot;: str(rec.call_id), &quot;started_at&quot;: <span style="border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);color:#ea580c;border-radius:7px;padding:2px 6px;font-weight:700">rec.started_at.isoformat()</span>}
+</div>
+<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">call_id: UUID</b>：UUID 类型自动校验格式，传非法字符串 422。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">started_at: datetime</b>：ISO 时间字符串自动解析成 datetime 对象。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">timedelta</b>：时长类型：请求里传秒数或 ISO 时长，拿到 timedelta。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">isoformat()</b>：输出时转回 ISO 字符串，保证 JSON 可序列化。</span></div></div>
+</div>
+
 ## 项目对照（agent-starter）
 
 - 调用记录 id 用 UUID、开始时间用 datetime、LLM 超时用 timedelta，都是这一节的直接应用。
 - 会话过期时间、token 有效期用 timedelta 表达，比裸 int 秒数自带单位、不易误读。
 - 以后算费用/额度用 Decimal，避免 float 的 0.1+0.2 精度坑。
 
-## 自测题
+## 一问一答
 
 1. datetime 字段传什么格式？
    <details><summary>看答案</summary>
@@ -61,3 +87,9 @@ def create(rec: CallRecord):
    <details><summary>看答案</summary>
    秒数数字或 ISO 8601 时长字符串如 PT1H30M。
    </details>
+
+## 总结
+
+- **`UUID` 字段**：校验 UUID 格式并转 UUID 对象，做资源 id 比 str 严谨。
+- **`datetime` / `date` / `time`**：接受 ISO 8601 字符串（如 2026-12-18T10:00:00），转成时间对象，返回时自动转回 ISO 字符串。
+- **`timedelta`**：接受秒数或 ISO 8601 时长（如 PT1H30M），适合超时、有效期字段。
