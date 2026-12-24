@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 1
 slug: stage1-brief-00-async
-summary: "官方链接：https://fastapi.tiangolo.com/tutorial/async/"
+summary: "官方链接：https://fastapi.tiangolo.com/async/"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/async/
+官方链接：https://fastapi.tiangolo.com/async/
 
 FastAPI 路径操作可以写普通 `def`，也可以写 `async def`。选哪种不看潮流，看函数体里等待的是什么：等网络/数据库用 async，跑阻塞代码用 def。
 
