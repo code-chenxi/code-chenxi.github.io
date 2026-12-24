@@ -13,7 +13,7 @@ const box = ref(null)
 const themeUrl = () =>
   'https://code-chenxi.github.io/giscus-' +
   (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light') +
-  '.css?v=20261224c'
+  '.css?v=20261224d'
 let observer = null
 onMounted(() => {
   const s = document.createElement('script')
