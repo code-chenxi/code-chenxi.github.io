@@ -29,11 +29,21 @@ const ARTISTS = [
   { id: 6472, name: '张杰' }, { id: 7217, name: '陈绮贞' }, { id: 9272, name: '孙燕姿' },
   { id: 12138269, name: '毛不易' }, { id: 861777, name: '华晨宇' }
 ]
+// 指定单曲（不在热门前 30 里也要收）：林俊杰《孤独娱乐》2039156235，2026-12-24 实测
+const PINNED = { '林俊杰': [2039156235] }
 for (const a of ARTISTS) {
   try {
     const r = await fetch(`https://music.163.com/api/artist/${a.id}`, { headers })
     const data = await r.json()
     const tracks = (data?.hotSongs || []).slice(0, 30).map(mapTrack)
+    for (const pid of PINNED[a.name] || []) {
+      if (tracks.some((t) => t.id === pid)) continue
+      try {
+        const pr = await fetch(`https://music.163.com/api/song/detail?ids=%5B${pid}%5D`, { headers })
+        const pd = await pr.json()
+        if (pd?.songs?.[0]) tracks.unshift(mapTrack(pd.songs[0]))
+      } catch (e) { console.log('pinned failed', pid, e.message) }
+    }
     if (tracks.length) playlists.push({ name: a.name, kind: 'artist', tracks })
   } catch (e) { console.log('artist failed', a.name, e.message) }
 }
