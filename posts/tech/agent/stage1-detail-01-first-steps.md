@@ -93,7 +93,21 @@ fastapi dev main.py
 - 打开 http://127.0.0.1:8000/items/5?q=somequery ，看到 `{"item_id":5,"q":"somequery"}`
 - 打开 http://127.0.0.1:8000/docs ，这是自动生成的交互式 API 文档（Swagger UI），就是下面官方示意图里的样子；http://127.0.0.1:8000/redoc 是备选文档
 
-三个地址都对，前置就完成了。后面每一节的代码都在这个环境里改 `main.py` 继续跑。
+三个地址都对，环境就跑通了。后面每一节的代码都在这个环境里改 `main.py` 继续跑。
+
+**第 7 步（增补）：安装 FastAPI 官方技能。** 官方第一步提到给 AI 编程智能体安装与所装版本对应的官方 FastAPI 技能。在项目目录里运行：
+
+```powershell
+uvx library-skills --copy
+```
+
+按提示选择 `fastapi` 技能，装到项目的 `.agents/skills` 目录。装完验证：
+
+```powershell
+Test-Path .agents\skills\fastapi
+```
+
+返回 `True` 就是装好了。装不上（uvx 不存在、下载失败、目录不对）看排障页：[Windows 安装 FastAPI 技能排障](https://code-chenxi.github.io/agent-starter/docs/learning/reference/windows-fastapi-setup/02-fastapi-skills-install-troubleshoot-windows.html)。
 
 ## 官方教程原文
 
