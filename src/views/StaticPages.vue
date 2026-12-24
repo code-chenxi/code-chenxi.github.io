@@ -1,7 +1,8 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { posts, columns, seriesList, site } from '../posts.js'
-import { moments as localMoments, resources, linkGroups, friendLinks, messages } from '../extra-data.js'
+import { resources, linkGroups, friendLinks, messages } from '../extra-data.js'
+import { momentsState, loadMoments } from '../moments.js'
 import { t, term, lang } from '../i18n.js'
 import Icon from '../components/common/Icon.vue'
 import AuthorAvatar from '../components/common/AuthorAvatar.vue'
@@ -48,8 +49,8 @@ async function loadHotSearch() {
     } catch { hotSearchState.value = 'empty' }
   }
 }
-// 说说数据以本地 extra-data.js 为准，回复走 giscus（不再写 Issue）
-const moments = ref(localMoments)
+// 说说托管在 Discussions，构建时拉取，本地兜底；回复走 giscus 对应帖
+const moments = momentsState
 const shown = ref(10)
 const pagedMoments = computed(() => moments.value.slice(0, shown.value))
 const pagedHot = computed(() => hotSearch.value.slice(0, shown.value))
@@ -75,7 +76,7 @@ const momentTerm = (m) => 'moment-' + (m.datetime || m.date).replace(/[^0-9]/g, 
 function toggleReply(m) {
   const k = momentTerm(m); openReply.value = openReply.value === k ? null : k
 }
-onMounted(() => { loadHotSearch() })
+onMounted(() => { loadHotSearch(); loadMoments() })
 </script>
 
 <template>
