@@ -31,21 +31,30 @@ POST/PUT 传结构化 JSON 数据时，把数据形状声明成 Pydantic `BaseMo
 - **数字字段传字符串数字会被转换**（如 price 传 "9.9" 转 float），这是 Pydantic 的宽松模式；要严格拒绝需另配。
 - **和 Spring 对照**：BaseModel ≈ DTO 类，参数标模型 ≈ `@RequestBody`，校验失败 422 ≈ `@Valid` 失败的 400（状态码不同）。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/body/)。
 
-```python
-from pydantic import BaseModel
+当你需要从客户端（比如浏览器）向你的 API 发送数据时，会把它作为**请求体**发送。
 
-class AgentRequest(BaseModel):
-    text: str
-    temperature: float = 0.7
+**请求体**是客户端发送给你的 API 的数据。**响应体**是你的 API 发送给客户端的数据。
 
-@app.post("/agent")
-def agent(req: AgentRequest):
-    return {"text": req.text, "temperature": req.temperature}
-```
+你的 API 几乎总是需要发送**响应体**。但客户端不一定总是要发送**请求体**，有时它们只请求某个路径，可能带一些查询参数，但不会发送请求体。
+
+官方本节结构：
+
+- 导入 Pydantic 的 `BaseModel`
+- 创建数据模型
+- 声明为参数
+- 结果
+- 自动文档
+- 编辑器支持
+- 使用模型
+- 请求体 + 路径参数
+- 请求体 + 路径 + 查询参数
+- 不使用 Pydantic
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -59,26 +68,22 @@ from pydantic import BaseModel<br>
 <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">def agent(req: AgentRequest):</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;text&quot;: req.text, &quot;temperature&quot;: req.temperature}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">class AgentRequest(BaseModel)</b>：请求体模型，约等于 @RequestBody 的 DTO，字段即 JSON 结构。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">temperature: float = 0.7</b>：有默认值就是可选字段，请求体不传用 0.7。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">req: AgentRequest</b>：参数类型是模型类，FastAPI 就知道从请求体 JSON 解析并校验。</span></div></div>
-</div>
 
-### 官方示意图
-
-![模型 JSON Schema 在交互式 API 文档中的展示](/post-images/fastapi-official/04-body-image01.png)
-
-<small>图：模型 JSON Schema 在交互式 API 文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/body/](https://fastapi.tiangolo.com/tutorial/body/)</small>
-
-![请求体模型在路径操作文档中的展示](/post-images/fastapi-official/04-body-image02.png)
-
-<small>图：请求体模型在路径操作文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/body/](https://fastapi.tiangolo.com/tutorial/body/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - app.py 的 AgentRequest 就是这一节的标准用法：text 必填、Field 限长、validator 去空白。
 - ToolCall 模型校验 mock_llm 的输出，说明 BaseModel 不只校验 HTTP 请求，任何 dict 都能 model_validate。
 - 以后加 temperature、max_tokens 等生成参数，就往 AgentRequest 加带默认值的字段，老调用方不受影响。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 请求体缺必填字段返回什么？
    <details><summary>看答案</summary>

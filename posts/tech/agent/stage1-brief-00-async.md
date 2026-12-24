@@ -32,22 +32,40 @@ FastAPI 路径操作可以写普通 `def`，也可以写 `async def`。选哪种
 - **判断口诀**：要 `await` 别的库就 `async def`；只有同步阻塞调用就 `def`；两者都不沾（纯计算小逻辑）随便，`def` 更简单。
 - **CPU 密集计算 async 帮不上忙**：事件循环是单线程协作式，算得久照样堵；这类活要放线程池/进程池或后台任务。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/async/)。
 
-```python
-import asyncio
+有关路径操作函数的 `async def` 语法以及异步代码、并发和并行的一些背景知识。
 
-async def fake_llm(name: str, delay: float) -> str:
-    await asyncio.sleep(delay)   # 模拟等网络，不阻塞事件循环
-    return f"{name} done"
+**TL;DR:**
 
-@app.get("/parallel")
-async def parallel():
-    a, b = await asyncio.gather(fake_llm("A", 0.2), fake_llm("B", 0.1))
-    return {"results": [a, b]}
-```
+如果你正在使用第三方库，它们会告诉你使用 `await` 关键字来调用它们，就像这样：
+
+官方本节结构：
+
+- 赶时间吗？
+- 技术细节
+- 异步代码
+- 并发与汉堡
+- 并发汉堡
+- 并行汉堡
+- 汉堡结论
+- 并发比并行好吗？
+- 并发 + 并行: Web + 机器学习
+- `async` 和 `await`
+- 更多技术细节
+- 编写自己的异步代码
+- 其他形式的异步代码
+- 协程
+- 结论
+- 非常技术性的细节
+- 路径操作函数
+- 依赖
+- 子依赖
+- 其他工具函数
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -60,16 +78,22 @@ async def parallel():
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #db2777;background:rgba(219,39,119,.16);color:#db2777;border-radius:7px;padding:2px 6px;font-weight:700">a, b</span> = <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">await</span> <span style="border:2.5px dashed #ea580c;background:rgba(234,88,12,.18);color:#ea580c;border-radius:7px;padding:2px 6px;font-weight:700">asyncio.gather(fake_llm(&quot;A&quot;, 0.2), fake_llm(&quot;B&quot;, 0.1))</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {"results": [a, b]}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">async def</b>：协程函数。调用只拿到任务单，不 await 不执行。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">await</b>：在这里等。等的时候让出事件循环，去处理别的请求。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">@app.get("/parallel")</b>：路由装饰器，约等于 Spring 的 @GetMapping("/parallel")。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.18);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">asyncio.gather(...)</b>：A、B 两个任务单同时交给事件循环，同时等。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #db2777;background:rgba(219,39,119,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#db2777">a, b</b>：两个都完成才一起赋值。B 先好也要等 A，总耗时 0.2 秒。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - agent-starter 现在的 `/agent` 是普通 `def`，因为 mock_llm 和工具都是同步函数，这样写没问题。
 - 第 2 周接真实 LLM 时，httpx 异步客户端的调用要 `await`，那时 `/agent` 必须改成 `async def`。
 - 若某个工具是同步阻塞的（如本地计算器还好、同步读大文件不好），在 async 接口里要用 `run_in_threadpool` 包一层，别直接调。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. `async def` 函数直接调用会立即执行函数体吗？
    <details><summary>看答案</summary>

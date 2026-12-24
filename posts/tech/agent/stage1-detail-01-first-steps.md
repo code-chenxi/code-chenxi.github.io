@@ -14,7 +14,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/first-steps/"
 
 最小 FastAPI 应用就三件事：建 `FastAPI()` 实例、用装饰器把函数绑到路径+方法、返回能转 JSON 的值。剩下全是往这骨架上加参数与校验。
 
-## 前置准备（Windows）
+## 前置准备（Windows）（增补）
 
 先在自己的 Windows 电脑上把环境装好、把官方最小示例跑起来，再看后面的讲解。顺序按官方教程来。
 
@@ -94,63 +94,471 @@ fastapi dev main.py
 - **启动命令 `uvicorn app:app --reload`**：--reload 改代码自动重启，只适合开发；本仓库示例用 TestClient，不起真服务器。
 - **和 Spring 对照**：`@app.get` ≈ `@GetMapping`，返回 dict ≈ 返回对象被 Jackson 序列化，uvicorn ≈ 内嵌 Tomcat。
 
-## 分段学
+## 官方教程原文
 
-### 应用实例与路由注册
+> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/first-steps/)。增补内容单独标注，不与官方混排。
 
-`FastAPI()` 构造时可传 title、version、description，这些只影响文档展示，不影响路由行为。
-
-装饰器执行顺序就是注册顺序：请求匹配时按注册顺序找第一个路径+方法都对上的（这点在路径参数一节会咬人，固定路径要写在参数路径前面）。
-
-函数本身还是普通函数，可以直接调用做单元测试；装饰器返回的仍是原函数，不像某些框架会包一层。
-
-### 返回值如何变成响应
-
-返回 dict/list → JSON 对象/数组；返回 str → JSON 字符串（带引号）；返回 Pydantic 模型 → 按字段转 JSON。
-
-默认状态码 200；POST 建资源想返回 201 要在装饰器写 `status_code=201`（第19节）。
-
-返回 None 会得到 `null`；想返回纯文本/HTML 要用专门的 Response 类（进阶主题），默认一律 JSON。
-
-```python
-@app.get('/ping')
-def ping():
-    return {'pong': True}   # 响应体: {"pong": true}
-```
-
-### 运行方式：uvicorn 与 TestClient
-
-开发运行：`uvicorn app:app --reload`，默认 127.0.0.1:8000；加 `--port 8080` 换端口。
-
-学习与测试用 TestClient：进程内直接调应用，不占端口、不起服务器，示例文件全用它自测。
-
-TestClient 基于 httpx，`client.get('/health')` 返回的响应对象有 status_code、json()、headers，和真请求一致。
-
-### 第一个接口的完整心智模型
-
-请求进来 → Starlette 按路径+方法匹配路由 → FastAPI 解析参数并校验 → 调用你的函数 → 返回值序列化为 JSON 响应。
-
-这一节函数没参数，所以跳过解析校验；后面每一节都是在「解析参数」或「序列化响应」环节加规则。
-
-记住这条流水线，后面遇到 422（校验环节）、404（匹配环节）、500（函数内部）就能定位是哪一环出的问题。
-
-### 完整示例
-
-示例中，它用 TestClient 自测并打印结果，核心片段：
+最简单的 FastAPI 文件可能像下面这样：
 
 ```python
 from fastapi import FastAPI
 
-app = FastAPI(title="Mock Agent")
+app = FastAPI()
 
-@app.get("/health")
-def health() -> dict:
-    return {"status": "ok"}
-
-@app.post("/echo")
-def echo() -> dict:
-    return {"echo": True}
+@app.get("/")
+async def root():
+    return {"message": "Hello World"}
 ```
+
+将其复制到 `main.py` 文件中。
+
+> **提示**
+>
+> FastAPI 有一个[官方 VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=FastAPILabs.fastapi-vscode)（以及 Cursor），它提供了很多功能，包括路径操作浏览器、路径操作搜索、测试中的 CodeLens 导航（从测试跳转到定义），以及 FastAPI Cloud 部署和日志，全部都可以在你的编辑器中完成。
+
+运行实时服务器：
+
+```console
+$ <font color="#4E9A06">uv run fastapi</font> dev
+
+  <span style="background-color:#009485"><font color="#D3D7CF"> FastAPI </font></span>  Starting development server 🚀
+
+             Searching for package file structure from directories
+             with <font color="#3465A4">__init__.py</font> files
+             Importing from <font color="#75507B">/home/user/code/</font><font color="#AD7FA8">awesomeapp</font>
+
+   <span style="background-color:#007166"><font color="#D3D7CF"> module </font></span>  🐍 main.py
+
+     <span style="background-color:#007166"><font color="#D3D7CF"> code </font></span>  Importing the FastAPI app object from the module with
+             the following code:
+
+             <u style="text-decoration-style:solid">from </u><u style="text-decoration-style:solid"><b>main</b></u><u style="text-decoration-style:solid"> import </u><u style="text-decoration-style:solid"><b>app</b></u>
+
+      <span style="background-color:#007166"><font color="#D3D7CF"> app </font></span>  Using import string: <font color="#3465A4">main:app</font>
+
+   <span style="background-color:#007166"><font color="#D3D7CF"> server </font></span>  Server started at <font color="#729FCF"><u style="text-decoration-style:solid">http://127.0.0.1:8000</u></font>
+   <span style="background-color:#007166"><font color="#D3D7CF"> server </font></span>  Documentation at <font color="#729FCF"><u style="text-decoration-style:solid">http://127.0.0.1:8000/docs</u></font>
+
+      <span style="background-color:#007166"><font color="#D3D7CF"> tip </font></span>  Running in development mode, for production use:
+             <b>fastapi run</b>
+
+             Logs:
+
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Will watch for changes in these directories:
+             <b>[</b><font color="#4E9A06">&apos;/home/user/code/awesomeapp&apos;</font><b>]</b>
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Uvicorn running on <font color="#729FCF"><u style="text-decoration-style:solid">http://127.0.0.1:8000</u></font> <b>(</b>Press CTRL+C
+             to quit<b>)</b>
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Started reloader process <b>[</b><font color="#34E2E2"><b>383138</b></font><b>]</b> using WatchFiles
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Started server process <b>[</b><font color="#34E2E2"><b>383153</b></font><b>]</b>
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Waiting for application startup.
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Application startup complete.
+```
+
+在输出中，会有一行信息像下面这样：
+
+```text
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+```
+
+该行显示了你的应用在本机所提供服务的 URL 地址。
+
+#### 查看
+
+打开浏览器访问 [http://127.0.0.1:8000](http://127.0.0.1:8000)。
+
+你将看到如下的 JSON 响应：
+
+```json
+{"message": "Hello World"}
+```
+
+#### 交互式 API 文档
+
+跳转到 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)。
+
+你将会看到自动生成的交互式 API 文档（由 [Swagger UI](https://github.com/swagger-api/swagger-ui) 提供）：
+
+![Swagger UI](/post-images/fastapi-official/01-first-steps-index-01-swagger-ui-simple.png)
+
+#### 可选的 API 文档
+
+前往 [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)。
+
+你将会看到可选的自动生成文档 （由 [ReDoc](https://github.com/Redocly/redoc) 提供）：
+
+![ReDoc](/post-images/fastapi-official/01-first-steps-index-02-redoc-simple.png)
+
+#### OpenAPI
+
+**FastAPI** 使用定义 API 的 **OpenAPI** 标准将你的所有 API 转换成「模式」。
+
+##### 「模式」
+
+「模式」是对事物的一种定义或描述。它并非具体的实现代码，而只是抽象的描述。
+
+##### API「模式」
+
+在这种场景下，[OpenAPI](https://github.com/OAI/OpenAPI-Specification) 是一种规定如何定义 API 模式的规范。
+
+「模式」的定义包括你的 API 路径，以及它们可能使用的参数等等。
+
+##### 数据「模式」
+
+「模式」这个术语也可能指的是某些数据比如 JSON 的结构。
+
+在这种情况下，它可以表示 JSON 的属性及其具有的数据类型，等等。
+
+##### OpenAPI 和 JSON Schema
+
+OpenAPI 为你的 API 定义 API 模式。该模式中包含了你的 API 发送和接收的数据的定义（或称为「模式」），这些定义通过 JSON 数据模式标准 **JSON Schema** 所生成。
+
+##### 查看 `openapi.json`
+
+如果你对原始的 OpenAPI 模式长什么样子感到好奇，FastAPI 自动生成了包含所有 API 描述的 JSON（模式）。
+
+你可以直接在：[http://127.0.0.1:8000/openapi.json](http://127.0.0.1:8000/openapi.json) 看到它。
+
+它将显示以如下内容开头的 JSON：
+
+```json
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "FastAPI",
+        "version": "0.1.0"
+    },
+    "paths": {
+        "/items/": {
+            "get": {
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+
+...
+```
+
+##### OpenAPI 的用途
+
+驱动 FastAPI 内置的 2 个交互式文档系统的正是 OpenAPI 模式。
+
+并且还有数十种替代方案，它们全部都基于 OpenAPI。你可以轻松地将这些替代方案中的任何一种添加到使用 **FastAPI** 构建的应用程序中。
+
+你还可以使用它自动生成与你的 API 进行通信的客户端代码。例如 web 前端，移动端或物联网嵌入程序。
+
+#### 在 `pyproject.toml` 中配置应用 `entrypoint`
+
+你可以在 `pyproject.toml` 文件中配置应用的位置，例如：
+
+```json
+[tool.fastapi]
+entrypoint = "main:app"
+```
+
+该 `entrypoint` 会告诉 `fastapi` 命令按如下方式导入应用：
+
+```python
+from main import app
+```
+
+如果你的代码结构如下：
+
+```text
+.
+├── backend
+│   ├── main.py
+│   ├── __init__.py
+```
+
+那么你可以将 `entrypoint` 设置为：
+
+```json
+[tool.fastapi]
+entrypoint = "backend.main:app"
+```
+
+这等价于：
+
+```python
+from backend.main import app
+```
+
+#### 带路径或使用 `--entrypoint` CLI 选项的 `fastapi dev`
+
+你也可以把文件路径传给 `fastapi dev` 命令，它会尝试推断要使用的 FastAPI 应用对象：
+
+```console
+$ uv run fastapi dev main.py
+```
+
+或者，你也可以给 `fastapi dev` 命令传入 `--entrypoint` 选项：
+
+```console
+$ uv run fastapi dev --entrypoint main:app
+```
+
+但这样每次调用 `fastapi` 命令时都需要记得传入正确的路径\entrypoint。
+
+另外，其他工具可能无法找到它，例如 [VS Code 扩展](https://fastapi.tiangolo.com/zh/editor-support/) 或 [FastAPI Cloud](https://fastapicloud.com)，因此推荐在 `pyproject.toml` 中使用 `entrypoint`。
+
+#### 部署你的应用（可选）
+
+你可以选择用一条命令将 FastAPI 应用部署到 [FastAPI Cloud](https://fastapicloud.com)。🚀
+
+```console
+$ uv run fastapi deploy
+
+Deploying to FastAPI Cloud...
+
+✅ Deployment successful!
+
+🐔 Ready the chicken! Your app is ready at https://myapp.fastapicloud.dev
+```
+
+CLI 会自动检测你的 FastAPI 应用并将其部署到云端。如果你尚未登录，浏览器会打开以完成认证流程。
+
+就这些！现在你可以通过该 URL 访问你的应用了。✨
+
+### 分步概括
+
+#### 步骤 1：导入 `FastAPI`
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+async def root():
+    return {"message": "Hello World"}
+```
+
+`FastAPI` 是一个为你的 API 提供了所有功能的 Python 类。
+
+> **技术细节**
+>
+> `FastAPI` 是直接从 `Starlette` 继承的类。
+>
+> 你也可以通过 `FastAPI` 使用所有的 [Starlette](https://starlette.dev/) 的功能。
+
+#### 步骤 2：创建一个 `FastAPI`「实例」
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+async def root():
+    return {"message": "Hello World"}
+```
+
+这里的变量 `app` 会是 `FastAPI` 类的一个「实例」。
+
+这个实例将是创建你所有 API 的主要交互对象。
+
+#### 步骤 3：创建一个*路径操作*
+
+##### 路径
+
+这里的「路径」指的是 URL 中从第一个 `/` 起的后半部分。
+
+所以，在一个这样的 URL 中：
+
+```text
+https://example.com/items/foo
+```
+
+...路径会是：
+
+```text
+/items/foo
+```
+
+> **注意**
+>
+> 「路径」也通常被称为「端点」或「路由」。
+
+开发 API 时，「路径」是用来分离「关注点」和「资源」的主要手段。
+
+##### 操作
+
+这里的「操作」指的是一种 HTTP「方法」。
+
+下列之一：
+
+- `POST`
+- `GET`
+- `PUT`
+- `DELETE`
+
+...以及更少见的几种：
+
+- `OPTIONS`
+- `HEAD`
+- `PATCH`
+- `TRACE`
+
+在 HTTP 协议中，你可以使用以上的其中一种（或多种）「方法」与每个路径进行通信。
+
+---
+
+在开发 API 时，你通常使用特定的 HTTP 方法去执行特定的行为。
+
+通常使用：
+
+- `POST`：创建数据。
+- `GET`：读取数据。
+- `PUT`：更新数据。
+- `DELETE`：删除数据。
+
+因此，在 OpenAPI 中，每一个 HTTP 方法都被称为「操作」。
+
+我们也打算称呼它们为「操作」。
+
+##### 定义一个*路径操作装饰器*
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+async def root():
+    return {"message": "Hello World"}
+```
+
+`@app.get("/")` 告诉 **FastAPI** 在它下方的函数负责处理如下访问请求：
+
+- 请求路径为 `/`
+- 使用 `get` 操作
+
+> **@decorator 信息**
+>
+> `@something` 语法在 Python 中被称为「装饰器」。
+>
+> 像一顶漂亮的装饰帽一样，将它放在一个函数的上方（我猜测这个术语的命名就是这么来的）。
+>
+> 装饰器接收位于其下方的函数并且用它完成一些工作。
+>
+> 在我们的例子中，这个装饰器告诉 **FastAPI** 位于其下方的函数对应着**路径** `/` 加上 `get` **操作**。
+>
+> 它是一个「**路径操作装饰器**」。
+
+你也可以使用其他的操作：
+
+- `@app.post()`
+- `@app.put()`
+- `@app.delete()`
+
+以及更少见的：
+
+- `@app.options()`
+- `@app.head()`
+- `@app.patch()`
+- `@app.trace()`
+
+> **提示**
+>
+> 你可以随意使用任何一个操作（HTTP方法）。
+>
+> **FastAPI** 没有强制要求操作有任何特定的含义。
+>
+> 此处提供的信息仅作为指导，而不是要求。
+>
+> 比如，当使用 GraphQL 时通常你所有的动作都通过 `POST` 一种方法执行。
+
+#### 步骤 4：定义**路径操作函数**
+
+这是我们的「**路径操作函数**」：
+
+- **路径**：是 `/`。
+- **操作**：是 `get`。
+- **函数**：是位于「装饰器」下方的函数（位于 `@app.get("/")` 下方）。
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+async def root():
+    return {"message": "Hello World"}
+```
+
+这是一个 Python 函数。
+
+每当 **FastAPI** 接收一个使用 `GET` 方法访问 URL「`/`」的请求时这个函数会被调用。
+
+在这个例子中，它是一个 `async` 函数。
+
+---
+
+你也可以将其定义为常规函数而不使用 `async def`:
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def root():
+    return {"message": "Hello World"}
+```
+
+> **注意**
+>
+> 如果你不知道两者的区别，请查阅 [并发: *赶时间吗？*](https://fastapi.tiangolo.com/zh/async/#in-a-hurry)。
+
+#### 步骤 5：返回内容
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+async def root():
+    return {"message": "Hello World"}
+```
+
+你可以返回一个 `dict`、`list`，像 `str`、`int` 一样的单个值，等等。
+
+你还可以返回 Pydantic 模型（稍后你将了解更多）。
+
+还有许多其他将会自动转换为 JSON 的对象和模型（包括 ORM 对象等）。尝试下使用你最喜欢的一种，它很有可能已经被支持。
+
+#### 步骤 6：部署
+
+用一条命令将你的应用部署到 **[FastAPI Cloud](https://fastapicloud.com)**：`fastapi deploy`。🎉
+
+##### 关于 FastAPI Cloud
+
+**[FastAPI Cloud](https://fastapicloud.com)** 由 **FastAPI** 的作者和团队打造。
+
+它以最小的投入简化了 **构建**、**部署** 和 **访问** API 的流程。
+
+它把使用 FastAPI 构建应用的相同**开发者体验**带到了将应用**部署**到云端的过程。🎉
+
+FastAPI Cloud 是 *FastAPI 及其朋友们* 开源项目的主要赞助和资金提供方。✨
+
+##### 部署到其他云服务商
+
+FastAPI 是开源并基于标准的。你可以将 FastAPI 应用部署到你选择的任何云服务商。
+
+按照你的云服务商的指南部署 FastAPI 应用即可。🤓
+
+### 总结
+
+- 导入 `FastAPI`。
+- 创建一个 `app` 实例。
+- 编写一个**路径操作装饰器**，如 `@app.get("/")`。
+- 定义一个**路径操作函数**，如 `def root(): ...`。
+- 使用命令 `fastapi dev` 运行开发服务器。
+- 可选：使用 `fastapi deploy` 部署你的应用。
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -166,34 +574,23 @@ def <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);colo
 def echo() -&gt; dict:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {"echo": True}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">app = FastAPI(...)</b>：应用实例，所有路由挂它上面。uvicorn 启动找的就是这个变量。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">@app.get / @app.post</b>：路径操作装饰器，约等于 @GetMapping / @PostMapping。导入时就完成注册。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">health</b>：函数名随便起，不决定路径。路径只看装饰器里的字符串。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.18);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">return dict</b>：自动转 JSON，不用自己 dumps，约等于 Spring 返回对象被 Jackson 序列化。</span></div></div>
-</div>
 
-### 常见坑
-
-- uvicorn 命令里模块名/变量名写错，报 Could not import module。
-- 以为函数名决定路径——路径只由装饰器字符串决定。
-- 返回了不可 JSON 化的对象（如 set、自定义类实例）导致 500。
-- --reload 用在生产或以为改了代码没重启是框架问题。
-
-### 官方示意图
-
-![交互式 API 文档（Swagger UI，/docs）](/post-images/fastapi-official/01-first-steps-index-01-swagger-ui-simple.png)
-
-<small>图：交互式 API 文档（Swagger UI，/docs）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/first-steps/](https://fastapi.tiangolo.com/tutorial/first-steps/)</small>
-
-![备选 API 文档（ReDoc，/redoc）](/post-images/fastapi-official/01-first-steps-index-02-redoc-simple.png)
-
-<small>图：备选 API 文档（ReDoc，/redoc）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/first-steps/](https://fastapi.tiangolo.com/tutorial/first-steps/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - app.py 里 `app = FastAPI(title="Mock Agent")` 加 `/health`、`/agent` 两个装饰器，就是这一节的全部骨架。
 - 以后拆 APIRouter（阶段1 第42节）时，装饰器从 @app 变成 @router，原理不变。
 - 函数名 health/agent 不影响路由，只影响 /docs 里的 operationId 和日志可读性，起名要有意义。
 - ⭐ 项要求落进项目：学完本节后，对照 app.py 找到对应代码行，能讲清它为什么这样写、改错会怎样，才算过关。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. `uvicorn app:app` 两个 app 分别指什么？
    <details><summary>看答案</summary>

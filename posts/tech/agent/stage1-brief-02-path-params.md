@@ -31,25 +31,39 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/path-params/"
 - **路径参数永远必填**——它在 URL 里，没有就不匹配路由（404），不存在「可选路径参数」的概念，可选就用查询参数。
 - **和 Spring 对照**：`{session_id}` + 参数 ≈ `@GetMapping("/sessions/{id}")` + `@PathVariable`，只是 FastAPI 靠同名自动绑定。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/path-params/)。
 
-```python
-from enum import Enum
+你可以使用与 Python 字符串格式化相同的语法声明路径“参数”或“变量”：
 
-class ToolName(str, Enum):
-    calc = "calc"
-    search = "search"
+app = FastAPI()
 
-@app.get("/sessions/{session_id}")
-def get_session(session_id: int):
-    return {"session_id": session_id, "type": type(session_id).__name__}
-
-@app.get("/tools/{tool}")
-def get_tool(tool: ToolName):
-    return {"tool": tool.value}
+@app.get("/items/{item_id}")
+async def read_item(item_id):
+    return {"item_id": item_id}
 ```
+
+官方本节结构：
+
+- 声明路径参数的类型
+- 数据转换
+- 数据校验
+- 文档
+- 基于标准的好处，备选文档
+- Pydantic
+- 顺序很重要
+- 预设值
+- 创建 `Enum` 类
+- 声明*路径参数*
+- 查看文档
+- 使用 Python *枚举*
+- 包含路径的路径参数
+- OpenAPI 支持
+- 路径转换器
+- 小结
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -67,26 +81,22 @@ def get_session(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,
 def get_tool(tool: ToolName):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);color:#ea580c;border-radius:7px;padding:2px 6px;font-weight:700">return {&quot;tool&quot;: tool.value}</span>
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">class ToolName(str, Enum)</b>：枚举限定合法取值，传非法工具名直接 422，/docs 里是下拉框。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">{session_id}</b>：路径里的占位符，与函数参数同名自动绑定，约等于 @PathVariable。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">session_id: int</b>：注解决定转换：URL 里的字符串转成 int，转不过去 422，函数不执行。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">tool.value</b>：枚举成员取 .value 拿原始字符串，.name 是成员名。</span></div></div>
-</div>
 
-### 官方示意图
-
-![路径参数在 /docs（Swagger UI）中的展示，参数声明为整数](/post-images/fastapi-official/02-path-params-image01.png)
-
-<small>图：路径参数在 /docs（Swagger UI）中的展示，参数声明为整数。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-params/](https://fastapi.tiangolo.com/tutorial/path-params/)</small>
-
-![路径参数在 /redoc 中的展示](/post-images/fastapi-official/02-path-params-image02.png)
-
-<small>图：路径参数在 /redoc 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-params/](https://fastapi.tiangolo.com/tutorial/path-params/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 以后 Agent 要支持多会话时，`/sessions/{session_id}/messages` 就是典型路径参数用法。
 - 工具名若放路径里，用 Enum 限定 calc/search 等合法工具，比拿到字符串再查 TOOLS 字典更早拦截非法值。
 - app.py 现在没有路径参数；加「查某次调用记录 /calls/{call_id}」时 call_id 标 int，非法 id 自动 422。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. GET /sessions/abc 而 session_id: int，会发生什么？
    <details><summary>看答案</summary>
