@@ -62,6 +62,16 @@ from pydantic import BaseModel<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">class AgentRequest(BaseModel)</b>：请求体模型，约等于 @RequestBody 的 DTO，字段即 JSON 结构。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">temperature: float = 0.7</b>：有默认值就是可选字段，请求体不传用 0.7。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">req: AgentRequest</b>：参数类型是模型类，FastAPI 就知道从请求体 JSON 解析并校验。</span></div></div>
 </div>
 
+### 官方示意图
+
+![模型 JSON Schema 在交互式 API 文档中的展示](/post-images/fastapi-official/04-body-image01.png)
+
+<small>图：模型 JSON Schema 在交互式 API 文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/body/](https://fastapi.tiangolo.com/tutorial/body/)</small>
+
+![请求体模型在路径操作文档中的展示](/post-images/fastapi-official/04-body-image02.png)
+
+<small>图：请求体模型在路径操作文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/body/](https://fastapi.tiangolo.com/tutorial/body/)</small>
+
 ## 项目对照（agent-starter）
 
 - app.py 的 AgentRequest 就是这一节的标准用法：text 必填、Field 限长、validator 去空白。

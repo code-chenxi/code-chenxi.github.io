@@ -130,6 +130,16 @@ def delete_task(task_id: int):<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">201 Created</b>：POST 建资源成功用 201，别什么都 200；用 status 常量不写裸数字。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">204 No Content</b>：DELETE 成功无响应体用 204，返回内容会被忽略。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">@app.post(&quot;/tasks/&quot;)</b>：创建类接口配 201，状态码语义和操作对齐。</span></div></div>
 </div>
 
+### 官方示意图
+
+![声明的状态码在 OpenAPI 文档界面中的展示](/post-images/fastapi-official/19-response-status-code-image01.png)
+
+<small>图：声明的状态码在 OpenAPI 文档界面中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/response-status-code/](https://fastapi.tiangolo.com/tutorial/response-status-code/)</small>
+
+![fastapi.status 常量的编辑器自动补全](/post-images/fastapi-official/19-response-status-code-image02.png)
+
+<small>图：fastapi.status 常量的编辑器自动补全。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/response-status-code/](https://fastapi.tiangolo.com/tutorial/response-status-code/)</small>
+
 ## 项目对照（agent-starter）
 
 当前 `app.py` 只有 `/health` 与 `/agent`，成功一律 200、失败抛 422。按本节规划后续接口：

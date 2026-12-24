@@ -133,6 +133,12 @@ def feedback(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">extra=&quot;forbid&quot;</b>：表单多传未声明字段直接 422，防拼写错误默默丢失。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Field(ge=1, le=5)</b>：表单值全是字符串，int 字段自动转换并校验范围。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">Annotated[模型, Form()]</b>：整个表单打包成模型，字段校验集中声明。</span></div></div>
 </div>
 
+### 官方示意图
+
+![表单模型在 /docs 中的展示](/post-images/fastapi-official/21-request-form-models-image01.png)
+
+<small>图：表单模型在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/request-form-models/](https://fastapi.tiangolo.com/tutorial/request-form-models/)</small>
+
 ## 项目对照（agent-starter）
 
 - 将来登录接口用 `LoginForm`（username/password/remember）收表单，校验集中一处。

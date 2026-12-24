@@ -70,6 +70,16 @@ def get_tool(tool: ToolName):<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">class ToolName(str, Enum)</b>：枚举限定合法取值，传非法工具名直接 422，/docs 里是下拉框。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">{session_id}</b>：路径里的占位符，与函数参数同名自动绑定，约等于 @PathVariable。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">session_id: int</b>：注解决定转换：URL 里的字符串转成 int，转不过去 422，函数不执行。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">tool.value</b>：枚举成员取 .value 拿原始字符串，.name 是成员名。</span></div></div>
 </div>
 
+### 官方示意图
+
+![路径参数在 /docs（Swagger UI）中的展示，参数声明为整数](/post-images/fastapi-official/02-path-params-image01.png)
+
+<small>图：路径参数在 /docs（Swagger UI）中的展示，参数声明为整数。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-params/](https://fastapi.tiangolo.com/tutorial/path-params/)</small>
+
+![路径参数在 /redoc 中的展示](/post-images/fastapi-official/02-path-params-image02.png)
+
+<small>图：路径参数在 /redoc 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-params/](https://fastapi.tiangolo.com/tutorial/path-params/)</small>
+
 ## 项目对照（agent-starter）
 
 - 以后 Agent 要支持多会话时，`/sessions/{session_id}/messages` 就是典型路径参数用法。

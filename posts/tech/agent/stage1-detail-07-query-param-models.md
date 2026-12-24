@@ -109,6 +109,12 @@ def list_calls(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,2
 - 把只用一次的两个参数也抽模型，过度设计。
 - 继承扩展时忘了父类 extra 配置是否符合新接口。
 
+### 官方示意图
+
+![查询参数模型在 /docs 中的展示](/post-images/fastapi-official/07-query-param-models-image01.png)
+
+<small>图：查询参数模型在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/query-param-models/](https://fastapi.tiangolo.com/tutorial/query-param-models/)</small>
+
 ## 项目对照（agent-starter）
 
 - Agent 调用历史、会话列表、工具列表将来都用同一套分页参数，抽 PageParams 模型复用正合适。

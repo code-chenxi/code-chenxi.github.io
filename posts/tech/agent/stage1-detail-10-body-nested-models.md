@@ -107,6 +107,12 @@ def chat(req: ChatRequest):<br>
 - set 字段指望保序——它无序，返回前自己 sorted。
 - 列表元素非法以为会跳过——整体 422。
 
+### 官方示意图
+
+![嵌套模型列表元素的编辑器补全支持](/post-images/fastapi-official/10-body-nested-models-image01.png)
+
+<small>图：嵌套模型列表元素的编辑器补全支持。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/body-nested-models/](https://fastapi.tiangolo.com/tutorial/body-nested-models/)</small>
+
 ## 项目对照（agent-starter）
 
 - 接真实 LLM 的 Chat Completions 时，请求就是 messages: list[Message]，每条含 role/content，正是嵌套模型。

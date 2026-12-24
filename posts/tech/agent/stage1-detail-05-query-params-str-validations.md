@@ -102,6 +102,16 @@ def list_calls(tag: <span style="border:2.5px dashed #16a34a;background:rgba(22,
 - alias 后还用变量名传参，查半天为何 422。
 - 列表参数忘了 Query()，同名多值收不全。
 
+### 官方示意图
+
+![查询参数校验与元数据（别名/标题/描述/弃用）在文档中的展示](/post-images/fastapi-official/05-query-params-str-validations-image01.png)
+
+<small>图：查询参数校验与元数据（别名/标题/描述/弃用）在文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/query-params-str-validations/](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)</small>
+
+![多值查询参数在交互式文档中的展示](/post-images/fastapi-official/05-query-params-str-validations-image02.png)
+
+<small>图：多值查询参数在交互式文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/query-params-str-validations/](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)</small>
+
 ## 项目对照（agent-starter）
 
 - Agent 历史搜索接口的 keyword 应限长（如 max_length=100），防止超长查询打爆日志/数据库。
