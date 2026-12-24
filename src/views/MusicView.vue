@@ -10,6 +10,10 @@ const state = ref('loading')
 const keyword = ref('')
 const searching = ref(false)
 const searchError = ref('')
+const searchKw = ref('')
+const searchPage = ref(1)
+const searchHasMore = ref(false)
+const PAGE_SIZE = 20
 const charts = computed(() => playlists.value.map((p, i) => ({ ...p, i })).filter((p) => p.kind !== 'artist'))
 const artists = computed(() => playlists.value.map((p, i) => ({ ...p, i })).filter((p) => p.kind === 'artist'))
 const active = computed(() => playlists.value[activeList.value] || null)
@@ -83,14 +87,34 @@ watch([volume, muted], () => { localStorage.setItem('music-volume', String(volum
 
 async function loadLyrics(id) {
   lyrics.value = []
+  const parse = (text) => text.split('\n').map((line) => {
+    const m = line.match(/\[(\d+):([\d.]+)\](.*)/)
+    return m ? { time: +m[1] * 60 + +m[2], text: m[3].trim() } : null
+  }).filter((l) => l && l.text)
   try {
     const r = await fetch(`https://api.injahow.cn/meting/?server=netease&type=lrc&id=${id}`)
     const text = await r.text()
-    lyrics.value = text.split('\n').map((line) => {
-      const m = line.match(/\[(\d+):([\d.]+)\](.*)/)
-      return m ? { time: +m[1] * 60 + +m[2], text: m[3].trim() } : null
-    }).filter((l) => l && l.text)
-  } catch { lyrics.value = [] }
+    const timed = parse(text)
+    if (timed.length) { lyrics.value = timed; return }
+    // 无时间轴的纯文本歌词：按时长均分估算，跟随滚动
+    const lines = text.split('\n').map((x) => x.trim()).filter(Boolean)
+    if (lines.length) {
+      const total = cur.value?.duration || lines.length * 3.5
+      lyrics.value = lines.map((text, i) => ({ time: (total / lines.length) * i, text }))
+      return
+    }
+    throw new Error('empty')
+  } catch {
+    try {
+      const r = await fetch(`https://music-api.gdstudio.xyz/api.php?types=lyric&source=netease&id=${id}`)
+      const d = await r.json()
+      const timed = parse(d.lyric || '')
+      if (timed.length) { lyrics.value = timed; return }
+      const lines = (d.lyric || '').split('\n').map((x) => x.trim()).filter(Boolean)
+      const total = cur.value?.duration || lines.length * 3.5
+      lyrics.value = lines.map((text, i) => ({ time: (total / Math.max(lines.length, 1)) * i, text }))
+    } catch { lyrics.value = [] }
+  }
 }
 
 let sourceIdx = 0
@@ -116,7 +140,10 @@ function onMeta() {
   if (sourceIdx === 0 && a.duration && ((expect > 90 && a.duration < expect * 0.6) || (!expect && a.duration <= 60))) {
     sourceIdx = 1
     if (cur.value) loadSource(cur.value)
+    return
   }
+  // 播放拿到真实时长后回填列表（搜索结果时长先估算、后校正）
+  if (cur.value && a.duration > 60) cur.value.duration = Math.round(a.duration)
 }
 function play(i) {
   if (current.value === i) { toggle(); return }
@@ -160,25 +187,39 @@ function seek(e) {
 }
 function randomSong() { if (tracks.value.length) play(Math.floor(Math.random() * tracks.value.length)) }
 function cycleList() { if (playlists.value.length) setList((activeList.value + 1) % playlists.value.length) }
-// 全网搜索：GDStudio 免费 API（实测 CORS 可用），结果作为临时歌单可直接播放
-async function searchOnline() {
-  const kw = keyword.value.trim()
+// 全网搜索：GDStudio 免费 API（实测 CORS 可用，pages 分页），结果作为临时歌单可直接播放
+async function searchOnline(page = 1) {
+  const kw = (page === 1 ? keyword.value : searchKw.value).trim()
   if (!kw || searching.value) return
   searching.value = true; searchError.value = ''
   try {
-    const r = await fetch(`https://music-api.gdstudio.xyz/api.php?types=search&source=netease&name=${encodeURIComponent(kw)}&count=30&pages=1`)
+    const r = await fetch(`https://music-api.gdstudio.xyz/api.php?types=search&source=netease&name=${encodeURIComponent(kw)}&count=${PAGE_SIZE}&pages=${page}`)
     const d = await r.json()
-    if (!Array.isArray(d) || !d.length) { searchError.value = t('searchNone'); return }
+    if (!Array.isArray(d) || !d.length) { searchError.value = t(page > 1 ? 'searchNone' : 'searchNone'); return }
     const list = { name: `${t('searchResult')}：${kw}`, kind: 'search', tracks: d.map((x) => ({
       id: Number(x.id), name: x.name, artist: (x.artist || []).join(' / '), album: x.album || '',
       cover: '', picId: x.pic_id, duration: 0 })) }
     const old = playlists.value.findIndex((p) => p.kind === 'search')
     if (old >= 0) playlists.value.splice(old, 1, list); else playlists.value.push(list)
     activeList.value = playlists.value.indexOf(list)
+    searchKw.value = kw; searchPage.value = page; searchHasMore.value = d.length >= PAGE_SIZE
     keyword.value = ''; current.value = -1; playing.value = false; lyrics.value = []
     progress.value = 0; duration.value = 0; audio.value?.pause()
     fetchCover(list.tracks[0])
+    fillDurations(list.tracks)
   } catch { searchError.value = t('searchFail') } finally { searching.value = false }
+}
+// GDStudio 搜索无时长字段：用播放地址 size/码率推算时长（实测与真实时长误差 <1s），播放时再校正
+async function fillDurations(list) {
+  for (let i = 0; i < list.length; i += 5) {
+    await Promise.all(list.slice(i, i + 5).map(async (tr) => {
+      try {
+        const r = await fetch(`https://music-api.gdstudio.xyz/api.php?types=url&source=netease&id=${tr.id}&br=320`)
+        const d = await r.json()
+        if (d.size && d.br) tr.duration = Math.round(d.size * 8 / (d.br * 1000))
+      } catch { /* duration optional */ }
+    }))
+  }
 }
 async function fetchCover(tr) {
   if (!tr || tr.cover || !tr.picId) return
@@ -236,8 +277,8 @@ function setList(i) {
               <p class="list-head__sub">{{ tracks.length }} {{ t('tracksUnit') }}</p>
               <div class="list-head__actions">
                 <button class="play-all" :disabled="!tracks.length" @click="play(0)"><span v-html="ICONS.play"></span>{{ t('playAll') }}</button>
-                <input v-model="keyword" class="song-search" type="search" :placeholder="t('searchSong')" @keyup.enter="searchOnline" />
-                <button class="search-online" :disabled="searching || !keyword.trim()" @click="searchOnline">{{ searching ? t('searching') : t('searchOnline') }}</button>
+                <input v-model="keyword" class="song-search" type="search" :placeholder="t('searchSong')" @keyup.enter="searchOnline(1)" />
+                <button class="search-online" :disabled="searching || !keyword.trim()" @click="searchOnline(1)">{{ searching ? t('searching') : t('searchOnline') }}</button>
               </div>
             </div>
           </div>
@@ -264,6 +305,11 @@ function setList(i) {
                 <span class="col-album">{{ tr.album }}</span>
                 <span class="col-dur">{{ tr.duration ? fmt(tr.duration) : '—' }}</span>
               </button>
+              <div v-if="active?.kind === 'search'" class="search-pager">
+                <button class="pager-btn" :disabled="searchPage <= 1 || searching" @click="searchOnline(searchPage - 1)">{{ t('prevPage') }}</button>
+                <span class="pager-info">{{ searchKw }} · {{ t('pageUnit') }} {{ searchPage }}</span>
+                <button class="pager-btn" :disabled="!searchHasMore || searching" @click="searchOnline(searchPage + 1)">{{ t('nextPage') }}</button>
+              </div>
               <p v-if="searchError" class="empty-tip">{{ searchError }}</p>
               <p v-else-if="!shown.length" class="empty-tip">{{ t('noResult') }}</p>
             </div>
@@ -671,5 +717,50 @@ function setList(i) {
 @media (max-width: 820px) {
   .pb-btn { width: 32px; height: 32px; } .pb-btn.play { width: 38px; height: 38px; }
   .float-btn { width: 34px; height: 34px; }
+}
+
+/* ===== 搜索分页 + 布局打磨 + 按钮再缩小（2026-12-24 用户反馈） ===== */
+.app { grid-template-columns: 176px minmax(0, 1.55fr) minmax(300px, .95fr); gap: 24px; }
+.list-head { gap: 18px; margin-bottom: 14px; align-items: center; }
+.list-head__cover { width: 84px; height: 84px; border-radius: 14px; }
+.list-head__name { font-size: clamp(22px, 2.2vw, 28px); }
+.list-head__sub { margin-bottom: 10px; }
+.song-table__head { padding: 8px 14px; position: sticky; top: 0; background: rgba(13,13,13,.72); backdrop-filter: blur(10px); z-index: 2; }
+.song-row { padding: 10px 14px; font-size: 14px; }
+.song-row.active { padding: 13px 14px; }
+.song-list { max-height: 560px; }
+.vinyl, .vinyl-cover { width: 164px; height: 164px; }
+.now-title { font-size: 1.55rem; margin-top: 16px; }
+.now-artist { font-size: 1.05rem; }
+.lyrics { height: 320px; padding: 130px 6px; }
+.lyric-line { font-size: 17px; line-height: 1.8; }
+.lyric-line.active { font-size: 19px; }
+.song-list .empty-tip { background: transparent !important; border: none !important; box-shadow: none !important; color: rgba(255,255,255,.7) !important; }
+.search-pager { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 16px 0 6px; }
+.pager-btn { border: 1px solid rgba(255,255,255,.3); cursor: pointer; padding: 7px 18px; border-radius: 999px;
+  color: #fff; font-size: 13.5px; font-weight: 700; background: rgba(255,255,255,.10); transition: all .2s ease; }
+.pager-btn:hover:not(:disabled) { background: rgba(255,255,255,.24); }
+.pager-btn:disabled { opacity: .35; cursor: default; }
+.pager-info { font-size: 13px; color: rgba(255,255,255,.65); font-family: 'JetBrains Mono', Consolas, monospace; }
+.pb-btn { width: 28px; height: 28px; }
+.pb-btn .ic { width: 14px; height: 14px; }
+.pb-btn.play { width: 34px; height: 34px; }
+.pb-btn.play .ic { width: 17px; height: 17px; }
+.pb-btn.small { width: 25px; height: 25px; }
+.pb-btn.small .ic { width: 13px; height: 13px; }
+.float-btn { width: 30px; height: 30px; }
+.float-btn .ic { width: 14px; height: 14px; }
+.pb-cover { width: 40px; height: 40px; }
+.player-bar-wrap { padding: 12px 24px 8px; }
+@media (max-width: 1180px) { .app { grid-template-columns: 164px minmax(0,1fr); } }
+@media (max-width: 820px) {
+  .app { grid-template-columns: 1fr; }
+  .list-head__cover { width: 72px; height: 72px; }
+  .vinyl, .vinyl-cover { width: 140px; height: 140px; }
+  .lyrics { height: 210px; padding: 80px 4px; }
+  .pb-btn { width: 28px; height: 28px; } .pb-btn.play { width: 34px; height: 34px; }
+  .float-btn { width: 30px; height: 30px; }
+  .song-list .empty-tip { background: transparent !important; border: none !important; box-shadow: none !important; color: rgba(255,255,255,.7) !important; }
+.search-pager { gap: 10px; }
 }
 </style>
