@@ -113,6 +113,16 @@ def echo() -&gt; dict:<br>
 - 返回了不可 JSON 化的对象（如 set、自定义类实例）导致 500。
 - --reload 用在生产或以为改了代码没重启是框架问题。
 
+### 官方示意图
+
+![交互式 API 文档（Swagger UI，/docs）](/post-images/fastapi-official/01-first-steps-index-01-swagger-ui-simple.png)
+
+<small>图：交互式 API 文档（Swagger UI，/docs）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/first-steps/](https://fastapi.tiangolo.com/tutorial/first-steps/)</small>
+
+![备选 API 文档（ReDoc，/redoc）](/post-images/fastapi-official/01-first-steps-index-02-redoc-simple.png)
+
+<small>图：备选 API 文档（ReDoc，/redoc）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/first-steps/](https://fastapi.tiangolo.com/tutorial/first-steps/)</small>
+
 ## 项目对照（agent-starter）
 
 - app.py 里 `app = FastAPI(title="Mock Agent")` 加 `/health`、`/agent` 两个装饰器，就是这一节的全部骨架。

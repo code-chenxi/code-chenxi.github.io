@@ -111,6 +111,20 @@ if not record or fake_hash_password(form.password) != record["hashed_password"]:
 - 以为登录校验严就安全，忽略 token 本身可伪造。
 - 自己发明哈希算法——用成熟库，参数按官方推荐。
 
+### 官方示意图
+
+![授权表单](/post-images/fastapi-official/37-security-simple-oauth2-image04.png)
+
+<small>图：授权表单。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/](https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/)</small>
+
+![登录获取 token](/post-images/fastapi-official/37-security-simple-oauth2-image05.png)
+
+<small>图：登录获取 token。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/](https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/)</small>
+
+![带 token 访问 /users/me](/post-images/fastapi-official/37-security-simple-oauth2-image06.png)
+
+<small>图：带 token 访问 /users/me。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/](https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 自用阶段可以先上这套：单用户、密码哈希放环境变量，`/agent` 加认证依赖，防的是公网扫描器乱调接口烧额度。

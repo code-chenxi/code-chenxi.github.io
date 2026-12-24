@@ -89,6 +89,16 @@ async def agent(payload: dict):<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">getLogger(__name__)</b>：按模块拿 logger，日志能定位来源，别用 print。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">logger.info</b>：关键入参打日志，排查问题先看它。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">breakpoint()</b>：取消注释进 pdb 交互调试，p 看变量、c 继续。</span></div></div>
 </div>
 
+### 官方示意图
+
+![VS Code 调试 FastAPI](/post-images/fastapi-official/50-debugging-image01.png)
+
+<small>图：VS Code 调试 FastAPI。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/debugging/](https://fastapi.tiangolo.com/tutorial/debugging/)</small>
+
+![PyCharm 调试 FastAPI](/post-images/fastapi-official/50-debugging-image02.png)
+
+<small>图：PyCharm 调试 FastAPI。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/debugging/](https://fastapi.tiangolo.com/tutorial/debugging/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 调试习惯：接口异常先看 detail 与 traceback；逻辑不对在工具执行处下断点看模型给的参数；
