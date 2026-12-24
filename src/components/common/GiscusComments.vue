@@ -15,43 +15,41 @@ const themeUrl = () =>
   (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light') +
   '.css?v=20261224f'
 
-// 站点自写 emoji 区：giscus 是跨域 iframe，站点 JS 写不进它的输入框，
-// 所以点选的 emoji 累积成一串并复制到剪贴板，粘贴进评论框即成为评论内容的一部分。
+// 站点自写 emoji 区：giscus 官方 postMessage 只支持 setConfig（主题/语言等），
+// 没有注入文本的接口，iframe 又跨域，站点 JS 写不进它的输入框。
+// 所以做成紧凑浮层：点选即复制单个 emoji、收起浮层、聚焦评论框，粘贴即成为评论内容。
 const EMOJIS = [
-  '😀', '😄', '😂', '🤣', '😊', '😍', '🥰', '😘', '😎', '🤔',
-  '😅', '😭', '🥺', '😴', '🤯', '🥳', '😇', '🙃', '😏', '🤨',
-  '👍', '👏', '🙏', '💪', '👀', '❤️', '🔥', '✨', '🎉', '🌅',
-  '☕', '🍵', '🍜', '🎵', '📚', '💻', '🚗', '🌸', '🌙', '⭐',
-  '💯', '✅', '❌', '❓', '💡', '📌', '🫡', '🤝', '🙌', '🫶'
+  '😀', '😄', '😂', '🤣', '😊', '😍', '🥰', '😘',
+  '😎', '🤔', '😅', '😭', '🥺', '😴', '🤯', '🥳',
+  '👍', '👏', '🙏', '💪', '👀', '❤️', '🔥', '✨',
+  '🎉', '🌅', '☕', '🍵', '🎵', '📚', '💻', '🚗',
+  '🌸', '🌙', '⭐', '💯', '✅', '💡', '🫡', '🫶'
 ]
 const pickerOpen = ref(false)
-const picked = ref('')
-const status = ref('')
+const toast = ref('')
 const isEn = computed(() => lang.value === 'en')
-let statusTimer = null
+let toastTimer = null
 
-async function copyPicked() {
-  if (!picked.value) return
-  try {
-    await navigator.clipboard.writeText(picked.value)
-    status.value = isEn.value
-      ? `Copied ${picked.value} — paste it into the comment box below`
-      : `已复制 ${picked.value}，粘贴到下方评论框即可`
-  } catch {
-    status.value = isEn.value
-      ? 'Copy failed — select the emoji above and copy manually'
-      : '复制失败，手动选中上方表情复制吧'
+async function pick(emoji) {
+  pickerOpen.value = false
+  let copied = false
+  try { await navigator.clipboard.writeText(emoji); copied = true } catch { /* fallback below */ }
+  if (!copied) {
+    const ta = document.createElement('textarea')
+    ta.value = emoji; ta.style.position = 'fixed'; ta.style.opacity = '0'
+    document.body.appendChild(ta); ta.select()
+    try { copied = document.execCommand('copy') } catch { copied = false }
+    ta.remove()
   }
-  clearTimeout(statusTimer)
-  statusTimer = setTimeout(() => { status.value = '' }, 4000)
-}
-function pick(emoji) {
-  picked.value += emoji
-  copyPicked()
-}
-function clearPicked() {
-  picked.value = ''
-  status.value = ''
+  toast.value = copied
+    ? (isEn.value ? `Copied ${emoji} — paste into the comment box` : `已复制 ${emoji}，粘贴到评论框即可`)
+    : (isEn.value ? 'Copy failed' : '复制失败')
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => { toast.value = '' }, 2600)
+  // 聚焦 giscus iframe，粘贴直接落进评论框
+  const iframe = box.value?.querySelector('iframe.giscus-frame')
+  iframe?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  iframe?.focus()
 }
 
 let observer = null
@@ -89,76 +87,67 @@ onMounted(() => {
 })
 onUnmounted(() => {
   observer?.disconnect()
-  clearTimeout(statusTimer)
+  clearTimeout(toastTimer)
 })
 </script>
 
 <template>
   <div class="giscus-wrap">
-    <div class="emoji-bar">
-      <button type="button" class="emoji-toggle" :aria-expanded="pickerOpen" @click="pickerOpen = !pickerOpen">
-        😀 {{ isEn ? 'Emoji' : '表情' }}
-      </button>
-      <span v-if="picked" class="emoji-picked" :title="isEn ? 'Click to copy again' : '点一下再复制一次'" @click="copyPicked">{{ picked }}</span>
-      <button v-if="picked" type="button" class="emoji-clear" @click="clearPicked">{{ isEn ? 'Clear' : '清空' }}</button>
-      <span v-if="status" class="emoji-status">{{ status }}</span>
-      <span v-else-if="pickerOpen" class="emoji-hint">
-        {{ isEn ? 'Pick emoji to copy, then paste into your comment' : '点选表情自动复制，粘贴进评论就是内容的一部分' }}
-      </span>
-    </div>
-    <div v-if="pickerOpen" class="emoji-panel">
-      <button v-for="e in EMOJIS" :key="e" type="button" class="emoji-btn" @click="pick(e)">{{ e }}</button>
+    <div class="emoji-anchor">
+      <button type="button" class="emoji-toggle" :aria-expanded="pickerOpen"
+        :title="isEn ? 'Insert emoji' : '插入表情'" @click="pickerOpen = !pickerOpen">😀</button>
+      <span v-if="toast" class="emoji-toast">{{ toast }}</span>
+      <div v-if="pickerOpen" class="emoji-panel">
+        <button v-for="e in EMOJIS" :key="e" type="button" class="emoji-btn" @click="pick(e)">{{ e }}</button>
+      </div>
     </div>
     <div ref="box" class="giscus-box"></div>
   </div>
 </template>
 
 <style scoped>
-.giscus-wrap { margin-top: 14px; }
+.giscus-wrap { margin-top: 10px; }
 .giscus-box { min-height: 120px; }
-.emoji-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.emoji-anchor { position: relative; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .emoji-toggle {
-  border: 1px solid rgba(138, 92, 246, .45); cursor: pointer;
-  background: linear-gradient(135deg, rgba(91, 108, 255, .14), rgba(168, 85, 247, .14) 55%, rgba(255, 154, 98, .18));
-  color: #6d4ce0; font-weight: 800; font-size: 14px;
-  padding: 7px 16px; border-radius: 999px; transition: transform .15s, box-shadow .15s;
+  width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 18px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(138, 92, 246, .45);
+  background: linear-gradient(135deg, rgba(91, 108, 255, .16), rgba(168, 85, 247, .16) 55%, rgba(255, 154, 98, .2));
+  transition: transform .15s, box-shadow .15s;
 }
-.emoji-toggle:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(138, 92, 246, .28); }
-.emoji-picked {
-  font-size: 20px; line-height: 1.3; cursor: pointer; word-break: break-all;
-  background: rgba(138, 92, 246, .1); border: 1px dashed rgba(138, 92, 246, .45);
-  border-radius: 12px; padding: 4px 12px;
+.emoji-toggle:hover { transform: translateY(-1px) scale(1.06); box-shadow: 0 8px 20px rgba(138, 92, 246, .32); }
+.emoji-toast {
+  font-size: 13px; font-weight: 700; color: #fff; padding: 6px 14px; border-radius: 999px;
+  background: linear-gradient(120deg, #5b6cff, #a855f7 60%, #ff9a62);
+  box-shadow: 0 10px 24px rgba(168, 85, 247, .4);
+  animation: emoji-toast-in .22s ease;
 }
-.emoji-clear {
-  border: none; background: transparent; cursor: pointer;
-  color: #8a5cf6; font-weight: 700; font-size: 13px; padding: 4px 6px;
-}
-.emoji-status { font-size: 13px; font-weight: 700; color: #7c5cd6; }
-.emoji-hint { font-size: 13px; color: #9a93b8; }
+@keyframes emoji-toast-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .emoji-panel {
-  display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px;
-  padding: 12px; margin-bottom: 12px; border-radius: 18px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, .82), rgba(255, 247, 237, .82));
-  border: 1px solid rgba(138, 92, 246, .3);
-  box-shadow: 0 12px 32px rgba(138, 92, 246, .16);
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 30;
+  display: grid; grid-template-columns: repeat(8, 38px); gap: 2px;
+  padding: 10px; border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(255, 247, 237, .96));
+  border: 1px solid rgba(138, 92, 246, .35);
+  box-shadow: 0 22px 48px rgba(76, 52, 160, .28);
+  animation: emoji-toast-in .18s ease;
 }
 .emoji-btn {
   border: none; background: transparent; cursor: pointer;
-  font-size: 22px; line-height: 1.4; padding: 6px 0; border-radius: 12px;
+  font-size: 21px; line-height: 1.35; padding: 5px 0; border-radius: 11px;
   transition: background .12s, transform .12s;
 }
-.emoji-btn:hover { background: rgba(138, 92, 246, .14); transform: scale(1.18); }
-:global([data-theme='dark'] .emoji-toggle) { color: #c4b5fd; border-color: rgba(167, 139, 250, .55); }
-:global([data-theme='dark'] .emoji-picked) { background: rgba(167, 139, 250, .14); }
-:global([data-theme='dark'] .emoji-status) { color: #c4b5fd; }
+.emoji-btn:hover { background: rgba(138, 92, 246, .15); transform: scale(1.2); }
+:global([data-theme='dark'] .emoji-toggle) { border-color: rgba(167, 139, 250, .55); }
 :global([data-theme='dark'] .emoji-panel) {
-  background: linear-gradient(160deg, rgba(36, 31, 74, .96), rgba(27, 24, 56, .96)) !important;
-  border-color: rgba(167, 139, 250, .4) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .4) !important;
+  background: linear-gradient(160deg, rgba(36, 31, 74, .97), rgba(27, 24, 56, .97)) !important;
+  border-color: rgba(167, 139, 250, .45) !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .55) !important;
 }
-:global([data-theme='dark'] .emoji-btn:hover) { background: rgba(167, 139, 250, .2); }
+:global([data-theme='dark'] .emoji-btn:hover) { background: rgba(167, 139, 250, .22); }
 @media (max-width: 640px) {
-  .emoji-panel { grid-template-columns: repeat(8, 1fr); }
-  .emoji-btn { font-size: 20px; }
+  .emoji-panel { grid-template-columns: repeat(8, 34px); }
+  .emoji-btn { font-size: 19px; }
 }
 </style>
