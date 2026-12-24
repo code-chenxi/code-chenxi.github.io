@@ -69,6 +69,12 @@ def chat(req: ChatRequest):<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">list[Message]</b>：嵌套模型：JSON 数组里每个元素按 Message 校验，错一处整体 422。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">set[str]</b>：集合类型自动去重，响应时转成 JSON 数组。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">sorted(req.tags)</b>：set 无序，输出前排序保证结果稳定。</span></div></div>
 </div>
 
+### 官方示意图
+
+![嵌套模型列表元素的编辑器补全支持](/post-images/fastapi-official/10-body-nested-models-image01.png)
+
+<small>图：嵌套模型列表元素的编辑器补全支持。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/body-nested-models/](https://fastapi.tiangolo.com/tutorial/body-nested-models/)</small>
+
 ## 项目对照（agent-starter）
 
 - 接真实 LLM 的 Chat Completions 时，请求就是 messages: list[Message]，每条含 role/content，正是嵌套模型。

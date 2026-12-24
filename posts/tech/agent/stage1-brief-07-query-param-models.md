@@ -69,6 +69,12 @@ def list_calls(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,2
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">extra=&quot;forbid&quot;</b>：多传未声明的查询参数直接 422，不默默吞掉拼写错误。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Field(10, ge=1, le=100)</b>：模型字段带默认值和范围校验，分页参数打包成一个模型复用。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">Annotated[PageParams, Query()]</b>：整个模型当查询参数：?limit=5&offset=0 自动组装成对象。</span></div></div>
 </div>
 
+### 官方示意图
+
+![查询参数模型在 /docs 中的展示](/post-images/fastapi-official/07-query-param-models-image01.png)
+
+<small>图：查询参数模型在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/query-param-models/](https://fastapi.tiangolo.com/tutorial/query-param-models/)</small>
+
 ## 项目对照（agent-starter）
 
 - Agent 调用历史、会话列表、工具列表将来都用同一套分页参数，抽 PageParams 模型复用正合适。

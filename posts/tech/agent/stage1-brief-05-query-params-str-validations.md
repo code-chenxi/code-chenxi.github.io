@@ -64,6 +64,16 @@ def list_calls(tag: <span style="border:2.5px dashed #16a34a;background:rgba(22,
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">Query(min_length, max_length, pattern)</b>：字符串校验写在 Query 里：长度和正则不合规直接 422。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">list[str] + Query()</b>：列表查询参数用重复键传：?tag=calc&tag=search。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">return {&quot;q&quot;: q}</b>：校验通过才进函数，q 已是合规字符串。</span></div></div>
 </div>
 
+### 官方示意图
+
+![查询参数校验与元数据（别名/标题/描述/弃用）在文档中的展示](/post-images/fastapi-official/05-query-params-str-validations-image01.png)
+
+<small>图：查询参数校验与元数据（别名/标题/描述/弃用）在文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/query-params-str-validations/](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)</small>
+
+![多值查询参数在交互式文档中的展示](/post-images/fastapi-official/05-query-params-str-validations-image02.png)
+
+<small>图：多值查询参数在交互式文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/query-params-str-validations/](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)</small>
+
 ## 项目对照（agent-starter）
 
 - Agent 历史搜索接口的 keyword 应限长（如 max_length=100），防止超长查询打爆日志/数据库。

@@ -115,6 +115,16 @@ def get_tool(tool: ToolName):<br>
 - 以为路径参数可可选，给它写默认值却仍 404。
 - 枚举忘了继承 str，序列化/比较时行为怪异。
 
+### 官方示意图
+
+![路径参数在 /docs（Swagger UI）中的展示，参数声明为整数](/post-images/fastapi-official/02-path-params-image01.png)
+
+<small>图：路径参数在 /docs（Swagger UI）中的展示，参数声明为整数。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-params/](https://fastapi.tiangolo.com/tutorial/path-params/)</small>
+
+![路径参数在 /redoc 中的展示](/post-images/fastapi-official/02-path-params-image02.png)
+
+<small>图：路径参数在 /redoc 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-params/](https://fastapi.tiangolo.com/tutorial/path-params/)</small>
+
 ## 项目对照（agent-starter）
 
 - 以后 Agent 要支持多会话时，`/sessions/{session_id}/messages` 就是典型路径参数用法。

@@ -64,6 +64,12 @@ def ping(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">class TraceHeaders(BaseModel)</b>：追踪相关请求头打包成模型，接口签名只剩一个参数。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">x_client_version</b>：对应 X-Client-Version，可选头给默认值 None。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">Annotated[模型, Header()]</b>：模型从请求头组装，下划线自动转连字符匹配。</span></div></div>
 </div>
 
+### 官方示意图
+
+![必填请求头在 /docs 中的展示](/post-images/fastapi-official/16-header-param-models-image01.png)
+
+<small>图：必填请求头在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/header-param-models/](https://fastapi.tiangolo.com/tutorial/header-param-models/)</small>
+
 ## 项目对照（agent-starter）
 
 - 给所有接口统一注入 TraceHeaders，日志里固定带 request_id 和客户端版本，排查问题有据可查。
