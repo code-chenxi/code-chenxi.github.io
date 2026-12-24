@@ -2,7 +2,7 @@
 title: "AI 应用开发路线评审与 12 周适配版"
 date: 2026-12-15
 category: 学习路线
-tags: [Python, Agent, 学习路线]
+tags: [Python, Agent]
 column: Python Agent 学习
 series: 学习路线
 seriesOrder: 2
