@@ -32,24 +32,26 @@ summary: "PUT 是全量替换（请求体即新对象完整状态），PATCH 是
 - 并发更新防覆盖：进阶可加版本号/ETag，本节先掌握语义区别。
 - 类比 Spring：PUT/PATCH 语义与框架无关，是 HTTP 约定；FastAPI 提供的是 `exclude_unset` 这把钥匙。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/body-updates/)。
 
-```python
-class TaskPatch(BaseModel):
-    title: str | None = None
-    done: bool | None = None
-    note: str | None = None
+更新数据可以使用 [HTTP `PUT`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/PUT) 操作。
 
-@app.patch("/tasks/{task_id}", response_model=Task)
-def patch_task(task_id: int, patch: TaskPatch):
-    stored = tasks[task_id]
-    update = patch.model_dump(exclude_unset=True)
-    updated = stored.model_copy(update=update)
-    tasks[task_id] = updated
-    return updated
-```
+把输入数据转换为以 JSON 格式存储的数据（比如，使用 NoSQL 数据库时），可以使用 `jsonable_encoder`。例如，把 `datetime` 转换为 `str`。
+
+app = FastAPI()
+
+官方本节结构：
+
+- 用 `PUT` 替换式更新
+- 关于替换的警告
+- 用 `PATCH` 进行部分更新
+- 使用 Pydantic 的 `exclude_unset` 参数
+- 使用 Pydantic 的 `update` 参数
+- 部分更新小结
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -66,17 +68,28 @@ def patch_task(task_id: int, patch: TaskPatch):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;tasks[task_id] = updated<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return updated
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">TaskPatch 模型</b>：PATCH 模型字段全可选，只传要改的字段。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">exclude_unset=True</b>：只取客户端真传了的字段，没传的不覆盖旧值，这是 PATCH 的关键。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">model_copy(update=...)</b>：在旧对象副本上应用更新，不直接改原对象。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 待办工具的任务将来要支持「标记完成」：PATCH `{"done": true}` 只改状态，不必回传整个任务。
 - 会话设置（标题、模型选项）部分更新同理，PATCH 避免前端先查再全量回写。
 - Agent 工具若提供 update 类操作，参数设计应区分全量与部分，语义写清防模型误用。
 - 测试要覆盖三例：只改一字段其余不变、显式 null 清空、PUT 冲掉旧值，示例已含。
 
-## 一问一答
+## 延伸（增补）
+
+官方链接：https://fastapi.tiangolo.com/tutorial/body-updates/
+下一节 28 进入依赖注入，这是 FastAPI 最重要的机制之一。
+
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. PUT 没传可选字段会怎样？
 2. `exclude_unset` 与 `exclude_none` 区别，PATCH 该用哪个？
@@ -95,8 +108,3 @@ def patch_task(task_id: int, patch: TaskPatch):<br>
 - PUT 入参用完整模型：必填字段缺失 422，可选字段没传就回默认值，旧值被冲掉——这是替换语义，不是 bug。
 - PATCH 入参用全可选模型：所有字段 `| None = None`，客户端只传要改的。
 - **`patch.model_dump(exclude_unset=True)` 只取客户端真正传了的字段**，这是区分「没传」与「传了 null」的唯一可靠办法。
-
-## 延伸
-
-官方链接：https://fastapi.tiangolo.com/tutorial/body-updates/
-下一节 28 进入依赖注入，这是 FastAPI 最重要的机制之一。

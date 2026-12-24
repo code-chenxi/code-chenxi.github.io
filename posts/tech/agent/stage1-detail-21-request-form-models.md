@@ -30,93 +30,272 @@ summary: "会把散写的 Form() 字段收进 Pydantic 模型并正确声明。�
 - 客户端发送不变：`data=` 传字典，列表值自动展开成同名多值。
 - 嵌套模型在表单里基本用不了：表单是扁平键值，需要嵌套就改 JSON。
 
-## 分段学
+## 官方教程原文
 
-### 散字段的问题
+> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-form-models/)。增补内容单独标注，不与官方混排。
 
-上一节的反馈接口只有三个字段，散写没问题。但字段涨到八九个时，函数签名变成一长串 `Annotated[..., Form()]`，校验规则散在签名里，复用要复制粘贴，测试也要走 HTTP 才能验校验逻辑。
-**表单模型把字段定义收回 Pydantic 模型**，和 JSON 请求体模型用同一套写法，只是声明处多一个 `Form()` 标记编码来源。
+你可以在 FastAPI 中使用 **Pydantic 模型**声明**表单字段**。
 
-### 声明写法
+> **注意**
+>
+> 要使用表单，首先安装 [`python-multipart`](https://github.com/Kludex/python-multipart)。
+>
+> 将它添加到你的项目：
+>
+> ```console
+> $ uv add python-multipart
+> ```
+
+> **注意**
+>
+> 自 FastAPI 版本 `0.113.0` 起支持此功能。🤓
+
+### 表单的 Pydantic 模型
+
+你只需声明一个 **Pydantic 模型**，其中包含你希望接收的**表单字段**，然后将参数声明为 `Form`：
 
 ```python
 from typing import Annotated
-from fastapi import Form
-from pydantic import BaseModel, ConfigDict, Field
 
-class FeedbackForm(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    topic: str = Field(min_length=2, max_length=20)
-    score: int = Field(ge=1, le=5)
-    comment: str = ""
+from fastapi import FastAPI, Form
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class FormData(BaseModel):
+    username: str
+    password: str
+
+@app.post("/login/")
+async def login(data: Annotated[FormData, Form()]):
+    return data
+```
+
+**FastAPI** 将从请求中的**表单数据**中**提取**出**每个字段**的数据，并提供你定义的 Pydantic 模型。
+
+对于 [HTML 复选框](https://fastapi.tiangolo.com/zh/tutorial/request-forms/#boolean-form-fields)，请将布尔字段的默认值声明为 `False`。
+
+### 检查文档
+
+你可以在文档 UI 中验证它，地址为 `/docs`：
+
+![官方示意图](/post-images/fastapi-official/21-request-form-models-image01.png)
+
+### 禁止额外的表单字段
+
+在某些特殊使用情况下（可能并不常见），你可能希望将表单字段**限制**为仅在 Pydantic 模型中声明过的字段，并**禁止**任何**额外**的字段。
+
+> **注意**
+>
+> 自 FastAPI 版本 `0.114.0` 起支持此功能。🤓
+
+你可以使用 Pydantic 的模型配置来 `forbid` 任何 `extra` 字段：
+
+```python
+from typing import Annotated
+
+from fastapi import FastAPI, Form
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class FormData(BaseModel):
+    username: str
+    password: str
+    model_config = {"extra": "forbid"}
+
+@app.post("/login/")
+async def login(data: Annotated[FormData, Form()]):
+    return data
+```
+
+如果客户端尝试发送一些额外的数据，他们将收到**错误**响应。
+
+例如，客户端尝试发送如下表单字段：
+
+- `username`: `Rick`
+- `password`: `Portal Gun`
+- `extra`: `Mr. Poopybutthole`
+
+他们将收到一条错误响应，表明字段 `extra` 不被允许：
+
+```json
+{
+    "detail": [
+        {
+            "type": "extra_forbidden",
+            "loc": ["body", "extra"],
+            "msg": "Extra inputs are not permitted",
+            "input": "Mr. Poopybutthole"
+        }
+    ]
+}
+```
+
+### 组合表单模型
+
+你可以将多个表单模型与单独的 `Form` 参数组合使用。
+
+```python
+from typing import Annotated
+
+from fastapi import FastAPI, Form
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Profile(BaseModel):
+    name: str
+
+class Preferences(BaseModel):
     tags: list[str] = []
 
-@app.post("/feedback")
-def feedback(data: Annotated[FeedbackForm, Form()]):
-    return data.model_dump()
+@app.post("/profiles/")
+async def create_profile(
+    profile: Annotated[Profile, Form()],
+    preferences: Annotated[Preferences, Form()],
+    token: Annotated[str, Form()],
+):
+    return {"profile": profile, "preferences": preferences, "token": token}
 ```
 
-- `Annotated[FeedbackForm, Form()]` 是关键：只写 `data: FeedbackForm` 会被当 JSON 请求体，表单数据绑不上。
-- 模型字段名就是表单字段名，逐字对应；约束、默认值、列表字段的语义与 JSON 模型一致。
-- 表单值先以字符串到达再转换：`score="5"` 转 `int`，`remember="true"` 转 `bool`，转不了 422 并指出字段。
-- `list[str]` 收同名字段的重复值，客户端 `data={"tags": ["快", "准"]}` 自动展开。
+客户端将 `name`、`tags` 和 `token` 作为表单字段发送。每个模型独立验证表单字段。
 
-### extra="forbid" 为什么值得开
+每个模型的 `extra` 配置都适用于所有表单字段，包括在其他参数或依赖项中声明的字段和文件。使用 `extra="forbid"` 时，该模型之外的任何字段都会被拒绝。使用 `extra="allow"` 时，这些字段会作为模型的额外数据被包含进来。
 
-Pydantic 默认忽略未声明字段。表单场景下这很危险：前端把 `score` 拼成 `scroe`，服务端不报错、字段取默认值，问题被静默吞掉，排查时还以为是后端逻辑错。
-配上 `model_config = ConfigDict(extra="forbid")` 后，多传字段直接 422，错误立刻暴露。示例专门演示了多传 `scroe` 被拦。
-代价是接口变严格：第三方回调可能带额外字段，这类场景就不要开。**自家表单开、外部回调不开**，按来源决定。
+如果多个声明使用相同的表单字段名，每个声明都会验证该字段的值。请为共享字段使用兼容的类型和约束，以便 OpenAPI schema 能一致地描述它们。
 
-### 与其他参数模型的统一思路
+### 可选表单模型
 
-这不是表单独有的技巧。清单里 07 查询参数模型、15 Cookie 参数模型、16 请求头参数模型是同一模式：
-
-- 查询：`Annotated[FilterParams, Query()]`
-- 表单：`Annotated[FeedbackForm, Form()]`
-- 请求头：`Annotated[CommonHeaders, Header()]`
-
-共同点是把「一组同来源参数」建模，校验与文档自动生成。学会一个，其余照葫芦画瓢。
-类比 Spring：`@ModelAttribute` 绑表单对象是同一角色，但 FastAPI 的模型自带校验与 OpenAPI 生成，省掉手写校验器。
-
-### 能力边界
-
-- **不能嵌套**：表单编码是扁平键值，字段类型写成另一个 BaseModel 绑不上数据；需要嵌套结构就改 JSON 接口。
-- 文件字段不进表单模型：文件用 `File()`/`UploadFile` 单独声明（23 节与表单同传）。
-- 字段别名可用 `Field(alias=...)` 对接带连字符的表单名，但自家接口尽量让前后端同名，少一层映射。
-
-### 常见坑
-
-- **忘写 `Form()`**：模型被当 JSON 请求体，表单提交全 422，先查声明。
-- **开了 forbid 又接第三方回调**：对方多带字段就全挂，外部来源不要开。
-- **指望嵌套模型**：表单扁平，嵌套字段永远绑不上。
-- **布尔传 `"yes"/"on"`**：转换规则不认这类写法，前端统一 true/false；HTML 复选框默认提交 `on`，要特别处理或改字段类型。
-- **字段名大小写不一致**：表单名与模型字段逐字对应，不自动折叠大小写。
-
-### 脱离 HTTP 单测校验
-
-模型独立于接口，可以直接构造验证规则，不必起 TestClient：
+使用 `| None` 并将默认值设为 `None` 来声明表单模型，即可使这组字段变为可选。
 
 ```python
-FeedbackForm(topic="速度", score=5)          # 通过
-FeedbackForm(topic="速度", score=9)          # ValidationError: le=5
-FeedbackForm(topic="速度", score=5, scroe=4) # ValidationError: extra=forbid
+from typing import Annotated
+
+from fastapi import FastAPI, Form
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Profile(BaseModel):
+    name: str
+    age: int
+
+@app.post("/profiles/")
+async def create_profile(
+    token: Annotated[str, Form()],
+    profile: Annotated[Profile | None, Form()] = None,
+):
+    return {"token": token, "profile": profile}
 ```
 
-把校验规则的测试写在模型层、接口层只测绑定与状态码，两层职责分开，失败时定位更快。
+如果既未发送 `name` 也未发送 `age`，则 `profile` 为 `None`。如果发送了其中任意一个字段，FastAPI 就会验证模型，并要求提供这两个字段。提交空值也算作提供了字段。
 
-### 看图学示例
+使用 `| None` 但不设置默认值时，该参数仍然是必填的。
+
+额外字段遵循模型的 `extra` 配置。被忽略的额外字段不会使模型被视为已提供。
+
+仅包含未勾选复选框的可选模型会被省略。发送 `enabled=false` 这样的值可以显式提供该模型。
+
+### 可选的表单模型联合类型
+
+你也可以使用可选的模型联合类型。
 
 ```python
-class FeedbackForm(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    topic: str = Field(min_length=2, max_length=20)
-    score: int = Field(ge=1, le=5)
-    comment: str = ""
+from typing import Annotated, Literal
 
-@app.post("/feedback")
-def feedback(data: Annotated[FeedbackForm, Form()]):
-    return data.model_dump()
+from fastapi import FastAPI, Form
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Person(BaseModel):
+    kind: Literal["person"]
+    name: str
+
+class Company(BaseModel):
+    kind: Literal["company"]
+    company_name: str
+
+@app.post("/contacts/")
+async def create_contact(
+    contact: Annotated[Person | Company | None, Form(discriminator="kind")] = None,
+):
+    return contact
 ```
+
+如果未发送任何表单字段，则 `contact` 为 `None`。发送 `kind=person` 和 `name`，或发送 `kind=company` 和 `company_name`。判别器会选择要验证的模型。
+
+### 组合表单模型联合类型
+
+你可以将联合类型与其他表单模型、单独的 `Form` 参数以及 `File` 参数组合使用。每个联合类型都会独立验证。
+
+```python
+from typing import Annotated, Literal
+
+from fastapi import FastAPI, Form
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Person(BaseModel):
+    contact_type: Literal["person"]
+    name: str
+
+class Company(BaseModel):
+    contact_type: Literal["company"]
+    company_name: str
+
+class Email(BaseModel):
+    notification_type: Literal["email"]
+    email: str
+
+class SMS(BaseModel):
+    notification_type: Literal["sms"]
+    phone: str
+
+@app.post("/contacts/")
+async def create_contact(
+    contact: Annotated[Person | Company, Form(discriminator="contact_type")],
+    token: Annotated[str, Form()],
+    notification: Annotated[
+        Email | SMS | None, Form(discriminator="notification_type")
+    ] = None,
+):
+    return {"contact": contact, "notification": notification, "token": token}
+```
+
+在同一个表单中发送所有字段。例如，发送 `contact_type=person`、`name=Rick`、`notification_type=email`、`email=rick@example.com` 和 `token=secret`。
+
+省略通知字段即可让 `notification` 保持为 `None`。
+
+### 表单模型与文件
+
+你也可以将表单模型与[文件参数](https://fastapi.tiangolo.com/zh/tutorial/request-files/)组合使用。
+
+```python
+from typing import Annotated
+
+from fastapi import FastAPI, Form, UploadFile
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Profile(BaseModel):
+    name: str
+
+@app.post("/profiles/")
+async def create_profile(profile: Annotated[Profile, Form()], avatar: UploadFile):
+    return {"profile": profile, "filename": avatar.filename}
+```
+
+这里，客户端使用 `multipart/form-data` 发送 `name` 字段和 `avatar` 文件。
+
+### 总结
+
+你可以使用 Pydantic 模型在 FastAPI 中声明表单字段。😎
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -130,22 +309,22 @@ class FeedbackForm(BaseModel):<br>
 def feedback(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">data: Annotated[FeedbackForm, Form()]</span>):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return data.model_dump()
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">extra=&quot;forbid&quot;</b>：表单多传未声明字段直接 422，防拼写错误默默丢失。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Field(ge=1, le=5)</b>：表单值全是字符串，int 字段自动转换并校验范围。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">Annotated[模型, Form()]</b>：整个表单打包成模型，字段校验集中声明。</span></div></div>
-</div>
 
-### 官方示意图
-
-![表单模型在 /docs 中的展示](/post-images/fastapi-official/21-request-form-models-image01.png)
-
-<small>图：表单模型在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/request-form-models/](https://fastapi.tiangolo.com/tutorial/request-form-models/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 将来登录接口用 `LoginForm`（username/password/remember）收表单，校验集中一处。
 - 若做无 JS 调试页，表单模型可复用 `AgentRequest` 的长度与去空白规则，避免 JSON 与表单两套标准漂移。
 - 判断标准：字段 ≤3 个且不复用，散写 `Form()` 更直白；字段多、要复用、要单测校验逻辑，就上模型。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 官方链接：https://fastapi.tiangolo.com/tutorial/request-form-models/
 
