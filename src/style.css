@@ -623,7 +623,7 @@ body { -webkit-tap-highlight-color: transparent; }
 }
 
 /* 查看全部 / 归档按钮深色适配 */
-[data-theme='dark'] .articles-head-card .section-head__more { background: #fff !important; color: #4c3fd6 !important; border: 1px solid rgba(255,255,255,.7); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+[data-theme='dark'] .articles-head-card a.section-head__more { background: rgba(20,16,48,.9) !important; color: #d9d2ff !important; border: 1px solid rgba(167,139,250,.65); box-shadow: 0 10px 24px rgba(0,0,0,.45); }
 
 [data-theme='dark'] .moment-card__all { background: rgba(255,255,255,.92) !important; color: #26203d !important; border-color: rgba(255,255,255,.5); }
 [data-theme='dark'] .moment-card__all:hover { background: #fff !important; }

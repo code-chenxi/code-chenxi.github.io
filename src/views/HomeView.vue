@@ -162,6 +162,6 @@ const heroCoverFailed = ref(false)
 @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
 
 /* 查看全部 / 归档按钮主题适配 */
-.articles-head-card .section-head__more { background: #fff; color: #6d4ce0 !important; }
-:global([data-theme='dark']) .articles-head-card .section-head__more { background: #fff; color: #4c3fd6 !important; border: 1px solid rgba(255,255,255,.7); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.articles-head-card .section-head__more { background: #fff; color: #6d4ce0 !important; border: 1px solid rgba(109,76,224,.35); }
+:global([data-theme='dark']) .articles-head-card .section-head__more { background: rgba(20,16,48,.85); color: #d9d2ff !important; border: 1px solid rgba(167,139,250,.65); box-shadow: 0 10px 24px rgba(0,0,0,.45); }
 </style>
