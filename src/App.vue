@@ -90,7 +90,7 @@ function toggleTheme() {
         </div>
       </div>
       <div v-if="page !== 'post' && page !== 'music' && page !== 'about'" class="front-main__right">
-        <FrontSidebar />
+        <FrontSidebar :show-moments="page === 'home'" />
       </div>
     </div>
   </main>

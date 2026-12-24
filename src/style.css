@@ -613,19 +613,17 @@ body { -webkit-tap-highlight-color: transparent; }
 /* 首页侧栏与头条+说说行顶部对齐，填满右侧不留大片空白 */
 @media (min-width: 1101px) { .front-main--home .front-main__right { margin-top: 0; } }
 
-/* 首页布局：第一行头条+说说铺满，作者卡（侧栏）在下方 */
-.front-main--home .front-main__inner { flex-direction: column; }
-.front-main--home .front-main__left { width: 100%; }
-.front-main--home .front-main__right { width: 100%; position: static; }
-.front-main--home .front-sidebar { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-5); align-items: stretch; }
-.front-main--home .front-sidebar .sidebar-card { margin: 0; height: 100%; box-sizing: border-box; }
+/* 首页布局：左侧头条+文章，右侧列纵向堆叠 说说→作者→公告→分类→标签 */
+.front-main--home .front-main__right { width: 320px; position: static; }
+.front-main--home .front-sidebar .sidebar-card { height: auto; box-sizing: border-box; }
 @media (max-width: 1100px) {
-  .front-main--home .front-main__right { display: block; }
-  .front-main--home .front-sidebar { grid-template-columns: repeat(2, 1fr); }
+  .front-main--home .front-main__inner { flex-direction: column; }
+  .front-main--home .front-main__left { width: 100%; }
+  .front-main--home .front-main__right { display: block; width: 100%; }
 }
-@media (max-width: 640px) { .front-main--home .front-sidebar { grid-template-columns: 1fr; } }
 
 /* 查看全部 / 归档按钮深色适配 */
-[data-theme='dark'] .home-top .moment-strip__all { background: rgba(255,255,255,.92) !important; color: #26203d !important; border-color: rgba(255,255,255,.5); }
-[data-theme='dark'] .home-top .moment-strip__all:hover { background: #fff !important; }
-[data-theme='dark'] .articles-head-card .section-head__more { background: rgba(18,16,34,.85) !important; color: #d9ccff !important; border: 1px solid rgba(255,255,255,.35); }
+[data-theme='dark'] .articles-head-card .section-head__more { background: #fff !important; color: #4c3fd6 !important; border: 1px solid rgba(255,255,255,.7); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+
+[data-theme='dark'] .moment-card__all { background: rgba(255,255,255,.92) !important; color: #26203d !important; border-color: rgba(255,255,255,.5); }
+[data-theme='dark'] .moment-card__all:hover { background: #fff !important; }
