@@ -36,7 +36,6 @@ onUnmounted(() => clearInterval(timer))
           </button>
         </template>
         <span v-else class="moment-slide__placeholder">💭</span>
-        <span v-if="latestMoments[cur].mock" class="moment-slide__mock">MOCK</span>
       </span>
       <span v-if="expanded && latestMoments[cur].images?.length > 1" class="moment-slide__grid">
         <img v-for="(img, i) in latestMoments[cur].images" :key="i" loading="lazy" decoding="async" :src="img" alt="" />
@@ -64,8 +63,6 @@ onUnmounted(() => clearInterval(timer))
   background: linear-gradient(135deg, rgba(91,108,255,.16), rgba(138,92,246,.16) 55%, rgba(255,154,98,.18)); }
 .moment-slide__more { position: absolute; right: 10px; bottom: 10px; min-width: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4);
   background: rgba(16,14,30,.62); backdrop-filter: blur(8px); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
-.moment-slide__mock { position: absolute; left: 10px; top: 10px; padding: 3px 10px; border-radius: 999px;
-  background: #f59e0b; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .08em; }
 .moment-slide__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .moment-slide__grid img { width: 100%; height: 76px; border-radius: 12px; object-fit: cover; display: block; }
 .moment-card__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
