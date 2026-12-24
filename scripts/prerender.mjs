@@ -33,7 +33,11 @@ function parseFrontmatter(raw) {
 const posts = walk('posts').map((file) => {
   const { meta, body } = parseFrontmatter(readFileSync(file, 'utf8'))
   const slug = meta.slug || basename(file, '.md')
-  return { slug, title: meta.title || slug, date: meta.date || '', category: meta.category || '', summary: meta.summary || '', body }
+  const title = meta.title || slug
+  // 提炼版/详细版同名会让搜索引擎当重复页：预渲染标题加版本后缀区分（取自 series）
+  const edition = (String(meta.series || '').match(/（(提炼版|详细版)）/) || [])[1]
+  const displayTitle = edition && !title.includes(edition) ? `${title}（${edition}）` : title
+  return { slug, title, displayTitle, date: meta.date || '', category: meta.category || '', summary: meta.summary || '', body }
 }).sort((a, b) => b.date.localeCompare(a.date))
 
 rmSync('public/p', { recursive: true, force: true })
@@ -46,12 +50,12 @@ for (const post of posts) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(post.title)} · 林晨曦的部落阁</title>
+<title>${esc(post.displayTitle)} · 林晨曦的部落阁</title>
 <meta name="description" content="${desc}">
 <meta name="keywords" content="${esc(post.category)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
-<meta property="og:title" content="${esc(post.title)}">
+<meta property="og:title" content="${esc(post.displayTitle)}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
 <style>body{max-width:780px;margin:0 auto;padding:32px 20px 64px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;color:#1f2430}h1{line-height:1.35}.meta{color:#7a8194;font-size:14px;margin-bottom:24px}a{color:#5b6cff}pre{background:#14161f;color:#e6e8f2;padding:16px;border-radius:12px;overflow:auto}code{font-family:ui-monospace,Menlo,Consolas,monospace}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #d8dce8;padding:6px 10px}.back{display:inline-block;margin-bottom:20px}</style>
