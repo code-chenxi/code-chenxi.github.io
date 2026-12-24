@@ -42,6 +42,20 @@ renderer.code = ({ text, lang }) => {
     `<button class="code-copy" data-code="${raw}">复制</button></div>` +
     `<pre><code class="hljs language-${language}">${lines}</code></pre></div>`
 }
+// 图片：居中 + 图下标题（alt），点击放大由 PostView 的 lightbox 处理
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+renderer.image = ({ href, title, text }) => {
+  const caption = (text || '').trim()
+  return `<figure class="md-figure"><img src="${escapeHtml(href)}" alt="${escapeHtml(caption)}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy" decoding="async" />` +
+    (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : '') + `</figure>`
+}
+// 表格：表上标题（由表头概括）
+renderer.table = function ({ header, rows }) {
+  const cell = (c) => `<${c.header ? 'th' : 'td'}${c.align ? ` align="${c.align}"` : ''}>${this.parser.parseInline(c.tokens)}</${c.header ? 'th' : 'td'}>`
+  const caption = header.map((c) => (c.text || '').replace(/[*`]/g, '').trim()).filter(Boolean).join(' / ')
+  return `<div class="md-table-wrap">${caption ? `<div class="md-table-title">表：${escapeHtml(caption)}</div>` : ''}<table><thead><tr>${header.map(cell).join('')}</tr></thead>` +
+    `<tbody>${rows.map((r) => `<tr>${r.map(cell).join('')}</tr>`).join('')}</tbody></table></div>\n`
+}
 let headingSeq = 0
 renderer.heading = ({ tokens, depth }) => {
   const text = tokens.map((t) => t.text || '').join('')
@@ -61,7 +75,7 @@ function extractToc(body) {
     const m = line.match(/^(#{1,6})\s+(.+)$/)
     if (!m) continue
     seq++
-    if (m[1].length >= 2 && m[1].length <= 4) {
+    if (m[1].length >= 2 && m[1].length <= 5) {
       toc.push({ id: 'h-' + seq, level: m[1].length, text: m[2].replace(/[*`]/g, '').trim() })
     }
   }
