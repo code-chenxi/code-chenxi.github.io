@@ -28,6 +28,7 @@ const audio = ref(null)
 const lyrics = ref([])
 const lyricEl = ref(null)
 const showLyrics = ref(true)
+const immersive = ref(false)
 const mode = ref('loop') // loop | shuffle | one
 const savedVol = Number(localStorage.getItem('music-volume'))
 const volume = ref(Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1 && localStorage.getItem('music-volume') !== null ? savedVol : 1)
@@ -56,6 +57,7 @@ const ICONS = {
   lyrics: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
   vol: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>',
   mute: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>',
+  expand: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>',
   list: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg>'
 }
 onMounted(async () => {
@@ -164,7 +166,7 @@ function setList(i) {
 </script>
 
 <template>
-  <div class="music-page">
+  <div class="music-page" :class="{ immersive }">
     <div class="music-bg" :style="cur?.cover ? { backgroundImage: `url(${cur.cover})` } : {}"></div>
     <div class="music-veil"></div>
     <div class="music-inner">
@@ -273,6 +275,7 @@ function setList(i) {
               <button class="pb-btn play" @click="toggle" v-html="playing ? ICONS.pause : ICONS.play"></button>
               <button class="pb-btn" @click="step(1)" v-html="ICONS.next"></button>
               <button class="pb-btn" :class="{ on: showLyrics }" :title="t('lyrics')" @click="showLyrics = !showLyrics" v-html="ICONS.lyrics"></button>
+              <button class="pb-btn" :class="{ on: immersive }" title="沉浸式" @click="immersive = !immersive; if (immersive) showLyrics = true" v-html="ICONS.expand"></button>
             </div>
             <div class="pb-time">{{ fmt(progress) }} / {{ fmt(duration) }}<span v-if="cur"> · {{ modeLabel }}</span></div>
           </div>
@@ -593,5 +596,21 @@ function setList(i) {
 @media (max-width: 820px) {
   .player-bar-wrap { bottom: 0; width: 100%; padding: 12px 16px 8px; }
   .float-btns { bottom: 190px; }
+}
+
+/* ===== 沉浸式模式 ===== */
+.music-page.immersive .music-head,
+.music-page.immersive .app-side,
+.music-page.immersive .app-main,
+.music-page.immersive .float-btns { display: none; }
+.music-page.immersive .app { grid-template-columns: 1fr; justify-items: center; }
+.music-page.immersive .app-now { display: block; position: static; width: min(880px, 100%); padding-top: 4vh; }
+.music-page.immersive .vinyl, .music-page.immersive .vinyl-cover { width: min(340px, 62vw); height: min(340px, 62vw); border-radius: 50%; }
+.music-page.immersive .now-title { font-size: 2.4rem; }
+.music-page.immersive .lyrics { height: 38vh; }
+.music-page.immersive .music-bg { filter: blur(60px) saturate(160%); opacity: .75; }
+@media (max-width: 820px) {
+  .music-page.immersive .vinyl, .music-page.immersive .vinyl-cover { width: 220px; height: 220px; }
+  .music-page.immersive .lyrics { height: 34vh; }
 }
 </style>

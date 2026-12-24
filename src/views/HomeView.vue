@@ -229,4 +229,24 @@ onUnmounted(() => clearInterval(timer))
   border: 1px solid rgba(255,255,255,.25); box-shadow: 0 12px 28px rgba(0,0,0,.28); opacity: 1; text-decoration: none; }
 .home-top .moment-strip__all:hover { background: rgba(20,20,26,.88); transform: translateY(-2px); text-decoration: none; }
 .articles-head-card a.section-head__more { color: #6d4ce0 !important; font-weight: 800; }
+
+/* 说说卡填满 + 头条标题折行 */
+.home-top .moment-slide { flex: 1; min-height: 0; }
+.home-top .moment-slide__main { flex: none; }
+.home-top .moment-slide__text { -webkit-line-clamp: 6; font-size: 15px; line-height: 1.75; }
+.home-top .moment-slide__img { flex: 1; min-height: 120px; height: auto; margin-top: 6px; }
+.hero { grid-template-columns: 1.3fr .7fr; }
+.hero__title { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.35; text-wrap: balance; word-break: break-word; }
+@media (max-width: 1100px) {
+  .home-top .moment-slide__img { flex: none; height: 110px; min-height: 0; }
+  .home-top .moment-slide__text { -webkit-line-clamp: 3; }
+}
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+
+/* 查看全部 / 归档按钮主题适配 */
+.home-top .moment-strip__all { background: rgba(20,20,26,.78); color: #fff !important; }
+:global([data-theme='dark']) .home-top .moment-strip__all { background: rgba(255,255,255,.92); color: #26203d !important; border-color: rgba(255,255,255,.5); }
+:global([data-theme='dark']) .home-top .moment-strip__all:hover { background: #fff; }
+.articles-head-card .section-head__more { background: #fff; color: #6d4ce0 !important; }
+:global([data-theme='dark']) .articles-head-card .section-head__more { background: rgba(18,16,34,.85); color: #d9ccff !important; border: 1px solid rgba(255,255,255,.35); }
 </style>
