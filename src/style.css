@@ -117,7 +117,8 @@ a { color: inherit; text-decoration: none; }
 .page-title small { font-size: 13px; color: var(--front-text-muted); font-weight: 400; }
 .empty-tip { background: var(--front-card-bg); border-radius: 12px; padding: 48px 20px; text-align: center; color: var(--front-text-muted); box-shadow: var(--front-shadow-sm); }
 /* 文章正文排版 */
-.md-body { line-height: 1.9; font-size: 15.5px; letter-spacing: 0.015em; word-break: break-word; }
+.md-body { line-height: 1.9; font-size: 15.5px; letter-spacing: 0.015em; word-break: break-word; text-align: left; }
+.md-body p, .md-body ul, .md-body ol, .md-body li, .md-body blockquote, .md-body details, .md-body summary { text-align: left; }
 .md-body h1, .md-body h2, .md-body h3, .md-body h4 { color: var(--front-text-title); margin: 1.4em 0 0.6em; line-height: 1.4; }
 .md-body h2 { font-size: 21px; padding-bottom: 8px; border-bottom: 1px solid var(--front-border-light); }
 .md-body h3 { font-size: 17px; }
