@@ -3,10 +3,10 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { lang } from '../../i18n.js'
 
 // giscus 评论：说说/留言/文章三类用不同 Discussion 分类 + term 前缀区分
-// 说说: Ideas + moment-<issue>；留言: General + guestbook；文章: Show and tell + post-<slug>
+// 说说: Moments + moment-<term>；留言: Guestbook + guestbook；文章: Posts + post-<slug>
 const props = defineProps({
   term: { type: String, required: true },
-  category: { type: String, default: 'General' },
+  category: { type: String, default: 'Guestbook' },
   categoryId: { type: String, default: 'DIC_kwDOWeS78c4DOOgk' }
 })
 const box = ref(null)
