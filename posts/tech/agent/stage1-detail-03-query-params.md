@@ -1,5 +1,5 @@
 ---
-title: "查询参数（清单 阶段1 03-query-params） ⭐（12 周计划必学）"
+title: "查询参数 ⭐（12 周计划必学）"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,7 +10,7 @@ slug: stage1-detail-03-query-params
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params/"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/query-params/
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 03-query-params</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/query-params/">https://fastapi.tiangolo.com/tutorial/query-params/</a></small>
 
 URL 问号后面的 `?limit=10&offset=0` 就是查询参数。函数参数只要不在路径模板里、又是简单类型，FastAPI 自动把它当查询参数。
 
@@ -31,7 +31,9 @@ URL 问号后面的 `?limit=10&offset=0` 就是查询参数。函数参数只要
 - **默认值写在函数签名里就是文档默认值**，/docs 会展示，调用方不传就用它。
 - **和 Spring 对照**：≈ `@RequestParam`，只是 FastAPI 靠「不在路径里」自动推断，不用逐个标注。
 
-## 可选、必填与默认值
+## 分段学
+
+### 可选、必填与默认值
 
 `limit: int = 10`：不传用 10，传了用传的并转 int。
 
@@ -41,7 +43,7 @@ URL 问号后面的 `?limit=10&offset=0` 就是查询参数。函数参数只要
 
 注意 Python 语法：有默认值的参数必须排在无默认值参数后面，路径参数通常写前面。
 
-## 类型转换细节
+### 类型转换细节
 
 查询字符串本质全是文本，转换规则与路径参数相同：int/float/bool/datetime 都由 Pydantic 解析。
 
@@ -55,7 +57,7 @@ def list_calls(limit: int = 10, only_failed: bool = False):
     return {'limit': limit, 'only_failed': only_failed}
 ```
 
-## 与路径参数的搭配与分工
+### 与路径参数的搭配与分工
 
 一个接口可同时有路径、查询、请求体三类参数，FastAPI 按声明位置和类型自动分拣：路径模板里的进路径，简单类型进查询，BaseModel 进请求体。
 
@@ -63,7 +65,7 @@ def list_calls(limit: int = 10, only_failed: bool = False):
 
 把过滤条件塞进路径（如 /calls/tool/calc）会让组合爆炸，查询参数天然支持任意组合。
 
-## 完整示例
+### 完整示例
 
 示例中，它用 TestClient 自测并打印结果，核心片段：
 
@@ -74,7 +76,17 @@ def list_messages(session_id: int, limit: int = 10, keyword: str | None = None):
 # GET /sessions/3/messages?limit=5&keyword=calc
 ```
 
-## 常见坑
+<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
+<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
+@app.get(&quot;/sessions/{session_id}/messages&quot;)<br>
+def list_messages(session_id: int, <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">limit: int = 10</span>, <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">keyword: str | None = None</span>):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;session_id&quot;: session_id, &quot;limit&quot;: limit, &quot;keyword&quot;: keyword}<br>
+# GET /sessions/3/messages<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">?limit=5&amp;keyword=calc</span>
+</div>
+<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">limit: int = 10</b>：有默认值就是可选查询参数，不传用 10，传了自动转 int。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">keyword: str | None = None</b>：可选且可空：不传是 None，函数里要判空。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">?limit=5&amp;keyword=calc</b>：查询参数在 ? 后面用 & 连接，不在路径模板里声明。</span></div></div>
+</div>
+
+### 常见坑
 
 - 必填查询参数忘了给默认值，调用方不传就 422 还以为是 bug。
 - 用 `q: str = None` 而不写 `str | None`，类型标注与实际不符。
@@ -88,7 +100,7 @@ def list_messages(session_id: int, limit: int = 10, keyword: str | None = None):
 - 调试开关如 `?debug=true` 也放查询参数，但别把密钥放 URL 里（会进日志）。
 - ⭐ 项要求落进项目：学完本节后，对照 app.py 找到对应代码行，能讲清它为什么这样写、改错会怎样，才算过关。
 
-## 本章自检
+## 一问一答
 
 1. 参数有默认值和没默认值，调用方不传时分别怎样？
    <details><summary>看答案</summary>
@@ -102,6 +114,12 @@ def list_messages(session_id: int, limit: int = 10, keyword: str | None = None):
    <details><summary>看答案</summary>
    查询参数；路径用于定位资源本身。
    </details>
+
+## 总结
+
+- **不在路径里的简单类型参数 = 查询参数**：`def list_calls(limit: int = 10)` 对应 `?limit=10`，不用任何装饰器标注。
+- **有默认值 = 可选，没默认值 = 必填**：必填查询参数缺失返回 422。
+- **类型同样自动转换**：`?limit=abc` 而 limit: int 时 422。
 
 - [ ] 能区分路径/查询/请求体参数的判定规则
 - [ ] 能写可选与必填查询参数并预判 422

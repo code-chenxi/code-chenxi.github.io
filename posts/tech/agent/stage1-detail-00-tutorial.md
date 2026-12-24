@@ -1,5 +1,5 @@
 ---
-title: "教程总览（清单 阶段1 00-tutorial）"
+title: "教程总览"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,7 +10,7 @@ slug: stage1-detail-00-tutorial
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 00-tutorial</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/tutorial/">https://fastapi.tiangolo.com/tutorial/tutorial/</a></small>
 
 这一节没有新语法，是官方教程的地图：告诉你教程按什么顺序展开、每节默认你已会什么、以及怎么用自带文档页边学边试。
 
@@ -31,7 +31,9 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/"
 - **⭐ 标记是本项目筛过的必学项**：非 ⭐ 先理解概念、用到再深挖，不必每节都落代码进仓库。
 - **查证以官网为准**：仓库里的离线副本只是备份，版本差异时以 fastapi.tiangolo.com 当前页面为准。
 
-## 教程的组织方式
+## 分段学
+
+### 教程的组织方式
 
 官方教程按「先请求、后响应、再依赖与安全、最后数据库与部署衔接」的顺序排：路径/查询/请求体在前，响应模型、错误处理居中，依赖注入和安全靠后。
 
@@ -39,7 +41,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/"
 
 本清单阶段 1 的编号与官方教程顺序一一对应（00 是 async 与总览两个前置页），按编号学就不会跳步。
 
-## 自带文档三件套怎么用
+### 自带文档三件套怎么用
 
 `/docs` 里每个接口可展开点 Try it out，填参数直接发请求，返回状态码和 JSON 都能看，省去先写 curl。
 
@@ -54,7 +56,7 @@ app = FastAPI(title='Mock Agent', version='0.1.0')
 # title/version 会显示在 /docs 顶部
 ```
 
-## 学法建议（配合本仓库）
+### 学法建议（配合本仓库）
 
 每节先跑对应示例，改一个参数看报错，最后做自测题。
 
@@ -62,13 +64,13 @@ app = FastAPI(title='Mock Agent', version='0.1.0')
 
 非 ⭐ 节（如 Cookie 模型）先知道「有这回事、长什么样」，真用到时再回来细看，不阻塞主线。
 
-## 版本与查证
+### 版本与查证
 
 FastAPI 迭代快，旧博客里的写法（如 `regex=` 参数）可能已被新版改名（`pattern=`），照抄报错时先查官网对应节。
 
 本仓库学习环境 .venv-learning 里装的版本可用 `python -c "import fastapi; print(fastapi.__version__)"` 查看，示例都按该版本验证过。
 
-## 完整示例
+### 完整示例
 
 示例中，它用 TestClient 自测并打印结果，核心片段：
 
@@ -83,7 +85,21 @@ def health() -> dict:
 # 启动后浏览器开 /docs 就能看到并试调这个接口
 ```
 
-## 常见坑
+<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
+<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
+from fastapi import FastAPI<br>
+<br>
+<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">app = FastAPI(title=&quot;Mock Agent&quot;)</span><br>
+<br>
+<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">@app.get(&quot;/health&quot;)</span><br>
+def health() -&gt; dict:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">return {&quot;status&quot;: &quot;ok&quot;}</span><br>
+# 启动后浏览器开 /docs 就能看到并试调这个接口
+</div>
+<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">app = FastAPI(...)</b>：应用实例，title 会显示在 /docs 文档顶部。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">@app.get(&quot;/health&quot;)</b>：把函数绑到 GET /health，教程后面所有接口都这个套路。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">return dict</b>：返回 dict 自动转 JSON，/docs 里能直接试调看响应。</span></div></div>
+</div>
+
+### 常见坑
 
 - 跳过类型注解直接学，教程代码看不懂为什么这样写。
 - 只看不跑：校验类章节不亲手触发 422，很难记住 detail 结构。
@@ -96,7 +112,7 @@ def health() -> dict:
 - 学每一节时先在示例文件里试，再对照 app.py 看项目里对应写法在哪（如 Field 校验、HTTPException）。
 - 以后给 /agent 加参数时，先想「/docs 里会长什么样」，注解和描述写清楚，前端/调用方就少猜。
 
-## 本章自检
+## 一问一答
 
 1. /docs、/redoc、/openapi.json 分别是什么？
    <details><summary>看答案</summary>
@@ -110,6 +126,12 @@ def health() -> dict:
    <details><summary>看答案</summary>
    先 tutorial 主线，后 advanced；advanced 假设你已掌握 tutorial。
    </details>
+
+## 总结
+
+- **官方教程（tutorial）是主线，进阶（advanced）在其后**：先把 tutorial 51 节按序过完，再碰 advanced。
+- **教程默认你会 Python 类型注解**：`def f(x: int) -> str` 这种写法贯穿全程，不熟先补阶段 0 的 0.2。
+- **每个应用自带三件套文档**：`/docs`（Swagger UI，可在线试调）、`/redoc`（ReDoc，只读排版）、`/openapi.json`（机器可读的接口描述）。
 
 - [ ] 能说出 /docs、/redoc、/openapi.json 的区别
 - [ ] 知道教程顺序与本清单编号的对应关系
