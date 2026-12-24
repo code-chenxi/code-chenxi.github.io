@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/testing-lifespan/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/testing-lifespan/
-示例：`examples/stage2/24_testing_lifespan.py`
 
 ## 一句话
 **`with TestClient(app)` 才触发 lifespan；想测启动/关闭逻辑，就把断言放在 with 内外对比。**

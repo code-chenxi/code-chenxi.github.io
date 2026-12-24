@@ -65,7 +65,7 @@ def list_calls(limit: int = 10, only_failed: bool = False):
 
 ## 完整示例
 
-运行 `examples/stage1/03_query_params.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 @app.get("/sessions/{session_id}/messages")

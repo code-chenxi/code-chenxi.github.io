@@ -7,10 +7,9 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 20
 slug: stage0-brief-20-cli-git
-summary: "提炼版。详细版见 ../详细版/20-cli-git.md。配套代码：examples/stage0/20_cli_git.py（打印速查，不执行 git）。"
+summary: "命令行三要素：当前目录 pwd（Windows cd）、列文件 ls/dir、切目录 cd 路径，.. 上一级。路径分绝对（从盘符/根开始）和相对（从当前目录算）；引号包带空格路径。"
 ---
 
-提炼版。详细版见 `../详细版/20-cli-git.md`。配套代码：`examples/stage0/20_cli_git.py`（打印速查，不执行 git）。
 
 - 命令行三要素：当前目录 `pwd`（Windows `cd`）、列文件 `ls`/`dir`、切目录 `cd 路径`，`..` 上一级。
 - 路径分绝对（从盘符/根开始）和相对（从当前目录算）；引号包带空格路径。

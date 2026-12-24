@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/generate-clients/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/generate-clients/
-示例：`examples/stage2/31_generate_clients.py`（本地模拟生成物，未真运行生成器）
 
 ## 一句话
 **OpenAPI schema 是机器可读的契约，工具能据此生成带类型的客户端 SDK，调用方不用手写请求拼装。**

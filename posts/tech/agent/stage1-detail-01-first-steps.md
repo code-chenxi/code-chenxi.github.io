@@ -71,7 +71,7 @@ TestClient 基于 httpx，`client.get('/health')` 返回的响应对象有 statu
 
 ## 完整示例
 
-运行 `examples/stage1/01_first_steps.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from fastapi import FastAPI

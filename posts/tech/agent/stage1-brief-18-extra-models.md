@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 20
 slug: stage1-brief-18-extra-models
-summary: "提炼版。详细版见 ../详细版/18-extra-models.md。"
+summary: "同一个资源按用途拆多个模型：入参收密码、出参不露密码、存库只存哈希，靠 response_model 做最后一道过滤。"
 ---
 
-提炼版。详细版见 `../详细版/18-extra-models.md`。
-配套代码：`examples/stage1/18_extra_models.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/extra-models/
 
 ## 一句话

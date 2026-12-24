@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/testing-websockets/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/testing-websockets/
-示例：`examples/stage2/23_testing_websockets.py`
 
 ## 1. 基本用法
 TestClient 对 WebSocket 的支持就是一个方法：`websocket_connect`。它返回上下文管理器，进入时完成握手，退出时关闭连接。
@@ -78,7 +77,7 @@ def test_rejected():
             ws.receive_text()
     assert exc.value.code == 4401
 ```
-示例文件就是这个形态，可直接 `pytest examples/stage2/23_testing_websockets.py` 跑。把连接参数（token 等）抽成 fixture/常量，协议改了只改一处。
+示例文件就是这个形态，可直接用 pytest 运行示例文件。把连接参数（token 等）抽成 fixture/常量，协议改了只改一处。
 
 ## 10. 断言粒度
 别只断言「收到了消息」，要断言完整结构：type、关键字段、顺序。流式场景断言 token 序列拼接结果等于全文，并单独断言结束帧存在。断言太松，协议悄悄变了测试还绿，联调时才爆。

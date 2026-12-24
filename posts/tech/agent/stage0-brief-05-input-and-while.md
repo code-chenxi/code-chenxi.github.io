@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 5
 slug: stage0-brief-05-input-and-while
-summary: "参考结构：《从入门到实践》第 7 章。配套代码：examples/stage0/05_input_and_while.py（用预设列表模拟输入，可直接运行；真实 input() 写法在代码注释里）。"
+summary: "name = input(\"Please enter your name: \")，括号里是提示语。返回值永远是字符串，要数值必须 int()/float() 转换；转换失败抛 ValueError。"
 ---
 
-参考结构：《从入门到实践》第 7 章。配套代码：`examples/stage0/05_input_and_while.py`（用预设列表模拟输入，可直接运行；真实 `input()` 写法在代码注释里）。
+参考结构：《从入门到实践》第 7 章。
 
 ## input()
 

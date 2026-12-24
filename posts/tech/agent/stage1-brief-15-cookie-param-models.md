@@ -39,8 +39,6 @@ def me(cookies: Annotated[SessionCookies, Cookie()]):
     return cookies.model_dump()
 ```
 
-完整可运行示例：`examples/stage1/15_cookie_param_models.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - 网页版 Agent 的会话、主题、语言三个 Cookie 收成 SessionCookies 模型，各接口统一注入。

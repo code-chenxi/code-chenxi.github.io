@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/request-body-limits/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/request-body-limits/
-示例：`examples/stage2/35_request_body_limits.py`
 
 ## 一句话
 **给请求体封顶：超过 max_body_size 直接 413，不让超大包把内存和带宽打满。**

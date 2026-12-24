@@ -50,4 +50,4 @@ summary: "Agent Loop = 循环执行「模型决策 → 工具执行 → 结果�
 
 ## 示例
 
-运行 `examples/stage4/07_agent_loop.py`：mock 模型驱动完整 Agent Loop，演示工具注册、步数上限与错误回喂。
+示例：mock 模型驱动完整 Agent Loop，演示工具注册、步数上限与错误回喂。

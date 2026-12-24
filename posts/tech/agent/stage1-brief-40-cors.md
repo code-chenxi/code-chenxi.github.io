@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 42
 slug: stage1-brief-40-cors
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/cors/ 。配套示例：examples/stage1/40_cors.py，详细版见 ../详细版/40-cors.md。"
+summary: "浏览器同源策略默认禁止网页跨域调接口。CORS 是服务端通过响应头主动放行指定来源的机制，只影响浏览器，不影响 curl 和后端调用。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/cors/ 。配套示例：`examples/stage1/40_cors.py`，详细版见 `../详细版/40-cors.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/cors/。
 
 ## 一句话理解
 

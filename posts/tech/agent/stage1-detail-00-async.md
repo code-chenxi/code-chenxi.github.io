@@ -80,7 +80,7 @@ result = await run_in_threadpool(sync_tool, arg)  # 同步工具进线程池
 
 ## 完整示例
 
-运行 `examples/stage1/00_async.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 import asyncio

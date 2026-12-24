@@ -45,11 +45,9 @@ uv add pydantic
 ```python
 from pydantic import BaseModel
 
-
 class User(BaseModel):
     name: str
     age: int
-
 
 user = User(name="Ada", age="37")
 print(user)
@@ -95,7 +93,6 @@ class Example(BaseModel):
 ```python
 from pydantic import BaseModel, Field
 
-
 class Item(BaseModel):
     name: str = Field(min_length=1, max_length=80, title="商品名称")
     price: float = Field(gt=0, description="价格必须大于 0")
@@ -120,9 +117,7 @@ class Item(BaseModel):
 from typing import Annotated
 from pydantic import BaseModel, Field
 
-
 PositivePrice = Annotated[float, Field(gt=0)]
-
 
 class Item(BaseModel):
     price: PositivePrice
@@ -135,17 +130,14 @@ class Item(BaseModel):
 ```python
 from pydantic import BaseModel, Field
 
-
 class Address(BaseModel):
     city: str
     country: str = "China"
-
 
 class Customer(BaseModel):
     name: str
     addresses: list[Address] = Field(default_factory=list)
     labels: dict[str, str] = Field(default_factory=dict)
-
 
 customer = Customer.model_validate({
     "name": "Lin",
@@ -165,11 +157,9 @@ print(customer.addresses[0].country)
 ```python
 from pydantic import BaseModel
 
-
 class User(BaseModel):
     name: str
     age: int
-
 
 payload = {"name": "Ada", "age": "37"}
 user = User.model_validate(payload)
@@ -214,7 +204,6 @@ without_none = user.model_dump(exclude_none=True)
 from typing import Any
 from pydantic import BaseModel, field_validator
 
-
 class Signup(BaseModel):
     username: str
 
@@ -233,7 +222,6 @@ class Signup(BaseModel):
 ```python
 from typing import Self
 from pydantic import BaseModel, model_validator
-
 
 class DateRange(BaseModel):
     start: int
@@ -258,12 +246,10 @@ from pydantic import BaseModel, Field
 
 app = FastAPI()
 
-
 class Item(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     price: float = Field(gt=0)
     description: str | None = None
-
 
 @app.post("/items/", response_model=Item)
 async def create_item(item: Item) -> Item:
@@ -306,13 +292,11 @@ except ValidationError as exc:
 ```python
 from pydantic import BaseModel, Field, ValidationError
 
-
 class Item(BaseModel):
     name: str = Field(min_length=1, max_length=40)
     price: float = Field(gt=0)
     tags: list[str] = Field(default_factory=list)
     description: str | None = None
-
 
 item = Item.model_validate({
     "name": "Notebook",

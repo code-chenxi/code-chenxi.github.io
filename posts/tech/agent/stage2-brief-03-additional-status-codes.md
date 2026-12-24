@@ -36,8 +36,6 @@ from fastapi import status
 def create(): return {'id': 1}
 ```
 
-完整可运行示例：`examples/stage2/03_additional_status_codes.py`
-
 ## 易错提醒
 
 - 删除接口返回 200+{'ok':true}，与团队约定不一致

@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 1
 slug: stage0-brief-01-variables-and-types
-summary: "参考结构：《Python 编程：从入门到实践（第三版）》第 2 章。配套代码：examples/stage0/01_variables_and_types.py，先读本文再运行对照。"
+summary: "变量是给值起的名字，赋值即创建，不用声明类型；重新赋值旧值就被替换。可以把变量理解成贴在值上的标签：x = 3 是把标签 x 贴到整数 3 上，再写 x = \"hello\" 就是把标签撕下来贴到字符串上，所以同一变量能换…"
 ---
 
-参考结构：《Python 编程：从入门到实践（第三版）》第 2 章。配套代码：`examples/stage0/01_variables_and_types.py`，先读本文再运行对照。
+参考结构：《Python 编程：从入门到实践（第三版）》第 2 章。先读本文再运行对照。
 
 ## 变量
 

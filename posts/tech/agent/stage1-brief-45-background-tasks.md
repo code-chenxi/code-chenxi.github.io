@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 47
 slug: stage1-brief-45-background-tasks
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/background-tasks/ 。配套示例：examples/stage1/45_background_tasks.py，"
+summary: "发通知、写日志、清理临时文件这类事不该让用户等。BackgroundTasks 让响应先返回，任务在响应发出后于同一进程内执行。它适合轻量、丢了也不致命的活；关键业务和长任务要用真正的任务队列。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/background-tasks/ 。配套示例：`examples/stage1/45_background_tasks.py`，详细版见 `../详细版/45-background-tasks.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/background-tasks/。
 
 ## 一句话理解
 

@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 48
 slug: stage1-brief-46-metadata
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/metadata/ 。配套示例：examples/stage1/46_metadata.py，详细版见 ../详细版/46-m"
+summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述、版本、联系方式，以及 /docs、/redoc、/openapi.json 三个地址的开关。文档是给调用方看的合同，元数据写全能省大量沟通；"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/metadata/ 。配套示例：`examples/stage1/46_metadata.py`，详细版见 `../详细版/46-metadata.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/metadata/。
 
 ## 一句话理解
 

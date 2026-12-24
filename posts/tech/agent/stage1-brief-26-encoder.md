@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 28
 slug: stage1-brief-26-encoder
-summary: "提炼版。详细版见 ../详细版/26-encoder.md。"
+summary: "jsonable_encoder 把模型、datetime、UUID、Decimal、set 等递归转成 JSON 兼容类型，存进只认 JSON 的存储前先过一遍它。"
 ---
 
-提炼版。详细版见 `../详细版/26-encoder.md`。
-配套代码：`examples/stage1/26_encoder.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/encoder/
 
 ## 一句话

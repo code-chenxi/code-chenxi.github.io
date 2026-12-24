@@ -59,7 +59,7 @@ request_id 缺失时服务端生成一个并回写响应头，客户端报错时
 
 ## 完整示例
 
-运行 `examples/stage1/16_header_param_models.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from typing import Annotated

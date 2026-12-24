@@ -52,4 +52,4 @@ summary: "官方链接：https://fastapi.tiangolo.com/deployment/manually/"
 
 ## 示例
 
-运行 `examples/stage3/04_manually.py`：本地模拟生成 systemd unit 与部署步骤清单并校验关键字段，不连接任何服务器。
+示例：本地模拟生成 systemd unit 与部署步骤清单并校验关键字段，不连接任何服务器。

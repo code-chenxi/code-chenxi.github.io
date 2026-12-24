@@ -34,8 +34,6 @@ def me(session_id: Annotated[str | None, Cookie()] = None):
     return {"session_id": session_id, "logged_in": session_id is not None}
 ```
 
-完整可运行示例：`examples/stage1/13_cookie_params.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - Agent 若做网页版登录态，会话 id 放 Cookie 里随请求自动带上，接口用 Cookie() 读。

@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 28
 slug: stage1-detail-26-encoder
-summary: "详细版。提炼版见 ../提炼版/26-encoder.md。"
+summary: "能说清哪些类型不能直接 JSON 序列化，jsonable_encoder 如何处理。知道什么时候框架自动编码、什么时候必须手动调。理解编码单向性与读回还原的方式，留意 Decimal 精度细节。"
 ---
 
-详细版。提炼版见 `../提炼版/26-encoder.md`。
-配套代码：`examples/stage1/26_encoder.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/encoder/
 
 ## 学习目标

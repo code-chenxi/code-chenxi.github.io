@@ -60,7 +60,7 @@ importance: Annotated[int, Body(ge=1, le=5)]  # 请求体键 importance, 1~5
 
 ## 完整示例
 
-运行 `examples/stage1/08_body_multiple_params.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from typing import Annotated

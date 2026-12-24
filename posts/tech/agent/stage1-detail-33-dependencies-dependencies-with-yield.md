@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 35
 slug: stage1-detail-33-dependencies-dependencies-with-yield
-summary: "详细版。提炼版见 ../提炼版/33-dependencies-dependencies-with-yield.md。"
+summary: "会用 yield 依赖管理连接、会话、文件等需释放的资源。理解获取/注入/释放的时机与异常路径保证。会写事务型依赖（成功提交、失败回滚）。"
 ---
 
-详细版。提炼版见 `../提炼版/33-dependencies-dependencies-with-yield.md`。
-配套代码：`examples/stage1/33_dependencies_dependencies_with_yield.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-with-yield/
 
 ## 学习目标

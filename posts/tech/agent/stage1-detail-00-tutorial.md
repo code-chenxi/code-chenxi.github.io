@@ -56,7 +56,7 @@ app = FastAPI(title='Mock Agent', version='0.1.0')
 
 ## 学法建议（配合本仓库）
 
-每节先跑 examples/stage1/ 对应示例，改一个参数看报错，再读详细版，最后做自测题。
+每节先跑对应示例，改一个参数看报错，最后做自测题。
 
 ⭐ 节学完要能指出 agent-starter 里哪行代码用了它；指不出说明还没落到项目，回去对照 app.py。
 
@@ -70,7 +70,7 @@ FastAPI 迭代快，旧博客里的写法（如 `regex=` 参数）可能已被�
 
 ## 完整示例
 
-运行 `examples/stage1/00_tutorial.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from fastapi import FastAPI

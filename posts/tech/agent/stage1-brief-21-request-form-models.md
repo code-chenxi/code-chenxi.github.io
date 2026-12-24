@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 23
 slug: stage1-brief-21-request-form-models
-summary: "提炼版。详细版见 ../详细版/21-request-form-models.md。"
+summary: "表单字段多了就收进 Pydantic 模型，用 Annotated[模型, Form()] 声明，校验、默认值、文档都回到模型里统一管。"
 ---
 
-提炼版。详细版见 `../详细版/21-request-form-models.md`。
-配套代码：`examples/stage1/21_request_form_models.py`（TestClient 自测，直接运行；需 python-multipart）。
 官方链接：https://fastapi.tiangolo.com/tutorial/request-form-models/
 
 ## 一句话

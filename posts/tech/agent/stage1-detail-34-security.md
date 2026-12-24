@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 36
 slug: stage1-detail-34-security
-summary: "详细版。提炼版见 ../提炼版/34-security.md。"
+summary: "能区分认证与授权，以及 401/403 的分工。认清 OAuth2 密码模式、HTTP Bearer、API Key 三种方案的形态与选型。理解框架负责解析与文档、校验逻辑自己写的边界。"
 ---
 
-详细版。提炼版见 `../提炼版/34-security.md`。
-配套代码：`examples/stage1/34_security.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/security/
 
 ## 学习目标

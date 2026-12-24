@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 26
 slug: stage1-brief-24-handling-errors
-summary: "提炼版。详细版见 ../详细版/24-handling-errors.md。"
+summary: "业务错误抛 HTTPException，领域错误用自定义异常 + 处理器统一映射，校验失败框架自动 422，错误格式全站保持一致。"
 ---
 
-提炼版。详细版见 `../详细版/24-handling-errors.md`。
-配套代码：`examples/stage1/24_handling_errors.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/handling-errors/
 
 ## 一句话

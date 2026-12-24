@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 49
 slug: stage1-brief-47-frontend
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/frontend/ 。配套示例：examples/stage1/47_frontend.py，详细版见 ../详细版/47-f"
+summary: "前端框架（Vue/React + Vite 等）构建后产出一堆静态文件。app.frontend() 把这个目录挂到 FastAPI 上，一个进程同时 serve 页面和 API。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/frontend/ 。配套示例：`examples/stage1/47_frontend.py`，详细版见 `../详细版/47-frontend.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/frontend/。
 
 ## 一句话理解
 

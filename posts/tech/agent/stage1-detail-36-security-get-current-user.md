@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 38
 slug: stage1-detail-36-security-get-current-user
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/security-get-current-user/ 。配套示例：examples/stage1/36_security_ge"
+summary: "上一节路由只拿到 token 字符串。这一节把字符串翻译成当前用户对象，业务代码直接用 current_user，不用每个接口自己查用户。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/security-get-current-user/ 。配套示例：`examples/stage1/36_security_get_current_user.py`，提炼版见 `../提炼版/36-security-get-current-user.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/security-get-current-user/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 上一节路由只拿到 token 字符串。这一节把字符串翻译成**当前用户对象**，业务代码直接用 `current_user`，不用每个接口自己查用户。
 做法是再写一层依赖：它依赖上一节的 `oauth2_scheme`，查假用户库，查不到抛 401。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]) -> User:
@@ -78,7 +78,7 @@ raise HTTPException(
 
 用户身份是真的（token 有效），只是状态不允许使用，这不是「未认证」，所以官方示例用 400 而不是 401。区分状态码语义能让前端做出正确反应：401 跳登录页，400 提示账号被禁用。你的项目里如果还有「额度用完」「未开通权限」，也可以沿这个思路分层加依赖。
 
-## 跑一遍配套示例
+## 跑一遍示例
 
 示例里有三个假用户：正常用户、被禁用用户。验证点：正常 token 访问 `/users/me` 返回用户信息且不含密码字段；禁用用户得 400；不存在的 token 得 401。注意示例的 token 仍是用户名，所以「伪造」一个存在的用户名就能通过——这正是下一节要解决的。
 

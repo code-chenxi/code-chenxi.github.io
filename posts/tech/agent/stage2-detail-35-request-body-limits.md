@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/request-body-limits/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/request-body-limits/
-示例：`examples/stage2/35_request_body_limits.py`
 
 ## 1. 为什么要封顶
 请求体大小是攻击者可控的输入。不设上限时，一个几百 MB 的请求就能占满内存、带宽和解析时间，正常请求被拖死——这是最朴素的 DoS。字段级校验（max_length）救不了：它在请求体完整接收并解析之后才生效，资源已经消耗了。体大小限制在接收阶段就计数拦截，超了立刻 413，成本最低。

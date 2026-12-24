@@ -36,8 +36,6 @@ summary: "装饰器参数里藏着文档与契约的控制钮：operation_id、d
 def chat(): ...
 ```
 
-完整可运行示例：`examples/stage2/02_path_operation_advanced_configuration.py`
-
 ## 易错提醒
 
 - 以为 include_in_schema=False 就访问不了

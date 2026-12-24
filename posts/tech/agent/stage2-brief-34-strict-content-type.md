@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/strict-content-type/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/strict-content-type/
-示例：`examples/stage2/34_strict_content_type.py`
 
 ## 一句话
 **新版 FastAPI 默认严格模式：请求体没带 Content-Type 就不按 JSON 解析，防跨站表单伪造（CSRF 式攻击）。**

@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 36
 slug: stage1-brief-34-security
-summary: "提炼版。详细版见 ../详细版/34-security.md。"
+summary: "FastAPI 安全是「方案声明 + 依赖注入」：先声明用哪种认证方案，框架负责解析凭证与生成文档，校验逻辑仍是你写；本节只认形态，后续四节落地。"
 ---
 
-提炼版。详细版见 `../详细版/34-security.md`。
-配套代码：`examples/stage1/34_security.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/security/
 
 ## 一句话

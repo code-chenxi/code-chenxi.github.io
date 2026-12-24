@@ -41,8 +41,6 @@ def create(rec: CallRecord):
     return {"call_id": str(rec.call_id), "started_at": rec.started_at.isoformat()}
 ```
 
-完整可运行示例：`examples/stage1/12_extra_data_types.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - 调用记录 id 用 UUID、开始时间用 datetime、LLM 超时用 timedelta，都是这一节的直接应用。

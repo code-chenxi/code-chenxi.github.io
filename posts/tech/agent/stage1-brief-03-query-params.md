@@ -33,8 +33,6 @@ def list_messages(session_id: int, limit: int = 10, keyword: str | None = None):
 # GET /sessions/3/messages?limit=5&keyword=calc
 ```
 
-完整可运行示例：`examples/stage1/03_query_params.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - 给 Agent 加调用历史列表时，`GET /calls?limit=20&tool=calc` 的 limit/tool 就是查询参数。

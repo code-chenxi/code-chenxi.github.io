@@ -36,8 +36,6 @@ return PlainTextResponse('hello')
 return RedirectResponse('/docs')
 ```
 
-完整可运行示例：`examples/stage2/04_response_directly.py`
-
 ## 易错提醒
 
 - 接管后漏出内部字段

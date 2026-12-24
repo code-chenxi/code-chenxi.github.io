@@ -35,8 +35,6 @@ def whoami(user_agent: Annotated[str | None, Header()] = None,
     return {"user_agent": user_agent, "x_request_id": x_request_id}
 ```
 
-完整可运行示例：`examples/stage1/14_header_params.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - 给 /agent 加 X-Request-Id 头做链路追踪，日志里带上它，排查问题能串起一次调用。

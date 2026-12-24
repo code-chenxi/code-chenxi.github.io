@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/editor-support/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/editor-support/
-示例：`examples/stage2/37_editor_support.py`
 
 ## 1. 设计意图
 FastAPI 作者把编辑器支持当核心卖点：框架 API 全部围绕 Python 类型注解设计，让编辑器在你写代码时就知道每个参数、字段、返回值是什么。补全、跳转定义、重命名、类型标错——这些在 Java/IDE 里理所当然的能力，Python 靠注解+语言服务器实现。注解写得越全，编辑器越聪明；满篇 dict 和 Any，等于主动放弃。

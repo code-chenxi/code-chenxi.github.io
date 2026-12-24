@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 20
 slug: stage1-detail-18-extra-models
-summary: "详细版。提炼版见 ../提炼版/18-extra-models.md。"
+summary: "能说清为什么一个资源要拆入参、出参、存库三个模型。会用继承组织模型族，会用 Union 表达二选一响应。理解 response_model 的过滤是安全边界，并能落到 agent-starter。"
 ---
 
-详细版。提炼版见 `../提炼版/18-extra-models.md`。
-配套代码：`examples/stage1/18_extra_models.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/extra-models/
 
 ## 学习目标

@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/advanced-python-types/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/advanced-python-types/
-示例：`examples/stage2/32_advanced_python_types.py`
 
 ## 一句话
 **Literal、判别联合、TypedDict 这类高级类型能直接进接口定义，校验、文档、编辑器提示一次到位。**

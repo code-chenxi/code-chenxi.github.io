@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 27
 slug: stage1-brief-25-path-operation-configuration
-summary: "提炼版。详细版见 ../详细版/25-path-operation-configuration.md。"
+summary: "装饰器参数决定接口在 OpenAPI 文档里的样子：分组、标题、说明、弃用、是否展示，配置与实现同处一地，文档永不脱节。tags=[\"tasks\"]：文档里按组折叠，接口多了靠它找；一个接口可挂多个 tag。"
 ---
 
-提炼版。详细版见 `../详细版/25-path-operation-configuration.md`。
-配套代码：`examples/stage1/25_path_operation_configuration.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/path-operation-configuration/
 
 ## 一句话

@@ -34,8 +34,6 @@ class AgentRequest(BaseModel):
     temperature: float = Field(0.7, ge=0, le=2)
 ```
 
-完整可运行示例：`examples/stage1/11_schema_extra_example.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - 给 AgentRequest 配 calc 示例后，/docs 试调零门槛，演示项目时直接点。

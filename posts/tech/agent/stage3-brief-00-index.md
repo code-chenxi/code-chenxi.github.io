@@ -53,4 +53,4 @@ summary: "官方链接：https://fastapi.tiangolo.com/deployment/index/"
 
 ## 示例
 
-运行 `examples/stage3/00_index.py`：本地模拟打印开发与生产两套启动命令及部署前检查清单，不真正启动服务器。
+示例：本地模拟打印开发与生产两套启动命令及部署前检查清单，不真正启动服务器。

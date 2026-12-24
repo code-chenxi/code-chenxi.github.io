@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 8
 slug: stage0-detail-08-classes
-summary: "参考结构：《Python 编程：从入门到实践（第三版）》第 9 章。提炼版见 ../提炼版/08-classes.md。配套代码：examples/stage0/08_classes.py。讲解与例子均为自写。"
+summary: "字典能存数据，但数据和操作数据的函数是散的。类把数据（属性）和行为（方法）打包成一个整体，造出的每个对象自带一份数据。"
 ---
 
-参考结构：《Python 编程：从入门到实践（第三版）》第 9 章。提炼版见 `../提炼版/08-classes.md`。配套代码：`examples/stage0/08_classes.py`。讲解与例子均为自写。
+参考结构：《Python 编程：从入门到实践（第三版）》第 9 章。讲解与例子均为自写。
 
 ## 为什么需要类
 

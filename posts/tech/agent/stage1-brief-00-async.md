@@ -40,8 +40,6 @@ async def parallel():
     return {"results": [a, b]}
 ```
 
-完整可运行示例：`examples/stage1/00_async.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - agent-starter 现在的 `/agent` 是普通 `def`，因为 mock_llm 和工具都是同步函数，这样写没问题。

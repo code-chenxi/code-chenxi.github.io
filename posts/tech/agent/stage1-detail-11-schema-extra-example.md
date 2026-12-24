@@ -59,7 +59,7 @@ openapi.json 是公开的，示例里永远用假数据。
 
 ## 完整示例
 
-运行 `examples/stage1/11_schema_extra_example.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from pydantic import BaseModel, ConfigDict, Field

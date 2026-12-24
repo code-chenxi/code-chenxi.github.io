@@ -61,7 +61,7 @@ set/frozenset 去重且无序；需要保序去重自己在 validator 里处理�
 
 ## 完整示例
 
-运行 `examples/stage1/12_extra_data_types.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from datetime import datetime, timedelta

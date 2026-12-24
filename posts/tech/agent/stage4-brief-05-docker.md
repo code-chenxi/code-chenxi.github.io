@@ -50,4 +50,4 @@ summary: "Docker 用容器隔离运行环境：镜像打包应用与依赖，容
 
 ## 示例
 
-运行 `examples/stage4/05_docker.py`：本地模拟常用命令清单与 compose 配置校验，注明未真运行 Docker。
+示例：本地模拟常用命令清单与 compose 配置校验，注明未真运行 Docker。

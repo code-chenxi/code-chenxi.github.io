@@ -7,10 +7,9 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 17
 slug: stage0-brief-17-json
-summary: "提炼版。详细版见 ../详细版/17-json.md。配套代码：examples/stage0/17_json.py。"
+summary: "JSON 是文本数据格式：对象 {}、数组 []、字符串双引号、数字、true/false、null。和 Python 字典/列表几乎一一对应。"
 ---
 
-提炼版。详细版见 `../详细版/17-json.md`。配套代码：`examples/stage0/17_json.py`。
 
 - **JSON 是文本数据格式**：对象 `{}`、数组 `[]`、字符串双引号、数字、true/false、null。和 Python 字典/列表几乎一一对应。
 - 转换：`json.dumps(obj)` 对象转字符串，`json.loads(s)` 字符串转对象；`json.dump/load` 直接读写文件。

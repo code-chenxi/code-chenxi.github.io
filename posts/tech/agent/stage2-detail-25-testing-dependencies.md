@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/testing-dependencies/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/testing-dependencies/
-示例：`examples/stage2/25_testing_dependencies.py`
 
 ## 1. 问题：测试不能真调模型/真连库
 接口测试要快、稳、可重复。真调大模型又慢又花钱、结果还不确定；真连生产库更不可接受。传统做法是 mock.patch 到处打补丁，脆弱且和实现细节绑死。FastAPI 的答案是：外部资源本来就该通过 Depends 注入，测试时把依赖换成假实现——这就是 dependency_overrides。对照 Spring：相当于测试里用 @MockBean 替换容器里的 bean，只是 Python 这边是一个字典赋值。

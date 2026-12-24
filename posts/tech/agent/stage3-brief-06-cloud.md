@@ -52,4 +52,4 @@ summary: "官方链接：https://fastapi.tiangolo.com/deployment/cloud/"
 
 ## 示例
 
-运行 `examples/stage3/06_cloud.py`：本地模拟按需求打分推荐部署档位，并打印云上配置清单，不真连任何云厂商。
+示例：本地模拟按需求打分推荐部署档位，并打印云上配置清单，不真连任何云厂商。

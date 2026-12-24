@@ -65,7 +65,7 @@ GET 请求一般不带请求体（规范不禁止但工具支持差），查询�
 
 ## 完整示例
 
-运行 `examples/stage1/04_body.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from pydantic import BaseModel

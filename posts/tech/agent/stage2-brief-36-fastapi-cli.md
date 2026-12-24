@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/fastapi-cli/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/fastapi-cli/
-示例：`examples/stage2/36_fastapi_cli.py`（本地模拟打印命令，未真启动服务器）
 
 ## 一句话
 **`fastapi dev` 开发模式自动重载，`fastapi run` 生产模式不重载，本质是给 uvicorn 的友好封装。**

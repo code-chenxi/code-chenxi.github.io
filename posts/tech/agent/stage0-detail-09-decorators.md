@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 9
 slug: stage0-detail-09-decorators
-summary: "提炼版见 ../提炼版/09-decorators.md。配套代码：examples/stage0/09_decorators.py。讲解与例子均为自写。"
+summary: "装饰器就建立在这两条上：把函数当普通值传来传去。装饰器是接收函数、返回新函数的函数，在不改原函数代码的前提下给它加行为：@timer 是语法糖，等价于 slow = timer(slow)，定义时就执行包装，之后每次调用…"
 ---
 
-提炼版见 `../提炼版/09-decorators.md`。配套代码：`examples/stage0/09_decorators.py`。讲解与例子均为自写。
+讲解与例子均为自写。
 
 ## 前提：函数是一等公民
 

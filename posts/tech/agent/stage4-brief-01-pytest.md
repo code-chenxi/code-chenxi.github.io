@@ -51,4 +51,4 @@ summary: "pytest 是 Python 的标准测试框架：写 test_ 开头的函数、
 
 ## 示例
 
-运行 `examples/stage4/01_pytest.py`：自带小测试，可直接运行断言，也可用 pytest 收集运行。
+示例：自带小测试，可直接运行断言，也可用 pytest 收集运行。

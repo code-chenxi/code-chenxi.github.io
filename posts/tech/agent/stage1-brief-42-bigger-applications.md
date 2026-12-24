@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 44
 slug: stage1-brief-42-bigger-applications
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/bigger-applications/ 。配套示例：examples/stage1/42_bigger_applicatio"
+summary: "路由全挤在 app.py 里迟早失控。APIRouter 把接口按业务拆到不同模块，每个模块管自己的前缀、标签和依赖，主文件只负责组装。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/bigger-applications/ 。配套示例：`examples/stage1/42_bigger_applications.py`，详细版见 `../详细版/42-bigger-applications.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/bigger-applications/。
 
 ## 一句话理解
 

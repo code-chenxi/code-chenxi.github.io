@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 7
 slug: stage0-detail-07-type-annotations
-summary: "提炼版见 ../提炼版/07-type-annotations.md。配套代码：examples/stage0/07_type_annotations.py。讲解与例子均为自写。"
+summary: "参数后冒号加类型，-> 后是返回值类型，变量赋值前也能注解。list[str] 是泛型写法：列表里装字符串。str | None 表示字符串或 None（Python 3.10+ 写法）。"
 ---
 
-提炼版见 `../提炼版/07-type-annotations.md`。配套代码：`examples/stage0/07_type_annotations.py`。讲解与例子均为自写。
+讲解与例子均为自写。
 
 ## 注解长什么样
 

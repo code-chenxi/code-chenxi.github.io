@@ -11,7 +11,6 @@ summary: "return 一个 Response 对象就是接管：框架不再做 response_m
 ---
 
 > 官方：https://fastapi.tiangolo.com/advanced/response-directly/
-> 提炼版：`docs/learning/stages/stage2/提炼版/04-response-directly.md`，示例：`examples/stage2/04_response_directly.py`
 
 ## 这节解决什么问题
 
@@ -87,7 +86,7 @@ return Response(content=raw_bytes, media_type='application/json')
 
 本节不是孤立技巧：往前它复用阶段1的路径操作、依赖注入与响应模型，往后它会被安全、中间件、子应用与代理部署反复用到。学的时候把接口分层想清楚——装饰器管契约、依赖管前置、函数管业务、响应管输出——后面每一节都是在某一层上做文章。
 
-如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看详细版对应小节，不要提前把复杂写法塞进主干代码。
+如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看对应小节，不要提前把复杂写法塞进主干代码。
 
 ## 验收标准
 
@@ -101,4 +100,4 @@ return Response(content=raw_bytes, media_type='application/json')
 - [ ] 能说清接管后框架不再做什么
 - [ ] 会手动挑字段防泄露
 - [ ] 知道何时该接管何时默认
-- [ ] 示例 `examples/stage2/04_response_directly.py` 能独立跑通并看懂每条断言
+- [ ] 示例能独立跑通并看懂每条断言

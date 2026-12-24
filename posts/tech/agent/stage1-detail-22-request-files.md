@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 24
 slug: stage1-detail-22-request-files
-summary: "详细版。提炼版见 ../提炼版/22-request-files.md。"
+summary: "能区分 UploadFile 与 bytes 两种接收方式并正确选型。会写单文件、多文件、可选文件三种接口，客户端发送方式正确。知道文件名与 content_type 不可信，大小限制要自己做。"
 ---
 
-详细版。提炼版见 `../提炼版/22-request-files.md`。
-配套代码：`examples/stage1/22_request_files.py`（TestClient 自测，内存文件不落盘；需 python-multipart）。
 官方链接：https://fastapi.tiangolo.com/tutorial/request-files/
 
 ## 学习目标

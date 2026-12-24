@@ -43,10 +43,8 @@ async def read_item(item_id: int) -> dict[str, int]:
 user_name: str = "小明"
 user_age: int = 18
 
-
 def describe_user(name: str, age: int) -> str:
     return f"{name}，{age} 岁"
-
 
 print(describe_user(user_name, user_age))
 ```
@@ -76,7 +74,6 @@ print(describe_user(user_name, user_age))
 ```python
 def echo_id(item_id: int) -> int:
     return item_id
-
 
 result = echo_id("3")
 print(repr(result))
@@ -130,10 +127,8 @@ str
 def required_name(name: str | None) -> str:
     return name if name is not None else "匿名"
 
-
 def optional_name(name: str | None = None) -> str:
     return name if name is not None else "匿名"
-
 
 print(required_name(None))
 print(optional_name())
@@ -164,7 +159,6 @@ FastAPI 会读取路径操作函数的类型注解，结合路径声明，通过
 from fastapi import FastAPI
 
 app = FastAPI()
-
 
 @app.get("/items/{item_id}")
 async def read_item(item_id: int) -> dict[str, int]:
@@ -197,7 +191,6 @@ from typing import Annotated
 from fastapi import FastAPI, Path
 
 app = FastAPI()
-
 
 @app.get("/items/{item_id}")
 async def read_item(

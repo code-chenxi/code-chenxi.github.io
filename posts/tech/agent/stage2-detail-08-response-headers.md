@@ -11,7 +11,6 @@ summary: "响应头是给机器看的元信息：缓存策略、限流余量、�
 ---
 
 > 官方：https://fastapi.tiangolo.com/advanced/response-headers/
-> 提炼版：`docs/learning/stages/stage2/提炼版/08-response-headers.md`，示例：`examples/stage2/08_response_headers.py`
 
 ## 这节解决什么问题
 
@@ -86,7 +85,7 @@ response.headers['Content-Disposition'] = 'attachment; filename=report.csv'
 
 本节不是孤立技巧：往前它复用阶段1的路径操作、依赖注入与响应模型，往后它会被安全、中间件、子应用与代理部署反复用到。学的时候把接口分层想清楚——装饰器管契约、依赖管前置、函数管业务、响应管输出——后面每一节都是在某一层上做文章。
 
-如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看详细版对应小节，不要提前把复杂写法塞进主干代码。
+如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看对应小节，不要提前把复杂写法塞进主干代码。
 
 ## 验收标准
 
@@ -100,4 +99,4 @@ response.headers['Content-Disposition'] = 'attachment; filename=report.csv'
 - [ ] 能给响应加请求 id 与限流头
 - [ ] 知道下载头怎么写
 - [ ] 区分声明与赋值
-- [ ] 示例 `examples/stage2/08_response_headers.py` 能独立跑通并看懂每条断言
+- [ ] 示例能独立跑通并看懂每条断言

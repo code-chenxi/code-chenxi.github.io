@@ -40,8 +40,6 @@ def auth(cred=Depends(security)):
     if not ok: raise HTTPException(401, headers={'WWW-Authenticate': 'Basic'})
 ```
 
-完整可运行示例：`examples/stage2/13_security_http_basic_auth.py`
-
 ## 易错提醒
 
 - http 明文下用 Basic，密码裸奔

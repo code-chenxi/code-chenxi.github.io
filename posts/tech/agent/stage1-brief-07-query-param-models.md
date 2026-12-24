@@ -42,8 +42,6 @@ def list_calls(params: Annotated[PageParams, Query()]):
     return params.model_dump()
 ```
 
-完整可运行示例：`examples/stage1/07_query_param_models.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - Agent 调用历史、会话列表、工具列表将来都用同一套分页参数，抽 PageParams 模型复用正合适。

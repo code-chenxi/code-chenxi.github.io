@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 39
 slug: stage1-detail-37-security-simple-oauth2
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/ 。配套示例：examples/stage1/37_security_simpl"
+summary: "前两节的登录接口来者不拒。这一节把 35 的发 token 和 36 的查用户拼起来，并加上密码校验：密码不对不发 token。密码在库里只存哈希，登录时把输入哈希后比对——本节用假哈希演示流程，38 节换真算法。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/ 。配套示例：`examples/stage1/37_security_simple_oauth2.py`，提炼版见 `../提炼版/37-security-simple-oauth2.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 前两节的登录接口来者不拒。这一节把 35 的发 token 和 36 的查用户拼起来，并加上**密码校验**：密码不对不发 token。
 密码在库里只存哈希，登录时把输入哈希后比对——本节用假哈希演示流程，38 节换真算法。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 def fake_hash_password(password: str) -> str:
@@ -55,7 +55,7 @@ if not record or fake_hash_password(form.password) != record["hashed_password"]:
 
 ## 示例验证点
 
-配套示例验证：密码对登录成功并能访问 `/users/me`；密码错 400；用户不存在同样 400 且文案一致；不带 token 访问 401。跑的时候可以试着不登录直接拼 Bearer 头，亲眼确认那个洞存在，学 38 节时就知道签名在防什么。
+示例验证：密码对登录成功并能访问 `/users/me`；密码错 400；用户不存在同样 400 且文案一致；不带 token 访问 401。跑的时候可以试着不登录直接拼 Bearer 头，亲眼确认那个洞存在，学 38 节时就知道签名在防什么。
 
 ## 对照前两节：还剩哪些假零件
 

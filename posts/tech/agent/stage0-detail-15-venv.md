@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 15
 slug: stage0-detail-15-venv
-summary: "提炼版见 ../提炼版/15-venv.md。配套代码：examples/stage0/15_venv.py（检查当前环境）。讲解均为自写。"
+summary: "不同项目依赖版本不同：老项目要 pydantic 1.x、新项目要 2.x，全装进系统 Python 必然打架。"
 ---
 
-提炼版见 `../提炼版/15-venv.md`。配套代码：`examples/stage0/15_venv.py`（检查当前环境）。讲解均为自写。
+讲解均为自写。
 
 ## 为什么隔离
 

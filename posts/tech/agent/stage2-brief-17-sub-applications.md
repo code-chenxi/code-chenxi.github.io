@@ -39,8 +39,6 @@ def ping(): return {'sub': True}
 app.mount('/api/v1', sub)
 ```
 
-完整可运行示例：`examples/stage2/17_sub_applications.py`
-
 ## 易错提醒
 
 - 同项目拆模块误用 mount，文档碎成多份

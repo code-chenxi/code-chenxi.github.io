@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/ai-development/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/ai-development/
-示例：`examples/stage2/38_ai_development.py`（本地模拟，未调用任何大模型）
 
 ## 1. 核心观点
 官方这节的立场很明确：FastAPI 的类型+OpenAPI 设计天然适合 AI 辅助开发。AI 工具（代码助手、Agent）理解项目的靠谱程度，取决于项目给它的机器可读信息质量。类型齐全、文档规范的 FastAPI 项目，AI 能准确生成客户端、测试、迁移代码；满篇 dict、字段无描述的项目，AI 只能猜，猜错就是编造。

@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 34
 slug: stage1-brief-32-dependencies-global-dependencies
-summary: "提炼版。详细版见 ../详细版/32-dependencies-global-dependencies.md。"
+summary: "应用级全局依赖写在 FastAPI(dependencies=[...])，所有接口每个请求先过它；路由器级再叠一层管组内接口。"
 ---
 
-提炼版。详细版见 `../详细版/32-dependencies-global-dependencies.md`。
-配套代码：`examples/stage1/32_dependencies_global_dependencies.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-global-dependencies/
 
 ## 一句话

@@ -38,8 +38,6 @@ def login(response: Response):
     return {'ok': True}
 ```
 
-完整可运行示例：`examples/stage2/07_response_cookies.py`
-
 ## 易错提醒
 
 - 登录 Cookie 没开 httponly

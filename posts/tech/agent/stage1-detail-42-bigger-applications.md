@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 44
 slug: stage1-detail-42-bigger-applications
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/bigger-applications/ 。配套示例：examples/stage1/42_bigger_applicatio"
+summary: "路由全挤在 app.py 里迟早失控。APIRouter 把接口按业务拆到不同模块，每个模块管自己的前缀、标签和依赖，主文件只负责组装。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/bigger-applications/ 。配套示例：`examples/stage1/42_bigger_applications.py`，提炼版见 `../提炼版/42-bigger-applications.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/bigger-applications/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 路由全挤在 `app.py` 里迟早失控。`APIRouter` 把接口按业务拆到不同模块，每个模块管自己的前缀、标签和依赖，主文件只负责组装。
 类比 Spring 的多个 `@RestController`：每个类管一个资源，框架统一注册。FastAPI 里这个注册动作叫 `include_router`。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException
@@ -94,7 +94,7 @@ include 时的参数与 router 自带参数叠加：prefix 拼接、dependencies
 
 ## 示例验证点
 
-配套示例在单文件里模拟两个模块（users/items 两个 router，共享令牌校验依赖），验证：带正确 X-Token 两组接口都通；不带或错令牌被 router 级依赖拦下；路径确实带各自 prefix。真拆文件时把两个 router 各挪一个文件即可，代码不变。
+示例在单文件里模拟两个模块（users/items 两个 router，共享令牌校验依赖），验证：带正确 X-Token 两组接口都通；不带或错令牌被 router 级依赖拦下；路径确实带各自 prefix。真拆文件时把两个 router 各挪一个文件即可，代码不变。
 
 ## 常见坑
 

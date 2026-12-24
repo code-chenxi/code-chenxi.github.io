@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 30
 slug: stage1-detail-28-dependencies
-summary: "详细版。提炼版见 ../提炼版/28-dependencies.md。"
+summary: "理解依赖的执行时机：接口函数之前，返回值注入参数。会写公共参数依赖、鉴权依赖、异步依赖，并用别名复用。能规划 agent-starter 哪些横切逻辑该做成依赖。"
 ---
 
-详细版。提炼版见 `../提炼版/28-dependencies.md`。
-配套代码：`examples/stage1/28_dependencies.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies/
 
 ## 学习目标

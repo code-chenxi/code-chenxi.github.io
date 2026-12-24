@@ -7,10 +7,9 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 8
 slug: stage0-brief-08-classes
-summary: "提炼版。详细版见 ../详细版/08-classes.md。配套代码：examples/stage0/08_classes.py。"
+summary: "类是模板，对象是按模板造出的实例：class Dog: 定义，dog = Dog(\"旺财\", 3) 造对象。__init__(self, name, age) 是构造方法，造对象时自动调用；"
 ---
 
-提炼版。详细版见 `../详细版/08-classes.md`。配套代码：`examples/stage0/08_classes.py`。
 
 - **类是模板，对象是按模板造出的实例**：`class Dog:` 定义，`dog = Dog("旺财", 3)` 造对象。
 - `__init__(self, name, age)` 是构造方法，造对象时自动调用；**`self` 是对象自己**，方法第一个参数永远是它，调用时不用传。

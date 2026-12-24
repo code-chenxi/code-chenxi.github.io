@@ -63,7 +63,7 @@ alias 场景：对接外部 JSON 键名不合 Python 习惯时映射；`model_co
 
 ## 完整示例
 
-运行 `examples/stage1/09_body_fields.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from pydantic import BaseModel, Field

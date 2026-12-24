@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 50
 slug: stage1-detail-48-static-files
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/static-files/ 。配套示例：examples/stage1/48_static_files.py，提炼版见 ../"
+summary: "StaticFiles 把一个目录挂到某个 URL 前缀下，目录里的文件按相对路径直接访问。图片、CSS、JS、用户上传文件都走它。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/static-files/ 。配套示例：`examples/stage1/48_static_files.py`，提炼版见 `../提炼版/48-static-files.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/static-files/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 `StaticFiles` 把一个目录挂到某个 URL 前缀下，目录里的文件按相对路径直接访问。图片、CSS、JS、用户上传文件都走它。
 和 47 节 frontend() 的区别：StaticFiles 是通用挂载，没有 SPA fallback 等前端框架约定。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from fastapi import FastAPI, Request
@@ -59,7 +59,7 @@ StaticFiles 会做路径规范化，`../` 穿越到挂载目录外会被拒绝�
 
 ## 示例验证点
 
-配套示例用临时目录造 static 目录，验证：文件按路径可访问且内容正确、子目录文件可访问、不存在文件 404、html=True 时根路径返回 index.html、url_for 生成的地址能真正访问。
+示例用临时目录造 static 目录，验证：文件按路径可访问且内容正确、子目录文件可访问、不存在文件 404、html=True 时根路径返回 index.html、url_for 生成的地址能真正访问。
 
 ## 大文件与下载场景
 

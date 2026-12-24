@@ -58,7 +58,7 @@ Cookie 本质是特殊的请求头，FastAPI 单独给 Cookie() 是为了语义�
 
 ## 完整示例
 
-运行 `examples/stage1/13_cookie_params.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from typing import Annotated

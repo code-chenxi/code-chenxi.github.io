@@ -7,10 +7,9 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 18
 slug: stage0-brief-18-rest
-summary: "提炼版。详细版见 ../详细版/18-rest.md。配套代码：examples/stage0/18_rest.py（路由设计演示）。"
+summary: "REST 把一切当资源：URL 表示资源（名词复数），HTTP 方法表示动作，不在 URL 里写动词。"
 ---
 
-提炼版。详细版见 `../详细版/18-rest.md`。配套代码：`examples/stage0/18_rest.py`（路由设计演示）。
 
 - **REST 把一切当资源**：URL 表示资源（名词复数），HTTP 方法表示动作，不在 URL 里写动词。
 - 典型设计：`GET /users` 列表、`GET /users/1` 单个、`POST /users` 创建、`PUT/PATCH /users/1` 更新、`DELETE /users/1` 删除。

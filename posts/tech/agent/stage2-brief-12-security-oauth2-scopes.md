@@ -40,8 +40,6 @@ def get_user(scopes: SecurityScopes, token=Depends(oauth2)):
     return payload['sub']
 ```
 
-完整可运行示例：`examples/stage2/12_security_oauth2_scopes.py`
-
 ## 易错提醒
 
 - 用户申请什么 scope 就给什么，不与账号权限取交集

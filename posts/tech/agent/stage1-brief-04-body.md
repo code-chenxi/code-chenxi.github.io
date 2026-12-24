@@ -38,8 +38,6 @@ def agent(req: AgentRequest):
     return {"text": req.text, "temperature": req.temperature}
 ```
 
-完整可运行示例：`examples/stage1/04_body.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - app.py 的 AgentRequest 就是这一节的标准用法：text 必填、Field 限长、validator 去空白。

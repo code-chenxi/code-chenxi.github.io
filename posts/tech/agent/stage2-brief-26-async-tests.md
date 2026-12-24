@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/async-tests/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/async-tests/
-示例：`examples/stage2/26_async_tests.py`
 
 ## 一句话
 **测 async 接口用 `httpx.AsyncClient + ASGITransport`，不开端口、不起服务器，在事件循环里直接打应用。**

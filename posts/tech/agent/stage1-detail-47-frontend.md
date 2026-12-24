@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 49
 slug: stage1-detail-47-frontend
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/frontend/ 。配套示例：examples/stage1/47_frontend.py，提炼版见 ../提炼版/47-f"
+summary: "前端框架（Vue/React + Vite 等）构建后产出一堆静态文件。app.frontend() 把这个目录挂到 FastAPI 上，一个进程同时 serve 页面和 API。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/frontend/ 。配套示例：`examples/stage1/47_frontend.py`，提炼版见 `../提炼版/47-frontend.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/frontend/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 前端框架（Vue/React + Vite 等）构建后产出一堆静态文件。`app.frontend()` 把这个目录挂到 FastAPI 上，**一个进程同时 serve 页面和 API**。
 API 路由优先匹配，匹配不到才去找前端文件；SPA 的前端路由靠 fallback 回退到 `index.html`。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from fastapi import FastAPI
@@ -58,7 +58,7 @@ app.frontend("/", directory="dist", fallback="index.html")
 
 ## 示例验证点
 
-配套示例在临时目录造一个最小 dist（index.html + assets/app.js），验证：`/` 返回首页、`/assets/app.js` 返回脚本、`/api/health` 走 API 不被前端抢、带 HTML Accept 访问前端路由回退 index.html、缺失的 JS 返回 404。
+示例在临时目录造一个最小 dist（index.html + assets/app.js），验证：`/` 返回首页、`/assets/app.js` 返回脚本、`/api/health` 走 API 不被前端抢、带 HTML Accept 访问前端路由回退 index.html、缺失的 JS 返回 404。
 
 ## 缓存策略：index 与带哈希资源分开
 

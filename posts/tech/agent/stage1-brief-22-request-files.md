@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 24
 slug: stage1-brief-22-request-files
-summary: "提炼版。详细版见 ../详细版/22-request-files.md。"
+summary: "文件上传走 multipart/form-data 编码，字段声明为 UploadFile（推荐）或 bytes（小文件），多文件用列表。"
 ---
 
-提炼版。详细版见 `../详细版/22-request-files.md`。
-配套代码：`examples/stage1/22_request_files.py`（TestClient 自测，内存文件不落盘；需 python-multipart）。
 官方链接：https://fastapi.tiangolo.com/tutorial/request-files/
 
 ## 一句话

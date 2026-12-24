@@ -62,7 +62,7 @@ deprecated=True 只影响文档展示，不影响功能；真要下线参数先 
 
 ## 完整示例
 
-运行 `examples/stage1/05_query_params_str_validations.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from typing import Annotated

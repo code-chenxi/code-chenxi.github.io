@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 38
 slug: stage1-brief-36-security-get-current-user
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/security-get-current-user/ 。配套示例：examples/stage1/36_security_ge"
+summary: "上一节路由只拿到 token 字符串。这一节把字符串翻译成当前用户对象，业务代码直接用 current_user，不用每个接口自己查用户。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/security-get-current-user/ 。配套示例：`examples/stage1/36_security_get_current_user.py`，详细版见 `../详细版/36-security-get-current-user.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/security-get-current-user/。
 
 ## 一句话理解
 

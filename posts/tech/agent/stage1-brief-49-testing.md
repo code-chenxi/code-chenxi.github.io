@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 51
 slug: stage1-brief-49-testing
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/testing/ 。配套示例：examples/stage1/49_testing.py，详细版见 ../详细版/49-tes"
+summary: "TestClient 在进程内直接调 ASGI 应用，不用起服务器、不用占端口，请求响应和真 HTTP 一致。接口测试就靠它加 pytest 断言。项目已有 tests/test_app.py 在用这套。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/testing/ 。配套示例：`examples/stage1/49_testing.py`，详细版见 `../详细版/49-testing.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/testing/。
 
 ## 一句话理解
 

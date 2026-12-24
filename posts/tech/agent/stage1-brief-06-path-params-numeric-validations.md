@@ -39,8 +39,6 @@ def list_calls(limit: Annotated[int, Query(ge=1, le=100)] = 10):
     return {"limit": limit}
 ```
 
-完整可运行示例：`examples/stage1/06_path_params_numeric_validations.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - 以后 /calls/{call_id}、/sessions/{session_id} 都应加 Path(gt=0)，负数 id 直接 422 不进业务代码。

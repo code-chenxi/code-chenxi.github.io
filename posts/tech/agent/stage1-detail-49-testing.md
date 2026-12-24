@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 51
 slug: stage1-detail-49-testing
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/testing/ 。配套示例：examples/stage1/49_testing.py，提炼版见 ../提炼版/49-tes"
+summary: "TestClient 在进程内直接调 ASGI 应用，不用起服务器、不用占端口，请求响应和真 HTTP 一致。接口测试就靠它加 pytest 断言。项目已有 tests/test_app.py 在用这套。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/testing/ 。配套示例：`examples/stage1/49_testing.py`，提炼版见 `../提炼版/49-testing.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/testing/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 `TestClient` 在进程内直接调 ASGI 应用，不用起服务器、不用占端口，请求响应和真 HTTP 一致。接口测试就靠它加 pytest 断言。
 项目已有 `tests/test_app.py` 在用这套。本节把写法系统化：测什么、怎么组织、外部依赖怎么隔离。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from fastapi.testclient import TestClient
@@ -81,7 +81,7 @@ parametrize 让一组边界输入共用断言逻辑，失败时指出是哪组�
 
 ## 示例验证点
 
-配套示例内含一个迷你 Agent 应用和四条测试函数（健康、正常计算、空输入 422、未认证 401），直接运行即逐条执行并报告；用 pytest 跑同一文件也能收集执行。把它和项目 `tests/test_app.py` 对照看，结构完全一致。
+示例内含一个迷你 Agent 应用和四条测试函数（健康、正常计算、空输入 422、未认证 401），直接运行即逐条执行并报告；用 pytest 跑同一文件也能收集执行。把它和项目 `tests/test_app.py` 对照看，结构完全一致。
 
 ## 常见坑
 

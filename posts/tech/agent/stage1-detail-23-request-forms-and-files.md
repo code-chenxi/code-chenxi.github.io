@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 25
 slug: stage1-detail-23-request-forms-and-files
-summary: "详细版。提炼版见 ../提炼版/23-request-forms-and-files.md。"
+summary: "会写普通字段与文件同传的接口，声明与发送都正确。理解一个请求一种编码的约束，知道复杂元数据的替代方案。知道凭证不该放表单字段，正式鉴权走请求头。纯表单是 urlencoded 编码，纯文件是 multipart 编码。"
 ---
 
-详细版。提炼版见 `../提炼版/23-request-forms-and-files.md`。
-配套代码：`examples/stage1/23_request_forms_and_files.py`（TestClient 自测，直接运行；需 python-multipart）。
 官方链接：https://fastapi.tiangolo.com/tutorial/request-forms-and-files/
 
 ## 学习目标

@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 7
 slug: stage0-brief-07-type-annotations
-summary: "书中未覆盖，为 FastAPI/Pydantic 打底。配套代码：examples/stage0/07_type_annotations.py。"
+summary: "书中未覆盖，为 FastAPI/Pydantic 打底。格式：参数名: 类型，-> 返回类型；X | None 表示二选一；list[str]、dict[str, str] 表示容器元素类型。"
 ---
 
-书中未覆盖，为 FastAPI/Pydantic 打底。配套代码：`examples/stage0/07_type_annotations.py`。
+书中未覆盖，为 FastAPI/Pydantic 打底。
 
 ## 写法
 

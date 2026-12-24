@@ -52,4 +52,4 @@ summary: "官方链接：https://fastapi.tiangolo.com/deployment/concepts/"
 
 ## 示例
 
-运行 `examples/stage3/05_concepts.py`：本地模拟请求穿过各层的路径，并演示多 Worker 下全局状态不一致的问题。
+示例：本地模拟请求穿过各层的路径，并演示多 Worker 下全局状态不一致的问题。

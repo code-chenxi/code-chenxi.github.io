@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/json-base64-bytes/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/json-base64-bytes/
-示例：`examples/stage2/33_json_base64_bytes.py`
 
 ## 1. 问题：JSON 里放二进制
 JSON 只有文本、数字、布尔、null、数组、对象，没有字节类型。图片、音频、PDF 这类二进制要进 JSON，只能编码成文本，base64 是事实标准：每 3 字节编成 4 个可打印字符，体积膨胀约 33%。多模态模型 API 传图片常用 base64 或 data URL，所以 Agent 项目迟早遇到。

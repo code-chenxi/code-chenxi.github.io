@@ -39,8 +39,6 @@ def page(request: Request, id: int):
     return templates.TemplateResponse(request, 'item.html', {'id': id})
 ```
 
-完整可运行示例：`examples/stage2/19_templates.py`
-
 ## 易错提醒
 
 - TemplateResponse 忘传 request

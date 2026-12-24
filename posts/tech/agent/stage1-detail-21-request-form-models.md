@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 23
 slug: stage1-detail-21-request-form-models
-summary: "详细版。提炼版见 ../提炼版/21-request-form-models.md。"
+summary: "会把散写的 Form() 字段收进 Pydantic 模型并正确声明。理解 extra=\"forbid\" 的价值与表单模型的能力边界。能判断什么时候用散字段、什么时候用模型。上一节的反馈接口只有三个字段，散写没问题。"
 ---
 
-详细版。提炼版见 `../提炼版/21-request-form-models.md`。
-配套代码：`examples/stage1/21_request_form_models.py`（TestClient 自测，直接运行；需 python-multipart）。
 官方链接：https://fastapi.tiangolo.com/tutorial/request-form-models/
 
 ## 学习目标

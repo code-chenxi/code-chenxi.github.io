@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 26
 slug: stage1-detail-24-handling-errors
-summary: "详细版。提炼版见 ../提炼版/24-handling-errors.md。"
+summary: "会用 HTTPException 抛带结构化 detail 与 headers 的错误。会用自定义异常 + 处理器把领域错误统一映射成 HTTP 响应。"
 ---
 
-详细版。提炼版见 `../提炼版/24-handling-errors.md`。
-配套代码：`examples/stage1/24_handling_errors.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/handling-errors/
 
 ## 学习目标

@@ -41,8 +41,6 @@ def require_role(role: str):
 @app.delete('/x', dependencies=[Depends(require_role('admin'))])
 ```
 
-完整可运行示例：`examples/stage2/10_advanced_dependencies.py`
-
 ## 易错提醒
 
 - 依赖工厂忘了 return 内层函数

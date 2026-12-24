@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 29
 slug: stage1-brief-27-body-updates
-summary: "提炼版。详细版见 ../详细版/27-body-updates.md。"
+summary: "PUT 是全量替换（请求体即新对象完整状态），PATCH 是部分更新（只改传了的字段），PATCH 的关键是 exclude_unset=True。"
 ---
 
-提炼版。详细版见 `../详细版/27-body-updates.md`。
-配套代码：`examples/stage1/27_body_updates.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/body-updates/
 
 ## 一句话

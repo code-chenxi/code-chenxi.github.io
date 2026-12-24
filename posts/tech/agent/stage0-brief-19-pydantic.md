@@ -7,10 +7,9 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 19
 slug: stage0-brief-19-pydantic
-summary: "提炼版。详细版见 ../详细版/19-pydantic.md。配套代码：examples/stage0/19_pydantic.py（未装 pydantic 时提示安装并演示等价校验）。"
+summary: "BaseModel 用类型注解定义数据结构并自动校验：字段类型、必填、默认值一次写清。定义：class User(BaseModel): name: str; age: int = 0；"
 ---
 
-提炼版。详细版见 `../详细版/19-pydantic.md`。配套代码：`examples/stage0/19_pydantic.py`（未装 pydantic 时提示安装并演示等价校验）。
 
 - **BaseModel 用类型注解定义数据结构并自动校验**：字段类型、必填、默认值一次写清。
 - 定义：`class User(BaseModel): name: str; age: int = 0`；构造 `User(name="ada", age=28)`，类型不对抛 ValidationError。

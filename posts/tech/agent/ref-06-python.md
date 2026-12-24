@@ -108,7 +108,6 @@ root = register_get(root)
 ```python
 from functools import wraps
 
-
 def log_call(func):
     @wraps(func)
     def wrapper(*args, **kwargs):
@@ -119,11 +118,9 @@ def log_call(func):
 
     return wrapper
 
-
 @log_call
 def greet(name):
     return f"你好，{name}"
-
 
 print(greet(name="小林"))
 ```
@@ -219,7 +216,6 @@ async def root():
 ```python
 from functools import wraps
 
-
 def log_with_label(label):
     def decorator(func):
         @wraps(func)
@@ -231,11 +227,9 @@ def log_with_label(label):
 
     return decorator
 
-
 @log_with_label("学习")
 def hello():
     return "Hello World"
-
 
 print(hello())
 ```
@@ -259,7 +253,6 @@ Hello World
 import asyncio
 from functools import wraps
 
-
 def async_log_call(func):
     @wraps(func)
     async def wrapper(*args, **kwargs):
@@ -270,11 +263,9 @@ def async_log_call(func):
 
     return wrapper
 
-
 @async_log_call
 async def load_message():
     return {"message": "Hello World"}
-
 
 print(asyncio.run(load_message()))
 ```

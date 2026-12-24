@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/opentelemetry/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/opentelemetry/
-示例：`examples/stage2/22_opentelemetry.py`（本地模拟，未真连 collector）
 
 ## 1. 它解决什么问题
 日志回答「发生了什么」，指标回答「整体多慢/错多少」，trace 回答「这一次请求为什么慢、卡在哪一跳」。Agent 应用一次请求要调模型、可能连环调工具，任何一跳慢都会拖住整体；没有 trace 只能靠日志时间戳人肉拼。OpenTelemetry（OTel）是厂商中立的标准：埋点一次，数据可发往 Jaeger、Grafana Tempo、各云厂商 APM，不被某家 SDK 绑死。

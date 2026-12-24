@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/openapi-webhooks/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/openapi-webhooks/
-示例：`examples/stage2/29_openapi_webhooks.py`
 
 ## 一句话
 **webhooks 是独立于具体接口的事件目录：声明「我会主动推这些事件给你」，同样只进文档、不真推。**

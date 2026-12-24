@@ -42,8 +42,6 @@ class Item:
 def create(item: Item): return item
 ```
 
-完整可运行示例：`examples/stage2/15_dataclasses.py`
-
 ## 易错提醒
 
 - 可变默认值写 =[] 共享状态

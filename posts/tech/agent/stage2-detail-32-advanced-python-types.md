@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/advanced-python-types/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/advanced-python-types/
-示例：`examples/stage2/32_advanced_python_types.py`
 
 ## 1. 为什么类型要写准
 FastAPI 的核心卖点就是类型即契约：校验、文档、编辑器提示、生成客户端都从类型派生。`str` 只能表达「是字符串」，表达不了「只能是 asc/desc」「tool=calc 时必须有 expr」。高级类型把这些业务约束写进类型系统，非法输入在校验层统一 422，接口函数里拿到的一定是合法形态，不用再写一堆防御性判断。

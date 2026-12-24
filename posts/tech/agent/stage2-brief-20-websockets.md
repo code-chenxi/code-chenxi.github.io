@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/websockets/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/websockets/
-示例：`examples/stage2/20_websockets.py`（TestClient 本地验证，未开真端口）
 
 ## 一句话
 HTTP 是一问一答就断，**WebSocket 是握手后保持长连接、双方随时互发消息**。

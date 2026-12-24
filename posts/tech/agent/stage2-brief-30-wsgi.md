@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/wsgi/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/wsgi/
-示例：`examples/stage2/30_wsgi.py`（本地模拟 WSGI callable，未装 a2wsgi、未真挂载）
 
 ## 一句话
 **老 Flask/Django（WSGI 同步协议）可以挂进 FastAPI（ASGI 异步协议）共存，靠 a2wsgi 桥接，适合渐进迁移。**

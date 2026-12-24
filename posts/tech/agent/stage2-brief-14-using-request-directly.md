@@ -38,8 +38,6 @@ async def webhook(request: Request):
     verify(request.headers['x-signature'], raw)
 ```
 
-完整可运行示例：`examples/stage2/14_using_request_directly.py`
-
 ## 易错提醒
 
 - 全接口摸 Request，丢掉校验与文档

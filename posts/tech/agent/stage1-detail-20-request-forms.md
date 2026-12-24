@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 22
 slug: stage1-detail-20-request-forms
-summary: "详细版。提炼版见 ../提炼版/20-request-forms.md。"
+summary: "能说清表单编码与 JSON 编码的区别，以及各自适用场景。会用 Annotated[..., Form()] 声明带校验的表单字段。知道 python-multipart 的作用，客户端发送方式不会用错。"
 ---
 
-详细版。提炼版见 `../提炼版/20-request-forms.md`。
-配套代码：`examples/stage1/20_request_forms.py`（TestClient 自测，直接运行；需 python-multipart）。
 官方链接：https://fastapi.tiangolo.com/tutorial/request-forms/
 
 ## 学习目标

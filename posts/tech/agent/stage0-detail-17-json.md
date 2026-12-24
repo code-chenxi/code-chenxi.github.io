@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 17
 slug: stage0-detail-17-json
-summary: "提炼版见 ../提炼版/17-json.md。配套代码：examples/stage0/17_json.py。讲解均为自写。"
+summary: "对象是键值对、数组是有序列表、字符串必须双引号、数字不带引号、布尔 true/false 小写、空值 null。它和 Python 字典/列表几乎一一对应，所以 API 数据交换默认用它：跨语言、人类可读、解析快。"
 ---
 
-提炼版见 `../提炼版/17-json.md`。配套代码：`examples/stage0/17_json.py`。讲解均为自写。
+讲解均为自写。
 
 ## JSON 长什么样
 

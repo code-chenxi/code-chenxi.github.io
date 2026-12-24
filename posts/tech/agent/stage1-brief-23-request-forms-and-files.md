@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 25
 slug: stage1-brief-23-request-forms-and-files
-summary: "提炼版。详细版见 ../详细版/23-request-forms-and-files.md。"
+summary: "文件和普通字段同传时，编码统一为 multipart/form-data：普通字段用 Form()、文件用 File()/UploadFile，不能再混 JSON。"
 ---
 
-提炼版。详细版见 `../详细版/23-request-forms-and-files.md`。
-配套代码：`examples/stage1/23_request_forms_and_files.py`（TestClient 自测，直接运行；需 python-multipart）。
 官方链接：https://fastapi.tiangolo.com/tutorial/request-forms-and-files/
 
 ## 一句话
