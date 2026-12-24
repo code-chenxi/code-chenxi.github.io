@@ -7,20 +7,19 @@ import Pagination from '../components/common/Pagination.vue'
 const items = ref([])
 const updated = ref('')
 const state = ref('loading')
-const filter = ref('domestic')
+const region = ref('domestic')
+const source = ref('all')
 const page = ref(1)
 const PAGE_SIZE = 10
 const DOMESTIC = ['量子位', '雷锋网', '钛媒体', 'InfoQ中文', 'IT之家']
 const regionOf = (i) => i.region || (DOMESTIC.includes(i.source) ? 'domestic' : 'intl')
-const sources = computed(() => ['domestic', 'intl', 'all', ...new Set(items.value.map((i) => i.source))])
-const filtered = computed(() => {
-  if (filter.value === 'all') return items.value
-  if (filter.value === 'domestic' || filter.value === 'intl') return items.value.filter((i) => regionOf(i) === filter.value)
-  return items.value.filter((i) => i.source === filter.value)
-})
+const regionItems = computed(() => region.value === 'all' ? items.value : items.value.filter((i) => regionOf(i) === region.value))
+const sources = computed(() => ['all', ...new Set(regionItems.value.map((i) => i.source))])
+const filtered = computed(() => source.value === 'all' ? regionItems.value : regionItems.value.filter((i) => i.source === source.value))
 const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / PAGE_SIZE)))
 const shown = computed(() => filtered.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
-function setFilter(s) { filter.value = s; page.value = 1 }
+function setRegion(r) { region.value = r; source.value = 'all'; page.value = 1 }
+function setSource(s) { source.value = s; page.value = 1 }
 function goto(p) { page.value = Math.min(pageCount.value, Math.max(1, p)); window.scrollTo({ top: 0, behavior: 'smooth' }) }
 const fmtTime = (s) => {
   if (!s) return ''
@@ -44,10 +43,13 @@ onMounted(async () => {
       <h1 class="page-hero__title">📰 {{ t('aiNews') }}</h1>
       <p class="page-hero__desc">{{ t('aiNewsDesc') }}<span v-if="updated"> · {{ t('updatedAt') }} {{ fmtTime(updated) }}</span></p>
     </div>
-    <div class="news-filters">
-      <button v-for="s in sources" :key="s" class="news-filter" :class="{ active: filter === s }" @click="setFilter(s)">
-        {{ ['all', 'domestic', 'intl'].includes(s) ? t(s) : s }}
-      </button>
+    <div class="news-filter-box">
+      <div class="news-filters news-filters--region">
+        <button v-for="r in ['domestic', 'intl', 'all']" :key="r" class="news-filter region" :class="{ active: region === r }" @click="setRegion(r)">{{ t(r) }}</button>
+      </div>
+      <div class="news-filters news-filters--source">
+        <button v-for="s in sources" :key="s" class="news-filter source" :class="{ active: source === s }" @click="setSource(s)">{{ s === 'all' ? t('allSources') : s }}</button>
+      </div>
     </div>
     <div class="list-card">
       <div v-if="state === 'loading'" class="news-skeleton"><div v-for="n in 6" :key="n" class="sk-row"></div></div>
@@ -70,7 +72,13 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.news-filters { display: flex; gap: 9px; margin-bottom: 16px; flex-wrap: wrap; }
+.news-filter-box { margin-bottom: 16px; padding: 14px 16px; border-radius: 18px;
+  background: var(--card-surface, var(--front-card-bg)); border: 1px solid var(--card-border, var(--front-border)); }
+.news-filters { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+.news-filters--region { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--front-border); }
+.news-filter.region { font-size: 15px; padding: 9px 26px; }
+.news-filter.source { font-size: 13px; padding: 7px 15px; font-weight: 600; }
+.news-filter.source.active { background: linear-gradient(135deg, #f59e0b, #ff9a62); box-shadow: 0 8px 20px rgba(245,158,11,.35); }
 .news-filter { border: 1px solid var(--front-border); background: var(--front-card-bg); color: var(--front-text-secondary);
   padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s ease; }
 .news-filter:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
@@ -89,7 +97,9 @@ onMounted(async () => {
   background: linear-gradient(90deg, rgba(124,92,246,.10) 25%, rgba(124,92,246,.22) 50%, rgba(124,92,246,.10) 75%);
   background-size: 200% 100%; animation: sk-shine 1.4s infinite; }
 @media (max-width: 768px) {
-  .news-filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px 12px; padding: 2px 12px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .news-filter-box { padding: 12px; }
+  .news-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .news-filters--region { padding-bottom: 10px; margin-bottom: 10px; }
   .news-filters::-webkit-scrollbar { display: none; }
   .news-filter { flex-shrink: 0; min-height: 42px; padding: 9px 16px; }
   .news-row { padding: 14px 8px; gap: 11px; }
