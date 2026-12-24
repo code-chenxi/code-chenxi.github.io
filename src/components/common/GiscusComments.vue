@@ -28,7 +28,7 @@ onMounted(() => {
     'data-mapping': 'specific',
     'data-term': props.term,
     'data-strict': '0',
-    'data-reactions-enabled': '1',
+    'data-reactions-enabled': '0',
     'data-emit-metadata': '0',
     'data-input-position': 'top',
     'data-theme': themeUrl(),
