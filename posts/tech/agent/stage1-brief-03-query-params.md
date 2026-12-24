@@ -1,5 +1,5 @@
 ---
-title: "查询参数（清单 阶段1 03-query-params） ⭐"
+title: "查询参数 ⭐"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,11 +10,18 @@ slug: stage1-brief-03-query-params
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params/"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/query-params/
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 03-query-params</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/query-params/">https://fastapi.tiangolo.com/tutorial/query-params/</a></small>
 
 URL 问号后面的 `?limit=10&offset=0` 就是查询参数。函数参数只要不在路径模板里、又是简单类型，FastAPI 自动把它当查询参数。
 
-## 核心要点
+## 本节目标
+
+- 能区分路径/查询/请求体参数的判定规则
+- 能写可选与必填查询参数并预判 422
+- 知道 bool 查询参数的解析范围
+- 能为列表接口设计分页查询参数
+
+## 核心要点速览
 
 - **不在路径里的简单类型参数 = 查询参数**：`def list_calls(limit: int = 10)` 对应 `?limit=10`，不用任何装饰器标注。
 - **有默认值 = 可选，没默认值 = 必填**：必填查询参数缺失返回 422；`str | None = None` 是可选且可为空的惯用写法。
@@ -24,7 +31,9 @@ URL 问号后面的 `?limit=10&offset=0` 就是查询参数。函数参数只要
 - **默认值写在函数签名里就是文档默认值**，/docs 会展示，调用方不传就用它。
 - **和 Spring 对照**：≈ `@RequestParam`，只是 FastAPI 靠「不在路径里」自动推断，不用逐个标注。
 
-## 最小示例
+## 分段学
+
+### 看图学示例
 
 ```python
 @app.get("/sessions/{session_id}/messages")
@@ -33,13 +42,23 @@ def list_messages(session_id: int, limit: int = 10, keyword: str | None = None):
 # GET /sessions/3/messages?limit=5&keyword=calc
 ```
 
+<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
+<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
+@app.get(&quot;/sessions/{session_id}/messages&quot;)<br>
+def list_messages(session_id: int, <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">limit: int = 10</span>, <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">keyword: str | None = None</span>):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;session_id&quot;: session_id, &quot;limit&quot;: limit, &quot;keyword&quot;: keyword}<br>
+# GET /sessions/3/messages<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">?limit=5&amp;keyword=calc</span>
+</div>
+<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">limit: int = 10</b>：有默认值就是可选查询参数，不传用 10，传了自动转 int。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">keyword: str | None = None</b>：可选且可空：不传是 None，函数里要判空。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">?limit=5&amp;keyword=calc</b>：查询参数在 ? 后面用 & 连接，不在路径模板里声明。</span></div></div>
+</div>
+
 ## 项目对照（agent-starter）
 
 - 给 Agent 加调用历史列表时，`GET /calls?limit=20&tool=calc` 的 limit/tool 就是查询参数。
 - 分页三件套 limit/offset 或 page/size 是查询参数的经典场景，默认值给合理上限防止一次拉爆。
 - 调试开关如 `?debug=true` 也放查询参数，但别把密钥放 URL 里（会进日志）。
 
-## 自测题
+## 一问一答
 
 1. 参数有默认值和没默认值，调用方不传时分别怎样？
    <details><summary>看答案</summary>
@@ -53,3 +72,9 @@ def list_messages(session_id: int, limit: int = 10, keyword: str | None = None):
    <details><summary>看答案</summary>
    查询参数；路径用于定位资源本身。
    </details>
+
+## 总结
+
+- **不在路径里的简单类型参数 = 查询参数**：`def list_calls(limit: int = 10)` 对应 `?limit=10`，不用任何装饰器标注。
+- **有默认值 = 可选，没默认值 = 必填**：必填查询参数缺失返回 422。
+- **类型同样自动转换**：`?limit=abc` 而 limit: int 时 422。

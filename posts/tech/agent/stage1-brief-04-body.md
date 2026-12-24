@@ -1,5 +1,5 @@
 ---
-title: "请求体（清单 阶段1 04-body） ⭐"
+title: "请求体 ⭐"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,11 +10,18 @@ slug: stage1-brief-04-body
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body/"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/body/
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 04-body</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/body/">https://fastapi.tiangolo.com/tutorial/body/</a></small>
 
 POST/PUT 传结构化 JSON 数据时，把数据形状声明成 Pydantic `BaseModel`，函数参数标这个模型，FastAPI 自动解析+校验+转成对象。
 
-## 核心要点
+## 本节目标
+
+- 能声明 BaseModel 并在 POST 接口接收
+- 知道必填/可选字段的判定与 422 结构
+- 会用 model_dump / exclude_unset
+- 能说清三类参数的自动分拣规则
+
+## 核心要点速览
 
 - **请求体 = BaseModel 子类**：字段即 JSON 的键，类型注解即校验规则；参数标模型类型就自动从请求体取数。
 - **字段无默认值 = 必填，缺失或类型不对返回 422**，detail 精确到字段名，函数不执行。
@@ -24,7 +31,9 @@ POST/PUT 传结构化 JSON 数据时，把数据形状声明成 Pydantic `BaseMo
 - **数字字段传字符串数字会被转换**（如 price 传 "9.9" 转 float），这是 Pydantic 的宽松模式；要严格拒绝需另配。
 - **和 Spring 对照**：BaseModel ≈ DTO 类，参数标模型 ≈ `@RequestBody`，校验失败 422 ≈ `@Valid` 失败的 400（状态码不同）。
 
-## 最小示例
+## 分段学
+
+### 看图学示例
 
 ```python
 from pydantic import BaseModel
@@ -38,13 +47,28 @@ def agent(req: AgentRequest):
     return {"text": req.text, "temperature": req.temperature}
 ```
 
+<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
+<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
+from pydantic import BaseModel<br>
+<br>
+<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">class AgentRequest(BaseModel):</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;text: str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">temperature: float = 0.7</span><br>
+<br>
+@app.post(&quot;/agent&quot;)<br>
+<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">def agent(req: AgentRequest):</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;text&quot;: req.text, &quot;temperature&quot;: req.temperature}
+</div>
+<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">class AgentRequest(BaseModel)</b>：请求体模型，约等于 @RequestBody 的 DTO，字段即 JSON 结构。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">temperature: float = 0.7</b>：有默认值就是可选字段，请求体不传用 0.7。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">req: AgentRequest</b>：参数类型是模型类，FastAPI 就知道从请求体 JSON 解析并校验。</span></div></div>
+</div>
+
 ## 项目对照（agent-starter）
 
 - app.py 的 AgentRequest 就是这一节的标准用法：text 必填、Field 限长、validator 去空白。
 - ToolCall 模型校验 mock_llm 的输出，说明 BaseModel 不只校验 HTTP 请求，任何 dict 都能 model_validate。
 - 以后加 temperature、max_tokens 等生成参数，就往 AgentRequest 加带默认值的字段，老调用方不受影响。
 
-## 自测题
+## 一问一答
 
 1. 请求体缺必填字段返回什么？
    <details><summary>看答案</summary>
@@ -58,3 +82,9 @@ def agent(req: AgentRequest):
    <details><summary>看答案</summary>
    被 Pydantic 转换为 9.9 通过校验（宽松模式）。
    </details>
+
+## 总结
+
+- **请求体 = BaseModel 子类**：字段即 JSON 的键，类型注解即校验规则。
+- **字段无默认值 = 必填，缺失或类型不对返回 422**，detail 精确到字段名，函数不执行。
+- **字段有默认值 = 可选**：`description: str | None = None` 不传就是 None。
