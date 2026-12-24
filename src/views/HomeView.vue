@@ -6,6 +6,7 @@ import { moments } from '../extra-data.js'
 import ArticleCard from '../components/post/ArticleCard.vue'
 import AuthorAvatar from '../components/common/AuthorAvatar.vue'
 import FilterSelect from '../components/common/FilterSelect.vue'
+import Pagination from '../components/common/Pagination.vue'
 
 const PAGE_SIZE = 6
 const page = ref(1)
@@ -107,11 +108,7 @@ onUnmounted(() => clearInterval(timer))
       <ArticleCard v-for="p in list" :key="p.slug" :post="p" />
     </div>
     <div v-if="!list.length" class="empty-tip">{{ t('noResult') }}</div>
-    <nav v-if="pageCount > 1" class="pagination">
-      <button class="page-btn" :disabled="page === 1" @click="goPage(page - 1)">‹ {{ t('prevPage') }}</button>
-      <button v-for="n in pageCount" :key="n" class="page-btn num" :class="{ active: n === page }" @click="goPage(n)">{{ n }}</button>
-      <button class="page-btn" :disabled="page === pageCount" @click="goPage(page + 1)">{{ t('nextPage') }} ›</button>
-    </nav>
+    <Pagination :page="page" :page-count="pageCount" @change="goPage" />
   </div>
 </template>
 
@@ -181,12 +178,6 @@ onUnmounted(() => clearInterval(timer))
   font-size: 13px; font-weight: 800; padding: 9px 18px; border-radius: 999px; cursor: pointer; min-height: 40px; }
 
 .article-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-5); align-items: stretch; }
-.pagination { display: flex; justify-content: center; align-items: center; gap: 8px; margin: var(--sp-8) 0 var(--sp-2); flex-wrap: wrap; }
-.page-btn { min-width: 42px; height: 42px; padding: 0 16px; border-radius: 13px; border: 1px solid var(--front-border);
-  background: var(--front-card-bg); color: var(--front-text-secondary); font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s ease; }
-.page-btn:hover:not(:disabled) { border-color: var(--brand-primary); color: var(--brand-primary); transform: translateY(-2px); }
-.page-btn.active { color: #fff; border-color: transparent; background: var(--brand-grad); box-shadow: 0 10px 24px rgba(124,92,246,.35); }
-.page-btn:disabled { opacity: .4; cursor: not-allowed; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
