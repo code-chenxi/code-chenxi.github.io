@@ -12,7 +12,25 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/first-steps/"
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 01-first-steps</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/first-steps/">https://fastapi.tiangolo.com/tutorial/first-steps/</a></small>
 
-最小 FastAPI 应用就三件事：建 `FastAPI()` 实例、用装饰器把函数绑到路径+方法、返回能转 JSON 的值。剩下全是往这骨架上加参数与校验。
+## 本节目标
+
+- 能独立写出最小应用并用 TestClient 调通
+- 能解释 uvicorn app:app 的含义
+- 知道返回值自动转 JSON 的规则
+- 能按状态码判断问题出在匹配/校验/函数哪一环
+
+<details>
+<summary>核心要点速览</summary>
+
+- **`app = FastAPI()` 是应用实例**，所有路由都挂在它上面；uvicorn 启动时找的就是这个变量（`uvicorn app:app` 前一个是模块、后一个是变量名）。
+- **`@app.get("/health")` 是路径操作装饰器**：get/post/put/delete 对应 HTTP 方法，括号里是路径；被装饰的函数叫路径操作函数。
+- **返回 dict/list/str/int 都会自动转 JSON**，不用自己 json.dumps，也不用设 Content-Type。
+- **装饰器在导入时就完成注册**：函数定义处执行 `@app.get(...)` 即把路由登记进 app，请求来了按路径+方法匹配。
+- **同一路径不同方法可以各写一个函数**，如 GET /items 查、POST /items 建，互不干扰。
+- **启动命令 `uvicorn app:app --reload`**：--reload 改代码自动重启，只适合开发；本仓库示例用 TestClient，不起真服务器。
+- **和 Spring 对照**：`@app.get` ≈ `@GetMapping`，返回 dict ≈ 返回对象被 Jackson 序列化，uvicorn ≈ 内嵌 Tomcat。
+
+</details>
 
 ## 前置准备（Windows）（增补）
 
@@ -76,23 +94,6 @@ fastapi dev main.py
 - 打开 http://127.0.0.1:8000/docs ，这是自动生成的交互式 API 文档（Swagger UI），就是下面官方示意图里的样子；http://127.0.0.1:8000/redoc 是备选文档
 
 三个地址都对，前置就完成了。后面每一节的代码都在这个环境里改 `main.py` 继续跑。
-
-## 本节目标
-
-- 能独立写出最小应用并用 TestClient 调通
-- 能解释 uvicorn app:app 的含义
-- 知道返回值自动转 JSON 的规则
-- 能按状态码判断问题出在匹配/校验/函数哪一环
-
-## 核心要点速览
-
-- **`app = FastAPI()` 是应用实例**，所有路由都挂在它上面；uvicorn 启动时找的就是这个变量（`uvicorn app:app` 前一个是模块、后一个是变量名）。
-- **`@app.get("/health")` 是路径操作装饰器**：get/post/put/delete 对应 HTTP 方法，括号里是路径；被装饰的函数叫路径操作函数。
-- **返回 dict/list/str/int 都会自动转 JSON**，不用自己 json.dumps，也不用设 Content-Type。
-- **装饰器在导入时就完成注册**：函数定义处执行 `@app.get(...)` 即把路由登记进 app，请求来了按路径+方法匹配。
-- **同一路径不同方法可以各写一个函数**，如 GET /items 查、POST /items 建，互不干扰。
-- **启动命令 `uvicorn app:app --reload`**：--reload 改代码自动重启，只适合开发；本仓库示例用 TestClient，不起真服务器。
-- **和 Spring 对照**：`@app.get` ≈ `@GetMapping`，返回 dict ≈ 返回对象被 Jackson 序列化，uvicorn ≈ 内嵌 Tomcat。
 
 ## 官方教程原文
 

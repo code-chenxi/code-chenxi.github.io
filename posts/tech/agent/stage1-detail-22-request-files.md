@@ -18,7 +18,8 @@ summary: "能区分 UploadFile 与 bytes 两种接收方式并正确选型。会
 - 会写单文件、多文件、可选文件三种接口，客户端发送方式正确。
 - 知道文件名与 content_type 不可信，大小限制要自己做。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - `UploadFile` 带 `filename`、`content_type` 和类文件对象，`await file.read()` 读内容；大文件可分块读，不必整份进内存。
 - `Annotated[bytes, File()]` 把整个文件读进内存，只适合小文件，拿不到文件名和类型。
@@ -29,6 +30,8 @@ summary: "能区分 UploadFile 与 bytes 两种接收方式并正确选型。会
 - **必须装 python-multipart**，和表单同一依赖，没装直接报错。
 - `content_type` 与文件名都来自客户端，**不可信**：校验类型要看文件头魔数，落盘文件名要自己生成，防路径穿越。
 - 大小限制框架不默认管：读的时候累计字节数，超限抛 413，别等整份读完才发现。
+
+</details>
 
 ## 官方教程原文
 

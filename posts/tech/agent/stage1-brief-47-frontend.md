@@ -12,14 +12,13 @@ summary: "前端框架（Vue/React + Vite 等）构建后产出一堆静态文�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 47-frontend</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/frontend/">https://fastapi.tiangolo.com/tutorial/frontend/</a></small>
 
-前端框架（Vue/React + Vite 等）构建后产出一堆静态文件。`app.frontend()` 把这个目录挂到 FastAPI 上，**一个进程同时 serve 页面和 API**。 API 路由优先匹配，匹配不到才去找前端文件；SPA 的前端路由靠 fallback 回退到 `index.html`。
-
 ## 本节目标
 
 - 能把前端构建产物挂到 FastAPI
 - 知道 SPA fallback 的作用
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **app.frontend 挂目录**：`app.frontend("/", directory="dist")`，请求 `/assets/app.js` 就返回 `dist/assets/app.js`。
 - **API 路由优先**：FastAPI 先匹配正常路由，匹配不到才查前端文件，所以 API 路径不会被静态文件抢走。
@@ -28,6 +27,8 @@ summary: "前端框架（Vue/React + Vite 等）构建后产出一堆静态文�
 - **404.html 自动识别**：目录里有 `404.html` 时 auto 模式用它做未找到页面并保持 404 状态，适合静态站生成器。
 - **check_dir 控制启动检查**：默认 auto：开发环境目录缺失只警告，生产直接报错。构建产物后到时可 `check_dir=False`，但请求时目录仍缺会报错。
 - **同域免 CORS**：页面与 API 同域后，40 节的跨域配置在生产可去掉；开发期仍用 Vite dev server + 代理或 CORS 联调。
+
+</details>
 
 ## 官方要点提炼
 

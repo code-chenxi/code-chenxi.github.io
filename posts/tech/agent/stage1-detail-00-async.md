@@ -12,8 +12,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/async/"
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 00-async</a> · 官方：<a href="https://fastapi.tiangolo.com/async/">https://fastapi.tiangolo.com/async/</a></small>
 
-FastAPI 路径操作可以写普通 `def`，也可以写 `async def`。选哪种不看潮流，看函数体里等待的是什么：等网络/数据库用 async，跑阻塞代码用 def。
-
 ## 本节目标
 
 - 能解释协程为什么调用了却不执行
@@ -21,7 +19,8 @@ FastAPI 路径操作可以写普通 `def`，也可以写 `async def`。选哪种
 - 能在 async 接口里正确并发两个调用并处理失败
 - 看到阻塞调用能判断该改 def、换异步库还是 run_in_threadpool
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **`async def` 定义协程函数**：调用它只得到协程对象，必须 `await`（或交给事件循环）才会真正执行。
 - **`await` 只能出现在 `async def` 里**，且只能 await 协程、Task、Future 这类可等待对象，`await 123` 直接报错。
@@ -31,6 +30,8 @@ FastAPI 路径操作可以写普通 `def`，也可以写 `async def`。选哪种
 - **并发多个异步调用用 `asyncio.gather()`**：同时等多个工具/接口，总耗时约等于最慢的那个，而不是逐个相加。
 - **判断口诀**：要 `await` 别的库就 `async def`；只有同步阻塞调用就 `def`；两者都不沾（纯计算小逻辑）随便，`def` 更简单。
 - **CPU 密集计算 async 帮不上忙**：事件循环是单线程协作式，算得久照样堵；这类活要放线程池/进程池或后台任务。
+
+</details>
 
 ## 官方教程原文
 

@@ -12,15 +12,14 @@ summary: "中间件是包在所有路由外面的一层：请求进来先过它�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 39-middleware</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/middleware/">https://fastapi.tiangolo.com/tutorial/middleware/</a></small>
 
-中间件是包在所有路由外面的一层：请求进来先过它，响应出去再过它。计时、日志、加响应头这类**每个接口都要做**的事放这里。 和依赖的区别：依赖是某个路由主动声明的，中间件是全局无条件执行的，连 404 的请求也会经过。
-
 ## 本节目标
 
 - 能写出包住请求的中间件
 - 知道 call_next 前后分别是请求前/响应后
 - 能给响应加自定义头
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **洋葱模型**：请求从外层中间件穿到路由，响应再原路穿回。`call_next(request)` 之前是「请求前」，之后是「响应后」。
 - **写法一：装饰器**：`@app.middleware("http")` 装饰一个 `async def f(request, call_next)` 函数，最直观，适合简单逻辑。
@@ -29,6 +28,8 @@ summary: "中间件是包在所有路由外面的一层：请求进来先过它�
 - **典型用途**：加 `X-Process-Time` 计时头、请求日志、统一响应头、请求 ID 注入。官方示例就是计时头。
 - **能改请求也能改响应**：响应后可 `response.headers[...] = ...`；请求前可校验并直接返回响应短路掉路由，但认证更推荐用依赖（能进 OpenAPI 文档）。
 - **注意流式响应**：`BaseHTTPMiddleware` 会缓冲响应体，可能破坏流式/SSE 的逐块发送；流式场景用纯 ASGI 中间件或避开这一层。
+
+</details>
 
 ## 官方教程原文
 

@@ -12,15 +12,14 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/path-params-numer
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 06-path-params-numeric-validations</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/">https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/</a></small>
 
-路径参数除了转类型，还能限定数值范围：id 必须为正、页码不能为 0。用 `Annotated[int, Path(gt=0)]` 把范围校验写进声明。
-
 ## 本节目标
 
 - 能用 Path 写数值范围校验并预判边界
 - 知道 Query 数值校验与 Path 同构
 - 能区分 422 格式层与 404 业务层
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **`Path()` 是路径参数版的 Query()**：`Annotated[int, Path(gt=0)]` 表示该路径参数必须大于 0。
 - **数值约束四件套**：`gt` 大于、`ge` 大于等于、`lt` 小于、`le` 小于等于，对 int/float 都适用。
@@ -29,6 +28,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/path-params-numer
 - **查询参数的数值校验同理用 Query(gt=...)**：如 limit 限定 1~100，防一次拉爆，写法与 Path 完全一致只是换函数名。
 - **浮点参数同样可限范围**：如 temperature 路径/查询参数 ge=0, le=2。
 - **范围校验不替代业务校验**：id>0 是格式层；id 对应的记录存不存在是业务层，要自己查后抛 404。
+
+</details>
 
 ## 官方教程原文
 

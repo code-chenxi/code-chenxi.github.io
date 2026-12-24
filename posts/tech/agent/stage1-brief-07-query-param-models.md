@@ -12,15 +12,14 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-param-model
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 07-query-param-models</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/query-param-models/">https://fastapi.tiangolo.com/tutorial/query-param-models/</a></small>
 
-查询参数一多（分页+过滤+排序七八个），逐个写在函数签名里又长又难复用。把它们收进一个 BaseModel，用 `Annotated[Model, Query()]` 一次注入。
-
 ## 本节目标
 
 - 能定义并注入查询参数模型
 - 知道 extra='forbid' 的作用
 - 能判断逐个参数与模型的取舍
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **查询参数模型 = 普通 BaseModel + `Annotated[FilterParams, Query()]`**，字段即查询参数，默认值/校验规则写在模型里。
 - **模型里可用 Field 加约束**：`limit: int = Field(10, ge=1, le=100)`，和请求体字段同一套写法。
@@ -29,6 +28,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-param-model
 - **函数里拿到的是模型对象**：`params.limit`、`params.offset` 属性访问，有补全。
 - **与逐个参数的取舍**：参数 ≤3 个逐个写更直白；成组出现、要复用、要 forbid 未知参数时用模型。
 - **字段名即参数名**，要别名（如 order-by）用 Field(alias=...) 并配 populate_by_name。
+
+</details>
 
 ## 官方要点提炼
 

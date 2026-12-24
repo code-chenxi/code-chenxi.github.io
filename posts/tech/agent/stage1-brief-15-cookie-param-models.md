@@ -12,20 +12,21 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/cookie-param-mode
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 15-cookie-param-models</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/cookie-param-models/">https://fastapi.tiangolo.com/tutorial/cookie-param-models/</a></small>
 
-Cookie 一多同样收进模型：`Annotated[Cookies, Cookie()]`，和查询参数模型（第7节）完全同构，只是来源换成 Cookie。
-
 ## 本节目标
 
 - 能定义并注入 Cookie 模型
 - 知道 extra 策略与查询模型的差异原因
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **Cookie 模型 = BaseModel + `Annotated[Model, Cookie()]`**，字段即 Cookie 名，默认值即缺失时的取值。
 - **`extra='forbid'` 在 Cookie 模型上要慎用**：浏览器会带一堆无关 Cookie（统计、广告），forbid 会把正常请求全 422。
 - **字段约束照常可用**：Field(pattern=...) 校验会话 id 格式等。
 - **模型复用**：多个接口共用同一组 Cookie（会话+主题+语言），定义一次处处注入。
 - **与查询模型的区别只有来源**：Query() 换 Cookie()，其余写法、校验、文档生成一致。
+
+</details>
 
 ## 官方要点提炼
 

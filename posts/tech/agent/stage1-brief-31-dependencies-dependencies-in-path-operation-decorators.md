@@ -12,15 +12,14 @@ summary: "只校验、不要返回值的依赖放进装饰器 dependencies=[...]
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 31-dependencies-dependencies-in-path-operation-decorators</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-in-path-operation-decorators/">https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-in-path-operation-decorators/</a></small>
 
-**只校验、不要返回值的依赖放进装饰器 `dependencies=[...]` 列表**，接口签名保持干净，校验照常拦截。
-
 ## 本节目标
 
 - 会把纯校验依赖放进装饰器 dependencies 列表。
 - 理解执行顺序与短路语义，能与参数依赖正确分工。
 - 会用路由器级 dependencies 给一组接口统一加校验。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 写法：`@app.get("/items/", dependencies=[Depends(verify_token), Depends(verify_key)])`，列表里可放多个。
 - 执行顺序：按列表顺序依次跑，任一抛 `HTTPException` 立即短路，后面的依赖与接口函数都不执行。
@@ -31,6 +30,8 @@ summary: "只校验、不要返回值的依赖放进装饰器 dependencies=[...]
 - 三个层级别混：接口装饰器管单个、路由器管一组、应用全局管全部（32 节）。
 - 典型用途：token/key 双头校验、IP 白名单、请求日志、维护模式开关。
 - 类比 Spring：像方法上的 `@PreAuthorize` 注解，只管放行与否、不传数据。
+
+</details>
 
 ## 官方要点提炼
 

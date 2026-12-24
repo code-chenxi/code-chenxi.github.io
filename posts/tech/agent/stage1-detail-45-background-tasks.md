@@ -12,14 +12,13 @@ summary: "发通知、写日志、清理临时文件这类事不该让用户等�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 45-background-tasks</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/background-tasks/">https://fastapi.tiangolo.com/tutorial/background-tasks/</a></small>
 
-发通知、写日志、清理临时文件这类事不该让用户等。`BackgroundTasks` 让响应先返回，任务在**响应发出后**于同一进程内执行。 它适合轻量、丢了也不致命的活；关键业务和长任务要用真正的任务队列。
-
 ## 本节目标
 
 - 能用 BackgroundTasks 登记后台任务
 - 知道它适合轻量任务、重活要任务队列
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **注入 BackgroundTasks 参数**：路由参数声明 `background_tasks: BackgroundTasks`，FastAPI 自动注入收集器，不用自己构造。
 - **add_task 登记任务**：`background_tasks.add_task(函数, 参数...)`，可登记多个，按登记顺序依次执行。
@@ -28,6 +27,8 @@ summary: "发通知、写日志、清理临时文件这类事不该让用户等�
 - **依赖里也能登记**：依赖函数同样可声明 BackgroundTasks 参数登记任务，路由和依赖登记的任务合并执行。
 - **进程重启任务就丢**：任务只存在内存里，服务重启/崩溃未执行的直接消失。发邮件这类可容忍，扣款对账绝不能放这里。
 - **重活上任务队列**：耗时分钟级、需重试、需跨机器分发的，用 Celery/ARQ 等队列 + 独立 worker，BackgroundTasks 只是进程内小工具。
+
+</details>
 
 ## 官方教程原文
 

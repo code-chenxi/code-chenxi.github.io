@@ -12,8 +12,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params/"
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 03-query-params</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/query-params/">https://fastapi.tiangolo.com/tutorial/query-params/</a></small>
 
-URL 问号后面的 `?limit=10&offset=0` 就是查询参数。函数参数只要不在路径模板里、又是简单类型，FastAPI 自动把它当查询参数。
-
 ## 本节目标
 
 - 能区分路径/查询/请求体参数的判定规则
@@ -21,7 +19,8 @@ URL 问号后面的 `?limit=10&offset=0` 就是查询参数。函数参数只要
 - 知道 bool 查询参数的解析范围
 - 能为列表接口设计分页查询参数
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **不在路径里的简单类型参数 = 查询参数**：`def list_calls(limit: int = 10)` 对应 `?limit=10`，不用任何装饰器标注。
 - **有默认值 = 可选，没默认值 = 必填**：必填查询参数缺失返回 422；`str | None = None` 是可选且可为空的惯用写法。
@@ -30,6 +29,8 @@ URL 问号后面的 `?limit=10&offset=0` 就是查询参数。函数参数只要
 - **查询参数适合过滤、分页、排序**这类「不改变资源身份」的选项；定位某个资源用路径参数。
 - **默认值写在函数签名里就是文档默认值**，/docs 会展示，调用方不传就用它。
 - **和 Spring 对照**：≈ `@RequestParam`，只是 FastAPI 靠「不在路径里」自动推断，不用逐个标注。
+
+</details>
 
 ## 官方要点提炼
 

@@ -18,7 +18,8 @@ summary: "理解依赖的执行时机：接口函数之前，返回值注入参�
 - 会写公共参数依赖、鉴权依赖、异步依赖，并用别名复用。
 - 能规划 agent-starter 哪些横切逻辑该做成依赖。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 声明：`commons: Annotated[dict, Depends(common_params)]`，框架先跑 `common_params`，返回值填进 `commons`。
 - 依赖函数的参数与接口参数同规则：可声明 `Query/Header/Path`、请求体模型、甚至其他依赖（30 节子依赖）。
@@ -29,6 +30,8 @@ summary: "理解依赖的执行时机：接口函数之前，返回值注入参�
 - 依赖的返回值类型就是注入参数类型，写清注解 IDE 才有提示；返回 dict 是演示，正式项目返回模型或对象更稳。
 - 同一请求内同一依赖默认只执行一次、结果复用（30 节细讲缓存语义）。
 - 类比 Spring：`@Autowired`/构造注入是容器装配，FastAPI 依赖是按请求执行的函数链，更轻、更显式。
+
+</details>
 
 ## 官方教程原文
 

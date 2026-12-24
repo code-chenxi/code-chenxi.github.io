@@ -12,15 +12,14 @@ summary: "表单是另一种请求体编码（application/x-www-form-urlencoded�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 20-request-forms</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/request-forms/">https://fastapi.tiangolo.com/tutorial/request-forms/</a></small>
 
-**表单是另一种请求体编码（`application/x-www-form-urlencoded`），字段用 `Form()` 声明**，OAuth2 登录接口就是它。
-
 ## 本节目标
 
 - 能说清表单编码与 JSON 编码的区别，以及各自适用场景。
 - 会用 `Annotated[..., Form()]` 声明带校验的表单字段。
 - 知道 python-multipart 的作用，客户端发送方式不会用错。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - JSON 接口字段靠模型或裸参数推断；表单字段必须显式写 `Annotated[str, Form()]`，否则会被当查询参数。
 - 表单编码长得像查询串：`username=ada&password=s3cret`，放在请求体里，Content-Type 是 `application/x-www-form-urlencoded`。
@@ -31,6 +30,8 @@ summary: "表单是另一种请求体编码（application/x-www-form-urlencoded�
 - 什么时候用表单：OAuth2 密码模式登录（规范要求）、对接只支持表单的第三方、简单 HTML 页面提交。
 - 什么时候不用：自家前后端 API 优先 JSON，结构化、嵌套、类型都更清楚；表单只适合扁平键值。
 - 密码字段照样只进不出：响应、日志里都不回显，示例用断言验证了这一点。
+
+</details>
 
 ## 官方要点提炼
 

@@ -12,15 +12,14 @@ summary: "文件和普通字段同传时，编码统一为 multipart/form-data�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 23-request-forms-and-files</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/request-forms-and-files/">https://fastapi.tiangolo.com/tutorial/request-forms-and-files/</a></small>
 
-**文件和普通字段同传时，编码统一为 `multipart/form-data`：普通字段用 `Form()`、文件用 `File()`/`UploadFile`**，不能再混 JSON。
-
 ## 本节目标
 
 - 会写普通字段与文件同传的接口，声明与发送都正确。
 - 理解一个请求一种编码的约束，知道复杂元数据的替代方案。
 - 知道凭证不该放表单字段，正式鉴权走请求头。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 只要请求里有文件，整个请求就是 multipart，普通字段也随之变成表单字段，声明必须写 `Form()`。
 - 典型组合：标题 + token + 文件；或相册名 + 多张照片（`list[UploadFile]`）。
@@ -31,6 +30,8 @@ summary: "文件和普通字段同传时，编码统一为 multipart/form-data�
 - 字段顺序不重要，靠字段名匹配；同名多文件靠重复字段名。
 - token 这类敏感字段放表单只是演示，正式鉴权应放请求头（34 节安全总览），别把凭证塞进请求体到处留痕。
 - 依赖仍是 python-multipart，与纯表单、纯文件同一套解析。
+
+</details>
 
 ## 官方要点提炼
 
