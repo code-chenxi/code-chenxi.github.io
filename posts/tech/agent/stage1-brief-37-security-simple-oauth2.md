@@ -12,8 +12,7 @@ summary: "前两节的登录接口来者不拒。这一节把 35 的发 token �
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 37-security-simple-oauth2</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/">https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/</a></small>
 
-前两节的登录接口来者不拒。这一节把 35 的发 token 和 36 的查用户拼起来，并加上**密码校验**：密码不对不发 token。
-密码在库里只存哈希，登录时把输入哈希后比对——本节用假哈希演示流程，38 节换真算法。
+前两节的登录接口来者不拒。这一节把 35 的发 token 和 36 的查用户拼起来，并加上**密码校验**：密码不对不发 token。 密码在库里只存哈希，登录时把输入哈希后比对——本节用假哈希演示流程，38 节换真算法。
 
 ## 本节目标
 
@@ -31,35 +30,33 @@ summary: "前两节的登录接口来者不拒。这一节把 35 的发 token �
 - **完整链路跑通**：登录拿 token → 带头访问 `/users/me` → 依赖链查用户查状态。至此认证的骨架和血肉齐了，只差 token 防伪。
 - **scope 先不碰**：OAuth2 的权限范围（scope）在进阶阶段讲，本节先把身份认证做对，授权是另一层。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/security/simple-oauth2/)。
 
-```python
-def fake_hash_password(password: str) -> str:
-    return "fakehashed" + password  # 仅演示，毫无安全性
+本章添加上一章示例中欠缺的部分，实现完整的安全流。
 
-@app.post("/token")
-async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):
-    record = fake_users_db.get(form.username)
-    if not record or fake_hash_password(form.password) != record["hashed_password"]:
-        raise HTTPException(400, "用户名或密码不正确")
-    return {"access_token": form.username, "token_type": "bearer"}
-```
+首先，使用 **FastAPI** 安全工具获取 `username` 和 `password`。
 
-### 看图学示例
+OAuth2 规范要求使用“密码流”（也就是我们正在使用的流程）时，客户端或用户必须以表单数据形式发送 `username` 和 `password` 字段。
 
-```python
-def fake_hash_password(password: str) -> str:
-    return "fakehashed" + password  # 仅演示，毫无安全性
+官方本节结构：
 
-@app.post("/token")
-async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):
-    record = fake_users_db.get(form.username)
-    if not record or fake_hash_password(form.password) != record["hashed_password"]:
-        raise HTTPException(400, "用户名或密码不正确")
-    return {"access_token": form.username, "token_type": "bearer"}
-```
+- 获取 `username` 和 `password`
+- `scope`
+- 获取 `username` 和 `password` 的代码
+- `OAuth2PasswordRequestForm`
+- 使用表单数据
+- 校验密码
+- 返回 Token
+- 更新依赖项
+- 实际效果
+- 身份验证
+- 获取当前用户数据
+- 未激活用户
+- 小结
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -73,29 +70,21 @@ async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">raise HTTPException(400, &quot;用户名或密码不正确&quot;)</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;access_token&quot;: form.username, &quot;token_type&quot;: &quot;bearer&quot;}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">按用户名查记录</b>：先查用户存不存在，再比密码，两步都失败给同一句错误。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">比对哈希</b>：存的是哈希不是明文；fake_hash 仅演示，生产用 passlib/bcrypt。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">统一错误信息</b>：不区分用户不存在还是密码错，防枚举账号。</span></div></div>
-</div>
 
-### 官方示意图
-
-![授权表单](/post-images/fastapi-official/37-security-simple-oauth2-image04.png)
-
-<small>图：授权表单。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/](https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/)</small>
-
-![登录获取 token](/post-images/fastapi-official/37-security-simple-oauth2-image05.png)
-
-<small>图：登录获取 token。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/](https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/)</small>
-
-![带 token 访问 /users/me](/post-images/fastapi-official/37-security-simple-oauth2-image06.png)
-
-<small>图：带 token 访问 /users/me。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/](https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 agent-starter 若先做个单用户版本自用，这套就够了：配置里放一个用户和密码哈希，
 `/token` 校验后发 token，`/agent` 带依赖。但 token 可伪造的洞必须在对外前用 38 节的 JWT 堵上。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 为什么库里只存密码哈希不存明文？
 2. 登录失败为什么不区分用户名错还是密码错？

@@ -30,76 +30,48 @@ summary: "会声明应用级全局依赖，理解它对全部接口生效。能�
 - 测试覆盖：全局依赖也可被 `dependency_overrides` 替换，测试时关掉鉴权（阶段2）。
 - 类比 Spring：全局过滤器/拦截器管全部请求，路由器级像按路径配置的拦截器链。
 
-## 分段学
+## 官方教程原文
 
-### 应用级全局依赖
+> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/global-dependencies/)。增补内容单独标注，不与官方混排。
+
+有时，我们要为整个应用添加依赖项。
+
+通过与[将 `dependencies` 添加到*路径操作装饰器*](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-in-path-operation-decorators/) 类似的方式，可以把依赖项添加至整个 `FastAPI` 应用。
+
+这样一来，就可以为所有*路径操作*应用该依赖项：
 
 ```python
-def verify_token(x_token: Annotated[str | None, Header()] = None):
-    if x_token != "secret-token":
-        raise HTTPException(status_code=403, detail="X-Token header invalid")
+from typing import Annotated
 
-app = FastAPI(dependencies=[Depends(verify_token)])
+from fastapi import Depends, FastAPI, Header, HTTPException
+
+async def verify_token(x_token: Annotated[str, Header()]):
+    if x_token != "fake-super-secret-token":
+        raise HTTPException(status_code=400, detail="X-Token header invalid")
+
+async def verify_key(x_key: Annotated[str, Header()]):
+    if x_key != "fake-super-secret-key":
+        raise HTTPException(status_code=400, detail="X-Key header invalid")
+    return x_key
+
+app = FastAPI(dependencies=[Depends(verify_token), Depends(verify_key)])
 
 @app.get("/items/")
-def list_items():
-    return [{"name": "item-1"}]
+async def read_items():
+    return [{"item": "Portal Gun"}, {"item": "Plumbus"}]
+
+@app.get("/users/")
+async def read_users():
+    return [{"username": "Rick"}, {"username": "Morty"}]
 ```
 
-声明在 `FastAPI(...)` 构造参数里，**所有接口每个请求先执行它**，接口本身不用再声明。示例验证：`/items/` 与 `/users/` 都没单独声明，无 token 时双双 403。
-价值是防漏：新增接口自动受保护，不依赖开发者记得加校验。类比 Spring 的全局过滤器/拦截器，管全部请求。
+[将 `dependencies` 添加到*路径操作装饰器*](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-in-path-operation-decorators/) 一章的思路均适用于全局依赖项， 在本例中，这些依赖项可以用于应用中的所有*路径操作*。
 
-### 与路由器级叠加
+### 为一组路径操作定义依赖项
 
-```python
-admin_router = APIRouter(prefix="/admin", dependencies=[Depends(verify_key)])
-app.include_router(admin_router)
-```
+稍后，[大型应用 - 多文件](https://fastapi.tiangolo.com/zh/tutorial/bigger-applications/)一章中会介绍如何使用多个文件创建大型应用程序，在这一章中，你将了解到如何为一组*路径操作*声明单个 `dependencies` 参数。
 
-admin 组接口要先过全局 verify_token，再过路由器级 verify_key，两层都过才进接口。示例验证只有 token 时 `/admin/stats` 仍 403，双头齐全才 200。
-执行顺序自外向内：**全局 → 路由器 → 接口装饰器 → 参数依赖链**，任一层抛错短路。便宜的校验放外层先拦，贵的放内层。
-
-### 公开接口的规划问题
-
-全局鉴权有个经典死锁：登录接口本身被拦住，用户永远拿不到 token；健康检查被拦，探活永远失败。解法按优先级：
-
-- **分域路由器**：应用级不挂鉴权，改在用户组/admin 组路由器上挂，公开组（登录、健康检查、文档）不挂。权限划分即路由器划分，最清晰。
-- **拆子应用**：公开部分单独一个 FastAPI 应用挂载（进阶 sub-applications），隔离更彻底。
-- **依赖里按路径放行**：在 verify 里判断 request.url.path 跳过公开路径。能用但脆弱，路径改名就漏，属下策。
-先想清哪些接口必须公开，再决定依赖挂哪层——这是架构决策，不是编码细节。
-
-### 全局依赖适合与不适合
-
-适合：全站鉴权、租户解析、维护模式开关、统一请求日志/限流（纯校验或副作用）。
-不适合：需要返回值给业务用的数据（当前用户对象）——那是参数依赖；只对部分接口生效的校验——那是路由器/接口级。
-日志与耗时统计这类横切关注，全局依赖与中间件（39 节）都能做：中间件能拿到完整请求/响应并改响应头，依赖能用参数校验与文档生成，按需求选。
-
-### 常见坑
-
-- **全局鉴权拦住登录/健康检查**：先规划公开接口再挂全局。
-- **依赖里按路径放行**：脆弱下策，改分域路由器。
-- **全局依赖做重活**：每请求都跑，查库要缓存、日志要异步，别拖慢全站。
-- **三层重复声明同一依赖**：缓存去重执行但代码冗余，留最外层一处。
-
-### 一个分域划分示例
-
-把接口按校验强度分三组，路由器即边界：
-
-```python
-public_router = APIRouter(tags=["public"])                      # 登录、健康检查
-user_router = APIRouter(tags=["user"],
-                        dependencies=[Depends(verify_token)])   # 登录用户
-admin_router = APIRouter(prefix="/admin", tags=["admin"],
-                         dependencies=[Depends(verify_token),
-                                       Depends(verify_key)])    # 管理员双验
-app.include_router(public_router)
-app.include_router(user_router)
-app.include_router(admin_router)
-```
-
-新增接口先想它属于哪组、放进对应路由器，校验自动跟上，不靠逐个接口自觉。
-文档 tags 与路由器同步分组，调用方看文档就能分辨哪些接口要带凭证。
-若全站确实无公开接口（如纯内网服务），才把校验提到应用级全局，省掉每组重复声明。
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -112,17 +84,23 @@ def verify_token(x_token: Annotated[str | None, Header()] = None):<br>
 admin_router = <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">APIRouter(prefix=&quot;/admin&quot;, dependencies=[Depends(verify_key)])</span><br>
 <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">app.include_router(admin_router)</span>
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">FastAPI(dependencies=[...])</b>：全局依赖：所有接口都先过这道校验，一处声明全局生效。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">APIRouter(dependencies=[...])</b>：路由级依赖：只作用于这个 router 下的接口。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">include_router</b>：把 router 挂进 app，它的依赖随之生效。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 服务对内时：全局鉴权一处声明，`/agent`、会话、工具接口全受保护。
 - `/health` 必须公开给探活，登录接口必须公开给未登录用户——按第 3 节分域：公开路由器不挂、用户路由器挂鉴权、admin 路由器再叠一层。
 - 配额检查不适合全局：它依赖当前用户且只管 Agent 类接口，放参数依赖链（30 节）更准。
 - 测试时用 dependency_overrides 替换全局鉴权（阶段2 testing-dependencies），接口测试不必带真实 token。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-global-dependencies/
 

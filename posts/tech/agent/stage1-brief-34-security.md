@@ -32,25 +32,27 @@ summary: "FastAPI 安全是「方案声明 + 依赖注入」：先声明用哪�
 - 框架只管解析与文档，**验 token 真伪、查用户、判权限仍是你的代码**（35–38 节）。
 - 密码与 token 底线：密码存慢哈希、token 有过期、传输走 HTTPS、凭证不进日志。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/security/)。
 
-```python
-from fastapi.security import APIKeyHeader, HTTPBearer, OAuth2PasswordBearer
+有许多方法可以处理安全性、身份认证和授权等问题。
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
-bearer_scheme = HTTPBearer()
-api_key_scheme = APIKeyHeader(name="X-API-Key")
+而且这通常是一个复杂而「困难」的话题。
 
-@app.get("/me/oauth2")
-def me_oauth2(token: Annotated[str, Depends(oauth2_scheme)]):
-    return check_token(token)   # 校验逻辑自己写，38 节换 JWT
+在许多框架和系统中，仅处理安全性和身份认证就会花费大量的精力和代码（在许多情况下，可能占编写的所有代码的 50％ 或更多）。
 
-@app.get("/me/api-key")
-def me_api_key(key: Annotated[str, Depends(api_key_scheme)]):
-    ...
-```
+官方本节结构：
+
+- 赶时间
+- OAuth2
+- OAuth 1
+- OpenID Connect
+- OpenID（非「OpenID Connect」）
+- OpenAPI
+- **FastAPI** 实用工具
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -68,17 +70,27 @@ def me_oauth2(<span style="border:2.5px dashed #ea580c;background:rgba(234,88,12
 def me_api_key(key: Annotated[str, Depends(api_key_scheme)]):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;...
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">OAuth2PasswordBearer</b>：OAuth2 密码流方案：从 Authorization: Bearer 头取 token，tokenUrl 指向登录接口。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">HTTPBearer</b>：只要 Bearer token、不绑定 OAuth2 流程的方案。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">APIKeyHeader</b>：API Key 放请求头，适合服务间调用。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">Depends(oauth2_scheme)</b>：安全方案本质是依赖，注入的是原始 token，校验逻辑自己写。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - Agent 服务给人用选 OAuth2 密码模式 + JWT（35–38 节路线），给其他服务调用可加 API Key 通道。
 - 当前 `/agent` 无鉴权，正式部署前必须加；先按本节选型，再逐节落地登录、当前用户、JWT。
 - 工具权限（只读/写操作）是授权层，建在认证之上用子依赖实现（30 节）。
 - 类比 Spring Security：方案声明像 `SecurityFilterChain` 配置，依赖注入像 `@AuthenticationPrincipal` 取当前用户。
 
-## 一问一答
+## 延伸（增补）
+
+官方链接：https://fastapi.tiangolo.com/tutorial/security/ 下一节 35 实现 OAuth2 登录发 token。
+
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. OAuth2PasswordBearer 与 HTTPBearer 区别？
 2. 无凭证时谁返回 401，带什么头？
@@ -97,7 +109,3 @@ def me_api_key(key: Annotated[str, Depends(api_key_scheme)]):<br>
 - 认证（你是谁）与授权（你能干什么）分开：先验身份得当前用户，再判权限，401 与 403 分工同 30 节。
 - **OAuth2 密码模式**：`OAuth2PasswordBearer(tokenUrl="login")`，登录接口收表单发 token，后续请求带 `Authorization: Bearer <token>`，文档出现 Authorize 按钮。
 - **HTTP Bearer**：`HTTPBearer()` 只解析 Bearer 头、不绑定登录流程，注入的是凭证对象，token 在 `.credentials`。
-
-## 延伸
-
-官方链接：https://fastapi.tiangolo.com/tutorial/security/ 下一节 35 实现 OAuth2 登录发 token。
