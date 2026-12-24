@@ -30,88 +30,229 @@ summary: "能说清 PUT 全量替换与 PATCH 部分更新的语义区别。会�
 - 并发更新防覆盖：进阶可加版本号/ETag，本节先掌握语义区别。
 - 类比 Spring：PUT/PATCH 语义与框架无关，是 HTTP 约定；FastAPI 提供的是 `exclude_unset` 这把钥匙。
 
-## 分段学
+## 官方教程原文
 
-### 两种更新语义
+> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/body-updates/)。增补内容单独标注，不与官方混排。
 
-- **PUT**：请求体是资源的新完整状态。服务端用它整体替换旧对象，没传的字段按默认值或报错，旧值不保留。
-- **PATCH**：请求体只含要改的字段，未提及的字段保持原样。
-选哪个看调用方手里有什么：编辑表单拿到完整对象用 PUT；列表里点一下「完成」只改一个状态用 PATCH，强迫前端先查全量再回写既啰嗦又有并发覆盖风险。
-两者都应幂等：同一请求重发结果不变，PATCH 传目标值（`done: true`）而非增量（`toggle`）就满足。
+### 用 `PUT` 替换式更新
 
-### PUT 实现
+更新数据可以使用 [HTTP `PUT`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/PUT) 操作。
 
-```python
-class Task(BaseModel):
-    title: str
-    done: bool = False
-    note: str | None = None
-
-@app.put("/tasks/{task_id}", response_model=Task)
-def replace_task(task_id: int, task: Task):
-    tasks[task_id] = task
-    return task
-```
-
-入参就是完整模型，校验自动完成：缺 `title` 直接 422。示例验证了 PUT `{"title": "写月报"}` 后 `done` 回 False、`note` 回 None——旧值被冲掉是替换语义的必然结果，调用方必须知情。
-资源不存在时 PUT 怎么办：可创建（upsert，id 由客户端指定时常见）或 404，选一种并写进接口文档，不要两种混用。
-
-### PATCH 实现与 exclude_unset
+把输入数据转换为以 JSON 格式存储的数据（比如，使用 NoSQL 数据库时），可以使用 `jsonable_encoder`。例如，把 `datetime` 转换为 `str`。
 
 ```python
-class TaskPatch(BaseModel):
-    title: str | None = None
-    done: bool | None = None
-    note: str | None = None
+from fastapi import FastAPI
+from fastapi.encoders import jsonable_encoder
+from pydantic import BaseModel
 
-@app.patch("/tasks/{task_id}", response_model=Task)
-def patch_task(task_id: int, patch: TaskPatch):
-    stored = tasks[task_id]
-    update = patch.model_dump(exclude_unset=True)
-    updated = stored.model_copy(update=update)
-    tasks[task_id] = updated
-    return updated
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str | None = None
+    description: str | None = None
+    price: float | None = None
+    tax: float = 10.5
+    tags: list[str] = []
+
+items = {
+    "foo": {"name": "Foo", "price": 50.2},
+    "bar": {"name": "Bar", "description": "The bartenders", "price": 62, "tax": 20.2},
+    "baz": {"name": "Baz", "description": None, "price": 50.2, "tax": 10.5, "tags": []},
+}
+
+@app.get("/items/{item_id}", response_model=Item)
+async def read_item(item_id: str):
+    return items[item_id]
+
+@app.put("/items/{item_id}", response_model=Item)
+async def update_item(item_id: str, item: Item):
+    update_item_encoded = jsonable_encoder(item)
+    items[item_id] = update_item_encoded
+    return update_item_encoded
 ```
 
-关键在 `exclude_unset=True`：Pydantic 记录了哪些字段被显式传入，只导出这些。于是三种情况分得清清楚楚：
+`PUT` 用于接收替换现有数据的数据。
 
-- 没传 `note`：不在 update 里，旧值保留。
-- 传 `{"note": null}`：在 update 里且值为 None，字段被清空。
-- 传 `{"note": "新备注"}`：更新为新值。
+#### 关于替换的警告
 
-若误用 `exclude_none=True`，第二种情况的清空意图会被吞掉，字段永远清不掉——这是 PATCH 最常见的 bug。
-合并用 `model_copy(update=...)` 生成新对象再整体存回，避免直接改原对象影响其他引用；存数据库时则把 update 字典交给 ORM 更新对应列。
+用 `PUT` 把数据项 `bar` 更新为以下请求体时：
 
-### PATCH 模型的字段约束
+```json
+{
+    "name": "Barz",
+    "price": 3,
+    "description": None,
+}
+```
 
-全可选不等于无约束：`title: str | None = Field(default=None, min_length=1)` 可防止把标题改成空串。但要注意约束只在传了值时生效，传 null 时是否允许由 `| None` 决定。
-若某字段不允许清空，就不要写 `| None`，用哨兵默认值区分未传——进阶写法，本节先掌握标准形态。
-另外 PATCH 模型与完整模型字段要保持同步，字段增删时两处一起改；可用继承加覆盖或代码生成减少漂移，小项目手动同步并写测试兜底。
+因为其中未包含已存储的属性 `"tax": 20.2`，输入模型会取 `"tax": 10.5` 的默认值。
 
-### 常见坑
+因此，保存的数据会带有这个“新的” `tax` 值 `10.5`。
 
-- **PATCH 用 exclude_none**：清空意图被吞，字段清不掉。
-- **PATCH 模型照抄完整模型带必填**：客户端被迫传全量，PATCH 名存实亡。
-- **PUT 以为是部分更新**：没传字段回默认值，数据被冲掉才发现。
-- **直接改原对象字段再存**：引用共享时改一处动全身，用 model_copy 生成新对象。
-- **更新不存在资源不处理**：PATCH 应 404，别默默创建出残缺对象。
+### 用 `PATCH` 进行部分更新
 
-### 看图学示例
+也可以使用 [HTTP `PATCH`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/PATCH) 操作对数据进行*部分*更新。
+
+也就是说，你只需发送想要更新的数据，其余数据保持不变。
+
+> **注意**
+>
+> `PATCH` 没有 `PUT` 知名，也没那么常用。
+>
+> 很多团队甚至只用 `PUT` 实现部分更新。
+>
+> 你可以**随意**选择如何使用它们，**FastAPI** 不做任何限制。
+>
+> 但本指南会大致展示它们的预期用法。
+
+#### 使用 Pydantic 的 `exclude_unset` 参数
+
+如果要接收部分更新，建议在 Pydantic 模型的 `.model_dump()` 中使用 `exclude_unset` 参数。
+
+比如，`item.model_dump(exclude_unset=True)`。
+
+这会生成一个 `dict`，只包含创建 `item` 模型时显式设置的数据，不包含默认值。
+
+然后再用它生成一个只含已设置（在请求中发送）数据、且省略默认值的 `dict`：
 
 ```python
-class TaskPatch(BaseModel):
-    title: str | None = None
-    done: bool | None = None
-    note: str | None = None
+from fastapi import FastAPI
+from fastapi.encoders import jsonable_encoder
+from pydantic import BaseModel
 
-@app.patch("/tasks/{task_id}", response_model=Task)
-def patch_task(task_id: int, patch: TaskPatch):
-    stored = tasks[task_id]
-    update = patch.model_dump(exclude_unset=True)
-    updated = stored.model_copy(update=update)
-    tasks[task_id] = updated
-    return updated
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str | None = None
+    description: str | None = None
+    price: float | None = None
+    tax: float = 10.5
+    tags: list[str] = []
+
+items = {
+    "foo": {"name": "Foo", "price": 50.2},
+    "bar": {"name": "Bar", "description": "The bartenders", "price": 62, "tax": 20.2},
+    "baz": {"name": "Baz", "description": None, "price": 50.2, "tax": 10.5, "tags": []},
+}
+
+@app.get("/items/{item_id}", response_model=Item)
+async def read_item(item_id: str):
+    return items[item_id]
+
+@app.patch("/items/{item_id}")
+async def update_item(item_id: str, item: Item) -> Item:
+    stored_item_data = items[item_id]
+    stored_item_model = Item(**stored_item_data)
+    update_data = item.model_dump(exclude_unset=True)
+    updated_item = stored_item_model.model_copy(update=update_data)
+    items[item_id] = jsonable_encoder(updated_item)
+    return updated_item
 ```
+
+#### 使用 Pydantic 的 `update` 参数
+
+接下来，用 `.model_copy()` 为已有模型创建副本，并传入 `update` 参数，值为包含更新数据的 `dict`。
+
+例如，`stored_item_model.model_copy(update=update_data)`：
+
+```python
+from fastapi import FastAPI
+from fastapi.encoders import jsonable_encoder
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str | None = None
+    description: str | None = None
+    price: float | None = None
+    tax: float = 10.5
+    tags: list[str] = []
+
+items = {
+    "foo": {"name": "Foo", "price": 50.2},
+    "bar": {"name": "Bar", "description": "The bartenders", "price": 62, "tax": 20.2},
+    "baz": {"name": "Baz", "description": None, "price": 50.2, "tax": 10.5, "tags": []},
+}
+
+@app.get("/items/{item_id}", response_model=Item)
+async def read_item(item_id: str):
+    return items[item_id]
+
+@app.patch("/items/{item_id}")
+async def update_item(item_id: str, item: Item) -> Item:
+    stored_item_data = items[item_id]
+    stored_item_model = Item(**stored_item_data)
+    update_data = item.model_dump(exclude_unset=True)
+    updated_item = stored_item_model.model_copy(update=update_data)
+    items[item_id] = jsonable_encoder(updated_item)
+    return updated_item
+```
+
+#### 部分更新小结
+
+简而言之，应用部分更新应当：
+
+- （可选）使用 `PATCH` 而不是 `PUT`。
+- 提取已存储的数据。
+- 把该数据放入 Pydantic 模型。
+- 生成不含输入模型默认值的 `dict`（使用 `exclude_unset`）。
+  - 这样只会更新用户实际设置的值，而不会用模型中的默认值覆盖已存储的值。
+- 为已存储的模型创建副本，用接收到的部分更新数据更新其属性（使用 `update` 参数）。
+- 把模型副本转换为可存入数据库的形式（比如，使用 `jsonable_encoder`）。
+  - 这类似于再次调用模型的 `.model_dump()` 方法，但会确保（并转换）值为可转换为 JSON 的数据类型，例如把 `datetime` 转换为 `str`。
+- 把数据保存至数据库。
+- 返回更新后的模型。
+
+```python
+from fastapi import FastAPI
+from fastapi.encoders import jsonable_encoder
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str | None = None
+    description: str | None = None
+    price: float | None = None
+    tax: float = 10.5
+    tags: list[str] = []
+
+items = {
+    "foo": {"name": "Foo", "price": 50.2},
+    "bar": {"name": "Bar", "description": "The bartenders", "price": 62, "tax": 20.2},
+    "baz": {"name": "Baz", "description": None, "price": 50.2, "tax": 10.5, "tags": []},
+}
+
+@app.get("/items/{item_id}", response_model=Item)
+async def read_item(item_id: str):
+    return items[item_id]
+
+@app.patch("/items/{item_id}")
+async def update_item(item_id: str, item: Item) -> Item:
+    stored_item_data = items[item_id]
+    stored_item_model = Item(**stored_item_data)
+    update_data = item.model_dump(exclude_unset=True)
+    updated_item = stored_item_model.model_copy(update=update_data)
+    items[item_id] = jsonable_encoder(updated_item)
+    return updated_item
+```
+
+> **提示**
+>
+> 实际上，HTTP `PUT` 也可以使用同样的技巧。
+>
+> 但这里用 `PATCH` 举例，因为它就是为这种用例设计的。
+
+> **注意**
+>
+> 注意，输入模型仍会被验证。
+>
+> 因此，如果希望接收的部分更新可以省略所有属性，则需要一个所有属性都标记为可选（带默认值或 `None`）的模型。
+>
+> 为了区分用于**更新**（全部可选）和用于**创建**（必填）的模型，可以参考[更多模型](https://fastapi.tiangolo.com/zh/tutorial/extra-models/) 中介绍的思路。
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -128,17 +269,23 @@ def patch_task(task_id: int, patch: TaskPatch):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;tasks[task_id] = updated<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return updated
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">TaskPatch 模型</b>：PATCH 模型字段全可选，只传要改的字段。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">exclude_unset=True</b>：只取客户端真传了的字段，没传的不覆盖旧值，这是 PATCH 的关键。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">model_copy(update=...)</b>：在旧对象副本上应用更新，不直接改原对象。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 待办任务「标记完成」「改标题」用 PATCH，前端与 Agent 工具都只传变更字段。
 - 会话设置部分更新（标题、模型选项）同理，避免全量回写覆盖并发修改。
 - 若给 Agent 暴露 update 工具，工具参数语义要写明是部分更新，模型才不会把没提的字段传成空值冲掉数据。
 - 测试三例必备：单字段更新其余不变、显式 null 清空、PUT 冲旧值，示例已覆盖，可直接搬进项目测试。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 官方链接：https://fastapi.tiangolo.com/tutorial/body-updates/
 
