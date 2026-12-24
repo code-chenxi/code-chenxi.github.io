@@ -12,8 +12,7 @@ summary: "SSE（Server-Sent Events）是浏览器原生支持的服务端推送�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 44-server-sent-events</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/server-sent-events/">https://fastapi.tiangolo.com/tutorial/server-sent-events/</a></small>
 
-SSE（Server-Sent Events）是浏览器原生支持的服务端推送格式：`text/event-stream`，前端用 `EventSource` 订阅，断线自动重连。
-FastAPI 0.135 起原生支持：路由 yield 条目并声明 `response_class=EventSourceResponse`，其余和 JSON Lines 几乎一样。
+SSE（Server-Sent Events）是浏览器原生支持的服务端推送格式：`text/event-stream`，前端用 `EventSource` 订阅，断线自动重连。 FastAPI 0.135 起原生支持：路由 yield 条目并声明 `response_class=EventSourceResponse`，其余和 JSON Lines 几乎一样。
 
 ## 本节目标
 
@@ -31,14 +30,249 @@ FastAPI 0.135 起原生支持：路由 yield 条目并声明 `response_class=Eve
 - **POST 也能 SSE**：SSE 不限于 GET。聊天类接口用 POST 带请求体、响应流式推 token，是常见组合（浏览器 EventSource 只支持 GET，POST 要用 fetch 手读流）。
 - **EventSource 的限制**：原生 EventSource 不能自定义请求头（带不了 Authorization），认证要靠 Cookie；需要带 JWT 头时用 fetch 流式读取自己解析。
 
-## 分段学
+## 官方教程原文
 
-### 代码骨架
+> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/server-sent-events/)。增补内容单独标注，不与官方混排。
 
-先看骨架，再逐节拆解。
+你可以使用**服务器发送事件**（SSE）向客户端流式发送数据。
+
+这类似于[流式传输 JSON Lines](https://fastapi.tiangolo.com/zh/tutorial/stream-json-lines/)，但使用 `text/event-stream` 格式，浏览器原生通过 [`EventSource` API](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) 支持。
+
+> **注意**
+>
+> 新增于 FastAPI 0.135.0。
+
+### 什么是服务器发送事件？
+
+SSE 是一种通过 HTTP 从服务器向客户端流式传输数据的标准。
+
+每个事件是一个带有 `data`、`event`、`id` 和 `retry` 等“字段”的小文本块，以空行分隔。
+
+看起来像这样：
+
+```text
+data: {"name": "Portal Gun", "price": 999.99}
+
+data: {"name": "Plumbus", "price": 32.99}
+```
+
+SSE 常用于 AI 聊天流式输出、实时通知、日志与可观测性，以及其他服务器向客户端推送更新的场景。
+
+> **提示**
+>
+> 如果你想流式传输二进制数据（例如视频或音频），请查看高级指南：[流式传输数据](https://fastapi.tiangolo.com/zh/advanced/stream-data/)。
+
+### 使用 FastAPI 流式传输 SSE
+
+要在 FastAPI 中流式传输 SSE，在你的*路径操作函数*中使用 `yield`，并设置 `response_class=EventSourceResponse`。
+
+从 `fastapi.sse` 导入 `EventSourceResponse`：
+
+```python
+from collections.abc import AsyncIterable, Iterable
+
+from fastapi import FastAPI
+from fastapi.sse import EventSourceResponse
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    description: str | None
+
+items = [
+    Item(name="Plumbus", description="A multi-purpose household device."),
+    Item(name="Portal Gun", description="A portal opening device."),
+    Item(name="Meeseeks Box", description="A box that summons a Meeseeks."),
+]
+
+@app.get("/items/stream", response_class=EventSourceResponse)
+async def sse_items() -> AsyncIterable[Item]:
+    for item in items:
+        yield item
+
+# Code below omitted 👇
+```
+
+每个被 yield 的项会被编码为 JSON，并放入 SSE 事件的 `data:` 字段发送。
+
+如果你将返回类型声明为 `AsyncIterable[Item]`，FastAPI 将使用它通过 Pydantic对数据进行**校验**、**文档化**和**序列化**。
+
+```python
+from collections.abc import AsyncIterable, Iterable
+
+from fastapi import FastAPI
+from fastapi.sse import EventSourceResponse
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    description: str | None
+
+items = [
+    Item(name="Plumbus", description="A multi-purpose household device."),
+    Item(name="Portal Gun", description="A portal opening device."),
+    Item(name="Meeseeks Box", description="A box that summons a Meeseeks."),
+]
+
+@app.get("/items/stream", response_class=EventSourceResponse)
+async def sse_items() -> AsyncIterable[Item]:
+    for item in items:
+        yield item
+
+# Code below omitted 👇
+```
+
+> **提示**
+>
+> 由于 Pydantic 会在**Rust** 端序列化它，相比未声明返回类型，你将获得更高的**性能**。
+
+#### 非 async 的*路径操作函数*
+
+你也可以使用常规的 `def` 函数（没有 `async`），并以同样的方式使用 `yield`。
+
+FastAPI 会确保其正确运行，从而不阻塞事件循环。
+
+由于此时函数不是 async，正确的返回类型应为 `Iterable[Item]`：
+
+```python
+# Code above omitted 👆
+
+@app.get("/items/stream-no-async", response_class=EventSourceResponse)
+def sse_items_no_async() -> Iterable[Item]:
+    for item in items:
+        yield item
+
+# Code below omitted 👇
+```
+
+#### 无返回类型
+
+你也可以省略返回类型。FastAPI 将使用 [`jsonable_encoder`](https://fastapi.tiangolo.com/zh/tutorial/encoder/) 转换数据并发送。
+
+```python
+# Code above omitted 👆
+
+@app.get("/items/stream-no-annotation", response_class=EventSourceResponse)
+async def sse_items_no_annotation():
+    for item in items:
+        yield item
+
+# Code below omitted 👇
+```
+
+### `ServerSentEvent`
+
+如果你需要设置 `event`、`id`、`retry` 或 `comment` 等 SSE 字段，你可以 yield `ServerSentEvent` 对象，而不是直接返回数据。
+
+从 `fastapi.sse` 导入 `ServerSentEvent`：
 
 ```python
 from collections.abc import AsyncIterable
+
+from fastapi import FastAPI
+from fastapi.sse import EventSourceResponse, ServerSentEvent
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    price: float
+
+items = [
+    Item(name="Plumbus", price=32.99),
+    Item(name="Portal Gun", price=999.99),
+    Item(name="Meeseeks Box", price=49.99),
+]
+
+@app.get("/items/stream", response_class=EventSourceResponse)
+async def stream_items() -> AsyncIterable[ServerSentEvent]:
+    yield ServerSentEvent(comment="stream of item updates")
+    for i, item in enumerate(items):
+        yield ServerSentEvent(data=item, event="item_update", id=str(i + 1), retry=5000)
+```
+
+`data` 字段始终会被编码为 JSON。你可以传入任何可被序列化为 JSON 的值，包括 Pydantic 模型。
+
+### 原始数据
+
+如果你需要发送**不**进行 JSON 编码的数据，请使用 `raw_data` 而不是 `data`。
+
+这对于发送预格式化文本、日志行或特殊的 "哨兵" 值（例如 `[DONE]`）很有用。
+
+```python
+from collections.abc import AsyncIterable
+
+from fastapi import FastAPI
+from fastapi.sse import EventSourceResponse, ServerSentEvent
+
+app = FastAPI()
+
+@app.get("/logs/stream", response_class=EventSourceResponse)
+async def stream_logs() -> AsyncIterable[ServerSentEvent]:
+    logs = [
+        "2025-01-01 INFO  Application started",
+        "2025-01-01 DEBUG Connected to database",
+        "2025-01-01 WARN  High memory usage detected",
+    ]
+    for log_line in logs:
+        yield ServerSentEvent(raw_data=log_line)
+```
+
+> **注意**
+>
+> `data` 和 `raw_data` 是互斥的。每个 `ServerSentEvent` 上只能设置其中一个。
+
+### 使用 `Last-Event-ID` 恢复
+
+当连接中断后浏览器重新连接时，会在 `Last-Event-ID` 头中发送上次收到的 `id`。
+
+你可以将其读取为一个请求头参数，并据此从客户端离开的地方恢复流：
+
+```python
+from collections.abc import AsyncIterable
+from typing import Annotated
+
+from fastapi import FastAPI, Header
+from fastapi.sse import EventSourceResponse, ServerSentEvent
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    price: float
+
+items = [
+    Item(name="Plumbus", price=32.99),
+    Item(name="Portal Gun", price=999.99),
+    Item(name="Meeseeks Box", price=49.99),
+]
+
+@app.get("/items/stream", response_class=EventSourceResponse)
+async def stream_items(
+    last_event_id: Annotated[int | None, Header()] = None,
+) -> AsyncIterable[ServerSentEvent]:
+    start = last_event_id + 1 if last_event_id is not None else 0
+    for i, item in enumerate(items):
+        if i < start:
+            continue
+        yield ServerSentEvent(data=item, id=str(i))
+```
+
+### 使用 POST 的 SSE
+
+SSE 适用于**任意 HTTP 方法**，不仅仅是 `GET`。
+
+这对像 [MCP](https://modelcontextprotocol.io) 这样通过 `POST` 传输 SSE 的协议很有用：
+
+```python
+from collections.abc import AsyncIterable
+
 from fastapi import FastAPI
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 from pydantic import BaseModel
@@ -50,10 +284,23 @@ class Prompt(BaseModel):
 
 @app.post("/chat/stream", response_class=EventSourceResponse)
 async def stream_chat(prompt: Prompt) -> AsyncIterable[ServerSentEvent]:
-    for i, word in enumerate(prompt.text.split()):
-        yield ServerSentEvent(data=word, event="token", id=str(i))
+    words = prompt.text.split()
+    for word in words:
+        yield ServerSentEvent(data=word, event="token")
     yield ServerSentEvent(raw_data="[DONE]", event="done")
 ```
+
+### 技术细节
+
+FastAPI 开箱即用地实现了一些 SSE 的最佳实践。
+
+- 当 15 秒内没有任何消息时，发送一个**保活 `ping` 注释**，以防某些代理关闭连接，正如 [HTML 规范：Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html#authoring-notes) 中建议的那样。
+- 设置 `Cache-Control: no-cache` 响应头，**防止缓存**流。
+- 设置特殊响应头 `X-Accel-Buffering: no`，以**防止**某些代理（如 Nginx）**缓冲**。
+
+你无需做任何事，它开箱即用。🤓
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -73,81 +320,21 @@ async def stream_chat(prompt: Prompt) -&gt; AsyncIterable[ServerSentEvent]:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">yield ServerSentEvent(data=word, event=&quot;token&quot;, id=str(i))</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">yield ServerSentEvent(raw_data=&quot;[DONE]&quot;, event=&quot;done&quot;)</span>
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">EventSourceResponse</b>：声明 SSE 响应类型，浏览器 EventSource 可直接订阅。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">ServerSentEvent(data, event, id)</b>：每条事件带数据、事件名和 id，断线可凭 id 续传。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">[DONE] 结束标记</b>：流结束发明确标记，客户端据此收尾。</span></div></div>
-</div>
 
-### 线缆格式长什么样
-
-```text
-event: token
-id: 0
-data: "计算"
-
-event: token
-id: 1
-data: "结果"
-
-event: done
-data: [DONE]
-
-```
-
-每个事件是若干 `字段: 值` 行，空行表示事件结束。`data` 可多行（拼起来），`event` 是事件名（前端 `addEventListener("token", ...)` 按名订阅），`id` 给重连续传用，`retry` 告诉浏览器重连间隔毫秒数，冒号开头的行是注释（常用作心跳保活）。
-
-### FastAPI 写法：两种 yield
-
-```python
-# 简单版：yield 模型，自动进 data 字段
-@app.get("/items/stream", response_class=EventSourceResponse)
-async def sse_items() -> AsyncIterable[Item]:
-    for item in items:
-        yield item
-
-# 完整版：yield ServerSentEvent 控制 event/id/retry
-yield ServerSentEvent(data=item, event="item_update", id=str(i), retry=5000)
-yield ServerSentEvent(comment="心跳")          # 注释行保活
-yield ServerSentEvent(raw_data="[DONE]", event="done")
-```
-
-返回注解同样重要：`AsyncIterable[Item]` 让 FastAPI 校验序列化；`AsyncIterable[ServerSentEvent]` 则声明事件形状。同步 `def` 路由用 `Iterable[...]`，规则与 43 节一致。
-
-### 重连续传：Last-Event-ID
-
-```python
-@app.get("/items/stream", response_class=EventSourceResponse)
-async def stream_items(last_event_id: Annotated[int | None, Header()] = None):
-    start = last_event_id + 1 if last_event_id is not None else 0
-    ...
-```
-
-浏览器断线重连时自动在头里带最后收到的 id。服务端能续传的前提是事件可重放（数据还在、序号稳定）。Agent 生成流一般不可重放（模型不会重演同一段），重连只能重新生成或提示失败——给事件编 id 前先想清续传语义，别给前端假希望。
-
-### 心跳与代理超时
-
-长连接闲置时，代理和负载均衡会按空闲超时掐断。定期发注释行心跳（如每 15 秒 `ServerSentEvent(comment="ping")`）保持连接活跃，前端忽略注释即可。模型思考久、首 token 慢的场景尤其需要，否则用户看到的是连接被重置的报错。
-
-### SSE 与 JSON Lines 怎么选
-
-两者能力接近，差别在生态：SSE 有浏览器原生 EventSource（自动重连、按事件名订阅），但 GET only、不能带自定义头；JSON Lines 格式更简单、POST 天然、带头自由，但解析和重连要自己写。agent-starter 若前端用 fetch + JWT，走 JSON Lines 或 fetch 读 SSE 都顺；若做通知类推送且 Cookie 认证，SSE 原生最省事。选定一种贯穿项目，别两个接口两种流格式。
-
-### 示例验证点
-
-示例验证：POST 聊天流的响应 Content-Type 为 `text/event-stream`，文本含 `event: token` 与结束哨兵 `[DONE]`；带 `Last-Event-ID` 请求续传接口，只收到之后的事件。解析时按空行切事件、按行拆字段，和浏览器做的事一致。
-
-### 常见坑
-
-- 用原生 EventSource 又想带 JWT 头——带不了，提前选 Cookie 或 fetch 手读。
-- 长连接不发心跳，被代理空闲超时掐断还以为是代码 bug。
-- 给不可重放的生成流编 id 承诺续传，重连后内容对不上。
-- `data` 与 `raw_data` 同时传，框架直接报错。
-- 忘了 `response_class=EventSourceResponse`，yield 被当普通 JSON Lines 发出。
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 agent-starter 流式二选一建议：主聊天接口用 POST + fetch 手读（能带 JWT、能传长 prompt），格式在 JSON Lines 与 SSE 间选一并写进接口文档；
 若后续做「任务完成通知」这类服务端主动推送，再单独上 SSE + EventSource。无论哪种，事件模型（type 区分 text/tool_call/done/error）保持一致，前端渲染层可复用。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. SSE 心跳用什么形式？
 2. 重连续传靠什么头？

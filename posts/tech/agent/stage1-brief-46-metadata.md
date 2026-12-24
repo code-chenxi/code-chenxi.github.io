@@ -12,8 +12,7 @@ summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 46-metadata</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/metadata/">https://fastapi.tiangolo.com/tutorial/metadata/</a></small>
 
-`FastAPI(...)` 的参数决定 OpenAPI 文档的门面：标题、描述、版本、联系方式，以及 `/docs`、`/redoc`、`/openapi.json` 三个地址的开关。
-文档是给调用方看的合同，元数据写全能省大量沟通；生产环境则要考虑是否关掉文档入口。
+`FastAPI(...)` 的参数决定 OpenAPI 文档的门面：标题、描述、版本、联系方式，以及 `/docs`、`/redoc`、`/openapi.json` 三个地址的开关。 文档是给调用方看的合同，元数据写全能省大量沟通；生产环境则要考虑是否关掉文档入口。
 
 ## 本节目标
 
@@ -31,55 +30,29 @@ summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述
 - **路由级 summary/description**：每个路由可写 `summary`、`description`、`deprecated=True`，文档里逐接口说明，废弃接口有醒目标记。
 - **openapi.json 是机器合同**：前端代码生成、接口测试、网关导入都吃这份 JSON；元数据质量直接影响生成物质量。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/metadata/)。
 
-```python
-from fastapi import FastAPI
+你可以在 **FastAPI** 应用程序中自定义多个元数据配置。
 
-tags_metadata = [
-    {"name": "agent", "description": "对话与工具调用"},
-    {"name": "system", "description": "健康检查等系统接口"},
-]
+你可以在设置 OpenAPI 规范和自动 API 文档 UI 中使用的以下字段：
 
-app = FastAPI(
-    title="Agent Starter API",
-    summary="Mock Agent 演示服务",
-    description="## 说明\n- 先调 /token 登录\n- 请求头带 Bearer token",
-    version="0.1.0",
-    openapi_tags=tags_metadata,
-    contact={"name": "维护者", "email": "dev@example.com"},
-)
+你可以按如下方式设置它们：
 
-@app.get("/health", tags=["system"], summary="健康检查")
-async def health():
-    return {"status": "ok"}
-```
+官方本节结构：
 
-### 看图学示例
+- API 元数据
+- 许可证标识符
+- 标签元数据
+- 创建标签元数据
+- 使用你的标签
+- 查看文档
+- 标签顺序
+- OpenAPI URL
+- 文档 URLs
 
-```python
-from fastapi import FastAPI
-
-tags_metadata = [
-    {"name": "agent", "description": "对话与工具调用"},
-    {"name": "system", "description": "健康检查等系统接口"},
-]
-
-app = FastAPI(
-    title="Agent Starter API",
-    summary="Mock Agent 演示服务",
-    description="## 说明\n- 先调 /token 登录\n- 请求头带 Bearer token",
-    version="0.1.0",
-    openapi_tags=tags_metadata,
-    contact={"name": "维护者", "email": "dev@example.com"},
-)
-
-@app.get("/health", tags=["system"], summary="健康检查")
-async def health():
-    return {"status": "ok"}
-```
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -103,25 +76,21 @@ app = FastAPI(<br>
 async def health():<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;status&quot;: &quot;ok&quot;}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">tags_metadata</b>：每个 tag 的说明集中声明，/docs 分组带描述。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">title/summary/description</b>：应用元数据只影响文档展示，description 支持 Markdown。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">openapi_tags</b>：把 tag 说明挂到 app，接口用 tags=[...] 对号入座。</span></div></div>
-</div>
 
-### 官方示意图
-
-![元数据在自动文档中的展示](/post-images/fastapi-official/46-metadata-image01.png)
-
-<small>图：元数据在自动文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/metadata/](https://fastapi.tiangolo.com/tutorial/metadata/)</small>
-
-![tags 元数据在文档中的展示](/post-images/fastapi-official/46-metadata-image02.png)
-
-<small>图：tags 元数据在文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/metadata/](https://fastapi.tiangolo.com/tutorial/metadata/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 agent-starter 的文档门面：标题写清是 Agent 服务，description 里写认证流程（38 节）和流式接口（43 节）的事件格式约定。
 这些约定散落在聊天记录里迟早丢，写进元数据随代码走，打开 `/docs` 一目了然。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 生产环境为什么常关 docs？
 2. openapi_tags 比光写 tags 多什么？

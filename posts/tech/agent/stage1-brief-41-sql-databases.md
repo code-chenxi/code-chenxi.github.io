@@ -12,8 +12,7 @@ summary: "Agent 的会话历史、工具调用记录都要落库。这一节用 
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 41-sql-databases</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/sql-databases/">https://fastapi.tiangolo.com/tutorial/sql-databases/</a></small>
 
-Agent 的会话历史、工具调用记录都要落库。这一节用 SQLAlchemy 把**模型（表结构）、会话（连接）、Schema（接口形状）**三件事分清。
-官方教程现以 SQLModel 为主线，本材料用已装的 SQLAlchemy 2.0 写法，概念一一对应：表模型、引擎、会话依赖、CRUD 路由。
+Agent 的会话历史、工具调用记录都要落库。这一节用 SQLAlchemy 把**模型（表结构）、会话（连接）、Schema（接口形状）**三件事分清。 官方教程现以 SQLModel 为主线，本材料用已装的 SQLAlchemy 2.0 写法，概念一一对应：表模型、引擎、会话依赖、CRUD 路由。
 
 ## 本节目标
 
@@ -32,65 +31,41 @@ Agent 的会话历史、工具调用记录都要落库。这一节用 SQLAlchemy
 - **SQLite 起步、结构可迁移**：本地用 SQLite 文件零配置；连接串换成 PostgreSQL 即可迁移大半。表结构变更用 Alembic 迁移，不要靠删库重建。
 - **from_attributes 读 ORM 对象**：响应 Schema 设 `model_config = ConfigDict(from_attributes=True)`，FastAPI 才能把 ORM 对象转成响应 JSON。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/sql-databases/)。
 
-```python
-from sqlalchemy import ForeignKey, create_engine
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, sessionmaker
+**FastAPI** 并不要求你使用 SQL（关系型）数据库。你可以使用你想用的**任何数据库**。
 
-engine = create_engine("sqlite:///./agent.db", connect_args={"check_same_thread": False})
-SessionLocal = sessionmaker(bind=engine, autoflush=False)
+这里，我们来看一个使用 [SQLModel](https://sqlmodel.tiangolo.com/) 的示例。
 
-class Base(DeclarativeBase):
-    pass
+**SQLModel** 基于 [SQLAlchemy](https://www.sqlalchemy.org/) 和 Pydantic 构建。它由 **FastAPI** 的同一作者制作，旨在完美匹配需要使用**SQL 数据库**的 FastAPI 应用程序。
 
-class Conversation(Base):
-    __tablename__ = "conversations"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    title: Mapped[str] = mapped_column(default="")
-    messages: Mapped[list["Message"]] = relationship(back_populates="conversation")
+官方本节结构：
 
-class Message(Base):
-    __tablename__ = "messages"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    conversation_id: Mapped[int] = mapped_column(ForeignKey("conversations.id"))
-    role: Mapped[str]
-    content: Mapped[str]
-    conversation: Mapped[Conversation] = relationship(back_populates="messages")
+- 安装 `SQLModel`
+- 创建含有单一模型的应用
+- 创建模型
+- 创建引擎（Engine）
+- 创建表
+- 创建会话（Session）依赖项
+- 在启动时创建数据库表
+- 创建 Hero
+- 读取 Hero
+- 读取单个 Hero
+- 删除单个 Hero
+- 运行应用
+- 使用多个模型更新应用
+- 创建多个模型
+- 使用 `HeroCreate` 创建并返回 `HeroPublic`
+- 使用 `HeroPublic` 读取 Hero
+- 使用 `HeroPublic` 读取单个 Hero
+- 使用 `HeroUpdate` 更新单个 Hero
+- （再次）删除单个 Hero
+- （再次）运行应用
+- 总结
 
-Base.metadata.create_all(engine)  # 仅起步阶段，正式项目用 Alembic 迁移
-```
-
-### 看图学示例
-
-```python
-from sqlalchemy import ForeignKey, create_engine
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, sessionmaker
-
-engine = create_engine("sqlite:///./agent.db", connect_args={"check_same_thread": False})
-SessionLocal = sessionmaker(bind=engine, autoflush=False)
-
-class Base(DeclarativeBase):
-    pass
-
-class Conversation(Base):
-    __tablename__ = "conversations"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    title: Mapped[str] = mapped_column(default="")
-    messages: Mapped[list["Message"]] = relationship(back_populates="conversation")
-
-class Message(Base):
-    __tablename__ = "messages"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    conversation_id: Mapped[int] = mapped_column(ForeignKey("conversations.id"))
-    role: Mapped[str]
-    content: Mapped[str]
-    conversation: Mapped[Conversation] = relationship(back_populates="messages")
-
-Base.metadata.create_all(engine)  # 仅起步阶段，正式项目用 Alembic 迁移
-```
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -119,25 +94,21 @@ class Message(Base):<br>
 <br>
 Base.metadata.create_all(engine)  # 仅起步阶段，正式项目用 Alembic 迁移
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">create_engine</b>：引擎管连接池，SQLite 要关同线程检查才能跨线程用。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">sessionmaker</b>：会话工厂：每个请求开一个 Session，用完关闭（配 yield 依赖）。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">class Conversation(Base)</b>：ORM 模型类对应一张表，字段用 Mapped 声明类型。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">relationship</b>：一对多关系声明，back_populates 双向关联。</span></div></div>
-</div>
 
-### 官方示意图
-
-![SQL 数据库示例文档展示（一）](/post-images/fastapi-official/41-sql-databases-image01.png)
-
-<small>图：SQL 数据库示例文档展示（一）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/sql-databases/](https://fastapi.tiangolo.com/tutorial/sql-databases/)</small>
-
-![SQL 数据库示例文档展示（二）](/post-images/fastapi-official/41-sql-databases-image02.png)
-
-<small>图：SQL 数据库示例文档展示（二）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/sql-databases/](https://fastapi.tiangolo.com/tutorial/sql-databases/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 agent-starter 现在无状态，聊完就忘。落库后：每次 `/agent` 调用先建/找会话，用户消息、工具调用、模型回复各存一条 Message，
 前端就能拉历史、继续对话；评估时也能回放真实调用记录。这正是 12 周计划里持久化那一周的地基。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 为什么每请求一个 Session 而不是全局共用？
 2. add 之后为什么还要 commit 和 refresh？
