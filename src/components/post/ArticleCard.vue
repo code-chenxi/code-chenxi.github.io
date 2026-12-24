@@ -108,8 +108,8 @@ function grad(slug) {
 .card-tags { display: flex; flex-direction: column; gap: 6px; }
 .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .card-tags .tag-chip { white-space: normal; word-break: break-all; line-height: 1.45; }
-.tag-chip.col { color: #15803d; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4); }
-.tag-chip.ser { color: #b45309; background: rgba(245,158,11,.12); border: 1px dashed rgba(245,158,11,.55); }
+.tag-chip.col { color: #fff; background: linear-gradient(135deg,#16a34a,#22c55e); border: 1px solid transparent; box-shadow: 0 3px 10px rgba(34,197,94,.35); }
+.tag-chip.ser { color: #fff; background: linear-gradient(135deg,#d97706,#f59e0b); border: 1px solid transparent; box-shadow: 0 3px 10px rgba(245,158,11,.35); }
 @media (max-width: 560px) {
   .article-card__cover { aspect-ratio: 16 / 9; }
   .article-card__info { padding: 16px 16px 18px; }
