@@ -23,8 +23,8 @@ main, .gsc-comments-count, .gsc-reactions-count, .gsc-reactions-menu,
 .gsc-comment-box, .gsc-reply-box { background: #1b1838 !important; }
 .gsc-comment-box-textarea, .gsc-reply-box textarea { background: #141126 !important; }
 .gsc-reactions-button { color: #f0efff !important; background: #241f4a !important; border-color: rgba(167,139,250,.45) !important; }
-.gsc-comment-box-tabs button { background: transparent !important; color: #c4bfe8 !important; border-color: rgba(167,139,250,.4) !important; }
-.gsc-comment-box-tabs button[aria-selected="true"] { background: #241f4a !important; color: #fff !important; }
+.gsc-comment-box-tabs > div > button { background: transparent !important; color: #c4bfe8 !important; border-color: rgba(167,139,250,.4) !important; }
+.gsc-comment-box-tabs > div > button.color-bg-canvas { background: #241f4a !important; color: #fff !important; }
 
 
 /* Owner badge -> red 站长 (CSS cannot read text; association badge only) */
@@ -42,7 +42,7 @@ main, .gsc-comments-count, .gsc-reactions-count, .gsc-reactions-menu,
 /* Comment box polish */
 .gsc-comment-box { border-radius: 20px !important; overflow: hidden; }
 .gsc-comment-box-tabs { border-bottom: 1px solid rgba(138,92,246,.25) !important; }
-.gsc-comment-box-tabs button { border-radius: 12px 12px 0 0 !important; font-weight: 700; padding: 8px 18px !important; }
+.gsc-comment-box-tabs > div > button { border-radius: 12px 12px 0 0 !important; font-weight: 700; padding: 8px 18px !important; }
 .gsc-comment-box-textarea { border-radius: 16px !important; padding: 14px 16px !important; line-height: 1.7; transition: border-color .2s, box-shadow .2s; }
 .gsc-comment-box-textarea:focus { border-color: #8a5cf6 !important; box-shadow: 0 0 0 3px rgba(138,92,246,.25), 0 8px 24px rgba(138,92,246,.18) !important; outline: none !important; }
 .gsc-comment-box-buttons button { padding: 8px 22px !important; }
@@ -65,8 +65,8 @@ main, .gsc-comments-count, .gsc-reactions-count, .gsc-reactions-menu,
   background: linear-gradient(90deg, rgba(91,108,255,.22), rgba(168,85,247,.22), rgba(255,154,98,.18)) !important;
   border-bottom: 1px solid rgba(167,139,250,.35) !important;
 }
-.gsc-comment-box-tabs button { color: #8f89bd !important; background: transparent !important; border-color: transparent !important; font-weight: 600 !important; opacity: .75; }
-.gsc-comment-box-tabs button[aria-selected="true"] {
+.gsc-comment-box-tabs > div > button { color: #8f89bd !important; background: transparent !important; border-color: transparent !important; font-weight: 600 !important; opacity: .75; }
+.gsc-comment-box-tabs > div > button.color-bg-canvas {
   color: #fff !important; font-weight: 800 !important; opacity: 1;
   background: linear-gradient(90deg, #5b6cff, #8a5cf6 55%, #ff9a62) !important;
   border-color: transparent !important;
