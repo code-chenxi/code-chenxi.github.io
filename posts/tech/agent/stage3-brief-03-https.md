@@ -52,4 +52,4 @@ summary: "官方链接：https://fastapi.tiangolo.com/deployment/https/"
 
 ## 示例
 
-运行 `examples/stage3/03_https.py`：本地模拟生成 Caddy/Nginx 的 HTTPS 配置片段并解析证书字段概念，不申请真证书。
+示例：本地模拟生成 Caddy/Nginx 的 HTTPS 配置片段并解析证书字段概念，不申请真证书。

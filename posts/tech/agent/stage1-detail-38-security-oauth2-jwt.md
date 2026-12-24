@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 40
 slug: stage1-detail-38-security-oauth2-jwt
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/ 。配套示例：examples/stage1/38_security_oauth2_j"
+summary: "JWT 解决上一节的伪造洞：token 里装着用户名和过期时间，并用只有服务端知道的密钥签名，改任何一处签名就对不上。服务端不用存 token，验签通过就认人——这叫无状态认证，横向扩容时不用共享会话存储。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/ 。配套示例：`examples/stage1/38_security_oauth2_jwt.py`，提炼版见 `../提炼版/38-security-oauth2-jwt.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 JWT 解决上一节的伪造洞：token 里装着用户名和过期时间，并用**只有服务端知道的密钥签名**，改任何一处签名就对不上。
 服务端不用存 token，验签通过就认人——这叫无状态认证，横向扩容时不用共享会话存储。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 import jwt
@@ -78,7 +78,7 @@ JWT 不存服务端，好处是扩容简单；代价是**签发后难以吊销**
 
 ## 示例验证点
 
-配套示例验证四件事：正确密码登录拿到 JWT 并访问成功；篡改 token 任意字符后 401；用错误密钥签的 token 401；过期 token（示例直接签一个已过期的）401。自己动手改一位字符看它被拒，比读十遍「签名防篡改」管用。
+示例验证四件事：正确密码登录拿到 JWT 并访问成功；篡改 token 任意字符后 401；用错误密钥签的 token 401；过期 token（示例直接签一个已过期的）401。自己动手改一位字符看它被拒，比读十遍「签名防篡改」管用。
 
 ## 常见坑
 

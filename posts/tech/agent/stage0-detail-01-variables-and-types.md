@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 1
 slug: stage0-detail-01-variables-and-types
-summary: "参考结构：《Python 编程：从入门到实践（第三版）》第 2 章。本文件是详细版，逐节展开讲解；提炼版见 ../提炼版/01-variables-and-types.md。配套代码：examples/stage0/01"
+summary: "运行结果是 Hello Python world!。这一行做了两件事：把字符串 \"Hello Python world!\" 存进变量 message，再把变量的值打印出来。"
 ---
 
-参考结构：《Python 编程：从入门到实践（第三版）》第 2 章。本文件是详细版，逐节展开讲解；提炼版见 `../提炼版/01-variables-and-types.md`。配套代码：`examples/stage0/01_variables_and_types.py`。讲解与例子均为自写，不照搬原书文字与练习。
+参考结构：《Python 编程：从入门到实践（第三版）》第 2 章。讲解与例子均为自写，不照搬原书文字与练习。
 
 ## 2.1 变量
 
@@ -118,7 +118,7 @@ full_name = f"{first_name} {last_name}"
 print(f"Hello, {full_name.title()}!")
 ```
 
-字符串前加 `f`，`{}` 里放变量或表达式，运行时求值填进去。数字自动转文字，不用手动 `str()`。`{}` 里冒号后是格式说明：`.2f` 两位小数、`%` 百分比、`05d` 补零、对齐等，全表见提炼版。没有 `f` 前缀时 `{}` 只是普通字符。项目里 `f"工具执行失败: {e}"` 就是这个用法。
+字符串前加 `f`，`{}` 里放变量或表达式，运行时求值填进去。数字自动转文字，不用手动 `str()`。`{}` 里冒号后是格式说明：`.2f` 两位小数、`%` 百分比、`05d` 补零、对齐等，没有 `f` 前缀时 `{}` 只是普通字符。项目里 `f"工具执行失败: {e}"` 就是这个用法。
 
 ### 空白：制表符、换行与删除
 

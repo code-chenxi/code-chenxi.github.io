@@ -38,8 +38,6 @@ class Message(BaseModel):
 def get_item(id: int): ...
 ```
 
-完整可运行示例：`examples/stage2/06_additional_responses.py`
-
 ## 易错提醒
 
 - 只声明不抛，运行时返回默认格式与文档不符

@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 31
 slug: stage1-brief-29-dependencies-classes-as-dependencies
-summary: "提炼版。详细版见 ../详细版/29-dependencies-classes-as-dependencies.md。"
+summary: "类也能作依赖：__init__ 参数即依赖参数、注入的是实例；可调用类实例还能带配置与状态，适合分页对象、限流器这类东西。"
 ---
 
-提炼版。详细版见 `../详细版/29-dependencies-classes-as-dependencies.md`。
-配套代码：`examples/stage1/29_dependencies_classes_as_dependencies.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-classes-as-dependencies/
 
 ## 一句话

@@ -11,7 +11,6 @@ summary: "app.mount 把另一个 FastAPI（或任意 ASGI）应用挂到路径�
 ---
 
 > 官方：https://fastapi.tiangolo.com/advanced/sub-applications/
-> 提炼版：`docs/learning/stages/stage2/提炼版/17-sub-applications.md`，示例：`examples/stage2/17_sub_applications.py`
 
 ## 这节解决什么问题
 
@@ -88,7 +87,7 @@ mount 会给子应用设置 root_path，url_for 生成的地址自动带前缀�
 
 本节不是孤立技巧：往前它复用阶段1的路径操作、依赖注入与响应模型，往后它会被安全、中间件、子应用与代理部署反复用到。学的时候把接口分层想清楚——装饰器管契约、依赖管前置、函数管业务、响应管输出——后面每一节都是在某一层上做文章。
 
-如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看详细版对应小节，不要提前把复杂写法塞进主干代码。
+如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看对应小节，不要提前把复杂写法塞进主干代码。
 
 ## 验收标准
 
@@ -102,4 +101,4 @@ mount 会给子应用设置 root_path，url_for 生成的地址自动带前缀�
 - [ ] 能 mount 子应用并访问其文档
 - [ ] 分清 Router 与 mount
 - [ ] 知道中间件不共享
-- [ ] 示例 `examples/stage2/17_sub_applications.py` 能独立跑通并看懂每条断言
+- [ ] 示例能独立跑通并看懂每条断言

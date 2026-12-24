@@ -61,7 +61,7 @@ UUID 字段校验格式并转 UUID 对象，做 id 类型比 str 更严谨（第
 
 ## 完整示例
 
-运行 `examples/stage1/10_body_nested_models.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from pydantic import BaseModel

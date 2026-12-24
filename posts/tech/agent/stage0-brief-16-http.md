@@ -7,10 +7,9 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 16
 slug: stage0-brief-16-http
-summary: "提炼版。详细版见 ../详细版/16-http.md。配套代码：examples/stage0/16_http.py（本地构造请求/响应演示，不联网）。"
+summary: "HTTP 是请求-响应协议：客户端发请求，服务端回响应，一问一答，无状态（每次请求独立，靠 Cookie/Token 认人）。请求组成：方法 + 路径 + 头（headers）+ 体（body）。"
 ---
 
-提炼版。详细版见 `../详细版/16-http.md`。配套代码：`examples/stage0/16_http.py`（本地构造请求/响应演示，不联网）。
 
 - **HTTP 是请求-响应协议**：客户端发请求，服务端回响应，一问一答，无状态（每次请求独立，靠 Cookie/Token 认人）。
 - 请求组成：方法 + 路径 + 头（headers）+ 体（body）。响应组成：状态码 + 头 + 体。

@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 40
 slug: stage1-brief-38-security-oauth2-jwt
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/ 。配套示例：examples/stage1/38_security_oauth2_j"
+summary: "JWT 解决上一节的伪造洞：token 里装着用户名和过期时间，并用只有服务端知道的密钥签名，改任何一处签名就对不上。服务端不用存 token，验签通过就认人——这叫无状态认证，横向扩容时不用共享会话存储。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/ 。配套示例：`examples/stage1/38_security_oauth2_jwt.py`，详细版见 `../详细版/38-security-oauth2-jwt.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/。
 
 ## 一句话理解
 

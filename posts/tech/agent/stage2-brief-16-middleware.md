@@ -40,8 +40,6 @@ async def timer(request, call_next):
     return resp
 ```
 
-完整可运行示例：`examples/stage2/16_middleware.py`
-
 ## 易错提醒
 
 - 中间件顺序写反，CORS 预检被拦

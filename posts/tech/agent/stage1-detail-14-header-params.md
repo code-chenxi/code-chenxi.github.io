@@ -60,7 +60,7 @@ x_token: Annotated[list[str] | None, Header()] = None
 
 ## 完整示例
 
-运行 `examples/stage1/14_header_params.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from typing import Annotated

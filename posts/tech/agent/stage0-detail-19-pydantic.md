@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 19
 slug: stage0-detail-19-pydantic
-summary: "提炼版见 ../提炼版/19-pydantic.md。配套代码：examples/stage0/19_pydantic.py。讲解均为自写。注：晨曦虚拟机未装 pydantic，示例代码做了降级演示；你本地项目环境里有，"
+summary: "用类型注解定义结构，构造时自动校验和转换。能转的转（字符串数字转 int），转不了抛 ValidationError，错误信息结构化：哪个字段、什么问题、输入是什么。"
 ---
 
-提炼版见 `../提炼版/19-pydantic.md`。配套代码：`examples/stage0/19_pydantic.py`。讲解均为自写。注：晨曦虚拟机未装 pydantic，示例代码做了降级演示；你本地项目环境里有，直接跑真校验。
+讲解均为自写。注：晨曦虚拟机未装 pydantic，示例代码做了降级演示；你本地项目环境里有，直接跑真校验。
 
 ## BaseModel：注解即规格
 

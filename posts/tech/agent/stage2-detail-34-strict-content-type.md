@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/strict-content-type/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/strict-content-type/
-示例：`examples/stage2/34_strict_content_type.py`
 
 ## 1. 背景：简单请求与 CSRF
 浏览器跨站发请求时，带 application/json 的请求会触发 CORS 预检，恶意网站过不了。但有一种「简单请求」不触发预检：如表单提交、或不带特殊头的 fetch。攻击者可以让受害者浏览器向本地/内网服务（localhost 的开发服务、内网 Agent）发一个不带 Content-Type（或带 text/plain）的请求，体里塞 JSON 文本。若服务端「看着像 JSON 就按 JSON 解析」，伪造请求就生效了——这是 CSRF 的变体，本地运行的 AI 工具服务尤其容易中招。

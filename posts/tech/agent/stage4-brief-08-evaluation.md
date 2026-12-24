@@ -50,4 +50,4 @@ summary: "评估 = 用固定用例集批量跑 Agent，按通过率量化效果�
 
 ## 示例
 
-运行 `examples/stage4/08_evaluation.py`：mock Agent 跑用例集，统计通过率、步数与失败分类。
+示例：mock Agent 跑用例集，统计通过率、步数与失败分类。

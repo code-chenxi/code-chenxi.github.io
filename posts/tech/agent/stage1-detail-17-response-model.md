@@ -68,7 +68,7 @@ def list_calls() -> list[CallOut]: ...
 
 ## 完整示例
 
-运行 `examples/stage1/17_response_model.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from pydantic import BaseModel

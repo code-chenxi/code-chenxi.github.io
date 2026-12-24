@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 50
 slug: stage1-brief-48-static-files
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/static-files/ 。配套示例：examples/stage1/48_static_files.py，详细版见 ../"
+summary: "StaticFiles 把一个目录挂到某个 URL 前缀下，目录里的文件按相对路径直接访问。图片、CSS、JS、用户上传文件都走它。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/static-files/ 。配套示例：`examples/stage1/48_static_files.py`，详细版见 `../详细版/48-static-files.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/static-files/。
 
 ## 一句话理解
 

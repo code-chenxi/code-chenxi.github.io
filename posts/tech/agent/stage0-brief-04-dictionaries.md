@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 4
 slug: stage0-brief-04-dictionaries
-summary: "参考结构：《从入门到实践》第 6 章。配套代码：examples/stage0/04_dictionaries.py。"
+summary: "字典是键→值映射：{\"color\": \"green\", \"points\": 5}。d[\"color\"] 取值，键不存在抛 KeyError；"
 ---
 
-参考结构：《从入门到实践》第 6 章。配套代码：`examples/stage0/04_dictionaries.py`。
+参考结构：《从入门到实践》第 6 章。
 
 ## 创建与访问
 

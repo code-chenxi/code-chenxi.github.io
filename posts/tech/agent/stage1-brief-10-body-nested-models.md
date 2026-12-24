@@ -42,8 +42,6 @@ def chat(req: ChatRequest):
     return {"count": len(req.messages), "tags": sorted(req.tags)}
 ```
 
-完整可运行示例：`examples/stage1/10_body_nested_models.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - 接真实 LLM 的 Chat Completions 时，请求就是 messages: list[Message]，每条含 role/content，正是嵌套模型。

@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/websockets/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/websockets/
-示例：`examples/stage2/20_websockets.py`
 
 ## 1. 它解决什么问题
 HTTP 的模型是请求—响应：客户端不问，服务器不能主动说话。聊天、实时进度、Agent 流式 token 这类「服务器要随时推」的场景，要么轮询（浪费），要么长连接。WebSocket 在一次 HTTP 握手（Upgrade）后把连接升级为全双工通道，之后双方随时互发帧，直到一方关闭。

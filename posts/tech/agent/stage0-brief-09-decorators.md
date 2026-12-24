@@ -7,10 +7,9 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 9
 slug: stage0-brief-09-decorators
-summary: "提炼版。详细版见 ../详细版/09-decorators.md。配套代码：examples/stage0/09_decorators.py。"
+summary: "函数是一等公民：能赋值给变量、能当参数传、能在函数里定义并返回。装饰器是接收函数、返回新函数的函数，在不改原函数代码的前提下加行为（计时、日志、重试、权限）。"
 ---
 
-提炼版。详细版见 `../详细版/09-decorators.md`。配套代码：`examples/stage0/09_decorators.py`。
 
 - **函数是一等公民**：能赋值给变量、能当参数传、能在函数里定义并返回。
 - **装饰器是接收函数、返回新函数的函数**，在不改原函数代码的前提下加行为（计时、日志、重试、权限）。

@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 32
 slug: stage1-brief-30-dependencies-sub-dependencies
-summary: "提炼版。详细版见 ../详细版/30-dependencies-sub-dependencies.md。"
+summary: "依赖可以依赖其他依赖，链式组装出「数据库 → 当前用户 → 管理员」这类分层；同一请求内同一依赖默认只执行一次。"
 ---
 
-提炼版。详细版见 `../详细版/30-dependencies-sub-dependencies.md`。
-配套代码：`examples/stage1/30_dependencies_sub_dependencies.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-sub-dependencies/
 
 ## 一句话

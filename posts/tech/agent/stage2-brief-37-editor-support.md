@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/editor-support/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/editor-support/
-示例：`examples/stage2/37_editor_support.py`
 
 ## 一句话
 **类型注解写全，编辑器就能补全、跳转、标错；FastAPI 的设计就是为编辑器支持而生的。**

@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/openapi-webhooks/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/openapi-webhooks/
-示例：`examples/stage2/29_openapi_webhooks.py`
 
 ## 1. 场景：事件驱动的对外通知
 当服务从「被调用」变成「主动通知」：任务完成、状态变更、告警产生，订阅方希望第一时间收到，而不是轮询。Webhook 就是服务端按约定往订阅方 URL POST 事件。OpenAPI 3.1 把 webhooks 写进规范，FastAPI 支持把事件目录声明进 schema，让订阅方看文档就知道有哪些事件、体结构是什么、该实现什么接收端。

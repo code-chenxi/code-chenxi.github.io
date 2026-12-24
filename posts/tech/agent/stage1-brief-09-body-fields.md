@@ -36,8 +36,6 @@ class AgentRequest(BaseModel):
     tags: list[str] = Field(default_factory=list)
 ```
 
-完整可运行示例：`examples/stage1/09_body_fields.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - app.py 已用 Field(min_length=1, max_length=500) 限 text，再加 description/examples 后 /docs 更友好。

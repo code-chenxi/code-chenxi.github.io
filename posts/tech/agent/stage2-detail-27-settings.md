@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/settings/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/settings/
-示例：`examples/stage2/27_settings.py`
 
 ## 1. 为什么配置要单独管
 模型地址、密钥、超时、开关这些东西随环境变（本地/测试/生产各一份），且含敏感信息。写死在代码里有三宗罪：换环境要改代码、密钥进仓库等于公开、配置错误到请求时才暴露。正规做法是十二要素应用那一套：配置从环境注入，代码只声明「我需要哪些配置、什么类型、默认值」。

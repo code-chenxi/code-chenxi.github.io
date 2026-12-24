@@ -39,8 +39,6 @@ def ping(headers: Annotated[TraceHeaders, Header()]):
     return headers.model_dump()
 ```
 
-完整可运行示例：`examples/stage1/16_header_param_models.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - 给所有接口统一注入 TraceHeaders，日志里固定带 request_id 和客户端版本，排查问题有据可查。

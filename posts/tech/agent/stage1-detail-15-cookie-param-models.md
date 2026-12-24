@@ -57,7 +57,7 @@ class SessionCookies(BaseModel):
 
 ## 完整示例
 
-运行 `examples/stage1/15_cookie_param_models.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from typing import Annotated

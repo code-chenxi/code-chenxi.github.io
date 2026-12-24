@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 12
 slug: stage0-detail-12-generators
-summary: "提炼版见 ../提炼版/12-generators.md。配套代码：examples/stage0/12_generators.py。讲解与例子均为自写。"
+summary: "能被 for 遍历的对象叫可迭代对象，iter() 把它变成迭代器，next() 逐个取值，取完抛 StopIteration，for 捕获它结束循环：列表、字符串、字典、文件都是可迭代的。理解这层，生成器就顺了。"
 ---
 
-提炼版见 `../提炼版/12-generators.md`。配套代码：`examples/stage0/12_generators.py`。讲解与例子均为自写。
+讲解与例子均为自写。
 
 ## 迭代器与 for 的底层
 

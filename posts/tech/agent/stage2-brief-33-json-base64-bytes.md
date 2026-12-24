@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/json-base64-bytes/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/json-base64-bytes/
-示例：`examples/stage2/33_json_base64_bytes.py`
 
 ## 一句话
 **JSON 不能直接放二进制，图片/音频进 JSON 要 base64 编码；Pydantic 的 Base64Bytes 自动编解码。**

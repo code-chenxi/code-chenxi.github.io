@@ -41,8 +41,6 @@ def create_user(user: UserIn):
     return user  # password 被响应模型过滤掉
 ```
 
-完整可运行示例：`examples/stage1/17_response_model.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - /agent 的响应应声明 AgentResponse 模型（tool/args/result），内部调试字段不会误发给调用方。

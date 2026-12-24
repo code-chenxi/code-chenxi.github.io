@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/ai-development/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/ai-development/
-示例：`examples/stage2/38_ai_development.py`（本地生成上下文摘要，未调用任何大模型）
 
 ## 一句话
 **类型、文档、OpenAPI 写得越规范，AI 工具读懂你项目的成本越低，生成的客户端/测试/代码越准。**

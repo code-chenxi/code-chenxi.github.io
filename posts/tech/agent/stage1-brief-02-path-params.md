@@ -42,8 +42,6 @@ def get_tool(tool: ToolName):
     return {"tool": tool.value}
 ```
 
-完整可运行示例：`examples/stage1/02_path_params.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - 以后 Agent 要支持多会话时，`/sessions/{session_id}/messages` 就是典型路径参数用法。

@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 30
 slug: stage1-brief-28-dependencies
-summary: "提炼版。详细版见 ../详细版/28-dependencies.md。"
+summary: "依赖就是一个普通函数，框架在调用接口前先执行它、把返回值注入参数；公共参数、鉴权、配置都靠它复用。"
 ---
 
-提炼版。详细版见 `../详细版/28-dependencies.md`。
-配套代码：`examples/stage1/28_dependencies.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies/
 
 ## 一句话

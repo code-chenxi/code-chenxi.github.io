@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 3
 slug: stage0-brief-03-if-statements
-summary: "参考结构：《从入门到实践》第 5 章。配套代码：examples/stage0/03_if_statements.py。"
+summary: "== 相等、!= 不等、< <= > >= 比较，结果是 bool。字符串比较大小写敏感，忽略大小写先 .lower()。and/or 组合条件（不是 &&/||）；in/not in 检查值是否在列表里。"
 ---
 
-参考结构：《从入门到实践》第 5 章。配套代码：`examples/stage0/03_if_statements.py`。
+参考结构：《从入门到实践》第 5 章。
 
 ## 条件测试
 

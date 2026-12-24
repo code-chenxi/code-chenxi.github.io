@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 48
 slug: stage1-detail-46-metadata
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/metadata/ 。配套示例：examples/stage1/46_metadata.py，提炼版见 ../提炼版/46-m"
+summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述、版本、联系方式，以及 /docs、/redoc、/openapi.json 三个地址的开关。文档是给调用方看的合同，元数据写全能省大量沟通；"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/metadata/ 。配套示例：`examples/stage1/46_metadata.py`，提炼版见 `../提炼版/46-metadata.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/metadata/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 `FastAPI(...)` 的参数决定 OpenAPI 文档的门面：标题、描述、版本、联系方式，以及 `/docs`、`/redoc`、`/openapi.json` 三个地址的开关。
 文档是给调用方看的合同，元数据写全能省大量沟通；生产环境则要考虑是否关掉文档入口。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from fastapi import FastAPI
@@ -76,7 +76,7 @@ app = FastAPI(openapi_tags=tags_metadata)
 
 ## 示例验证点
 
-配套示例验证：`/openapi.json` 的 info 含标题、版本、联系人；tags 分组说明存在；废弃接口在 OpenAPI 中带 `deprecated: true`；另一个关闭文档的 app 访问 `/docs` 与 `/openapi.json` 均 404。
+示例验证：`/openapi.json` 的 info 含标题、版本、联系人；tags 分组说明存在；废弃接口在 OpenAPI 中带 `deprecated: true`；另一个关闭文档的 app 访问 `/docs` 与 `/openapi.json` 均 404。
 
 ## 常见坑
 

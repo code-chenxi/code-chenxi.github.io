@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 37
 slug: stage1-brief-35-security-first-steps
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/security-first-steps/ 。配套示例：examples/stage1/35_security_first_s"
+summary: "这一节先不验真假，只把 OAuth2 密码模式的形状搭出来：客户端拿用户名密码换 token，之后每个请求在请求头里带 token。理解形状之后，后面三节才逐步把假 token 换成真校验、真哈希、真 JWT。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/security-first-steps/ 。配套示例：`examples/stage1/35_security_first_steps.py`，详细版见 `../详细版/35-security-first-steps.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/security-first-steps/。
 
 ## 一句话理解
 

@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/wsgi/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/wsgi/
-示例：`examples/stage2/30_wsgi.py`（本地模拟，未装 a2wsgi、未真挂载）
 
 ## 1. 两种协议的来历
 WSGI 是 Python Web 的老标准（PEP 3333）：服务器把请求装进 environ 字典，调用应用函数，应用通过 start_response 报状态和头、返回字节迭代器。Flask、Django（传统模式）都是 WSGI。它的模型是同步的：一请求一线程/进程，处理完才返回，天然不支持 WebSocket 这类长连接。

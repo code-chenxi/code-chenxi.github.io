@@ -39,8 +39,6 @@ def upsert(id: int, response: Response):
     return DB[id]
 ```
 
-完整可运行示例：`examples/stage2/09_response_change_status_code.py`
-
 ## 易错提醒
 
 - 改了运行时状态码却没补 responses 文档

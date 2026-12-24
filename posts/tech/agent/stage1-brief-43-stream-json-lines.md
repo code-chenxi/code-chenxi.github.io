@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 45
 slug: stage1-brief-43-stream-json-lines
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/stream-json-lines/ 。配套示例：examples/stage1/43_stream_json_lines.p"
+summary: "模型生成回复是逐 token 出的，等全部生成完再返回，用户要干等。流式响应让服务端边产生边发送，客户端边收边显示。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/stream-json-lines/ 。配套示例：`examples/stage1/43_stream_json_lines.py`，详细版见 `../详细版/43-stream-json-lines.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/stream-json-lines/。
 
 ## 一句话理解
 

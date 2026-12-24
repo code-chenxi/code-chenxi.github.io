@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/generate-clients/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/generate-clients/
-示例：`examples/stage2/31_generate_clients.py`（本地模拟，未真运行生成器）
 
 ## 1. 为什么生成客户端
 手写调用代码的问题：路径、参数、请求体结构全靠人记，接口一改调用方悄悄过期，类型错误运行时才爆。FastAPI 自动生成的 OpenAPI schema 把契约机器可读化，生成器据此产出带类型的客户端：方法签名即接口定义，传错参数编辑器就标红，接口变更重新生成即可发现不兼容。对照 Java：相当于用 OpenAPI Generator 从契约生成 Feign 客户端。
@@ -22,7 +21,7 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/generate-clients/"
 - 通用：OpenAPI Generator 支持多语言。
 流程：启动服务或导出 openapi.json → 生成器读取 → 产出代码包 → 调用方像调本地函数一样调接口。CI 里可加一步：schema 变更时重新生成并跑调用方测试，契约漂移立刻可见。
 
-**本机现状**：未装任何生成器。示例导出 schema、打印 operation_id，并手写一个等价迷你客户端（方法名来自 operation_id、入参出参用 Pydantic 模型）演示生成物的形态；没有真运行生成工具。真生成时按提炼版命令装工具跑即可。
+**本机现状**：未装任何生成器。示例导出 schema、打印 operation_id，并手写一个等价迷你客户端（方法名来自 operation_id、入参出参用 Pydantic 模型）演示生成物的形态；没有真运行生成工具。真生成时装好工具再运行即可。
 
 ## 3. schema 质量决定生成质量
 - **operation_id**：生成方法名。缺省规则拼路径与方法，可能长且重名；显式写 `operation_id="run_agent"` 最稳，或用 FastAPI 的 generate_unique_id_function 统一规则。

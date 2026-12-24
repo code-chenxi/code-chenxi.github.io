@@ -37,8 +37,6 @@ def health() -> dict:
 # 启动后浏览器开 /docs 就能看到并试调这个接口
 ```
 
-完整可运行示例：`examples/stage1/00_tutorial.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - agent-starter 的 app.py 已经能开 /docs：AgentRequest 的字段、/agent 的请求体结构都是自动生成的。

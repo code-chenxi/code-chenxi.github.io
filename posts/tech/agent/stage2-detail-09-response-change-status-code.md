@@ -11,7 +11,6 @@ summary: "状态码不必写死在装饰器：注入 Response 后按运行时结
 ---
 
 > 官方：https://fastapi.tiangolo.com/advanced/response-change-status-code/
-> 提炼版：`docs/learning/stages/stage2/提炼版/09-response-change-status-code.md`，示例：`examples/stage2/09_response_change_status_code.py`
 
 ## 这节解决什么问题
 
@@ -87,7 +86,7 @@ responses={201: {...}} 把第二种结局写进契约，否则前端只知道 20
 
 本节不是孤立技巧：往前它复用阶段1的路径操作、依赖注入与响应模型，往后它会被安全、中间件、子应用与代理部署反复用到。学的时候把接口分层想清楚——装饰器管契约、依赖管前置、函数管业务、响应管输出——后面每一节都是在某一层上做文章。
 
-如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看详细版对应小节，不要提前把复杂写法塞进主干代码。
+如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看对应小节，不要提前把复杂写法塞进主干代码。
 
 ## 验收标准
 
@@ -101,4 +100,4 @@ responses={201: {...}} 把第二种结局写进契约，否则前端只知道 20
 - [ ] 能写 upsert 双状态码
 - [ ] 知道改码不影响 response_model
 - [ ] 会用 responses 补声明
-- [ ] 示例 `examples/stage2/09_response_change_status_code.py` 能独立跑通并看懂每条断言
+- [ ] 示例能独立跑通并看懂每条断言

@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 46
 slug: stage1-brief-44-server-sent-events
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/server-sent-events/ 。配套示例：examples/stage1/44_server_sent_events"
+summary: "SSE（Server-Sent Events）是浏览器原生支持的服务端推送格式：text/event-stream，前端用 EventSource 订阅，断线自动重连。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/server-sent-events/ 。配套示例：`examples/stage1/44_server_sent_events.py`，详细版见 `../详细版/44-server-sent-events.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/server-sent-events/。
 
 ## 一句话理解
 

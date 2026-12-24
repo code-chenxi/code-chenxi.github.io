@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 20
 slug: stage0-detail-20-cli-git
-summary: "提炼版见 ../提炼版/20-cli-git.md。配套代码：examples/stage0/20_cli_git.py（打印速查）。讲解均为自写。"
+summary: "终端是打字操作电脑的界面。最常用：pwd 看当前目录（Windows cmd 用 cd 不带参数），ls/dir 列文件，cd 路径 切目录，cd .. 回上一级，mkdir 建目录。"
 ---
 
-提炼版见 `../提炼版/20-cli-git.md`。配套代码：`examples/stage0/20_cli_git.py`（打印速查）。讲解均为自写。
+讲解均为自写。
 
 ## 命令行基础
 

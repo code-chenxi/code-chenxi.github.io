@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/settings/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/settings/
-示例：`examples/stage2/27_settings.py`（本机未装 pydantic-settings，用 BaseModel+环境变量等价模拟）
 
 ## 一句话
 **配置从环境变量读、用模型校验、密钥不进代码不进日志；配置错了启动就爆，别带病运行。**

@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 21
 slug: stage1-detail-19-response-status-code
-summary: "详细版。提炼版见 ../提炼版/19-response-status-code.md。"
+summary: "能为创建、受理、删除、查询四类操作选对成功状态码。会在装饰器声明状态码，也会用注入 Response 动态改码。理解状态码是契约而非装饰，能落到 agent-starter 的接口设计。"
 ---
 
-详细版。提炼版见 `../提炼版/19-response-status-code.md`。
-配套代码：`examples/stage1/19_response_status_code.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/response-status-code/
 
 ## 学习目标

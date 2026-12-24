@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 10
 slug: stage0-detail-10-exceptions
-summary: "参考结构：《Python 编程：从入门到实践（第三版）》第 10 章。提炼版见 ../提炼版/10-exceptions.md。配套代码：examples/stage0/10_exceptions.py。讲解与例子均为自"
+summary: "外部输入、文件、网络都可能出问题：用户输字母当数字、文件不存在、模型返回格式不对。异常机制把「正常流程」和「出错处理」分开，不用每步都 if 检查返回值。try 放可能出错的代码；except 接住指定异常；"
 ---
 
-参考结构：《Python 编程：从入门到实践（第三版）》第 10 章。提炼版见 `../提炼版/10-exceptions.md`。配套代码：`examples/stage0/10_exceptions.py`。讲解与例子均为自写。
+参考结构：《Python 编程：从入门到实践（第三版）》第 10 章。讲解与例子均为自写。
 
 ## 为什么需要异常
 

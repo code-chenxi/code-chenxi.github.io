@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 14
 slug: stage0-detail-14-modules
-summary: "提炼版见 ../提炼版/14-modules.md。配套代码：examples/stage0/14_modules.py。讲解与例子均为自写。"
+summary: "一个 .py 文件就是一个模块，文件名就是模块名。文件夹是包，传统上要放 __init__.py（可以是空的），Python 3.3+ 没有也能当命名空间包，但项目里加上更明确，__init__.py 里可以统一导出常用…"
 ---
 
-提炼版见 `../提炼版/14-modules.md`。配套代码：`examples/stage0/14_modules.py`。讲解与例子均为自写。
+讲解与例子均为自写。
 
 ## 模块与包
 

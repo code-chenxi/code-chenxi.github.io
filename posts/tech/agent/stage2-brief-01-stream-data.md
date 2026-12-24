@@ -44,8 +44,6 @@ def stream():
     return StreamingResponse(gen(), media_type='text/plain')
 ```
 
-完整可运行示例：`examples/stage2/01_stream_data.py`
-
 ## 易错提醒
 
 - yield 前 join 全部内容，假流式

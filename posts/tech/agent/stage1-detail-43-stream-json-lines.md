@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 45
 slug: stage1-detail-43-stream-json-lines
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/stream-json-lines/ 。配套示例：examples/stage1/43_stream_json_lines.p"
+summary: "模型生成回复是逐 token 出的，等全部生成完再返回，用户要干等。流式响应让服务端边产生边发送，客户端边收边显示。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/stream-json-lines/ 。配套示例：`examples/stage1/43_stream_json_lines.py`，提炼版见 `../提炼版/43-stream-json-lines.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/stream-json-lines/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 模型生成回复是逐 token 出的，等全部生成完再返回，用户要干等。流式响应让服务端**边产生边发送**，客户端边收边显示。
 JSON Lines 格式：一行一个完整 JSON 对象，Content-Type 为 `application/jsonl`。FastAPI 0.134 起原生支持，路由里用 `yield` 代替 `return`。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from collections.abc import AsyncIterable
@@ -84,7 +84,7 @@ with httpx.stream("POST", url, json={...}) as r:
 
 ## 示例验证点
 
-配套示例模拟模型逐块产出，验证：响应 Content-Type 是 `application/jsonl`；按行解析得到 3 个条目且顺序、内容正确；同步 `Iterable` 版接口同样可用。TestClient 会把流读完再返回，所以它验证的是格式与内容，逐块到达的时序要在真实 uvicorn + httpx 流式读取下感受。
+示例模拟模型逐块产出，验证：响应 Content-Type 是 `application/jsonl`；按行解析得到 3 个条目且顺序、内容正确；同步 `Iterable` 版接口同样可用。TestClient 会把流读完再返回，所以它验证的是格式与内容，逐块到达的时序要在真实 uvicorn + httpx 流式读取下感受。
 
 ## 常见坑
 

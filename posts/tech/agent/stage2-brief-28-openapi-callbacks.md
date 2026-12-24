@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/openapi-callbacks/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/openapi-callbacks/
-示例：`examples/stage2/28_openapi_callbacks.py`
 
 ## 一句话
 **callbacks 是写进 OpenAPI 文档的契约：声明「任务完成后我会回调你这个地址」，框架不会替你真发。**

@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 21
 slug: stage1-brief-19-response-status-code
-summary: "提炼版。详细版见 ../详细版/19-response-status-code.md。"
+summary: "状态码是接口契约的一部分：创建回 201、已受理回 202、删除无内容回 204，在装饰器里用 status_code= 声明。默认成功码是 200，但语义不对时要改：新建资源 201 Created 是最常见的修正。"
 ---
 
-提炼版。详细版见 `../详细版/19-response-status-code.md`。
-配套代码：`examples/stage1/19_response_status_code.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/response-status-code/
 
 ## 一句话

@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 16
 slug: stage0-detail-16-http
-summary: "提炼版见 ../提炼版/16-http.md。配套代码：examples/stage0/16_http.py（本地演示，不联网）。讲解均为自写。"
+summary: "HTTP 是客户端与服务端之间的一问一答：请求 = 方法 + 路径 + 头 + 体；响应 = 状态码 + 头 + 体。头是键值对元数据，体是真正数据。"
 ---
 
-提炼版见 `../提炼版/16-http.md`。配套代码：`examples/stage0/16_http.py`（本地演示，不联网）。讲解均为自写。
+讲解均为自写。
 
 ## 请求与响应
 

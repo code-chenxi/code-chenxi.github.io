@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 13
 slug: stage0-detail-13-async
-summary: "提炼版见 ../提炼版/13-async.md。配套代码：examples/stage0/13_async.py。讲解与例子均为自写。"
+summary: "调模型 API 一次等 2 秒，同步写法这 2 秒程序什么都不干。十个请求排队就是 20 秒。async 的思路：等待时让出执行权，单线程里轮流推进多个任务，总时间接近最慢的那个。"
 ---
 
-提炼版见 `../提炼版/13-async.md`。配套代码：`examples/stage0/13_async.py`。讲解与例子均为自写。
+讲解与例子均为自写。
 
 ## 问题：等待浪费
 

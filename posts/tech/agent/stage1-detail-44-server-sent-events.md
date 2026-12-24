@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 46
 slug: stage1-detail-44-server-sent-events
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/server-sent-events/ 。配套示例：examples/stage1/44_server_sent_events"
+summary: "SSE（Server-Sent Events）是浏览器原生支持的服务端推送格式：text/event-stream，前端用 EventSource 订阅，断线自动重连。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/server-sent-events/ 。配套示例：`examples/stage1/44_server_sent_events.py`，提炼版见 `../提炼版/44-server-sent-events.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/server-sent-events/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 SSE（Server-Sent Events）是浏览器原生支持的服务端推送格式：`text/event-stream`，前端用 `EventSource` 订阅，断线自动重连。
 FastAPI 0.135 起原生支持：路由 yield 条目并声明 `response_class=EventSourceResponse`，其余和 JSON Lines 几乎一样。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from collections.abc import AsyncIterable
@@ -93,7 +93,7 @@ async def stream_items(last_event_id: Annotated[int | None, Header()] = None):
 
 ## 示例验证点
 
-配套示例验证：POST 聊天流的响应 Content-Type 为 `text/event-stream`，文本含 `event: token` 与结束哨兵 `[DONE]`；带 `Last-Event-ID` 请求续传接口，只收到之后的事件。解析时按空行切事件、按行拆字段，和浏览器做的事一致。
+示例验证：POST 聊天流的响应 Content-Type 为 `text/event-stream`，文本含 `event: token` 与结束哨兵 `[DONE]`；带 `Last-Event-ID` 请求续传接口，只收到之后的事件。解析时按空行切事件、按行拆字段，和浏览器做的事一致。
 
 ## 常见坑
 

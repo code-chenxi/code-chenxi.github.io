@@ -40,8 +40,6 @@ def echo() -> dict:
     return {"echo": True}
 ```
 
-完整可运行示例：`examples/stage1/01_first_steps.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - app.py 里 `app = FastAPI(title="Mock Agent")` 加 `/health`、`/agent` 两个装饰器，就是这一节的全部骨架。

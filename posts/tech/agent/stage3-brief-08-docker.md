@@ -52,4 +52,4 @@ summary: "官方链接：https://fastapi.tiangolo.com/deployment/docker/"
 
 ## 示例
 
-运行 `examples/stage3/08_docker.py`：本地生成 Dockerfile 与 compose 片段并校验关键指令，注明未真构建（虚拟机无 Docker）。
+示例：本地生成 Dockerfile 与 compose 片段并校验关键指令，注明未真构建（虚拟机无 Docker）。

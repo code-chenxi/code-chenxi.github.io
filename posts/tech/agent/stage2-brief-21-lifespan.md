@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/lifespan/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/lifespan/
-示例：`examples/stage2/21_lifespan.py`
 
 ## 一句话
 **应用启动时建一次、关闭时释放一次的资源（连接池、模型客户端、缓存），放在 lifespan 里，不要每次请求重建。**

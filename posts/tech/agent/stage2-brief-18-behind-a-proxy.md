@@ -35,8 +35,6 @@ app = FastAPI(root_path='/api')
 # 内部路由 /chat，对外 /api/chat，url_for 自动带 /api
 ```
 
-完整可运行示例：`examples/stage2/18_behind_a_proxy.py`
-
 ## 易错提醒
 
 - root_path 与 proxy_pass 剥前缀方式不配套，404 或文档坏

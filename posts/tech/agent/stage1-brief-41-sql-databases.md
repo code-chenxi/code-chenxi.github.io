@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 43
 slug: stage1-brief-41-sql-databases
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/sql-databases/ 。配套示例：examples/stage1/41_sql_databases.py，详细版见 ."
+summary: "Agent 的会话历史、工具调用记录都要落库。这一节用 SQLAlchemy 把模型（表结构）、会话（连接）、Schema（接口形状）三件事分清。引擎与会话分工：create_engine 管连接池（全应用一个）；"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/sql-databases/ 。配套示例：`examples/stage1/41_sql_databases.py`，详细版见 `../详细版/41-sql-databases.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/sql-databases/。
 
 ## 一句话理解
 

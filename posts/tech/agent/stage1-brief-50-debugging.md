@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 52
 slug: stage1-brief-50-debugging
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/debugging/ 。配套示例：examples/stage1/50_debugging.py，详细版见 ../详细版/50"
+summary: "接口不对时别靠猜。调试三件套：看状态码与 detail、打日志、下断点。FastAPI 的校验错误和异常信息本身就写得很清楚，先读它。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/debugging/ 。配套示例：`examples/stage1/50_debugging.py`，详细版见 `../详细版/50-debugging.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/debugging/。
 
 ## 一句话理解
 

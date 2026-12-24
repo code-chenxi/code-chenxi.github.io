@@ -50,4 +50,4 @@ summary: "httpx 是现代 Python HTTP 客户端，同步/异步双模式，是�
 
 ## 示例
 
-运行 `examples/stage4/02_httpx.py`：用 MockTransport 模拟接口响应，演示同步/异步调用与超时配置，不真连网络。
+示例：用 MockTransport 模拟接口响应，演示同步/异步调用与超时配置，不真连网络。

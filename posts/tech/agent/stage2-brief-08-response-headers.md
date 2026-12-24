@@ -37,8 +37,6 @@ def chat(response: Response):
     return {...}
 ```
 
-完整可运行示例：`examples/stage2/08_response_headers.py`
-
 ## 易错提醒
 
 - 把敏感信息放响应头

@@ -11,7 +11,6 @@ summary: "HTTPBasic 是最古老的认证：浏览器弹窗输账号密码，bas
 ---
 
 > 官方：https://fastapi.tiangolo.com/advanced/security-http-basic-auth/
-> 提炼版：`docs/learning/stages/stage2/提炼版/13-security-http-basic-auth.md`，示例：`examples/stage2/13_security_http_basic_auth.py`
 
 ## 这节解决什么问题
 
@@ -92,7 +91,7 @@ Basic 没有过期、没有 scope、登出困难。用户量一上来就换 OAut
 
 本节不是孤立技巧：往前它复用阶段1的路径操作、依赖注入与响应模型，往后它会被安全、中间件、子应用与代理部署反复用到。学的时候把接口分层想清楚——装饰器管契约、依赖管前置、函数管业务、响应管输出——后面每一节都是在某一层上做文章。
 
-如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看详细版对应小节，不要提前把复杂写法塞进主干代码。
+如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看对应小节，不要提前把复杂写法塞进主干代码。
 
 ## 验收标准
 
@@ -106,4 +105,4 @@ Basic 没有过期、没有 scope、登出困难。用户量一上来就换 OAut
 - [ ] 能写 HTTPBasic 保护接口
 - [ ] 知道 compare_digest 的原因
 - [ ] 说清 Basic 的适用边界
-- [ ] 示例 `examples/stage2/13_security_http_basic_auth.py` 能独立跑通并看懂每条断言
+- [ ] 示例能独立跑通并看懂每条断言

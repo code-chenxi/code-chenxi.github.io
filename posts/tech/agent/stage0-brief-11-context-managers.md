@@ -7,10 +7,9 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 11
 slug: stage0-brief-11-context-managers
-summary: "提炼版。详细版见 ../详细版/11-context-managers.md。配套代码：examples/stage0/11_context_managers.py。"
+summary: "with 保证资源用完自动释放，哪怕中途报错：with open(\"a.txt\") as f: 块结束自动关文件。"
 ---
 
-提炼版。详细版见 `../详细版/11-context-managers.md`。配套代码：`examples/stage0/11_context_managers.py`。
 
 - `with` 保证资源用完自动释放，哪怕中途报错：`with open("a.txt") as f:` 块结束自动关文件。
 - 原理：对象实现 `__enter__`（进入时调用，返回值赋给 as 变量）和 `__exit__`（退出时调用，负责清理）。

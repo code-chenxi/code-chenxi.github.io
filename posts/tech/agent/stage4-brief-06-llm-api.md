@@ -50,4 +50,4 @@ summary: "LLM 接口的主流形态是 Chat Completions：发消息数组、收�
 
 ## 示例
 
-运行 `examples/stage4/06_llm_api.py`：mock 模拟 Chat Completions 请求/响应、Tool Calling 与结构化输出校验，不真连模型。
+示例：mock 模拟 Chat Completions 请求/响应、Tool Calling 与结构化输出校验，不真连模型。

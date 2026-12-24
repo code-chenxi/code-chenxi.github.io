@@ -31,7 +31,6 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
-
 @app.get("/")
 async def root():
     return {"message": "Hello World"}
@@ -56,18 +55,15 @@ async def root():
 ```python
 import asyncio
 
-
 async def hello():
     print("开始等待")
     await asyncio.sleep(1)
     print("等待结束")
     return "Hello World"
 
-
 async def main():
     result = await hello()
     print(result)
-
 
 asyncio.run(main())
 ```
@@ -113,13 +109,11 @@ uv run python async_demo.py
 import asyncio
 from time import perf_counter
 
-
 async def fetch(name):
     print(f"开始 {name}")
     await asyncio.sleep(1)
     print(f"完成 {name}")
     return name
-
 
 async def main():
     start = perf_counter()
@@ -132,7 +126,6 @@ async def main():
     results = await asyncio.gather(fetch("A"), fetch("B"))
     print("并发结果：", results)
     print(f"并发耗时：{perf_counter() - start:.2f} 秒")
-
 
 asyncio.run(main())
 ```
@@ -181,16 +174,13 @@ Python 3.11 起还提供 `asyncio.TaskGroup`：退出任务组时会等待组内
 import asyncio
 import time
 
-
 def blocking_read():
     time.sleep(1)
     return "读取完成"
 
-
 async def main():
     result = await asyncio.to_thread(blocking_read)
     print(result)
-
 
 asyncio.run(main())
 ```
@@ -223,14 +213,12 @@ FastAPI 调用普通 `def` 路径操作函数时，会在线程池中运行它�
 ```python
 import asyncio
 
-
 async def main():
     try:
         async with asyncio.timeout(0.1):
             await asyncio.sleep(1)
     except TimeoutError:
         print("等待超时")
-
 
 asyncio.run(main())
 ```

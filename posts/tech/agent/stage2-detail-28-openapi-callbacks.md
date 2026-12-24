@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/openapi-callbacks/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/openapi-callbacks/
-示例：`examples/stage2/28_openapi_callbacks.py`
 
 ## 1. 场景：异步任务的完成通知
 有些任务跑得久：提交请求不能干等几分钟。常见模式是提交立刻返回 task_id，任务完成后服务端主动 POST 一个通知到对方给的 callback_url。问题是：这个通知的地址格式、请求体结构、期望响应，对方怎么知道？OpenAPI callbacks 就是把这份契约写进接口文档，和普通接口定义放在一起，对方看文档就能实现接收端。

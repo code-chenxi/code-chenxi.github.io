@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 33
 slug: stage1-brief-31-dependencies-dependencies-in-path-operation-decorators
-summary: "提炼版。详细版见 ../详细版/31-dependencies-dependencies-in-path-operation-decorators.md。"
+summary: "只校验、不要返回值的依赖放进装饰器 dependencies=[...] 列表，接口签名保持干净，校验照常拦截。"
 ---
 
-提炼版。详细版见 `../详细版/31-dependencies-dependencies-in-path-operation-decorators.md`。
-配套代码：`examples/stage1/31_dependencies_dependencies_in_path_operation_decorators.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-in-path-operation-decorators/
 
 ## 一句话

@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 22
 slug: stage1-brief-20-request-forms
-summary: "提炼版。详细版见 ../详细版/20-request-forms.md。"
+summary: "表单是另一种请求体编码（application/x-www-form-urlencoded），字段用 Form() 声明，OAuth2 登录接口就是它。JSON 接口字段靠模型或裸参数推断；"
 ---
 
-提炼版。详细版见 `../详细版/20-request-forms.md`。
-配套代码：`examples/stage1/20_request_forms.py`（TestClient 自测，直接运行；需 python-multipart）。
 官方链接：https://fastapi.tiangolo.com/tutorial/request-forms/
 
 ## 一句话

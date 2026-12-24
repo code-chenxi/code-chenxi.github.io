@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/testing-dependencies/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/testing-dependencies/
-示例：`examples/stage2/25_testing_dependencies.py`
 
 ## 一句话
 **测试时用 `app.dependency_overrides[原依赖] = 假依赖` 把真模型/真数据库换掉，测完清掉。**

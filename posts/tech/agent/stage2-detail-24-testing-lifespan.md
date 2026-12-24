@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/testing-lifespan/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/testing-lifespan/
-示例：`examples/stage2/24_testing_lifespan.py`
 
 ## 1. 核心事实：with 才触发
 TestClient 是 Starlette 提供的进程内客户端。它发不发 lifespan 事件，取决于用法：

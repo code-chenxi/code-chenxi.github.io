@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 43
 slug: stage1-detail-41-sql-databases
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/sql-databases/ 。配套示例：examples/stage1/41_sql_databases.py，提炼版见 ."
+summary: "Agent 的会话历史、工具调用记录都要落库。这一节用 SQLAlchemy 把模型（表结构）、会话（连接）、Schema（接口形状）三件事分清。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/sql-databases/ 。配套示例：`examples/stage1/41_sql_databases.py`，提炼版见 `../提炼版/41-sql-databases.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/sql-databases/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 Agent 的会话历史、工具调用记录都要落库。这一节用 SQLAlchemy 把**模型（表结构）、会话（连接）、Schema（接口形状）**三件事分清。
 官方教程现以 SQLModel 为主线，本材料用已装的 SQLAlchemy 2.0 写法，概念一一对应：表模型、引擎、会话依赖、CRUD 路由。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from sqlalchemy import ForeignKey, create_engine
@@ -110,7 +110,7 @@ def create_message(cid: int, payload: MessageCreate,
 
 ## 示例验证点
 
-配套示例用 SQLite 内存库（StaticPool 保证同一连接）建会话与消息表，验证：建会话 201、往会话加两条消息、按会话查消息列表分页、给不存在的会话加消息 404。内存库跑完即弃，不污染项目目录，测试里也推荐这套（49 节）。
+示例用 SQLite 内存库（StaticPool 保证同一连接）建会话与消息表，验证：建会话 201、往会话加两条消息、按会话查消息列表分页、给不存在的会话加消息 404。内存库跑完即弃，不污染项目目录，测试里也推荐这套（49 节）。
 
 ## 常见坑
 

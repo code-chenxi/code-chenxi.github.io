@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 47
 slug: stage1-detail-45-background-tasks
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/background-tasks/ 。配套示例：examples/stage1/45_background_tasks.py，"
+summary: "发通知、写日志、清理临时文件这类事不该让用户等。BackgroundTasks 让响应先返回，任务在响应发出后于同一进程内执行。它适合轻量、丢了也不致命的活；关键业务和长任务要用真正的任务队列。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/background-tasks/ 。配套示例：`examples/stage1/45_background_tasks.py`，提炼版见 `../提炼版/45-background-tasks.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/background-tasks/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 发通知、写日志、清理临时文件这类事不该让用户等。`BackgroundTasks` 让响应先返回，任务在**响应发出后**于同一进程内执行。
 它适合轻量、丢了也不致命的活；关键业务和长任务要用真正的任务队列。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from fastapi import BackgroundTasks, FastAPI
@@ -63,7 +63,7 @@ BackgroundTasks 没有持久化、没有重试、没有监控：进程重启丢�
 
 ## 示例验证点
 
-配套示例把通知写进临时目录文件，验证：接口立即返回受理消息；请求完成后文件里已有通知内容（TestClient 会等后台任务跑完再返回，所以能断言）；登记两个任务时顺序正确。真实 uvicorn 下任务在响应后执行，时序与 TestClient 略有不同，理解这点别写依赖时序的断言到生产代码里。
+示例把通知写进临时目录文件，验证：接口立即返回受理消息；请求完成后文件里已有通知内容（TestClient 会等后台任务跑完再返回，所以能断言）；登记两个任务时顺序正确。真实 uvicorn 下任务在响应后执行，时序与 TestClient 略有不同，理解这点别写依赖时序的断言到生产代码里。
 
 ## 传参注意事项：别传请求期对象
 

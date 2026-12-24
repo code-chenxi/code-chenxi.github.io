@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/fastapi-cli/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/fastapi-cli/
-示例：`examples/stage2/36_fastapi_cli.py`（本地模拟，未真启动服务器）
 
 ## 1. 它是什么
 FastAPI CLI 是官方提供的命令行工具，封装 uvicorn 的常用启动方式：不用记 `uvicorn app:app --reload --host ...` 一串参数，一条 `fastapi dev` 就起开发服务器。它随 `fastapi[standard]` 安装，standard extras 含 uvicorn、CLI 依赖等「开箱即用」套装。本机学习环境只装了 fastapi 本体，直接跑 `fastapi` 命令会提示安装 standard（实测确认），示例因此只打印命令对照、不真启动，避免占端口也避免假装跑通。

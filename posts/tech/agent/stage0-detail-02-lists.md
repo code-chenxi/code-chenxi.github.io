@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 2
 slug: stage0-detail-02-lists
-summary: "参考结构：《Python 编程：从入门到实践（第三版）》第 3、4 章。提炼版见 ../提炼版/02-lists.md。配套代码：examples/stage0/02_lists.py。讲解与例子均为自写。"
+summary: "列表用方括号装一组有序元素，元素可以是任何类型，也可以混装：下标从 0 开始：tools[0] 是第一个，tools[-1] 是最后一个，tools[-2] 是倒数第二个。越界访问抛 IndexError。"
 ---
 
-参考结构：《Python 编程：从入门到实践（第三版）》第 3、4 章。提炼版见 `../提炼版/02-lists.md`。配套代码：`examples/stage0/02_lists.py`。讲解与例子均为自写。
+参考结构：《Python 编程：从入门到实践（第三版）》第 3、4 章。讲解与例子均为自写。
 
 ## 列表是什么
 

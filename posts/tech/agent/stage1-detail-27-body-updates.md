@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 29
 slug: stage1-detail-27-body-updates
-summary: "详细版。提炼版见 ../提炼版/27-body-updates.md。"
+summary: "能说清 PUT 全量替换与 PATCH 部分更新的语义区别。会用全可选模型 + exclude_unset 实现正确的 PATCH。理解「没传」与「传了 null」的区别及测试覆盖点。"
 ---
 
-详细版。提炼版见 `../提炼版/27-body-updates.md`。
-配套代码：`examples/stage1/27_body_updates.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/body-updates/
 
 ## 学习目标

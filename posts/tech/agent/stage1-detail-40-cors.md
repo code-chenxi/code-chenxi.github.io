@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 42
 slug: stage1-detail-40-cors
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/cors/ 。配套示例：examples/stage1/40_cors.py，提炼版见 ../提炼版/40-cors.md。讲"
+summary: "浏览器同源策略默认禁止网页跨域调接口。CORS 是服务端通过响应头主动放行指定来源的机制，只影响浏览器，不影响 curl 和后端调用。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/cors/ 。配套示例：`examples/stage1/40_cors.py`，提炼版见 `../提炼版/40-cors.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/cors/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 浏览器同源策略默认禁止网页跨域调接口。CORS 是服务端通过响应头**主动放行**指定来源的机制，只影响浏览器，不影响 curl 和后端调用。
 FastAPI 用内置 `CORSMiddleware` 配置允许的来源、方法、请求头，预检请求由它自动应答。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from fastapi import FastAPI
@@ -76,7 +76,7 @@ CORS 放行只代表浏览器愿意把响应交给 JS，不代表请求可信。
 
 ## 示例验证点
 
-配套示例用 TestClient 模拟浏览器：带白名单 Origin 的预检 OPTIONS 应返回放行头；带陌生 Origin 的预检不应出现放行头；真请求带 Origin 时响应带 `Access-Control-Allow-Origin` 且回显具体域名而非 `*`（因为开了凭据）。
+示例用 TestClient 模拟浏览器：带白名单 Origin 的预检 OPTIONS 应返回放行头；带陌生 Origin 的预检不应出现放行头；真请求带 Origin 时响应带 `Access-Control-Allow-Origin` 且回显具体域名而非 `*`（因为开了凭据）。
 
 ## 常见坑
 

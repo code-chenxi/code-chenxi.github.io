@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 4
 slug: stage0-detail-04-dictionaries
-summary: "参考结构：《Python 编程：从入门到实践（第三版）》第 6 章。提炼版见 ../提炼版/04-dictionaries.md。配套代码：examples/stage0/04_dictionaries.py。讲解与例子"
+summary: "字典用键值对存数据，靠键查找，不靠下标：键必须是不可变类型（字符串、数字、元组），值可以是任何类型。字典保持插入顺序（Python 3.7+），遍历时按写入先后。"
 ---
 
-参考结构：《Python 编程：从入门到实践（第三版）》第 6 章。提炼版见 `../提炼版/04-dictionaries.md`。配套代码：`examples/stage0/04_dictionaries.py`。讲解与例子均为自写。
+参考结构：《Python 编程：从入门到实践（第三版）》第 6 章。讲解与例子均为自写。
 
 ## 字典是什么
 

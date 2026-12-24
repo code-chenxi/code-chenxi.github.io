@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/opentelemetry/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/opentelemetry/
-示例：`examples/stage2/22_opentelemetry.py`（本地模拟 span，未真连 collector）
 
 ## 一句话
 **OpenTelemetry 给一次请求一条 trace_id，把它经过的每个环节串成 span 链，慢在哪、错在哪一眼可见。**

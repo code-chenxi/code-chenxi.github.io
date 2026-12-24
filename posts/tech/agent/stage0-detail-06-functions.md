@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 6
 slug: stage0-detail-06-functions
-summary: "参考结构：《Python 编程：从入门到实践（第三版）》第 8 章。提炼版见 ../提炼版/06-functions.md。配套代码：examples/stage0/06_functions.py。讲解与例子均为自写。"
+summary: "def 登记做法、定义时不执行，调用时才跑函数体。函数名蛇形命名，动词开头。紧跟 def 的三引号字符串是文档字符串（docstring），说明函数干什么，编辑器悬停会显示。参数是函数接收数据的入口，调用时传的值叫实参。"
 ---
 
-参考结构：《Python 编程：从入门到实践（第三版）》第 8 章。提炼版见 `../提炼版/06-functions.md`。配套代码：`examples/stage0/06_functions.py`。讲解与例子均为自写。
+参考结构：《Python 编程：从入门到实践（第三版）》第 8 章。讲解与例子均为自写。
 
 ## 定义与调用
 

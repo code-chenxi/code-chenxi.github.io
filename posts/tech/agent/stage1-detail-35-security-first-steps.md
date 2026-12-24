@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 37
 slug: stage1-detail-35-security-first-steps
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/security-first-steps/ 。配套示例：examples/stage1/35_security_first_s"
+summary: "这一节先不验真假，只把 OAuth2 密码模式的形状搭出来：客户端拿用户名密码换 token，之后每个请求在请求头里带 token。理解形状之后，后面三节才逐步把假 token 换成真校验、真哈希、真 JWT。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/security-first-steps/ 。配套示例：`examples/stage1/35_security_first_steps.py`，提炼版见 `../提炼版/35-security-first-steps.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/security-first-steps/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 这一节先不验真假，只把 OAuth2 密码模式的**形状**搭出来：客户端拿用户名密码换 token，之后每个请求在请求头里带 token。
 理解形状之后，后面三节才逐步把假 token 换成真校验、真哈希、真 JWT。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 from typing import Annotated
@@ -79,7 +79,7 @@ async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):
 
 ## 用 TestClient 走完整流程
 
-配套示例用 TestClient 演示三步：不带头访问 `/items/` 得 401；表单登录 `/token` 拿到 token；带 `Authorization: Bearer <token>` 再访问得 200。自己跑一遍，比看图更能记住请求头长什么样。真实项目里登录接口还必须走 HTTPS，否则密码和 token 在网络上是明文。
+示例用 TestClient 演示三步：不带头访问 `/items/` 得 401；表单登录 `/token` 拿到 token；带 `Authorization: Bearer <token>` 再访问得 200。自己跑一遍，比看图更能记住请求头长什么样。真实项目里登录接口还必须走 HTTPS，否则密码和 token 在网络上是明文。
 
 ## 常见坑
 

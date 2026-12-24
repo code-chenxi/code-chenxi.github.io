@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）
 seriesOrder: 41
 slug: stage1-brief-39-middleware
-summary: "提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/middleware/ 。配套示例：examples/stage1/39_middleware.py，详细版见 ../详细版/"
+summary: "中间件是包在所有路由外面的一层：请求进来先过它，响应出去再过它。计时、日志、加响应头这类每个接口都要做的事放这里。和依赖的区别：依赖是某个路由主动声明的，中间件是全局无条件执行的，连 404 的请求也会经过。"
 ---
 
-提炼版。官方教程：https://fastapi.tiangolo.com/tutorial/middleware/ 。配套示例：`examples/stage1/39_middleware.py`，详细版见 `../详细版/39-middleware.md`。
+官方教程：https://fastapi.tiangolo.com/tutorial/middleware/。
 
 ## 一句话理解
 

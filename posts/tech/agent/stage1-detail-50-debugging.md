@@ -7,17 +7,17 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 52
 slug: stage1-detail-50-debugging
-summary: "详细版。官方教程：https://fastapi.tiangolo.com/tutorial/debugging/ 。配套示例：examples/stage1/50_debugging.py，提炼版见 ../提炼版/50"
+summary: "接口不对时别靠猜。调试三件套：看状态码与 detail、打日志、下断点。FastAPI 的校验错误和异常信息本身就写得很清楚，先读它。"
 ---
 
-详细版。官方教程：https://fastapi.tiangolo.com/tutorial/debugging/ 。配套示例：`examples/stage1/50_debugging.py`，提炼版见 `../提炼版/50-debugging.md`。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
+官方教程：https://fastapi.tiangolo.com/tutorial/debugging/。讲解与代码均为自写，示例里的用户、密钥、数据都是本地假数据。
 
 接口不对时别靠猜。调试三件套：**看状态码与 detail、打日志、下断点**。FastAPI 的校验错误和异常信息本身就写得很清楚，先读它。
 本节讲本地调试流程：uvicorn 热重载、breakpoint()、IDE 断点、TestClient 复现，以及哪些调试手段不能带上生产。
 
-## 代码骨架（与配套示例对应）
+## 代码骨架
 
-先看骨架再逐节拆解；完整可运行版在配套示例里，含断言验证。
+先看骨架，再逐节拆解。
 
 ```python
 import logging
@@ -76,7 +76,7 @@ INFO 记关键节点，WARNING 记可恢复异常，ERROR 记失败，DEBUG 记�
 
 ## 示例验证点
 
-配套示例演示：正常接口日志输出；故意抛异常的接口在 `raise_server_exceptions=False` 时返回 500 可断言；默认模式下异常直抛可捕获。breakpoint 用法写在注释里，本地取消注释即可体验 pdb，本示例自动运行不交互。
+示例演示：正常接口日志输出；故意抛异常的接口在 `raise_server_exceptions=False` 时返回 500 可断言；默认模式下异常直抛可捕获。breakpoint 用法写在注释里，本地取消注释即可体验 pdb，本示例自动运行不交互。
 
 ## 线上问题怎么查（不用断点）
 

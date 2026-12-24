@@ -11,7 +11,6 @@ summary: "Scope 是 token 的权限清单：登录时授予、接口处用 Secur
 ---
 
 > 官方：https://fastapi.tiangolo.com/advanced/security-oauth2-scopes/
-> 提炼版：`docs/learning/stages/stage2/提炼版/12-security-oauth2-scopes.md`，示例：`examples/stage2/12_security_oauth2_scopes.py`
 
 ## 这节解决什么问题
 
@@ -91,7 +90,7 @@ token = jwt.encode({'sub': user, 'scopes': granted}, SECRET)
 
 本节不是孤立技巧：往前它复用阶段1的路径操作、依赖注入与响应模型，往后它会被安全、中间件、子应用与代理部署反复用到。学的时候把接口分层想清楚——装饰器管契约、依赖管前置、函数管业务、响应管输出——后面每一节都是在某一层上做文章。
 
-如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看详细版对应小节，不要提前把复杂写法塞进主干代码。
+如果本节与项目当前进度暂时无关，先理解概念与坑，示例跑通即可；等真正用到时回看对应小节，不要提前把复杂写法塞进主干代码。
 
 ## 验收标准
 
@@ -105,4 +104,4 @@ token = jwt.encode({'sub': user, 'scopes': granted}, SECRET)
 - [ ] 能写带 scopes 的 Security 依赖
 - [ ] 分清 401/403
 - [ ] 知道 scope 授予时要取交集
-- [ ] 示例 `examples/stage2/12_security_oauth2_scopes.py` 能独立跑通并看懂每条断言
+- [ ] 示例能独立跑通并看懂每条断言

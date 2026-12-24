@@ -39,8 +39,6 @@ def check(key: str = Security(api_key)):
         raise HTTPException(401)
 ```
 
-完整可运行示例：`examples/stage2/11_security.py`
-
 ## 易错提醒
 
 - 密钥写死在代码里并提交

@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/async-tests/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/async-tests/
-示例：`examples/stage2/26_async_tests.py`
 
 ## 1. 为什么需要异步测试
 同步 TestClient 内部自己跑事件循环，async 接口照样能测，大多数用例够用。但它把异步世界压成同步调用，测不了：多个请求并发时状态串不串、客户端断开后服务端任务有没有取消、流式响应逐块到达的时序、超时与重试的真实时间行为。这些正是 Agent 应用最容易出问题的地方，所以需要能在事件循环里直接发请求的异步客户端。

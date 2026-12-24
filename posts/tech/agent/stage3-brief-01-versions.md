@@ -52,4 +52,4 @@ summary: "官方链接：https://fastapi.tiangolo.com/deployment/versions/"
 
 ## 示例
 
-运行 `examples/stage3/01_versions.py`：读取本机已装包版本，演示版本解析与「是否满足约束」的判断。
+示例：读取本机已装包版本，演示版本解析与「是否满足约束」的判断。

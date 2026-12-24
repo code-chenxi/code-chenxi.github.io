@@ -39,8 +39,6 @@ def list_calls(tag: Annotated[list[str], Query()] = []):
     return {"tag": tag}  # ?tag=calc&tag=search
 ```
 
-完整可运行示例：`examples/stage1/05_query_params_str_validations.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - Agent 历史搜索接口的 keyword 应限长（如 max_length=100），防止超长查询打爆日志/数据库。

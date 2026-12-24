@@ -7,11 +7,9 @@ column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）
 seriesOrder: 32
 slug: stage1-detail-30-dependencies-sub-dependencies
-summary: "详细版。提炼版见 ../提炼版/30-dependencies-sub-dependencies.md。"
+summary: "会把依赖链式组装成分层结构（资源 → 身份 → 权限）。理解同一请求内依赖结果缓存与 use_cache=False 的用途。能区分 401/403 并在对应层抛出。"
 ---
 
-详细版。提炼版见 `../提炼版/30-dependencies-sub-dependencies.md`。
-配套代码：`examples/stage1/30_dependencies_sub_dependencies.py`（TestClient 自测，直接运行）。
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-sub-dependencies/
 
 ## 学习目标

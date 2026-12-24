@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 11
 slug: stage0-detail-11-context-managers
-summary: "提炼版见 ../提炼版/11-context-managers.md。配套代码：examples/stage0/11_context_managers.py。讲解与例子均为自写。"
+summary: "文件打开要关、连接要还、锁要解。手动写容易忘，中途报错更忘：能进 with 的对象实现了两个特殊方法：__enter__ 进入时调用，返回值赋给 as 后的变量；"
 ---
 
-提炼版见 `../提炼版/11-context-managers.md`。配套代码：`examples/stage0/11_context_managers.py`。讲解与例子均为自写。
+讲解与例子均为自写。
 
 ## 问题：资源要释放
 

@@ -52,4 +52,4 @@ summary: "官方链接：https://fastapi.tiangolo.com/deployment/fastapicloud/"
 
 ## 示例
 
-运行 `examples/stage3/02_fastapicloud.py`：本地模拟生成部署前配置清单并校验 app 入口可导入，不真连任何平台。
+示例：本地模拟生成部署前配置清单并校验 app 入口可导入，不真连任何平台。

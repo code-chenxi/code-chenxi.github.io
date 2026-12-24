@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 5
 slug: stage0-detail-05-input-and-while
-summary: "参考结构：《Python 编程：从入门到实践（第三版）》第 7 章。提炼版见 ../提炼版/05-input-and-while.md。配套代码：examples/stage0/05_input_and_while.py"
+summary: "input() 返回值永远是字符串，哪怕用户输入的是数字。不转就做算术会报错或得到字符串拼接。转换失败（用户输了字母）抛 ValueError，真实程序要捕获处理（阶段 0 后面异常处理）。"
 ---
 
-参考结构：《Python 编程：从入门到实践（第三版）》第 7 章。提炼版见 `../提炼版/05-input-and-while.md`。配套代码：`examples/stage0/05_input_and_while.py`（用预置输入模拟，可直接运行）。讲解与例子均为自写。
+参考结构：《Python 编程：从入门到实践（第三版）》第 7 章。讲解与例子均为自写。
 
 ## input() 拿用户输入
 

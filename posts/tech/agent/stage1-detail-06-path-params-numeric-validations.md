@@ -61,7 +61,7 @@ limit:   Annotated[int, Query(ge=1, le=100)] = 10  # 问号后
 
 ## 完整示例
 
-运行 `examples/stage1/06_path_params_numeric_validations.py`，它用 TestClient 自测并打印结果，核心片段：
+示例中，它用 TestClient 自测并打印结果，核心片段：
 
 ```python
 from typing import Annotated

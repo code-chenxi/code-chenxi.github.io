@@ -38,8 +38,6 @@ class CSVResponse(Response):
         return ('\n'.join(rows)).encode()
 ```
 
-完整可运行示例：`examples/stage2/05_custom_response.py`
-
 ## 易错提醒
 
 - render 返回 str 而非 bytes

@@ -36,8 +36,6 @@ def run(req: AgentRequest, importance: Annotated[int, Body(ge=1, le=5)]):
 # 请求体: {"req": {"text": "..."}, "importance": 3}  # 注意 req 被嵌入
 ```
 
-完整可运行示例：`examples/stage1/08_body_multiple_params.py`（TestClient 自测，直接运行看输出）。
-
 ## 项目对照（agent-starter）
 
 - 若 /agent 将来要同时传请求和上下文（如 user 模型+request 模型），就是多参数请求体，调用方要按参数名套键。

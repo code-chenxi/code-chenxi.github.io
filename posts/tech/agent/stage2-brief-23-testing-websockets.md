@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/testing-websockets/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/testing-websockets/
-示例：`examples/stage2/23_testing_websockets.py`
 
 ## 一句话
 **`client.websocket_connect(url)` 当上下文管理器用，在里面 send/receive 做断言，和测 HTTP 一样不开真端口。**

@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
 seriesOrder: 18
 slug: stage0-detail-18-rest
-summary: "提炼版见 ../提炼版/18-rest.md。配套代码：examples/stage0/18_rest.py（路由设计演示）。讲解均为自写。"
+summary: "REST 把系统里的一切看成资源，用 URL 定位资源，用 HTTP 方法表达动作：URL 用名词复数、不写动词：不要 /getUser、/deleteUser，动作交给方法。"
 ---
 
-提炼版见 `../提炼版/18-rest.md`。配套代码：`examples/stage0/18_rest.py`（路由设计演示）。讲解均为自写。
+讲解均为自写。
 
 ## 核心思想：资源 + 方法
 

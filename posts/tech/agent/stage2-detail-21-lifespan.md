@@ -11,7 +11,6 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/lifespan/"
 ---
 
 官方：https://fastapi.tiangolo.com/advanced/lifespan/
-示例：`examples/stage2/21_lifespan.py`
 
 ## 1. 为什么需要它
 有些资源的特点是：贵、全局一份、要优雅关闭。例如数据库连接池、httpx.AsyncClient（内部有连接池）、加载到内存的模型、工具注册表。若在每个请求里新建，等于每次重新握手建连；若用模块级全局变量硬建，又没人负责关闭、测试时也难替换。lifespan 就是框架给的「应用级 try/finally」：启动跑一段，运行期让出，关闭再跑一段。

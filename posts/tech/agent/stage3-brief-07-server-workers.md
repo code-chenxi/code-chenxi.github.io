@@ -52,4 +52,4 @@ summary: "官方链接：https://fastapi.tiangolo.com/deployment/server-workers/
 
 ## 示例
 
-运行 `examples/stage3/07_server_workers.py`：本地用多进程模拟 Worker 分发并对比单/多进程处理 CPU 任务的耗时。
+示例：本地用多进程模拟 Worker 分发并对比单/多进程处理 CPU 任务的耗时。

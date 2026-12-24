@@ -7,10 +7,10 @@ column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）
 seriesOrder: 2
 slug: stage0-brief-02-lists
-summary: "参考结构：《从入门到实践》第 3、4 章。配套代码：examples/stage0/02_lists.py。"
+summary: "列表用方括号装一组有序元素，下标从 0 开始，-1 是最后一个。下标越界抛 IndexError，看到它先查下标范围。lst.sort() 原地排序（改原列表），sorted(lst) 返回新列表不动原列表；"
 ---
 
-参考结构：《从入门到实践》第 3、4 章。配套代码：`examples/stage0/02_lists.py`。
+参考结构：《从入门到实践》第 3、4 章。
 
 ## 创建与访问
 
