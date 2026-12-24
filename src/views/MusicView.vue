@@ -39,7 +39,9 @@ const mode = ref('loop') // loop | shuffle | one
 const savedVol = Number(localStorage.getItem('music-volume'))
 const volume = ref(Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1 && localStorage.getItem('music-volume') !== null ? savedVol : 1)
 const muted = ref(false)
-const cur = computed(() => tracks.value[current.value] || null)
+const playingList = ref(null) // 正在播放的队列，与浏览中的列表解耦
+const queueTracks = computed(() => playingList.value?.tracks || [])
+const cur = computed(() => queueTracks.value[current.value] || null)
 const activeLyric = computed(() => {
   let idx = -1
   lyrics.value.forEach((l, i) => { if (progress.value >= l.time) idx = i })
@@ -145,12 +147,14 @@ function onMeta() {
   // 播放拿到真实时长后回填列表（搜索结果时长先估算、后校正）
   if (cur.value && a.duration > 60) cur.value.duration = Math.round(a.duration)
 }
-function play(i) {
-  if (current.value === i) { toggle(); return }
+function play(i, fromQueue = false) {
+  const list = fromQueue ? queueTracks.value : tracks.value
+  if (!fromQueue && playingList.value === active.value && current.value === i) { toggle(); return }
+  if (!fromQueue) playingList.value = active.value
   current.value = i
   progress.value = 0
-  duration.value = tracks.value[i]?.duration || 0
-  const tr = tracks.value[i]
+  duration.value = list[i]?.duration || 0
+  const tr = list[i]
   loadLyrics(tr.id)
   fetchCover(tr)
   const a = audio.value
@@ -165,13 +169,14 @@ function toggle() {
   if (a.paused) { a.play(); playing.value = true } else { a.pause(); playing.value = false }
 }
 function step(d) {
-  if (!tracks.value.length) return
-  if (mode.value === 'shuffle' && tracks.value.length > 1) {
+  const q = queueTracks.value.length ? queueTracks.value : tracks.value
+  if (!q.length) return
+  if (mode.value === 'shuffle' && q.length > 1) {
     let n = current.value
-    while (n === current.value) n = Math.floor(Math.random() * tracks.value.length)
-    play(n); return
+    while (n === current.value) n = Math.floor(Math.random() * q.length)
+    play(n, true); return
   }
-  play((current.value + d + tracks.value.length) % tracks.value.length)
+  play((current.value + d + q.length) % q.length, true)
 }
 function onEnded() {
   if (mode.value === 'one') { audio.value.currentTime = 0; audio.value.play().catch(() => {}); return }
@@ -185,8 +190,6 @@ function seek(e) {
   a.currentTime = ((e.clientX - rect.left) / rect.width) * duration.value
   progress.value = a.currentTime
 }
-function randomSong() { if (tracks.value.length) play(Math.floor(Math.random() * tracks.value.length)) }
-function cycleList() { if (playlists.value.length) setList((activeList.value + 1) % playlists.value.length) }
 // 全网搜索：GDStudio 免费 API（实测 CORS 可用，pages 分页），结果作为临时歌单可直接播放
 async function searchOnline(page = 1) {
   const kw = (page === 1 ? keyword.value : searchKw.value).trim()
@@ -203,8 +206,7 @@ async function searchOnline(page = 1) {
     if (old >= 0) playlists.value.splice(old, 1, list); else playlists.value.push(list)
     activeList.value = playlists.value.indexOf(list)
     searchKw.value = kw; searchPage.value = page; searchHasMore.value = d.length >= PAGE_SIZE
-    keyword.value = ''; current.value = -1; playing.value = false; lyrics.value = []
-    progress.value = 0; duration.value = 0; audio.value?.pause()
+    keyword.value = '' // 只切列表，不打断正在播放
     fetchCover(list.tracks[0])
     fillDurations(list.tracks)
   } catch { searchError.value = t('searchFail') } finally { searching.value = false }
@@ -241,9 +243,7 @@ async function fetchCover(tr) {
 }
 function setList(i) {
   if (i === activeList.value) return
-  activeList.value = i; keyword.value = ''; current.value = -1
-  playing.value = false; lyrics.value = []; progress.value = 0; duration.value = 0
-  audio.value?.pause()
+  activeList.value = i; keyword.value = '' // 只切浏览列表，播放队列不动
 }
 </script>
 
@@ -307,9 +307,9 @@ function setList(i) {
               <span class="col-dur">{{ t('duration') }}</span>
             </div>
             <div class="song-list">
-              <button v-for="{ tr, i } in shown" :key="tr.id + '-' + i" class="song-row" :class="{ active: i === current }" @click="play(i)">
+              <button v-for="{ tr, i } in shown" :key="tr.id + '-' + i" class="song-row" :class="{ active: cur && tr.id === cur.id }" @click="play(i)">
                 <span class="col-idx">
-                  <span v-if="i === current && playing" class="eq-mini"><i></i><i></i><i></i></span>
+                  <span v-if="cur && tr.id === cur.id && playing" class="eq-mini"><i></i><i></i><i></i></span>
                   <template v-else>{{ i + 1 }}</template>
                 </span>
                 <span class="col-name">
@@ -379,10 +379,6 @@ function setList(i) {
           </div>
         </div>
       </div>
-    </div>
-    <div class="float-btns">
-      <button class="float-btn" title="随机一首" @click="randomSong" v-html="ICONS.shuffle"></button>
-      <button class="float-btn" title="切换歌单" @click="cycleList" v-html="ICONS.list"></button>
     </div>
     <audio ref="audio" @timeupdate="progress = audio.currentTime"
       @loadedmetadata="onMeta"
@@ -779,4 +775,8 @@ function setList(i) {
   .song-list .empty-tip { background: transparent !important; border: none !important; box-shadow: none !important; color: rgba(255,255,255,.7) !important; }
 .search-pager { gap: 10px; }
 }
+/* 播放栏按钮统一：无圆底，选中态只变色 */
+.pb-btn, .pb-btn.on, .pb-btn.play { background: transparent; border: none; box-shadow: none; }
+.pb-btn.on { color: #ff9a62; opacity: 1; }
+.pb-btn:hover, .pb-btn.play:hover { background: rgba(255,255,255,.12); }
 </style>
