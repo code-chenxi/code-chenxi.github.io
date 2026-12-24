@@ -838,5 +838,13 @@ function setList(i) {
 .side-card__count { font-size: 11.5px; color: rgba(255,255,255,.55); }
 .viz { width: 100%; height: 54px; margin-top: 14px; display: block; }
 .music-page.immersive .viz { height: 84px; }
-@media (max-width: 820px) { .side-cards { grid-template-columns: repeat(4, 1fr); max-height: none; } }
+@media (max-width: 820px) {
+  .side-cards { grid-template-columns: repeat(4, 1fr); max-height: none; }
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .app-side { order: 0; } .app-main { order: 1; } .app-now { order: 2; }
+  .music-inner { padding-left: 14px; padding-right: 14px; max-width: 100vw; box-sizing: border-box; }
+  .side-card__cover { width: 40px; height: 40px; }
+  .list-head__actions { flex-wrap: wrap; }
+  .song-search { width: 150px; }
+}
 </style>
