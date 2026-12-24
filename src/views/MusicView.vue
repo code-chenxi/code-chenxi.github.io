@@ -41,9 +41,22 @@ const fmt = (s) => {
   if (!isFinite(s) || s < 0) return '0:00'
   return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 }
-const modeIcon = computed(() => ({ loop: '🔁', shuffle: '🔀', one: '🔂' }[mode.value]))
+const modeIcon = computed(() => ({ loop: 'repeat', shuffle: 'shuffle', one: 'repeat1' }[mode.value]))
 const modeLabel = computed(() => t('mode_' + mode.value))
 
+const ICONS = {
+  repeat: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+  repeat1: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/></svg>',
+  shuffle: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l10-12h4"/><path d="m18 4 2 2-2 2"/><path d="M2 6h4l2.5 3"/><path d="M13.5 15 16 18h4"/><path d="m18 16 2 2-2 2"/></svg>',
+  prev: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 9 12l10-8v16Z" fill="currentColor" stroke="none"/><path d="M5 5v14"/></svg>',
+  next: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4 10 8-10 8V4Z" fill="currentColor" stroke="none"/><path d="M19 5v14"/></svg>',
+  play: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="currentColor" stroke="none"/></svg>',
+  pause: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></svg>',
+  lyrics: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  vol: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>',
+  mute: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>',
+  list: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg>'
+}
 onMounted(async () => {
   try {
     const r = await fetch('/music.json')
@@ -185,7 +198,7 @@ function setList(i) {
               <h2 class="list-head__name">{{ active?.name || t('music') }}</h2>
               <p class="list-head__sub">{{ tracks.length }} {{ t('tracksUnit') }}</p>
               <div class="list-head__actions">
-                <button class="play-all" :disabled="!tracks.length" @click="play(0)">▶ {{ t('playAll') }}</button>
+                <button class="play-all" :disabled="!tracks.length" @click="play(0)"><span v-html="ICONS.play"></span>{{ t('playAll') }}</button>
                 <input v-model="keyword" class="song-search" type="search" :placeholder="t('searchSong')" />
               </div>
             </div>
@@ -251,24 +264,24 @@ function setList(i) {
           </div>
           <div class="pb-center">
             <div class="pb-controls">
-              <button class="pb-btn" :title="modeLabel" @click="cycleMode">{{ modeIcon }}</button>
-              <button class="pb-btn" @click="step(-1)">⏮</button>
-              <button class="pb-btn play" @click="toggle">{{ playing ? '⏸' : '▶' }}</button>
-              <button class="pb-btn" @click="step(1)">⏭</button>
-              <button class="pb-btn" :class="{ on: showLyrics }" :title="t('lyrics')" @click="showLyrics = !showLyrics">词</button>
+              <button class="pb-btn" :title="modeLabel" @click="cycleMode" v-html="ICONS[modeIcon]"></button>
+              <button class="pb-btn" @click="step(-1)" v-html="ICONS.prev"></button>
+              <button class="pb-btn play" @click="toggle" v-html="playing ? ICONS.pause : ICONS.play"></button>
+              <button class="pb-btn" @click="step(1)" v-html="ICONS.next"></button>
+              <button class="pb-btn" :class="{ on: showLyrics }" :title="t('lyrics')" @click="showLyrics = !showLyrics" v-html="ICONS.lyrics"></button>
             </div>
             <div class="pb-time">{{ fmt(progress) }} / {{ fmt(duration) }}<span v-if="cur"> · {{ modeLabel }}</span></div>
           </div>
           <div class="pb-volume">
-            <button class="pb-btn small" @click="muted = !muted">{{ muted || volume === 0 ? '🔇' : '🔊' }}</button>
+            <button class="pb-btn small" @click="muted = !muted" v-html="muted || volume === 0 ? ICONS.mute : ICONS.vol"></button>
             <input v-model.number="volume" class="vol" type="range" min="0" max="1" step="0.01" @input="muted = false" />
           </div>
         </div>
       </div>
     </div>
     <div class="float-btns">
-      <button class="float-btn" title="随机一首" @click="randomSong">🔀</button>
-      <button class="float-btn" title="切换歌单" @click="cycleList">🔁</button>
+      <button class="float-btn" title="随机一首" @click="randomSong" v-html="ICONS.shuffle"></button>
+      <button class="float-btn" title="切换歌单" @click="cycleList" v-html="ICONS.list"></button>
     </div>
     <audio ref="audio" @timeupdate="progress = audio.currentTime"
       @loadedmetadata="onMeta"
@@ -515,5 +528,42 @@ function setList(i) {
   .player-bar-wrap { bottom: 18px; width: calc(100vw - 32px); }
   .float-btns { right: 16px; bottom: 190px; }
   .song-row.active { background: #33a673; padding: 14px 15px; }
+}
+
+/* ===== 音乐馆打磨：歌词不切 / 播放栏呼吸 / 列表状态 / 图标统一 ===== */
+.ic { width: 22px; height: 22px; display: block; }
+.pb-btn, .float-btn { display: inline-flex; align-items: center; justify-content: center; color: #fff; }
+.pb-btn.play .ic { width: 30px; height: 30px; }
+.pb-btn.small .ic, .float-btn .ic { width: 20px; height: 20px; }
+.play-all { display: inline-flex; align-items: center; gap: 8px; }
+.play-all .ic { width: 16px; height: 16px; }
+.lyrics { height: 360px; padding: 150px 6px; box-sizing: border-box;
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); }
+.lyric-line { opacity: .55; transform-origin: center; }
+.lyric-line.active { opacity: 1; text-shadow: 0 4px 24px rgba(255,179,138,.45); }
+.player-bar-wrap { padding: 20px 26px 10px; border-radius: 24px; }
+.pb { gap: 28px; padding: 16px 0 12px; }
+.pb-controls { gap: 14px; }
+.pb-btn { border-radius: 50%; }
+.pb-btn:hover { background: rgba(255,255,255,.14); transform: translateY(-2px); }
+.pb-btn.play:hover { background: rgba(255,255,255,.16); }
+.pb-progress { height: 7px; margin: 0 4px; }
+.song-row { position: relative; transition: background .18s ease, transform .18s ease, padding .18s ease; }
+.song-row:hover { transform: translateX(4px); background: rgba(255,255,255,.14); }
+.song-row.active { background: linear-gradient(90deg, rgba(91,108,255,.42), rgba(255,154,98,.20)); }
+.song-row.active::before { content: ''; position: absolute; left: 0; top: 18%; height: 64%; width: 4px;
+  border-radius: 4px; background: linear-gradient(180deg, #8a5cf6, #ff9a62); }
+.song-row.active .song-name { color: #ffb38a; }
+.vinyl { box-shadow: 0 30px 70px rgba(0,0,0,.65), 0 0 80px rgba(138,92,246,.45); }
+.list-head__cover { box-shadow: 0 24px 50px rgba(0,0,0,.55), 0 0 44px rgba(138,92,246,.35); }
+@media (max-width: 820px) {
+  .lyrics { height: 230px; padding: 86px 4px; }
+  .player-bar-wrap { padding: 16px 16px 6px; }
+  .pb { gap: 10px; }
+  .song-row:hover { transform: none; }
+}
+.float-btns { bottom: 168px; }
+.play-all span { display: inline-flex; }
+@media (max-width: 820px) { .float-btns { bottom: 210px; }
 }
 </style>

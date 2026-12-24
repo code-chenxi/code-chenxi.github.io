@@ -610,5 +610,5 @@ body { -webkit-tap-highlight-color: transparent; }
   .row-item { min-height: 48px; }
 }
 
-/* 首页作者卡下移，与头条+说说行错开 */
-@media (min-width: 1101px) { .front-main--home .front-main__right { margin-top: 348px; } }
+/* 首页侧栏与头条+说说行顶部对齐，填满右侧不留大片空白 */
+@media (min-width: 1101px) { .front-main--home .front-main__right { margin-top: 0; } }
