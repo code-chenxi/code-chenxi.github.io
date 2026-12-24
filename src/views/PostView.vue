@@ -97,12 +97,12 @@ async function onBodyClick(e) {
       <span>{{ post.date }}</span>
       <span class="dot-sep">·</span>
       <span>{{ post.words }} {{ t('words') }}</span>
-      <span class="post-taxonomy">
-        <a class="tax-chip cat" :href="`#/category/${encodeURIComponent(post.category)}`">📁 {{ t('category') }} · {{ term(post.category) }}</a>
-        <a v-if="post.column" class="tax-chip col" :href="`#/column/${encodeURIComponent(post.column)}`">📚 {{ t('column') }} · {{ term(post.column) }}</a>
-        <a v-if="post.series" class="tax-chip ser" :href="`#/series/${encodeURIComponent(post.series)}`">🧵 {{ t('series') }} · {{ term(post.series) }}</a>
-        <a v-for="tag in post.tags" :key="tag" class="tax-chip tag" :href="`#/tag/${encodeURIComponent(tag)}`"># {{ term(tag) }}</a>
-      </span>
+    </div>
+    <div class="post-taxonomy">
+      <span class="tax-row"><a class="tax-chip cat" :href="`#/category/${encodeURIComponent(post.category)}`">📁 {{ t('category') }} · {{ term(post.category) }}</a></span>
+      <span v-if="post.column" class="tax-row"><a class="tax-chip col" :href="`#/column/${encodeURIComponent(post.column)}`">📚 {{ t('column') }} · {{ term(post.column) }}</a></span>
+      <span v-if="post.series" class="tax-row"><a class="tax-chip ser" :href="`#/series/${encodeURIComponent(post.series)}`">🧵 {{ t('series') }} · {{ term(post.series) }}</a></span>
+      <span v-if="post.tags.length" class="tax-row"><a v-for="tag in post.tags" :key="tag" class="tax-chip tag" :href="`#/tag/${encodeURIComponent(tag)}`"># {{ term(tag) }}</a></span>
     </div>
     <img loading="lazy" decoding="async" class="post-cover" :src="post.cover || randomCover(post)" alt="cover" @click="lightbox = $event.target.src" @error="$event.target.style.display = 'none'" />
     <div class="md-body" v-html="post.html" @click="onBodyClick"></div>
@@ -166,7 +166,8 @@ async function onBodyClick(e) {
   background: var(--front-card-bg); border-radius: 12px; padding: 36px 40px;
   box-shadow: var(--front-shadow-sm);
 }
-.post-taxonomy { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 6px; }
+.post-taxonomy { display: flex; flex-direction: column; gap: 8px; margin: -8px 0 24px; }
+.tax-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; transition: all .2s; }
 .tax-chip.cat { background: linear-gradient(120deg,#5b6cff,#8a5cf6); color: #fff; border-radius: 6px 14px 6px 6px; box-shadow: 0 3px 10px rgba(91,108,255,.35); }
 .tax-chip.col { background: rgba(16,185,129,.1); color: #0a9d74; border: 1.5px solid rgba(16,185,129,.45); border-radius: 4px; }
@@ -232,7 +233,8 @@ async function onBodyClick(e) {
   .toc-item.lv3 { padding-top: 9px; padding-bottom: 9px; }
 }
 .post-card { padding: 24px 18px; }
-  .post-taxonomy { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 6px; }
+  .post-taxonomy { display: flex; flex-direction: column; gap: 8px; margin: -8px 0 24px; }
+.tax-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; transition: all .2s; }
 .tax-chip.cat { background: linear-gradient(120deg,#5b6cff,#8a5cf6); color: #fff; border-radius: 6px 14px 6px 6px; box-shadow: 0 3px 10px rgba(91,108,255,.35); }
 .tax-chip.col { background: rgba(16,185,129,.1); color: #0a9d74; border: 1.5px solid rgba(16,185,129,.45); border-radius: 4px; }
