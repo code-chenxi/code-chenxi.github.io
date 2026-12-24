@@ -26,17 +26,6 @@ main, .gsc-comments-count, .gsc-reactions-count, .gsc-reactions-menu,
 .gsc-comment-box-tabs button { background: transparent !important; color: #c4bfe8 !important; border-color: rgba(167,139,250,.4) !important; }
 .gsc-comment-box-tabs button[aria-selected="true"] { background: #241f4a !important; color: #fff !important; }
 
-/* Reactions beside the comment count, same row on the left.
-   giscus base sets .gsc-reactions to flex-col + centered count, so
-   flex-direction must be overridden explicitly. */
-.gsc-comments { flex-direction: row !important; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 14px; }
-.gsc-header { order: 1; flex: 0 1 auto !important; display: flex; align-items: center; gap: 10px; }
-.gsc-reactions { order: 2; flex: 0 1 auto !important; flex-direction: row !important; align-items: center; justify-content: flex-start !important; gap: 8px; text-align: left !important; margin: 0; }
-.gsc-reactions-count { text-align: left !important; font-weight: 800; font-size: 14px; white-space: nowrap; }
-.gsc-reactions-menu { display: inline-flex !important; align-items: center; gap: 6px; }
-.gsc-reactions-button { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; }
-.gsc-social-reaction-summary-item { border-radius: 999px !important; padding: 2px 10px !important; }
-.gsc-comments > :not(.gsc-header):not(.gsc-reactions) { order: 3; flex: 1 1 100%; min-width: 0; }
 
 /* Owner badge -> red 站长 (CSS cannot read text; association badge only) */
 .gsc-comment-author .color-box-border-info,
@@ -58,3 +47,45 @@ main, .gsc-comments-count, .gsc-reactions-count, .gsc-reactions-menu,
 .gsc-comment-box-textarea:focus { border-color: #8a5cf6 !important; box-shadow: 0 0 0 3px rgba(138,92,246,.25), 0 8px 24px rgba(138,92,246,.18) !important; outline: none !important; }
 .gsc-comment-box-buttons button { padding: 8px 22px !important; }
 .gsc-comment-box-buttons .btn-primary:hover { filter: brightness(1.08); }
+
+/* Reactions off: site emoji picker replaces them (emoji go into comment text) */
+.gsc-reactions { display: none !important; }
+.gsc-comments { flex-direction: column !important; row-gap: 14px; }
+.gsc-header { order: 1; }
+.gsc-comments > :not(.gsc-header) { order: 2; width: 100%; min-width: 0; }
+.gsc-comments-count { font-weight: 800; }
+
+/* Sunrise comment box (dark) */
+.gsc-comment-box {
+  background: linear-gradient(160deg, #241f4a, #1b1838 70%) !important;
+  border: 1px solid rgba(167,139,250,.45) !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.gsc-comment-box-tabs {
+  background: linear-gradient(90deg, rgba(91,108,255,.22), rgba(168,85,247,.22), rgba(255,154,98,.18)) !important;
+  border-bottom: 1px solid rgba(167,139,250,.35) !important;
+}
+.gsc-comment-box-tabs button { color: #a8a3d1 !important; background: transparent !important; border-color: transparent !important; }
+.gsc-comment-box-tabs button[aria-selected="true"] {
+  color: #fff !important; background: #1b1838 !important;
+  border-color: rgba(167,139,250,.45) !important; border-bottom-color: transparent !important;
+}
+.gsc-comment-box-textarea, .gsc-reply-box textarea {
+  background: #141126 !important; color: #f0efff !important;
+  border: 1px solid rgba(167,139,250,.4) !important;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.35);
+}
+.gsc-comment-box-textarea:focus, .gsc-reply-box textarea:focus {
+  border-color: #a78bfa !important; outline: none !important;
+  box-shadow: 0 0 0 3px rgba(167,139,250,.3), 0 10px 28px rgba(0,0,0,.45) !important;
+}
+.gsc-comment-box-bottom { color: #a8a3d1 !important; }
+.gsc-comment-box-buttons .btn:not(.btn-primary), .gsc-reply-box .btn:not(.btn-primary) {
+  background: rgba(36,31,74,.9) !important; color: #c4b5fd !important;
+  border: 1px solid rgba(167,139,250,.45) !important;
+}
+.gsc-comment > div, .gsc-reply-box {
+  background: linear-gradient(160deg, rgba(36,31,74,.92), rgba(27,24,56,.92)) !important;
+  border: 1px solid rgba(167,139,250,.35) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.4);
+}
