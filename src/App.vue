@@ -64,8 +64,11 @@ function toggleTheme() {
 
 <template>
   <CoverPage v-if="showCover" @enter="enterBlog" />
+  <!-- 音乐馆：独立全屏页，无博客页头/页脚/侧栏 -->
+  <MusicView v-if="page === 'music'" />
+  <template v-else>
   <FrontHeader :active="active" :theme="theme" @toggle-theme="toggleTheme" />
-  <main class="front-main" :class="{ 'front-main--full': page === 'music' }">
+  <main class="front-main">
     <div class="front-main__inner">
       <div class="front-main__left">
         <HomeView v-if="page === 'home'" />
@@ -74,7 +77,6 @@ function toggleTheme() {
         <TaxonomyView v-else-if="page === 'category'" kind="category" :name="param" />
         <TaxonomyView v-else-if="page === 'tag'" kind="tag" :name="param" />
         <AboutView v-else-if="page === 'about'" />
-        <MusicView v-else-if="page === 'music'" />
         <NewsView v-else-if="page === 'news'" />
         <StaticPages v-else-if="['column', 'series', 'moment', 'hot', 'resource', 'message', 'link', 'friend'].includes(page)" :kind="page" :name="param" :theme="theme" />
         <div v-else class="not-found">
@@ -93,5 +95,6 @@ function toggleTheme() {
     </div>
   </main>
   <FrontFooter />
+  </template>
   <SearchDialog />
 </template>
