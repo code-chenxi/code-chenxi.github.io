@@ -170,8 +170,8 @@ async function onBodyClick(e) {
 .tax-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; transition: all .2s; }
 .tax-chip.cat { background: linear-gradient(120deg,#5b6cff,#8a5cf6); color: #fff; border-radius: 6px 14px 6px 6px; box-shadow: 0 3px 10px rgba(91,108,255,.35); }
-.tax-chip.col { background: rgba(16,185,129,.1); color: #0a9d74; border: 1.5px solid rgba(16,185,129,.45); border-radius: 4px; }
-.tax-chip.ser { background: rgba(245,158,11,.1); color: #d97706; border: 1.5px dashed rgba(245,158,11,.6); border-radius: 20px; }
+.tax-chip.col { background: linear-gradient(135deg,#16a34a,#22c55e); color: #fff; border: 1.5px solid transparent; border-radius: 4px; box-shadow: 0 3px 10px rgba(34,197,94,.35); }
+.tax-chip.ser { background: linear-gradient(135deg,#d97706,#f59e0b); color: #fff; border: 1.5px solid transparent; border-radius: 20px; box-shadow: 0 3px 10px rgba(245,158,11,.35); }
 .tax-chip.tag { background: rgba(139,92,246,.12); color: #8b5cf6; border-radius: 999px; }
 .tax-chip:hover { transform: translateY(-1px); filter: brightness(1.05); }
 .post-title { font-size: 27px; font-weight: 700; color: var(--front-text-title); line-height: 1.4; }
@@ -237,8 +237,8 @@ async function onBodyClick(e) {
 .tax-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .tax-chip { font-size: 12.5px; font-weight: 600; padding: 5px 13px; transition: all .2s; }
 .tax-chip.cat { background: linear-gradient(120deg,#5b6cff,#8a5cf6); color: #fff; border-radius: 6px 14px 6px 6px; box-shadow: 0 3px 10px rgba(91,108,255,.35); }
-.tax-chip.col { background: rgba(16,185,129,.1); color: #0a9d74; border: 1.5px solid rgba(16,185,129,.45); border-radius: 4px; }
-.tax-chip.ser { background: rgba(245,158,11,.1); color: #d97706; border: 1.5px dashed rgba(245,158,11,.6); border-radius: 20px; }
+.tax-chip.col { background: linear-gradient(135deg,#16a34a,#22c55e); color: #fff; border: 1.5px solid transparent; border-radius: 4px; box-shadow: 0 3px 10px rgba(34,197,94,.35); }
+.tax-chip.ser { background: linear-gradient(135deg,#d97706,#f59e0b); color: #fff; border: 1.5px solid transparent; border-radius: 20px; box-shadow: 0 3px 10px rgba(245,158,11,.35); }
 .tax-chip.tag { background: rgba(139,92,246,.12); color: #8b5cf6; border-radius: 999px; }
 .tax-chip:hover { transform: translateY(-1px); filter: brightness(1.05); }
 .post-title { font-size: 22px; }
