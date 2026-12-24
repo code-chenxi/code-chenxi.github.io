@@ -1,20 +1,21 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 import { t, lang } from '../../i18n.js'
-import { moments } from '../../extra-data.js'
+import { computed } from 'vue'
+import { momentsState, loadMoments } from '../../moments.js'
 import AuthorAvatar from './AuthorAvatar.vue'
 
 // 说说轮播卡：最近五条，5 秒自动切换（首页右侧列顶部）
-const latestMoments = moments.slice(0, 5)
+const latestMoments = computed(() => momentsState.value.slice(0, 5))
 const cur = ref(0)
 const expanded = ref(false)
 let timer = null
 function go(i) { cur.value = i; expanded.value = false; restart() }
 function restart() {
   clearInterval(timer)
-  timer = setInterval(() => { if (!expanded.value) cur.value = (cur.value + 1) % latestMoments.length }, 5000)
+  timer = setInterval(() => { if (!expanded.value) cur.value = (cur.value + 1) % latestMoments.value.length }, 5000)
 }
-onMounted(restart)
+onMounted(() => { loadMoments(); restart() })
 onUnmounted(() => clearInterval(timer))
 </script>
 
