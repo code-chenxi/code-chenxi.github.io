@@ -35,6 +35,8 @@ const lyrics = ref([])
 const lyricEl = ref(null)
 const showLyrics = ref(true)
 const immersive = ref(false)
+const sideTab = ref('charts')
+const vizEl = ref(null)
 const mode = ref('loop') // loop | shuffle | one
 const savedVol = Number(localStorage.getItem('music-volume'))
 const volume = ref(Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1 && localStorage.getItem('music-volume') !== null ? savedVol : 1)
@@ -87,6 +89,47 @@ watch(activeLyric, async () => {
 })
 watch([volume, muted], () => { localStorage.setItem('music-volume', String(volume.value)); if (audio.value) { audio.value.volume = volume.value; audio.value.muted = muted.value } })
 
+// 频谱可视化：Web Audio Analyser 真实数据（音频 CDN CORS 实测 *），拿不到数据时模拟波浪
+let actx = null, analyser = null, vizRaf = 0
+function ensureAnalyser() {
+  const a = audio.value
+  if (!a || analyser) { actx?.resume?.(); return }
+  try {
+    actx = new (window.AudioContext || window.webkitAudioContext)()
+    const src = actx.createMediaElementSource(a)
+    analyser = actx.createAnalyser(); analyser.fftSize = 128; analyser.smoothingTimeConstant = 0.82
+    src.connect(analyser); analyser.connect(actx.destination)
+  } catch { analyser = null }
+}
+function drawViz() {
+  cancelAnimationFrame(vizRaf)
+  const cv = vizEl.value
+  if (!cv) return
+  const ctx = cv.getContext('2d')
+  const bars = 36, data = new Uint8Array(analyser ? analyser.frequencyBinCount : 0)
+  const tick = (ts) => {
+    vizRaf = requestAnimationFrame(tick)
+    const w = cv.width = cv.clientWidth * 2, h = cv.height = cv.clientHeight * 2
+    ctx.clearRect(0, 0, w, h)
+    let real = false
+    if (analyser && playing.value) { analyser.getByteFrequencyData(data); real = data.some((v) => v > 0) }
+    const bw = w / bars
+    for (let i = 0; i < bars; i++) {
+      let v
+      if (real) v = data[Math.floor(Math.pow(i / bars, 1.6) * data.length * 0.85)] / 255
+      else if (playing.value) v = 0.25 + 0.55 * Math.abs(Math.sin(ts / 420 + i * 0.55)) * Math.abs(Math.sin(ts / 1300 + i * 0.21))
+      else v = 0.06
+      const bh = Math.max(4, v * h)
+      const g = ctx.createLinearGradient(0, h - bh, 0, h)
+      g.addColorStop(0, '#ff9a62'); g.addColorStop(0.55, '#a855f7'); g.addColorStop(1, '#5b6cff')
+      ctx.fillStyle = g
+      ctx.beginPath(); ctx.roundRect(i * bw + bw * 0.18, h - bh, bw * 0.64, bh, bw * 0.3); ctx.fill()
+    }
+  }
+  vizRaf = requestAnimationFrame(tick)
+}
+watch([playing, showLyrics, immersive], async () => { await nextTick(); if (playing.value) ensureAnalyser(); drawViz() })
+onMounted(async () => { await nextTick(); drawViz() })
 async function loadLyrics(id) {
   lyrics.value = []
   const parse = (text) => text.split('\n').map((line) => {
@@ -255,24 +298,23 @@ function setList(i) {
       <div class="music-head">
         <a class="back-blog" href="#/">← {{ t('backHome') }}</a>
         <span class="music-head__eyebrow">MUSIC HALL</span>
-        <h1 class="music-head__title">🎵 {{ t('music') }}</h1>
         <p class="music-head__desc">{{ t('musicDesc') }}<span v-if="totalTracks"> · {{ playlists.length }} {{ t('playlistsUnit') }} / {{ totalTracks }} {{ t('tracksUnit') }}</span></p>
       </div>
 
       <div class="app">
         <!-- 左侧导航 -->
         <aside class="app-side">
-          <p class="app-side__group">🔥 {{ t('charts') }}</p>
-          <div class="app-side__row">
-          <button v-for="p in charts" :key="p.name" class="app-side__item" :class="{ active: p.i === activeList }" @click="setList(p.i)">
-            <span class="app-side__name">{{ p.name }}</span><span class="app-side__count">{{ p.tracks.length }}</span>
-          </button>
+          <div class="side-tabs">
+            <button class="side-tab" :class="{ active: sideTab === 'charts' }" @click="sideTab = 'charts'">🔥 {{ t('charts') }}</button>
+            <button class="side-tab" :class="{ active: sideTab === 'artists' }" @click="sideTab = 'artists'">🎤 {{ t('artists') }}</button>
           </div>
-          <p class="app-side__group">🎤 {{ t('artists') }}</p>
-          <div class="app-side__row">
-          <button v-for="p in artists" :key="p.name" class="app-side__item" :class="{ active: p.i === activeList }" @click="setList(p.i)">
-            <span class="app-side__name">{{ p.name }}</span><span class="app-side__count">{{ p.tracks.length }}</span>
-          </button>
+          <div class="side-cards">
+            <button v-for="p in (sideTab === 'charts' ? charts : artists)" :key="p.name" class="side-card" :class="{ active: p.i === activeList }" @click="setList(p.i)">
+              <img v-if="p.tracks[0]?.cover" class="side-card__cover" :src="p.tracks[0].cover" alt="" loading="lazy" />
+              <span v-else class="side-card__cover side-card__cover--ph">{{ sideTab === 'charts' ? '🔥' : '🎤' }}</span>
+              <span class="side-card__name">{{ p.name }}</span>
+              <span class="side-card__count">{{ p.tracks.length }} {{ t('tracksUnit') }}</span>
+            </button>
           </div>
         </aside>
 
@@ -338,6 +380,7 @@ function setList(i) {
             <span v-else class="vinyl-emoji">🎵</span>
             <span class="vinyl-hole"></span>
           </div>
+          <canvas ref="vizEl" class="viz"></canvas>
           <h3 class="now-title">{{ cur ? cur.name : t('musicPick') }}</h3>
           <p class="now-artist">{{ cur ? cur.artist : t('musicDesc') }}</p>
           <div ref="lyricEl" class="lyrics">
@@ -380,7 +423,7 @@ function setList(i) {
         </div>
       </div>
     </div>
-    <audio ref="audio" @timeupdate="progress = audio.currentTime"
+    <audio ref="audio" crossorigin="anonymous" @timeupdate="progress = audio.currentTime"
       @loadedmetadata="onMeta"
       @ended="onEnded" @pause="playing = false" @play="playing = true"></audio>
   </div>
@@ -779,4 +822,21 @@ function setList(i) {
 .pb-btn, .pb-btn.on, .pb-btn.play { background: transparent; border: none; box-shadow: none; }
 .pb-btn.on { color: #ff9a62; opacity: 1; }
 .pb-btn:hover, .pb-btn.play:hover { background: rgba(255,255,255,.12); }
+/* 榜单/歌手 tab 卡片 + 频谱 */
+.side-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.side-tab { flex: 1; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); color: rgba(255,255,255,.8);
+  padding: 8px 0; border-radius: 999px; cursor: pointer; font-size: 13.5px; font-weight: 800; transition: all .2s ease; }
+.side-tab.active { background: linear-gradient(135deg, #5b6cff, #a855f7, #ff9a62); color: #fff; border-color: transparent; }
+.side-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-height: 560px; overflow-y: auto; scrollbar-width: thin; padding-right: 2px; }
+.side-card { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 6px 10px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.14); border-radius: 16px; background: rgba(255,255,255,.06); color: #fff; transition: all .2s ease; }
+.side-card:hover { background: rgba(255,255,255,.14); transform: translateY(-2px); }
+.side-card.active { border-color: rgba(168,85,247,.8); background: linear-gradient(160deg, rgba(91,108,255,.35), rgba(255,154,98,.25)); }
+.side-card__cover { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; }
+.side-card__cover--ph { display: flex; align-items: center; justify-content: center; font-size: 24px; background: rgba(255,255,255,.1); }
+.side-card__name { font-size: 13.5px; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-card__count { font-size: 11.5px; color: rgba(255,255,255,.55); }
+.viz { width: 100%; height: 54px; margin-top: 14px; display: block; }
+.music-page.immersive .viz { height: 84px; }
+@media (max-width: 820px) { .side-cards { grid-template-columns: repeat(4, 1fr); max-height: none; } }
 </style>
