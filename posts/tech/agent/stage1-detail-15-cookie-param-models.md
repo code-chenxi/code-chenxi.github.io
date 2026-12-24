@@ -100,6 +100,12 @@ def me(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);
 - 字段必填无默认值，匿名请求 422。
 - Cookie 名连字符没用 alias 映射。
 
+### 官方示意图
+
+![Cookie 参数模型在 /docs 中的展示](/post-images/fastapi-official/15-cookie-param-models-image01.png)
+
+<small>图：Cookie 参数模型在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/cookie-param-models/](https://fastapi.tiangolo.com/tutorial/cookie-param-models/)</small>
+
 ## 项目对照（agent-starter）
 
 - 网页版 Agent 的会话、主题、语言三个 Cookie 收成 SessionCookies 模型，各接口统一注入。

@@ -102,6 +102,12 @@ def ping(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16
 - 字段必填导致裸调 422。
 - 把鉴权逻辑塞进头模型校验，职责混乱。
 
+### 官方示意图
+
+![必填请求头在 /docs 中的展示](/post-images/fastapi-official/16-header-param-models-image01.png)
+
+<small>图：必填请求头在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/header-param-models/](https://fastapi.tiangolo.com/tutorial/header-param-models/)</small>
+
 ## 项目对照（agent-starter）
 
 - 给所有接口统一注入 TraceHeaders，日志里固定带 request_id 和客户端版本，排查问题有据可查。

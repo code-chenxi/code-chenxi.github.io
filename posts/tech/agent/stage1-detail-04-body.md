@@ -103,6 +103,16 @@ from pydantic import BaseModel<br>
 - 以为多传字段会报错——默认忽略，敏感接口要 extra='forbid'。
 - 在函数里手动 json 解析请求体，绕开框架校验。
 
+### 官方示意图
+
+![模型 JSON Schema 在交互式 API 文档中的展示](/post-images/fastapi-official/04-body-image01.png)
+
+<small>图：模型 JSON Schema 在交互式 API 文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/body/](https://fastapi.tiangolo.com/tutorial/body/)</small>
+
+![请求体模型在路径操作文档中的展示](/post-images/fastapi-official/04-body-image02.png)
+
+<small>图：请求体模型在路径操作文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/body/](https://fastapi.tiangolo.com/tutorial/body/)</small>
+
 ## 项目对照（agent-starter）
 
 - app.py 的 AgentRequest 就是这一节的标准用法：text 必填、Field 限长、validator 去空白。

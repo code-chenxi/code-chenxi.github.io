@@ -64,6 +64,12 @@ def me(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">class SessionCookies(BaseModel)</b>：多个 Cookie 打包成模型，一处声明多处复用。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">theme 默认 light</b>：Cookie 没带这个键就用默认值，不必全必填。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">Annotated[模型, Cookie()]</b>：整个模型从 Cookie 组装，字段名对应 Cookie 名。</span></div></div>
 </div>
 
+### 官方示意图
+
+![Cookie 参数模型在 /docs 中的展示](/post-images/fastapi-official/15-cookie-param-models-image01.png)
+
+<small>图：Cookie 参数模型在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/cookie-param-models/](https://fastapi.tiangolo.com/tutorial/cookie-param-models/)</small>
+
 ## 项目对照（agent-starter）
 
 - 网页版 Agent 的会话、主题、语言三个 Cookie 收成 SessionCookies 模型，各接口统一注入。
