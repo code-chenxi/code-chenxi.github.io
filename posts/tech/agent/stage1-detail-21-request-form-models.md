@@ -1,5 +1,5 @@
 ---
-title: "表单模型（清单 阶段1 21-request-form-models）"
+title: "表单模型"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,20 +10,34 @@ slug: stage1-detail-21-request-form-models
 summary: "会把散写的 Form() 字段收进 Pydantic 模型并正确声明。理解 extra=\"forbid\" 的价值与表单模型的能力边界。能判断什么时候用散字段、什么时候用模型。上一节的反馈接口只有三个字段，散写没问题。"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/request-form-models/
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 21-request-form-models</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/request-form-models/">https://fastapi.tiangolo.com/tutorial/request-form-models/</a></small>
 
-## 学习目标
+## 本节目标
 
 - 会把散写的 `Form()` 字段收进 Pydantic 模型并正确声明。
 - 理解 `extra="forbid"` 的价值与表单模型的能力边界。
 - 能判断什么时候用散字段、什么时候用模型。
 
-## 1. 散字段的问题
+## 核心要点速览
+
+- 写法核心：`data: Annotated[FeedbackForm, Form()]`，模型每个字段就是一个表单字段。
+- 约束写在模型里：`Field(min_length=2)`、`Field(ge=1, le=5)`，与 JSON 请求体模型完全同一套。
+- 默认值即可选字段，`list[str]` 字段收同名重复值（如 `tags=快&tags=准`）。
+- **`extra="forbid"` 值得开**：多传未声明字段直接 422，字段名拼错（如 `scroe`）不会被静默吞掉。
+- 与 JSON 模型的区别只在编码：表单值全是字符串再转换，`score="5"` 变 `5`、`remember="true"` 变 `True`。
+- 模型可复用：同一个 `LoginForm` 可被多个接口共用，也能脱离 HTTP 单独做单元测试。
+- 函数签名只剩一个参数，字段增删只动模型，不动签名，接口层更干净。
+- 客户端发送不变：`data=` 传字典，列表值自动展开成同名多值。
+- 嵌套模型在表单里基本用不了：表单是扁平键值，需要嵌套就改 JSON。
+
+## 分段学
+
+### 散字段的问题
 
 上一节的反馈接口只有三个字段，散写没问题。但字段涨到八九个时，函数签名变成一长串 `Annotated[..., Form()]`，校验规则散在签名里，复用要复制粘贴，测试也要走 HTTP 才能验校验逻辑。
 **表单模型把字段定义收回 Pydantic 模型**，和 JSON 请求体模型用同一套写法，只是声明处多一个 `Form()` 标记编码来源。
 
-## 2. 声明写法
+### 声明写法
 
 ```python
 from typing import Annotated
@@ -47,13 +61,13 @@ def feedback(data: Annotated[FeedbackForm, Form()]):
 - 表单值先以字符串到达再转换：`score="5"` 转 `int`，`remember="true"` 转 `bool`，转不了 422 并指出字段。
 - `list[str]` 收同名字段的重复值，客户端 `data={"tags": ["快", "准"]}` 自动展开。
 
-## 3. extra="forbid" 为什么值得开
+### extra="forbid" 为什么值得开
 
 Pydantic 默认忽略未声明字段。表单场景下这很危险：前端把 `score` 拼成 `scroe`，服务端不报错、字段取默认值，问题被静默吞掉，排查时还以为是后端逻辑错。
 配上 `model_config = ConfigDict(extra="forbid")` 后，多传字段直接 422，错误立刻暴露。示例专门演示了多传 `scroe` 被拦。
 代价是接口变严格：第三方回调可能带额外字段，这类场景就不要开。**自家表单开、外部回调不开**，按来源决定。
 
-## 4. 与其他参数模型的统一思路
+### 与其他参数模型的统一思路
 
 这不是表单独有的技巧。清单里 07 查询参数模型、15 Cookie 参数模型、16 请求头参数模型是同一模式：
 
@@ -64,19 +78,13 @@ Pydantic 默认忽略未声明字段。表单场景下这很危险：前端把 `
 共同点是把「一组同来源参数」建模，校验与文档自动生成。学会一个，其余照葫芦画瓢。
 类比 Spring：`@ModelAttribute` 绑表单对象是同一角色，但 FastAPI 的模型自带校验与 OpenAPI 生成，省掉手写校验器。
 
-## 5. 能力边界
+### 能力边界
 
 - **不能嵌套**：表单编码是扁平键值，字段类型写成另一个 BaseModel 绑不上数据；需要嵌套结构就改 JSON 接口。
 - 文件字段不进表单模型：文件用 `File()`/`UploadFile` 单独声明（23 节与表单同传）。
 - 字段别名可用 `Field(alias=...)` 对接带连字符的表单名，但自家接口尽量让前后端同名，少一层映射。
 
-## 6. 落到 agent-starter
-
-- 将来登录接口用 `LoginForm`（username/password/remember）收表单，校验集中一处。
-- 若做无 JS 调试页，表单模型可复用 `AgentRequest` 的长度与去空白规则，避免 JSON 与表单两套标准漂移。
-- 判断标准：字段 ≤3 个且不复用，散写 `Form()` 更直白；字段多、要复用、要单测校验逻辑，就上模型。
-
-## 7. 常见坑
+### 常见坑
 
 - **忘写 `Form()`**：模型被当 JSON 请求体，表单提交全 422，先查声明。
 - **开了 forbid 又接第三方回调**：对方多带字段就全挂，外部来源不要开。
@@ -84,7 +92,7 @@ Pydantic 默认忽略未声明字段。表单场景下这很危险：前端把 `
 - **布尔传 `"yes"/"on"`**：转换规则不认这类写法，前端统一 true/false；HTML 复选框默认提交 `on`，要特别处理或改字段类型。
 - **字段名大小写不一致**：表单名与模型字段逐字对应，不自动折叠大小写。
 
-## 8. 脱离 HTTP 单测校验
+### 脱离 HTTP 单测校验
 
 模型独立于接口，可以直接构造验证规则，不必起 TestClient：
 
@@ -96,11 +104,52 @@ FeedbackForm(topic="速度", score=5, scroe=4) # ValidationError: extra=forbid
 
 把校验规则的测试写在模型层、接口层只测绑定与状态码，两层职责分开，失败时定位更快。
 
-## 本章自检
+### 看图学示例
+
+```python
+class FeedbackForm(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    topic: str = Field(min_length=2, max_length=20)
+    score: int = Field(ge=1, le=5)
+    comment: str = ""
+
+@app.post("/feedback")
+def feedback(data: Annotated[FeedbackForm, Form()]):
+    return data.model_dump()
+```
+
+<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
+<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
+class FeedbackForm(BaseModel):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">model_config = ConfigDict(extra=&quot;forbid&quot;)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;topic: str = Field(min_length=2, max_length=20)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">score: int = Field(ge=1, le=5)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;comment: str = &quot;&quot;<br>
+<br>
+@app.post(&quot;/feedback&quot;)<br>
+def feedback(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">data: Annotated[FeedbackForm, Form()]</span>):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return data.model_dump()
+</div>
+<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">extra=&quot;forbid&quot;</b>：表单多传未声明字段直接 422，防拼写错误默默丢失。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Field(ge=1, le=5)</b>：表单值全是字符串，int 字段自动转换并校验范围。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">Annotated[模型, Form()]</b>：整个表单打包成模型，字段校验集中声明。</span></div></div>
+</div>
+
+## 项目对照（agent-starter）
+
+- 将来登录接口用 `LoginForm`（username/password/remember）收表单，校验集中一处。
+- 若做无 JS 调试页，表单模型可复用 `AgentRequest` 的长度与去空白规则，避免 JSON 与表单两套标准漂移。
+- 判断标准：字段 ≤3 个且不复用，散写 `Form()` 更直白；字段多、要复用、要单测校验逻辑，就上模型。
+
+## 一问一答
+
+官方链接：https://fastapi.tiangolo.com/tutorial/request-form-models/
+
+## 总结
+
+- 写法核心：`data: Annotated[FeedbackForm, Form()]`，模型每个字段就是一个表单字段。
+- 约束写在模型里：`Field(min_length=2)`、`Field(ge=1, le=5)`，与 JSON 请求体模型完全同一套。
+- 默认值即可选字段，`list[str]` 字段收同名重复值（如 `tags=快&tags=准`）。
 
 - [ ] 能默写 `Annotated[模型, Form()]` 声明并说清漏写 Form 的后果。
 - [ ] 能解释 extra=forbid 防什么、什么场景不开。
 - [ ] 能说清表单模型与查询/请求头参数模型的共同模式。
 - [ ] 运行示例，确认正常提交、多传字段 422、约束 422、布尔转换四处断言通过。
-
-官方链接：https://fastapi.tiangolo.com/tutorial/request-form-models/

@@ -1,5 +1,5 @@
 ---
-title: "子依赖（清单 阶段1 30-dependencies-sub-dependencies）⭐"
+title: "子依赖⭐"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,13 +10,17 @@ slug: stage1-brief-30-dependencies-sub-dependencies
 summary: "依赖可以依赖其他依赖，链式组装出「数据库 → 当前用户 → 管理员」这类分层；同一请求内同一依赖默认只执行一次。"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-sub-dependencies/
-
-## 一句话
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 30-dependencies-sub-dependencies</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/dependencies-sub-dependencies/">https://fastapi.tiangolo.com/tutorial/dependencies-sub-dependencies/</a></small>
 
 **依赖可以依赖其他依赖，链式组装出「数据库 → 当前用户 → 管理员」这类分层**；同一请求内同一依赖默认只执行一次。
 
-## 要点
+## 本节目标
+
+- 会把依赖链式组装成分层结构（资源 → 身份 → 权限）。
+- 理解同一请求内依赖结果缓存与 `use_cache=False` 的用途。
+- 能区分 401/403 并在对应层抛出。
+
+## 核心要点速览
 
 - 子依赖写法与普通依赖相同：依赖函数的参数里写 `Annotated[dict, Depends(get_db)]`，框架递归先执行内层。
 - 典型链：`get_db` 提供连接，`get_current_user` 依赖它 + token 头查用户，`require_admin` 再依赖当前用户查角色。
@@ -28,7 +32,9 @@ summary: "依赖可以依赖其他依赖，链式组装出「数据库 → 当�
 - 分层原则：底层依赖管资源（连接、配置），中层管身份（当前用户），上层管权限（角色、配额）。
 - 类比 Spring：Bean 之间互相注入是同一思想，FastAPI 是按请求执行的函数链。
 
-## 最小代码
+## 分段学
+
+### 看图学示例
 
 ```python
 def get_db() -> dict:
@@ -51,6 +57,30 @@ def admin(user: Annotated[dict, Depends(require_admin)]):
     return {"hello": user["name"]}
 ```
 
+<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
+<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
+def get_db() -&gt; dict:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;users&quot;: USERS}<br>
+<br>
+def get_current_user(<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">db: Annotated[dict, Depends(get_db)]</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x_token: Annotated[str | None, Header()] = None) -&gt; dict:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user = db[&quot;users&quot;].get(x_token or &quot;&quot;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if user is None:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise HTTPException(status_code=401, detail=&quot;invalid token&quot;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return user<br>
+<br>
+def require_admin(<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">user: Annotated[dict, Depends(get_current_user)]</span>) -&gt; dict:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if user[&quot;role&quot;] != &quot;admin&quot;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">raise HTTPException(status_code=403, detail=&quot;admin only&quot;)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;return user<br>
+<br>
+@app.get(&quot;/admin&quot;)<br>
+def admin(user: Annotated[dict, Depends(require_admin)]):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;hello&quot;: user[&quot;name&quot;]}
+</div>
+<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">Depends(get_db)</b>：依赖里还能声明依赖，形成子依赖链，框架按序解析。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Depends(get_current_user)</b>：require_admin 复用 get_current_user，不重复写认证逻辑。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">403 admin only</b>：已登录但权限不够是 403，未登录是 401，别混。</span></div></div>
+</div>
+
 ## 项目对照（agent-starter）
 
 - 将来链条：`get_settings → get_model_client → get_current_user → check_quota → /agent`，每层只管一件事。
@@ -58,7 +88,7 @@ def admin(user: Annotated[dict, Depends(require_admin)]):
 - 数据库连接依赖会被多层共用，缓存语义保证一请求一连接，不浪费也不串话。
 - 测试时覆盖底层依赖（如假数据库），上层链自动用假数据，覆盖点选在最底层最省事。
 
-## 自测题
+## 一问一答
 
 1. 同一请求两处依赖 `get_db`，执行几次？怎么强制每次执行？
 2. 401 与 403 在子依赖链里各由哪层抛？
@@ -71,6 +101,12 @@ def admin(user: Annotated[dict, Depends(require_admin)]):
 3. 会，依赖树参数合并进接口的 OpenAPI 描述。
 
 </details>
+
+## 总结
+
+- 子依赖写法与普通依赖相同：依赖函数的参数里写 `Annotated[dict, Depends(get_db)]`，框架递归先执行内层。
+- 典型链：`get_db` 提供连接，`get_current_user` 依赖它 + token 头查用户，`require_admin` 再依赖当前用户查角色。
+- **401 与 403 分工**：没认证/凭证无效 401，已认证但权限不足 403，子依赖链天然分层处理。
 
 ## 延伸
 
