@@ -1,5 +1,5 @@
 ---
-title: "安全总览（清单 阶段1 34-security）"
+title: "安全总览"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,22 +10,36 @@ slug: stage1-detail-34-security
 summary: "能区分认证与授权，以及 401/403 的分工。认清 OAuth2 密码模式、HTTP Bearer、API Key 三种方案的形态与选型。理解框架负责解析与文档、校验逻辑自己写的边界。"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/security/
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 34-security</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/security/">https://fastapi.tiangolo.com/tutorial/security/</a></small>
 
-## 学习目标
+## 本节目标
 
 - 能区分认证与授权，以及 401/403 的分工。
 - 认清 OAuth2 密码模式、HTTP Bearer、API Key 三种方案的形态与选型。
 - 理解框架负责解析与文档、校验逻辑自己写的边界。
 
-## 1. 先分清认证与授权
+## 核心要点速览
+
+- 认证（你是谁）与授权（你能干什么）分开：先验身份得当前用户，再判权限，401 与 403 分工同 30 节。
+- **OAuth2 密码模式**：`OAuth2PasswordBearer(tokenUrl="login")`，登录接口收表单发 token，后续请求带 `Authorization: Bearer <token>`，文档出现 Authorize 按钮。
+- **HTTP Bearer**：`HTTPBearer()` 只解析 Bearer 头、不绑定登录流程，注入的是凭证对象，token 在 `.credentials`。
+- **API Key**：`APIKeyHeader(name="X-API-Key")` 自定义头，适合服务间调用，简单但无用户身份概念。
+- 方案对象本身是依赖：`token: Annotated[str, Depends(oauth2_scheme)]`，无凭证时框架自动 401 并带 `WWW-Authenticate`。
+- `Security()` 与 `Depends()` 相近，但可声明 `scopes` 权限范围，进阶章节展开。
+- 方案登记进 OpenAPI 的 `securitySchemes`，文档据此生成授权 UI，调用方知道怎么带凭证。
+- 框架只管解析与文档，**验 token 真伪、查用户、判权限仍是你的代码**（35–38 节）。
+- 密码与 token 底线：密码存慢哈希、token 有过期、传输走 HTTPS、凭证不进日志。
+
+## 分段学
+
+### 先分清认证与授权
 
 - **认证**：你是谁。凭证（密码、token、key）换身份，失败 401。
 - **授权**：你能干什么。已知身份判权限，失败 403。
 FastAPI 的安全工具主要解决认证的「凭证怎么带、怎么解析、文档怎么展示」，授权靠依赖链分层（30 节 require_admin 就是授权层）。
 类比 Spring Security：方案声明像过滤器链配置，当前用户注入像 `@AuthenticationPrincipal`，权限判断像 `@PreAuthorize`。
 
-## 2. 三种方案形态
+### 三种方案形态
 
 ```python
 from fastapi.security import APIKeyHeader, HTTPBearer, OAuth2PasswordBearer
@@ -40,13 +54,13 @@ api_key_scheme = APIKeyHeader(name="X-API-Key")
 - **APIKeyHeader**：自定义请求头传 key，适合服务间调用。简单直接，但 key 代表的是应用不是用户，没有用户身份与细粒度权限。
 三者都是依赖：声明在参数里，框架先解析凭证，无凭证或格式不对自动 401 并带 `WWW-Authenticate` 头，接口函数不执行。
 
-## 3. 框架管什么、你管什么
+### 框架管什么、你管什么
 
 框架管：凭证解析、缺凭证拦截、OpenAPI `securitySchemes` 登记与文档授权 UI。示例断言了三种方案都登记进文档。
 你管：token 真伪校验（签名、过期、吊销）、查用户、判权限、密码哈希存储、登录接口实现。
 这条边界很重要：**用了 OAuth2PasswordBearer 不等于安全了**，它只是把 token 字符串递到你手里，验不验、怎么验全看你的代码。后续四节就是补齐这部分：35 登录发 token、36 获取当前用户、37 简单 OAuth2、38 JWT。
 
-## 4. Security 与 scopes
+### Security 与 scopes
 
 ```python
 @app.get("/admin")
@@ -56,7 +70,7 @@ def admin(token: Annotated[str, Security(oauth2_scheme, scopes=["admin"])]):
 
 `Security()` 与 `Depends()` 用法相近，区别是可声明 `scopes`（权限范围，如只读、管理员），并在文档里展示。scopes 的完整用法在进阶 security-oauth2-scopes，本节先知道有这个入口。
 
-## 5. 选型速查
+### 选型速查
 
 - 给人用的产品、要登录态与用户身份：OAuth2 密码模式 + JWT（本清单 35–38 路线）。
 - token 由公司统一身份系统签发：HTTPBearer 解析 + 自己验签。
@@ -64,14 +78,7 @@ def admin(token: Annotated[str, Security(oauth2_scheme, scopes=["admin"])]):
 - 浏览器同站应用也可用 Cookie 会话方案（进阶主题），注意 CSRF 防护。
 无论哪种：传输 HTTPS、凭证有过期、密码存慢哈希（argon2/bcrypt）、凭证不进日志与 URL。
 
-## 6. 落到 agent-starter
-
-- 当前 `/agent` 无鉴权，只适合本地演示；对外前按 OAuth2 + JWT 路线加登录与当前用户，配额与工具权限建在身份之上。
-- 若 Agent 被其他服务调用，另开 API Key 通道并限权限范围，别把用户 token 当服务凭证混用。
-- 工具授权分层：只读工具登录可用，写操作工具加权限层依赖（30 节），高危工具再加确认流程。
-- 本节示例的 `check_token` 是演示校验，38 节换成 JWT 验签后才是正式形态。
-
-## 7. 常见坑
+### 常见坑
 
 - **以为声明方案就安全**：框架只解析不校验，check 逻辑必须自己写对。
 - **token 放 URL 查询串**：进日志与浏览器历史，凭证只放请求头。
@@ -79,7 +86,7 @@ def admin(token: Annotated[str, Security(oauth2_scheme, scopes=["admin"])]):
 - **401/403 混用**：没认证 401、没权限 403，客户端靠它决定跳登录还是提示无权限。
 - **API Key 当用户身份**：key 泄露等于全权限，服务间 key 要可轮换、可吊销、限范围。
 
-## 8. 后续四节路线
+### 后续四节路线
 
 - 35 安全第一步：实现 `POST /login` 表单登录、发 token（先用演示 token）。
 - 36 获取当前用户：把 token 换成用户对象的依赖，接口直接拿当前用户。
@@ -88,11 +95,61 @@ def admin(token: Annotated[str, Security(oauth2_scheme, scopes=["admin"])]):
 本节的三种方案形态会在这条路线里逐个落地，先认形态再写实现，不跳步。
 学完 38 节后回看本节选型表，应能为新项目直接拍板用哪种方案。
 
-## 本章自检
+### 看图学示例
+
+```python
+from fastapi.security import APIKeyHeader, HTTPBearer, OAuth2PasswordBearer
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
+bearer_scheme = HTTPBearer()
+api_key_scheme = APIKeyHeader(name="X-API-Key")
+
+@app.get("/me/oauth2")
+def me_oauth2(token: Annotated[str, Depends(oauth2_scheme)]):
+    return check_token(token)   # 校验逻辑自己写，38 节换 JWT
+
+@app.get("/me/api-key")
+def me_api_key(key: Annotated[str, Depends(api_key_scheme)]):
+    ...
+```
+
+<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
+<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
+from fastapi.security import APIKeyHeader, HTTPBearer, OAuth2PasswordBearer<br>
+<br>
+oauth2_scheme = <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">OAuth2PasswordBearer(tokenUrl=&quot;login&quot;)</span><br>
+bearer_scheme = <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">HTTPBearer()</span><br>
+api_key_scheme = <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">APIKeyHeader(name=&quot;X-API-Key&quot;)</span><br>
+<br>
+@app.get(&quot;/me/oauth2&quot;)<br>
+def me_oauth2(<span style="border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);color:#ea580c;border-radius:7px;padding:2px 6px;font-weight:700">token: Annotated[str, Depends(oauth2_scheme)]</span>):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return check_token(token)   # 校验逻辑自己写，38 节换 JWT<br>
+<br>
+@app.get(&quot;/me/api-key&quot;)<br>
+def me_api_key(key: Annotated[str, Depends(api_key_scheme)]):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;...
+</div>
+<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">OAuth2PasswordBearer</b>：OAuth2 密码流方案：从 Authorization: Bearer 头取 token，tokenUrl 指向登录接口。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">HTTPBearer</b>：只要 Bearer token、不绑定 OAuth2 流程的方案。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">APIKeyHeader</b>：API Key 放请求头，适合服务间调用。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">Depends(oauth2_scheme)</b>：安全方案本质是依赖，注入的是原始 token，校验逻辑自己写。</span></div></div>
+</div>
+
+## 项目对照（agent-starter）
+
+- 当前 `/agent` 无鉴权，只适合本地演示；对外前按 OAuth2 + JWT 路线加登录与当前用户，配额与工具权限建在身份之上。
+- 若 Agent 被其他服务调用，另开 API Key 通道并限权限范围，别把用户 token 当服务凭证混用。
+- 工具授权分层：只读工具登录可用，写操作工具加权限层依赖（30 节），高危工具再加确认流程。
+- 本节示例的 `check_token` 是演示校验，38 节换成 JWT 验签后才是正式形态。
+
+## 一问一答
+
+官方链接：https://fastapi.tiangolo.com/tutorial/security/
+
+## 总结
+
+- 认证（你是谁）与授权（你能干什么）分开：先验身份得当前用户，再判权限，401 与 403 分工同 30 节。
+- **OAuth2 密码模式**：`OAuth2PasswordBearer(tokenUrl="login")`，登录接口收表单发 token，后续请求带 `Authorization: Bearer <token>`，文档出现 Authorize 按钮。
+- **HTTP Bearer**：`HTTPBearer()` 只解析 Bearer 头、不绑定登录流程，注入的是凭证对象，token 在 `.credentials`。
 
 - [ ] 能说清认证/授权区别与 401/403 分工。
 - [ ] 能对比三种方案的形态与适用场景。
 - [ ] 能说清框架与自己代码的安全责任边界。
 - [ ] 运行示例，确认三种方案带凭证 200、无凭证拦截、文档登记三组断言通过。
-
-官方链接：https://fastapi.tiangolo.com/tutorial/security/
