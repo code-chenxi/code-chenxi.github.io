@@ -13,7 +13,7 @@ const box = ref(null)
 const themeUrl = () =>
   'https://code-chenxi.github.io/giscus-' +
   (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light') +
-  '.css?v=20261224f'
+  '.css?v=20261224g'
 
 // 站点自写 emoji 区：giscus 官方 postMessage 只支持 setConfig（主题/语言等），
 // 没有注入文本的接口，iframe 又跨域，站点 JS 写不进它的输入框。
