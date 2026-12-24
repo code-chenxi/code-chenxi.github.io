@@ -112,6 +112,8 @@ function seek(e) {
   a.currentTime = ((e.clientX - rect.left) / rect.width) * duration.value
   progress.value = a.currentTime
 }
+function randomSong() { if (tracks.value.length) play(Math.floor(Math.random() * tracks.value.length)) }
+function cycleList() { if (playlists.value.length) setList((activeList.value + 1) % playlists.value.length) }
 function setList(i) {
   if (i === activeList.value) return
   activeList.value = i; keyword.value = ''; current.value = -1
@@ -239,6 +241,10 @@ function setList(i) {
           </div>
         </div>
       </div>
+    </div>
+    <div class="float-btns">
+      <button class="float-btn" title="随机一首" @click="randomSong">🔀</button>
+      <button class="float-btn" title="切换歌单" @click="cycleList">🔁</button>
     </div>
     <audio ref="audio" @timeupdate="progress = audio.currentTime"
       @loadedmetadata="duration = audio.duration || duration"
@@ -429,5 +435,61 @@ function setList(i) {
   .pb-btn { width: 42px; height: 42px; }
   .pb-btn.play { width: 54px; height: 54px; font-size: 20px; }
   .pb-volume { display: none; }
+}
+
+/* ===== 安知鱼音乐页风格 ===== */
+.music-page { background: rgb(13,13,13); padding: 26px clamp(18px, 4vw, 64px) 120px; }
+.music-bg { filter: blur(63px); opacity: .55; inset: -50%; width: 200%; height: 200%; }
+.music-veil { background: linear-gradient(180deg, rgba(13,13,13,.78), rgba(13,13,13,.88)); }
+.music-head__title { font-size: clamp(26px, 3vw, 34px); }
+.app { grid-template-columns: 190px minmax(0, 1.35fr) minmax(300px, 1fr); gap: 28px; }
+.app-side, .app-main, .app-now { background: transparent; border: none; box-shadow: none; backdrop-filter: none; border-radius: 0; }
+.app-side { padding: 8px 0; }
+.app-main { padding: 0; }
+.list-head__cover { width: 96px; height: 96px; border-radius: 12px; }
+.list-head__name { font-size: clamp(24px, 2.6vw, 32px); }
+.song-table__head { border-bottom: 1px solid rgba(255,255,255,.18); }
+.song-row { border-radius: 6px; padding: 13px 15px; }
+.song-row:nth-child(even) { background: transparent; }
+.song-row:hover { background: rgba(255,255,255,.2); }
+.song-row.active { background: rgba(255,255,255,.2); padding: 20px 15px; }
+.song-row.active .song-name { font-weight: 900; }
+.song-cover { display: none; }
+.app-now { padding: 10px 0 0; }
+.vinyl { width: 180px; height: 180px; border-radius: 12px; background: transparent; box-shadow: 0 24px 50px rgba(0,0,0,.55); }
+.vinyl.spinning { animation: none; }
+.vinyl-cover { width: 180px; height: 180px; border-radius: 12px; border: none; }
+.vinyl-hole { display: none; }
+.now-title { font-size: 2rem; font-weight: 700; margin-top: 22px; }
+.now-artist { font-size: 1.35rem; font-weight: 700; color: rgba(255,255,255,.85); }
+.lyrics { height: 340px; margin-top: 22px; mask-image: linear-gradient(180deg, #000 72%, transparent); }
+.lyric-line { font-size: 19px; line-height: 1.9; color: rgba(255,255,255,.92); padding: 8px 4px; }
+.lyric-line.active { font-size: 21px; background: none; -webkit-background-clip: initial; color: #fff; }
+.player-bar-wrap { position: fixed; left: 50%; transform: translateX(-50%); bottom: 34px; width: min(1500px, calc(100vw - 48px));
+  background: rgba(13,13,13,.55); border-radius: 18px; border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 24px 54px rgba(0,0,0,.5); backdrop-filter: blur(20px) saturate(160%); padding: 16px 22px 6px; margin: 0; z-index: 20; }
+.pb-progress { height: 6px; background: rgba(255,255,255,.28); }
+.pb-progress__fill { background: #fff; }
+.pb-progress__fill::after { width: 20px; height: 20px; right: -10px; }
+.pb { padding: 12px 0 8px; }
+.pb-btn { background: transparent; border: none; font-size: 20px; width: 48px; height: 48px; opacity: .85; }
+.pb-btn:hover { background: transparent; opacity: 1; transform: scale(1.12); }
+.pb-btn.play { background: transparent; box-shadow: none; font-size: 30px; width: 56px; height: 56px; }
+.pb-btn.on { background: rgba(255,255,255,.22); }
+.float-btns { position: fixed; right: 4vw; bottom: 130px; display: flex; flex-direction: column; gap: 16px; z-index: 21; }
+.float-btn { width: 50px; height: 50px; border-radius: 50%; border: none; cursor: pointer; font-size: 20px; color: #fff;
+  background: rgba(255,255,255,.22); backdrop-filter: saturate(180%) blur(20px); transition: all .2s ease; }
+.float-btn:hover { background: rgba(255,255,255,.4); transform: scale(1.08); }
+@media (max-width: 1180px) { .app { grid-template-columns: 170px minmax(0,1fr); } .app-now { display: none; } }
+@media (max-width: 820px) {
+  .music-page { padding: 20px 16px 170px; border-radius: 0; }
+  .app { grid-template-columns: 1fr; gap: 18px; }
+  .app-now { display: block; order: -1; }
+  .vinyl, .vinyl-cover { width: 150px; height: 150px; }
+  .now-title { font-size: 1.6rem; } .now-artist { font-size: 1.1rem; }
+  .lyrics { height: 200px; } .lyric-line { font-size: 16px; } .lyric-line.active { font-size: 18px; color: #7ee2b8; }
+  .player-bar-wrap { bottom: 18px; width: calc(100vw - 32px); }
+  .float-btns { right: 16px; bottom: 190px; }
+  .song-row.active { background: #33a673; padding: 14px 15px; }
 }
 </style>
