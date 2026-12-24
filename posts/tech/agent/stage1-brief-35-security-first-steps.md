@@ -12,15 +12,14 @@ summary: "这一节先不验真假，只把 OAuth2 密码模式的形状搭出�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 35-security-first-steps</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/security-first-steps/">https://fastapi.tiangolo.com/tutorial/security-first-steps/</a></small>
 
-这一节先不验真假，只把 OAuth2 密码模式的**形状**搭出来：客户端拿用户名密码换 token，之后每个请求在请求头里带 token。 理解形状之后，后面三节才逐步把假 token 换成真校验、真哈希、真 JWT。
-
 ## 本节目标
 
 - 能说清 OAuth2 密码流的 token 获取与携带方式
 - 能写出 /token 登录接口的规范返回形状
 - 知道 oauth2_scheme 注入的只是原始 token
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **OAuth2PasswordBearer 声明 token 从哪来**：`OAuth2PasswordBearer(tokenUrl="token")` 告诉 FastAPI 和文档页：登录接口在 `/token`，token 放在 `Authorization: Bearer <token>` 头里。
 - **它本身是一个依赖**：把 `token: Annotated[str, Depends(oauth2_scheme)]` 写进路由参数，FastAPI 自动从请求头抽 token；没带头直接 401，路由函数根本不执行。
@@ -29,6 +28,8 @@ summary: "这一节先不验真假，只把 OAuth2 密码模式的形状搭出�
 - **本节 token 是假的**：示例里直接把用户名当 token 发回去，纯粹演示流程；任何人猜到用户名就能冒充，绝不能这样上线。
 - **文档页能直接试**：打开 `/docs` 点 Authorize，填用户名密码，Swagger UI 会自动调 `/token` 并给后续请求带上头——这正是 `tokenUrl` 声明的作用。
 - **401 与 WWW-Authenticate**：没带或带错 token 时返回 401，并带 `WWW-Authenticate: Bearer` 头告诉客户端该用什么方式认证。
+
+</details>
 
 ## 官方要点提炼
 

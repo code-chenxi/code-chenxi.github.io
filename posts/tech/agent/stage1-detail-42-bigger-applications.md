@@ -12,15 +12,14 @@ summary: "路由全挤在 app.py 里迟早失控。APIRouter 把接口按业务�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 42-bigger-applications</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/bigger-applications/">https://fastapi.tiangolo.com/tutorial/bigger-applications/</a></small>
 
-路由全挤在 `app.py` 里迟早失控。`APIRouter` 把接口按业务拆到不同模块，每个模块管自己的前缀、标签和依赖，主文件只负责组装。 类比 Spring 的多个 `@RestController`：每个类管一个资源，框架统一注册。FastAPI 里这个注册动作叫 `include_router`。
-
 ## 本节目标
 
 - 能按模块拆 APIRouter
 - 知道 prefix/tags/dependencies 的作用
 - 能用 include_router 组装应用
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **APIRouter 是迷你 FastAPI**：`router = APIRouter(prefix="/users", tags=["users"])`，路由装饰器用法与 app 完全相同，写完在主文件 `app.include_router(router)`。
 - **prefix 统一加路径前缀**：模块内只写 `/me`、`/{id}`，拼上 prefix 成 `/users/me`。改前缀只改一处。
@@ -30,6 +29,8 @@ summary: "路由全挤在 app.py 里迟早失控。APIRouter 把接口按业务�
 - **responses 统一声明**：router 级 `responses={404: {"description": "不存在"}}` 让整组接口的文档带上统一错误说明。
 - **主文件只做组装**：`main.py` 创建 app、加中间件、include 各 router，不写业务路由。看到主文件就知道应用由哪些模块构成。
 - **共享代码放 dependencies 模块**：`get_db`、`get_current_user` 这类跨模块依赖放独立文件，router 们共同 import，避免循环导入。
+
+</details>
 
 ## 官方教程原文
 

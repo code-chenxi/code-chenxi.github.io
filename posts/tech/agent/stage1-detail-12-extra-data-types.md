@@ -12,15 +12,14 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 12-extra-data-types</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/extra-data-types/">https://fastapi.tiangolo.com/tutorial/extra-data-types/</a></small>
 
-除了 str/int/float，字段还能直接标 UUID、datetime、date、timedelta、Decimal 等类型，解析与序列化全自动，非法格式 422。
-
 ## 本节目标
 
 - 能用 UUID/datetime/timedelta 声明字段
 - 知道金额用 Decimal 的原因
 - 知道这些类型跨参数位置通用
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **`UUID` 字段**：校验 UUID 格式并转 UUID 对象，做资源 id 比 str 严谨；传非法串 422。
 - **`datetime` / `date` / `time`**：接受 ISO 8601 字符串（如 2026-12-18T10:00:00），转成时间对象，返回时自动转回 ISO 字符串。
@@ -29,6 +28,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 - **`bytes`**：JSON 里以字符串传入转 bytes；二进制大文件别走 JSON，走文件上传（第22节）。
 - **`frozenset` / `set`**：集合字段去重（第10节）；**`Path`** 类型可表示文件路径（注意与 fastapi.Path 撞名，导入时改名）。
 - **这些类型在路径/查询/请求体/响应里通用**，规则一致，学会一处处处可用。
+
+</details>
 
 ## 官方教程原文
 

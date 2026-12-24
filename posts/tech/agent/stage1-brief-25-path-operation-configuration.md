@@ -12,15 +12,14 @@ summary: "装饰器参数决定接口在 OpenAPI 文档里的样子：分组、�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 25-path-operation-configuration</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/path-operation-configuration/">https://fastapi.tiangolo.com/tutorial/path-operation-configuration/</a></small>
 
-**装饰器参数决定接口在 OpenAPI 文档里的样子：分组、标题、说明、弃用、是否展示**，配置与实现同处一地，文档永不脱节。
-
 ## 本节目标
 
 - 会用 tags/summary/description/response_description 写可读的接口文档。
 - 理解 deprecated 与 include_in_schema 的作用与边界。
 - 知道 operation_id 对生成客户端的意义。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - `tags=["tasks"]`：文档里按组折叠，接口多了靠它找；一个接口可挂多个 tag。
 - `summary` 是短标题，`description` 是长说明；不写 summary 时默认由函数名生成，往往是英文蛇形，不好看。
@@ -31,6 +30,8 @@ summary: "装饰器参数决定接口在 OpenAPI 文档里的样子：分组、�
 - `operation_id`：生成客户端代码时的方法名，默认自动生成，跨语言对接时显式指定更稳。
 - 这些配置只影响文档与生成代码，不改变接口行为；改配置不用改实现。
 - 文档质量就是对接效率：summary 写人话、description 写清边界与错误情况，比事后补 wiki 可靠。
+
+</details>
 
 ## 官方要点提炼
 

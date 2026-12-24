@@ -18,7 +18,8 @@ summary: "能说清 PUT 全量替换与 PATCH 部分更新的语义区别。会�
 - 会用全可选模型 + `exclude_unset` 实现正确的 PATCH。
 - 理解「没传」与「传了 null」的区别及测试覆盖点。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - PUT 入参用完整模型：必填字段缺失 422，可选字段没传就回默认值，旧值被冲掉——这是替换语义，不是 bug。
 - PATCH 入参用全可选模型：所有字段 `| None = None`，客户端只传要改的。
@@ -29,6 +30,8 @@ summary: "能说清 PUT 全量替换与 PATCH 部分更新的语义区别。会�
 - 更新不存在的资源：PATCH 回 404；PUT 可按约定创建（upsert）或 404，团队内统一并写进文档。
 - 并发更新防覆盖：进阶可加版本号/ETag，本节先掌握语义区别。
 - 类比 Spring：PUT/PATCH 语义与框架无关，是 HTTP 约定；FastAPI 提供的是 `exclude_unset` 这把钥匙。
+
+</details>
 
 ## 官方教程原文
 

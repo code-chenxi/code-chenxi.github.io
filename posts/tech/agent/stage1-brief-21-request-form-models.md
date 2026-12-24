@@ -12,15 +12,14 @@ summary: "表单字段多了就收进 Pydantic 模型，用 Annotated[模型, Fo
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 21-request-form-models</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/request-form-models/">https://fastapi.tiangolo.com/tutorial/request-form-models/</a></small>
 
-**表单字段多了就收进 Pydantic 模型，用 `Annotated[模型, Form()]` 声明**，校验、默认值、文档都回到模型里统一管。
-
 ## 本节目标
 
 - 会把散写的 `Form()` 字段收进 Pydantic 模型并正确声明。
 - 理解 `extra="forbid"` 的价值与表单模型的能力边界。
 - 能判断什么时候用散字段、什么时候用模型。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 写法核心：`data: Annotated[FeedbackForm, Form()]`，模型每个字段就是一个表单字段。
 - 约束写在模型里：`Field(min_length=2)`、`Field(ge=1, le=5)`，与 JSON 请求体模型完全同一套。
@@ -31,6 +30,8 @@ summary: "表单字段多了就收进 Pydantic 模型，用 Annotated[模型, Fo
 - 函数签名只剩一个参数，字段增删只动模型，不动签名，接口层更干净。
 - 客户端发送不变：`data=` 传字典，列表值自动展开成同名多值。
 - 嵌套模型在表单里基本用不了：表单是扁平键值，需要嵌套就改 JSON。
+
+</details>
 
 ## 官方要点提炼
 

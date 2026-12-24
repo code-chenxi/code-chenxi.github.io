@@ -12,15 +12,14 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/header-params/"
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 14-header-params</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/header-params/">https://fastapi.tiangolo.com/tutorial/header-params/</a></small>
 
-读请求头用 `Header()`：API Key、User-Agent、追踪 ID 都在头里。注意连字符与下划线的自动转换规则。
-
 ## 本节目标
 
 - 能用 Header() 读头并说清命名转换
 - 知道重复头的 list 接收方式
 - 知道头的适用场景与边界
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **`Header()` 标注来源是请求头**：`user_agent: Annotated[str | None, Header()] = None` 读 User-Agent 头。
 - **下划线自动转连字符**：参数名 user_agent 对应头名 User-Agent（大小写不敏感），这是 HTTP 头命名习惯的适配。
@@ -28,6 +27,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/header-params/"
 - **重复头用 list[str]**：同一头出现多次（如 X-Token 传两遍）时标 list 接收全部值。
 - **校验同构**：Header(min_length=...) 等规则与 Query 一致；必填头缺失 422。
 - **认证头别手读**：Authorization 的标准处理在安全章节（OAuth2/API Key 依赖），手读易漏校验。
+
+</details>
 
 ## 官方要点提炼
 

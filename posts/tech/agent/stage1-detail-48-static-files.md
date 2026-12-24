@@ -12,14 +12,13 @@ summary: "StaticFiles 把一个目录挂到某个 URL 前缀下，目录里的�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 48-static-files</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/static-files/">https://fastapi.tiangolo.com/tutorial/static-files/</a></small>
 
-`StaticFiles` 把一个目录挂到某个 URL 前缀下，目录里的文件按相对路径直接访问。图片、CSS、JS、用户上传文件都走它。 和 47 节 frontend() 的区别：StaticFiles 是通用挂载，没有 SPA fallback 等前端框架约定。
-
 ## 本节目标
 
 - 能 mount 静态目录
 - 能用 url_for 生成静态 URL
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **app.mount 挂载**：`app.mount("/static", StaticFiles(directory="static"), name="static")`，`/static/logo.png` 对应 `static/logo.png`。
 - **name 给 url_for 用**：命名后模板/代码里 `request.url_for("static", path="logo.png")` 生成 URL，前缀改了不用全局替换。
@@ -28,6 +27,8 @@ summary: "StaticFiles 把一个目录挂到某个 URL 前缀下，目录里的�
 - **挂载顺序有讲究**：mount 匹配前缀下全部路径，放在 API 路由之后注册，避免把本该走路由的路径吞掉。
 - **别挂敏感目录**：挂载目录里的一切都可被直接访问，`.env`、数据库文件、源码绝不能放进去；上传目录也要防脚本文件被当静态资源下载。
 - **缓存靠文件名哈希**：静态资源长缓存的前提是文件名带内容哈希（如 app.a1b2.js），改内容换文件名；同名文件更新会被浏览器缓存挡住。
+
+</details>
 
 ## 官方教程原文
 

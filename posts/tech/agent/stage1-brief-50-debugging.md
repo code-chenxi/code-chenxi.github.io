@@ -12,15 +12,14 @@ summary: "接口不对时别靠猜。调试三件套：看状态码与 detail、
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 50-debugging</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/debugging/">https://fastapi.tiangolo.com/tutorial/debugging/</a></small>
 
-接口不对时别靠猜。调试三件套：**看状态码与 detail、打日志、下断点**。FastAPI 的校验错误和异常信息本身就写得很清楚，先读它。 本节讲本地调试流程：uvicorn 热重载、breakpoint()、IDE 断点、TestClient 复现，以及哪些调试手段不能带上生产。
-
 ## 本节目标
 
 - 能用 logging 打关键日志
 - 能用 breakpoint 进 pdb 调试
 - 知道按状态码定位问题环节
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **先读错误响应**：422 的 detail 精确指出哪个字段什么问题；500 看服务端 traceback 最后一行。多数问题读完就定位了。
 - **uvicorn --reload 开发**：`uvicorn app:app --reload` 改代码自动重启；生产环境绝不用 reload（性能与稳定性）。
@@ -30,6 +29,8 @@ summary: "接口不对时别靠猜。调试三件套：看状态码与 detail、
 - **TestClient 复现最小化**：把出问题请求写成一条测试用例复现，修完它就变成回归测试（49 节），一举两得。
 - **raise_server_exceptions=False**：想看 500 响应长什么样时关掉异常直抛；平时保持默认让 traceback 直接暴露。
 - **文档页在线试调**：`/docs` 里直接发请求看真实响应与校验提示，排查参数形状问题最快。
+
+</details>
 
 ## 官方要点提炼
 

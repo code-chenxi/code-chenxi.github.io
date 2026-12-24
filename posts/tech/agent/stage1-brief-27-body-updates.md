@@ -12,15 +12,14 @@ summary: "PUT 是全量替换（请求体即新对象完整状态），PATCH 是
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 27-body-updates</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/body-updates/">https://fastapi.tiangolo.com/tutorial/body-updates/</a></small>
 
-**PUT 是全量替换（请求体即新对象完整状态），PATCH 是部分更新（只改传了的字段）**，PATCH 的关键是 `exclude_unset=True`。
-
 ## 本节目标
 
 - 能说清 PUT 全量替换与 PATCH 部分更新的语义区别。
 - 会用全可选模型 + `exclude_unset` 实现正确的 PATCH。
 - 理解「没传」与「传了 null」的区别及测试覆盖点。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - PUT 入参用完整模型：必填字段缺失 422，可选字段没传就回默认值，旧值被冲掉——这是替换语义，不是 bug。
 - PATCH 入参用全可选模型：所有字段 `| None = None`，客户端只传要改的。
@@ -31,6 +30,8 @@ summary: "PUT 是全量替换（请求体即新对象完整状态），PATCH 是
 - 更新不存在的资源：PATCH 回 404；PUT 可按约定创建（upsert）或 404，团队内统一并写进文档。
 - 并发更新防覆盖：进阶可加版本号/ETag，本节先掌握语义区别。
 - 类比 Spring：PUT/PATCH 语义与框架无关，是 HTTP 约定；FastAPI 提供的是 `exclude_unset` 这把钥匙。
+
+</details>
 
 ## 官方要点提炼
 

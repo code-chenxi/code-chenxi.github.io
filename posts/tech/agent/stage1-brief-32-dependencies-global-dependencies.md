@@ -12,15 +12,14 @@ summary: "应用级全局依赖写在 FastAPI(dependencies=[...])，所有接口
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 32-dependencies-global-dependencies</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/dependencies-global-dependencies/">https://fastapi.tiangolo.com/tutorial/dependencies-global-dependencies/</a></small>
 
-**应用级全局依赖写在 `FastAPI(dependencies=[...])`，所有接口每个请求先过它**；路由器级再叠一层管组内接口。
-
 ## 本节目标
 
 - 会声明应用级全局依赖，理解它对全部接口生效。
 - 能规划公开/用户/admin 三层校验的路由器划分。
 - 理解全局、路由器、接口三层依赖的执行顺序。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 写法：`app = FastAPI(dependencies=[Depends(verify_token)])`，未单独声明的接口也受它管，不怕漏加。
 - 执行层级自外向内：全局 → 路由器 → 接口装饰器 → 参数依赖链，任一抛错短路。
@@ -31,6 +30,8 @@ summary: "应用级全局依赖写在 FastAPI(dependencies=[...])，所有接口
 - 路由器级叠加：admin 组在全局 token 之外再验 key，示例验证了两层都要过。
 - 测试覆盖：全局依赖也可被 `dependency_overrides` 替换，测试时关掉鉴权（阶段2）。
 - 类比 Spring：全局过滤器/拦截器管全部请求，路由器级像按路径配置的拦截器链。
+
+</details>
 
 ## 官方要点提炼
 

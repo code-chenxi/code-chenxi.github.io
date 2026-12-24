@@ -12,15 +12,14 @@ summary: "同一个资源按用途拆多个模型：入参收密码、出参不�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 18-extra-models</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/extra-models/">https://fastapi.tiangolo.com/tutorial/extra-models/</a></small>
 
-**同一个资源按用途拆多个模型：入参收密码、出参不露密码、存库只存哈希**，靠 `response_model` 做最后一道过滤。
-
 ## 本节目标
 
 - 能说清为什么一个资源要拆入参、出参、存库三个模型。
 - 会用继承组织模型族，会用 Union 表达二选一响应。
 - 理解 `response_model` 的过滤是安全边界，并能落到 agent-starter。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **入参、出参、存库三模型分离**：`UserIn`（含 `password`）、`UserOut`（无密码）、`UserInDB`（含 `hashed_password`），不要一个模型走天下。
 - **继承消重复**：公共字段放 `UserBase`，子类只加差异字段；改公共字段只改一处。
@@ -31,6 +30,8 @@ summary: "同一个资源按用途拆多个模型：入参收密码、出参不�
 - 返回字典或模型对象都可以，过滤逻辑相同；**过滤是安全边界，不是装饰**，别指望前端自己藏字段。
 - `response_model` 同时决定 OpenAPI 文档里展示的响应结构，文档与实际返回不会脱节。
 - 出参模型里没声明的字段永远出不去；想新增对外字段，必须先加进出参模型，这是刻意的显式放行。
+
+</details>
 
 ## 官方要点提炼
 

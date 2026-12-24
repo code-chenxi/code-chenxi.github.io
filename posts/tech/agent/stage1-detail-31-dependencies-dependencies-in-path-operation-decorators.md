@@ -18,7 +18,8 @@ summary: "会把纯校验依赖放进装饰器 dependencies 列表。理解执�
 - 理解执行顺序与短路语义，能与参数依赖正确分工。
 - 会用路由器级 dependencies 给一组接口统一加校验。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 写法：`@app.get("/items/", dependencies=[Depends(verify_token), Depends(verify_key)])`，列表里可放多个。
 - 执行顺序：按列表顺序依次跑，任一抛 `HTTPException` 立即短路，后面的依赖与接口函数都不执行。
@@ -29,6 +30,8 @@ summary: "会把纯校验依赖放进装饰器 dependencies 列表。理解执�
 - 三个层级别混：接口装饰器管单个、路由器管一组、应用全局管全部（32 节）。
 - 典型用途：token/key 双头校验、IP 白名单、请求日志、维护模式开关。
 - 类比 Spring：像方法上的 `@PreAuthorize` 注解，只管放行与否、不传数据。
+
+</details>
 
 ## 官方教程原文
 

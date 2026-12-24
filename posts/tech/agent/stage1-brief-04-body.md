@@ -12,8 +12,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body/"
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 04-body</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/body/">https://fastapi.tiangolo.com/tutorial/body/</a></small>
 
-POST/PUT 传结构化 JSON 数据时，把数据形状声明成 Pydantic `BaseModel`，函数参数标这个模型，FastAPI 自动解析+校验+转成对象。
-
 ## 本节目标
 
 - 能声明 BaseModel 并在 POST 接口接收
@@ -21,7 +19,8 @@ POST/PUT 传结构化 JSON 数据时，把数据形状声明成 Pydantic `BaseMo
 - 会用 model_dump / exclude_unset
 - 能说清三类参数的自动分拣规则
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **请求体 = BaseModel 子类**：字段即 JSON 的键，类型注解即校验规则；参数标模型类型就自动从请求体取数。
 - **字段无默认值 = 必填，缺失或类型不对返回 422**，detail 精确到字段名，函数不执行。
@@ -30,6 +29,8 @@ POST/PUT 传结构化 JSON 数据时，把数据形状声明成 Pydantic `BaseMo
 - **请求体与路径/查询参数可同接口共存**：PUT /sessions/{id}?notify=true + JSON 体，FastAPI 自动分拣。
 - **数字字段传字符串数字会被转换**（如 price 传 "9.9" 转 float），这是 Pydantic 的宽松模式；要严格拒绝需另配。
 - **和 Spring 对照**：BaseModel ≈ DTO 类，参数标模型 ≈ `@RequestBody`，校验失败 422 ≈ `@Valid` 失败的 400（状态码不同）。
+
+</details>
 
 ## 官方要点提炼
 

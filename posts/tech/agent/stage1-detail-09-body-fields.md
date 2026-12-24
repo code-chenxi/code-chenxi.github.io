@@ -12,8 +12,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-fields/"
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 09-body-fields</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/body-fields/">https://fastapi.tiangolo.com/tutorial/body-fields/</a></small>
 
-`Field()` 是模型字段的控制台：默认值、长度/数值约束、描述、示例、别名全在这里。app.py 的 text 限长就是它。
-
 ## 本节目标
 
 - 能用 Field 写约束+描述+示例
@@ -21,7 +19,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-fields/"
 - 会用 default_factory 处理可变默认值
 - 知道 alias 与 populate_by_name 的配合
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **`Field(default, ...)` 第一个参数是默认值**；必填字段用 `Field(...)`（省略号表示必填）或干脆不写 Field。
 - **字符串约束**：`Field(min_length=1, max_length=500)`；数值约束 gt/ge/lt/le 与 Path/Query 完全一致。
@@ -31,6 +30,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-fields/"
 - **别名 alias**：JSON 键想用 `user-name` 或驼峰时 `Field(alias='userName')`，配 populate_by_name 允许两种写法。
 - **deprecated=True** 标记字段弃用；**exclude** 等序列化选项也在 Field 里控制。
 - **Field 与 Query/Path 同构**：学会一套约束参数名，三处通用，这是 FastAPI 声明式校验的核心设计。
+
+</details>
 
 ## 官方教程原文
 

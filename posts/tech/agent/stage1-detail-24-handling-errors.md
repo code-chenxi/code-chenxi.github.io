@@ -18,7 +18,8 @@ summary: "会用 HTTPException 抛带结构化 detail 与 headers 的错误。�
 - 会用自定义异常 + 处理器把领域错误统一映射成 HTTP 响应。
 - 能覆盖校验错误格式，并为 agent-starter 设计错误码分工。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - `raise HTTPException(status_code=404, detail="未知工具: x")`，响应体是 `{"detail": ...}`，这是 FastAPI 的标准错误形状。
 - `detail` 可以是 dict：带上 `code` 字段给前端分发，如 `{"code": "unknown_tool", "available": [...]}`，比解析文案可靠。
@@ -29,6 +30,8 @@ summary: "会用 HTTPException 抛带结构化 detail 与 headers 的错误。�
 - 错误码分工：404 找不到、401 没认证、403 没权限、409 冲突、422 参数/语义不合法、429 限流、500 服务端 bug。
 - 抛错信息给人看、错误码给程序看，两者都给；敏感内部细节（堆栈、SQL、密钥）绝不进 detail。
 - 处理器注册在 app 上全局生效，注册顺序与异常类型匹配：更具体的异常类优先于父类。
+
+</details>
 
 ## 官方教程原文
 

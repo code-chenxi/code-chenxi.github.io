@@ -12,15 +12,14 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/response-model/"
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 17-response-model</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/response-model/">https://fastapi.tiangolo.com/tutorial/response-model/</a></small>
 
-响应模型决定「出去什么」：声明返回结构，FastAPI 按它过滤、校验、生成文档。内部对象多带密码字段也不会泄露，前提是响应模型里没写它。
-
 ## 本节目标
 
 - 能声明响应模型并验证过滤效果
 - 知道响应校验失败是 500 的原因
 - 能区分请求/响应模型并用 list/Union 响应
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **两种声明方式**：装饰器 `response_model=UserOut`，或函数返回注解 `-> UserOut`；新版推荐返回注解，编辑器也能检查。
 - **过滤是核心价值**：函数返回含 password 的 dict/对象，响应模型没声明 password 就不会出现在 JSON 里，防敏感字段泄露。
@@ -29,6 +28,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/response-model/"
 - **列表响应用 `list[UserOut]`**；多形态响应用 Union（如 `Cat | Dog`），按字段匹配对应模型。
 - **请求模型与响应模型要分开**：入参含密码、出参不含，是两个模型，不要共用一个图省事。
 - **响应模型进 OpenAPI**：调用方在 /docs 就能看到准确返回结构，不用猜字段。
+
+</details>
 
 ## 官方要点提炼
 

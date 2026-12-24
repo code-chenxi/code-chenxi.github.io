@@ -12,15 +12,14 @@ summary: "类也能作依赖：__init__ 参数即依赖参数、注入的是实�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 29-dependencies-classes-as-dependencies</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/dependencies-classes-as-dependencies/">https://fastapi.tiangolo.com/tutorial/dependencies-classes-as-dependencies/</a></small>
 
-**类也能作依赖：`__init__` 参数即依赖参数、注入的是实例；可调用类实例还能带配置与状态**，适合分页对象、限流器这类东西。
-
 ## 本节目标
 
 - 会用类本身作依赖，把一组参数打包成有类型提示的对象。
 - 会用可调用类实例作带配置、带状态的依赖。
 - 理解实例状态的作用域与多进程部署的限制。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 方式一类本身作依赖：`page: Annotated[Pagination, Depends(Pagination)]`，框架用查询参数构造实例注入。
 - 简写 `Annotated[Pagination, Depends()]` 省略类名，框架按类型推断，签名更干净。
@@ -31,6 +30,8 @@ summary: "类也能作依赖：__init__ 参数即依赖参数、注入的是实�
 - 固定配置查询同理：`FixedContentQuery("open-sesame")` 把期望值在构造时定死，`__call__` 只收请求参数。
 - 选型：参数打包成对象用方式一；带配置/状态的行为用方式二；无状态纯逻辑用普通函数依赖即可。
 - 类比 Spring：方式一像请求作用域 Bean，方式二像带配置的单例组件。
+
+</details>
 
 ## 官方要点提炼
 

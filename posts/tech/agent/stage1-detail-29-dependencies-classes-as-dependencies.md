@@ -18,7 +18,8 @@ summary: "会用类本身作依赖，把一组参数打包成有类型提示的�
 - 会用可调用类实例作带配置、带状态的依赖。
 - 理解实例状态的作用域与多进程部署的限制。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 方式一类本身作依赖：`page: Annotated[Pagination, Depends(Pagination)]`，框架用查询参数构造实例注入。
 - 简写 `Annotated[Pagination, Depends()]` 省略类名，框架按类型推断，签名更干净。
@@ -29,6 +30,8 @@ summary: "会用类本身作依赖，把一组参数打包成有类型提示的�
 - 固定配置查询同理：`FixedContentQuery("open-sesame")` 把期望值在构造时定死，`__call__` 只收请求参数。
 - 选型：参数打包成对象用方式一；带配置/状态的行为用方式二；无状态纯逻辑用普通函数依赖即可。
 - 类比 Spring：方式一像请求作用域 Bean，方式二像带配置的单例组件。
+
+</details>
 
 ## 官方教程原文
 

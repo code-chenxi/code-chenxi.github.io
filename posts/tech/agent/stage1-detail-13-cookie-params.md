@@ -12,15 +12,14 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/cookie-params/"
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 13-cookie-params</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/cookie-params/">https://fastapi.tiangolo.com/tutorial/cookie-params/</a></small>
 
-读请求 Cookie 和读查询参数一样简单：`Annotated[str | None, Cookie()] = None`。区别只在数据来源是 Cookie 头而非 URL。
-
 ## 本节目标
 
 - 能用 Cookie() 读可选 Cookie
 - 知道 Cookie 不可信需服务端查证
 - 知道写 Cookie 在进阶主题
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **`Cookie()` 标注参数来源是 Cookie**：`session_id: Annotated[str | None, Cookie()] = None`，不写 Cookie() 会被当查询参数。
 - **Cookie 参数通常设可选**：浏览器可能没带，默认 None 后在函数里判断，没登录就走匿名或 401。
@@ -28,6 +27,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/cookie-params/"
 - **校验规则同构**：Cookie(min_length=...)、pattern 等与 Query 一致，Annotated 模式不变。
 - **写 Cookie 不在这一节**：响应里 Set-Cookie 用 Response.set_cookie（进阶第7节），本节只读。
 - **Cookie 适合会话标识、偏好设置**；API 令牌更常见放 Authorization 头（安全章节），别混用。
+
+</details>
 
 ## 官方教程原文
 

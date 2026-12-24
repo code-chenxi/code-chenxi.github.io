@@ -12,15 +12,14 @@ summary: "JWT 解决上一节的伪造洞：token 里装着用户名和过期时
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 38-security-oauth2-jwt</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/">https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/</a></small>
 
-JWT 解决上一节的伪造洞：token 里装着用户名和过期时间，并用**只有服务端知道的密钥签名**，改任何一处签名就对不上。 服务端不用存 token，验签通过就认人——这叫无状态认证，横向扩容时不用共享会话存储。
-
 ## 本节目标
 
 - 能签发和验证带 exp 的 JWT
 - 知道 sub/exp 声明的含义
 - 知道密钥必须从环境变量读
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **JWT 三段结构**：`header.payload.signature`，前两段是 base64 编码的 JSON（谁都能解码看），第三段是密钥签名。**JWT 不是加密，别往里放敏感信息。**
 - **sub 与 exp**：payload 里 `sub` 是主体（用户名），`exp` 是过期时间戳。登录时写入，校验时读出并检查过期。
@@ -29,6 +28,8 @@ JWT 解决上一节的伪造洞：token 里装着用户名和过期时间，并�
 - **密码哈希换真算法**：示例用标准库 `hashlib.pbkdf2_hmac` 加随机盐存哈希，`hmac.compare_digest` 恒定时间比对；生产可用官方推荐的 pwdlib 等库。
 - **过期要短**：access token 一般几十分钟到几小时。过期后客户端重新登录（或用 refresh token 换新，进阶话题）。
 - **校验失败统一 401**：签名不对、过期、sub 缺失、用户不存在，全部同一个 401，不给攻击者区分失败原因的机会。
+
+</details>
 
 ## 官方教程原文
 
