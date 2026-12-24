@@ -182,10 +182,10 @@ async function onBodyClick(e) {
 .toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(91,108,255,.12); color: var(--brand-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .toc-item.lv3, .toc-item.lv4, .toc-item.lv5 { font-size: 13px; padding: 7px 10px; display: block; }
 .toc-item.lv4, .toc-item.lv5 { font-size: 12.5px; }
-.toc-fold-spacer { flex: none; width: 24px; }
+.toc-fold-spacer { flex: none; width: 24px; min-width: 24px; height: 24px; }
 
 .toc-item:hover { background: rgba(91,108,255,.08); color: var(--brand-primary); transform: translateX(2px); }
-.toc-fold { flex: none; width: 24px; border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px 2px; transition: transform .25s; transform: rotate(-90deg); }
+.toc-fold { flex: none; width: 24px; min-width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; line-height: 1; border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 0; transition: transform .25s; transform: rotate(-90deg); transform-origin: center; }
 .toc-fold.open { transform: rotate(0deg); }
 .post-layout .post-card { flex: 1; min-width: 0; }
 @media (max-width: 900px) {
@@ -254,10 +254,10 @@ async function onBodyClick(e) {
 .toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(91,108,255,.12); color: var(--brand-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .toc-item.lv3, .toc-item.lv4, .toc-item.lv5 { font-size: 13px; padding: 7px 10px; display: block; }
 .toc-item.lv4, .toc-item.lv5 { font-size: 12.5px; }
-.toc-fold-spacer { flex: none; width: 24px; }
+.toc-fold-spacer { flex: none; width: 24px; min-width: 24px; height: 24px; }
 
 .toc-item:hover { background: rgba(91,108,255,.08); color: var(--brand-primary); transform: translateX(2px); }
-.toc-fold { flex: none; width: 24px; border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px 2px; transition: transform .25s; transform: rotate(-90deg); }
+.toc-fold { flex: none; width: 24px; min-width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; line-height: 1; border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 0; transition: transform .25s; transform: rotate(-90deg); transform-origin: center; }
 .toc-fold.open { transform: rotate(0deg); }
 .post-layout .post-card { flex: 1; min-width: 0; }
 @media (max-width: 900px) {
