@@ -1,11 +1,12 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { posts, columns, seriesList, site } from '../posts.js'
 import { moments as localMoments, resources, linkGroups, friendLinks, messages } from '../extra-data.js'
 import { t, term, lang } from '../i18n.js'
 import Icon from '../components/common/Icon.vue'
 import AuthorAvatar from '../components/common/AuthorAvatar.vue'
 import IssueComments from '../components/common/IssueComments.vue'
+import Pagination from '../components/common/Pagination.vue'
 
 // 原 chenxi-blog 前台中能静态化的页面：专栏/系列/说说/热门/资源/留言/链接/友链/搜索
 const props = defineProps({ kind: { type: String, required: true }, name: { type: String, default: '' }, theme: { type: String, default: 'light' } })
@@ -52,7 +53,15 @@ const moments = ref(localMoments)
 const shown = ref(10)
 const pagedMoments = computed(() => moments.value.slice(0, shown.value))
 const pagedHot = computed(() => hotSearch.value.slice(0, shown.value))
-const pagedDetail = computed(() => (detail.value?.posts || []).slice(0, shown.value))
+const DETAIL_PAGE_SIZE = 20
+const detailPage = ref(1)
+watch(() => [props.kind, props.name], () => { detailPage.value = 1 })
+const detailPageCount = computed(() => Math.max(1, Math.ceil((detail.value?.posts.length || 0) / DETAIL_PAGE_SIZE)))
+const pagedDetail = computed(() => (detail.value?.posts || []).slice((detailPage.value - 1) * DETAIL_PAGE_SIZE, detailPage.value * DETAIL_PAGE_SIZE))
+function goDetailPage(p) {
+  detailPage.value = Math.min(Math.max(1, p), detailPageCount.value)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 const openReply = ref(null)
 async function loadMoments() {
   if (props.kind !== 'moment') return
@@ -113,12 +122,12 @@ onMounted(() => { loadMoments(); loadHotSearch() })
       </div>
       <template v-if="detail">
         <a v-for="(p, i) in pagedDetail" :key="p.slug" class="row-item" :href="`#/post/${p.slug}`">
-          <span class="row-item__no">{{ kind === 'series' ? t('chapter', i + 1) : p.date }}</span>
+          <span class="row-item__no">{{ kind === 'series' ? t('chapter', (detailPage - 1) * DETAIL_PAGE_SIZE + i + 1) : p.date }}</span>
           <span class="row-item__title">{{ p.title }}</span>
           <span class="row-item__date">{{ p.date }}</span>
         </a>
       </template>
-      <button v-if="detail && shown < detail.posts.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ detail.posts.length - shown }}）</button>
+      <Pagination v-if="detail" :page="detailPage" :page-count="detailPageCount" @change="goDetailPage" />
       <div v-else-if="!detail" class="empty-tip">{{ t('pageNotFound') }}</div>
     </div>
 

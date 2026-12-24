@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { posts } from '../posts.js'
 import { t, term } from '../i18n.js'
 import Icon from '../components/common/Icon.vue'
+import Pagination from '../components/common/Pagination.vue'
 
 const yearGroups = computed(() => {
   const map = new Map()
@@ -13,15 +14,24 @@ const yearGroups = computed(() => {
   }
   return [...map.entries()].map(([year, items]) => ({ year, items }))
 })
-const shown = ref(10)
+const PAGE_SIZE = 20
+const page = ref(1)
+const sortedPosts = computed(() => [...posts].sort((a, b) => b.date.localeCompare(a.date)))
+const pageCount = computed(() => Math.max(1, Math.ceil(sortedPosts.value.length / PAGE_SIZE)))
 const pagedGroups = computed(() => {
-  let left = shown.value
-  return yearGroups.value.map((g) => {
-    const items = g.items.slice(0, Math.max(0, left))
-    left -= items.length
-    return { ...g, items }
-  }).filter((g) => g.items.length)
+  const slice = sortedPosts.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE)
+  const map = new Map()
+  for (const p of slice) {
+    const y = p.date.slice(0, 4) || '—'
+    if (!map.has(y)) map.set(y, [])
+    map.get(y).push(p)
+  }
+  return [...map.entries()].map(([year, items]) => ({ year, items }))
 })
+function goPage(p) {
+  page.value = Math.min(Math.max(1, p), pageCount.value)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 const latestDate = computed(() => posts.reduce((m, p) => (p.date > m ? p.date : m), ''))
 const activeYear = ref('')
 function scrollToYear(y) { document.getElementById(`archive-year-${y}`)?.scrollIntoView({ behavior: 'smooth' }) }
@@ -81,7 +91,7 @@ const day = (d) => d.slice(8, 10)
         </section>
       </div>
     </div>
-    <button v-if="shown < posts.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ posts.length - shown }}）</button>
+    <Pagination :page="page" :page-count="pageCount" @change="goPage" />
   </div>
 </template>
 
