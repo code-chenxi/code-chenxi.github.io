@@ -83,7 +83,7 @@ async function onBodyClick(e) {
             <button v-if="h.children.length" class="toc-fold" :class="{ open: !collapsed.has(h.id) }" @click="toggleSection(h.id)">▾</button>
           </div>
           <div v-show="!collapsed.has(h.id)" class="toc-children">
-            <button v-for="c in h.children" :key="c.id" class="toc-item lv3" :class="{ active: activeId === c.id }" @click="jump(c.id)">{{ c.text }}</button>
+            <button v-for="c in h.children" :key="c.id" class="toc-item" :class="['lv' + c.level, { active: activeId === c.id }]" @click="jump(c.id)">{{ c.text }}</button>
           </div>
         </div>
       </div>
@@ -148,8 +148,8 @@ async function onBodyClick(e) {
 .toc-item { flex: 1; min-width: 0; text-align: left; border: none; background: transparent; cursor: pointer; border-radius: 8px; color: var(--front-text-secondary); transition: all .18s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toc-item.lv2 { font-size: 14px; font-weight: 600; color: var(--front-text-title); padding: 9px 10px; display: flex; align-items: center; gap: 9px; }
 .toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(91,108,255,.12); color: var(--brand-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-.toc-item.lv3 { display: block; width: 100%; font-size: 13px; padding: 7px 10px 7px 39px; position: relative; }
-.toc-item.lv3::before { content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1.5px; background: var(--front-border-light); }
+.toc-children .toc-item { display: block; width: 100%; font-size: 13px; padding: 7px 10px 7px 39px; position: relative; }
+.toc-children .toc-item::before { content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1.5px; background: var(--front-border-light); }
 .toc-item:hover { background: rgba(91,108,255,.08); color: var(--brand-primary); transform: translateX(2px); }
 .toc-fold { border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px; transition: transform .25s; }
 .toc-fold.open { transform: rotate(180deg); }
@@ -160,7 +160,7 @@ async function onBodyClick(e) {
   .post-toc-side { display: block; width: 100%; position: static; max-height: none; padding: 6px 8px; }
   .toc-body { max-height: 196px; overflow-y: auto; overscroll-behavior: contain; }
   .toc-item.lv2 { padding: 10px; }
-  .toc-item.lv3 { padding-top: 9px; padding-bottom: 9px; }
+  .toc-children .toc-item { padding-top: 9px; padding-bottom: 9px; }
 }
 .post-card {
   background: var(--front-card-bg); border-radius: 12px; padding: 36px 40px;
@@ -218,8 +218,8 @@ async function onBodyClick(e) {
 .toc-item { flex: 1; min-width: 0; text-align: left; border: none; background: transparent; cursor: pointer; border-radius: 8px; color: var(--front-text-secondary); transition: all .18s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toc-item.lv2 { font-size: 14px; font-weight: 600; color: var(--front-text-title); padding: 9px 10px; display: flex; align-items: center; gap: 9px; }
 .toc-no { width: 20px; height: 20px; flex-shrink: 0; border-radius: 6px; background: rgba(91,108,255,.12); color: var(--brand-primary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
-.toc-item.lv3 { display: block; width: 100%; font-size: 13px; padding: 7px 10px 7px 39px; position: relative; }
-.toc-item.lv3::before { content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1.5px; background: var(--front-border-light); }
+.toc-children .toc-item { display: block; width: 100%; font-size: 13px; padding: 7px 10px 7px 39px; position: relative; }
+.toc-children .toc-item::before { content: ''; position: absolute; left: 19px; top: 0; bottom: 0; width: 1.5px; background: var(--front-border-light); }
 .toc-item:hover { background: rgba(91,108,255,.08); color: var(--brand-primary); transform: translateX(2px); }
 .toc-fold { border: none; background: transparent; color: var(--front-text-muted); cursor: pointer; padding: 6px; transition: transform .25s; }
 .toc-fold.open { transform: rotate(180deg); }
@@ -230,7 +230,7 @@ async function onBodyClick(e) {
   .post-toc-side { display: block; width: 100%; position: static; max-height: none; padding: 6px 8px; }
   .toc-body { max-height: 196px; overflow-y: auto; overscroll-behavior: contain; }
   .toc-item.lv2 { padding: 10px; }
-  .toc-item.lv3 { padding-top: 9px; padding-bottom: 9px; }
+  .toc-children .toc-item { padding-top: 9px; padding-bottom: 9px; }
 }
 .post-card { padding: 24px 18px; }
   .post-taxonomy { display: flex; flex-direction: column; gap: 8px; margin: -8px 0 24px; }
