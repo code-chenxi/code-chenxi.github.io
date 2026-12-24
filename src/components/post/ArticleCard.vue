@@ -27,13 +27,12 @@ function grad(slug) {
       <div v-else class="cover-fallback" :style="{ background: grad(post.slug) }">
         <span>{{ post.title.replace(/^[【\[（(\s]+/, '').slice(0, 1) }}</span>
       </div>
+      <a class="cover-cat" :href="`#/category/${encodeURIComponent(post.category)}`" @click.stop>📁 {{ term(post.category) }}</a>
       <span v-if="post.top" class="cover-badge">📌 {{ t('top') }}</span>
       <span class="cover-date">{{ post.date }}</span>
     </div>
     <div class="article-card__info">
       <div class="article-card__eyebrow">
-        <a class="eyebrow-cat" :href="`#/category/${encodeURIComponent(post.category)}`" @click.stop>{{ term(post.category) }}</a>
-        <span class="eyebrow-dot">·</span>
         <span>{{ post.words }} {{ t('words') }}</span>
       </div>
       <h3 class="article-card__title">{{ post.title }}</h3>
@@ -77,7 +76,12 @@ function grad(slug) {
   padding: 4px 11px; border-radius: 999px; backdrop-filter: blur(8px);
   background: rgba(20,16,48,.42); border: 1px solid rgba(255,255,255,.35);
 }
-.cover-badge { left: 12px; }
+.cover-badge { left: 12px; top: 46px; }
+.cover-cat { position: absolute; left: 12px; top: 12px; z-index: 2; font-size: 12.5px; font-weight: 900; color: #fff;
+  padding: 6px 14px; border-radius: 999px; text-decoration: none;
+  background: linear-gradient(135deg, #5b6cff, #a855f7); box-shadow: 0 10px 24px rgba(124,92,246,.5);
+  border: 1px solid rgba(255,255,255,.45); transition: transform .2s ease; }
+.cover-cat:hover { transform: translateY(-2px) scale(1.04); }
 .cover-date { right: 12px; font-weight: 700; letter-spacing: .04em; }
 .article-card__info { flex: 1; display: flex; flex-direction: column; padding: 18px 20px 18px; min-width: 0; }
 .article-card__eyebrow { display: flex; align-items: center; gap: 7px; font-size: var(--fs-mini); font-weight: 700; color: var(--front-text-muted); letter-spacing: .06em; }
