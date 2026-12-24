@@ -32,32 +32,35 @@ summary: "yield 依赖把「获取资源 → 注入接口 → 释放资源」写
 - 释放阶段抛错要小心：响应已发出，此时异常只能记录日志，改不了已返回的结果。
 - 类比 Spring：像 `@Transactional` 的环绕通知，或请求作用域 Bean 的销毁回调。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-with-yield/)。
 
-```python
-def get_db():
-    db = FakeDB()
-    try:
-        yield db
-    finally:
-        db.close()
+FastAPI 支持那些在完成后执行一些额外步骤的依赖项。
 
-@app.get("/items/{name}")
-def get_item(name: str, db: Annotated[FakeDB, Depends(get_db)]):
-    return db.query(name)
+为此，使用 `yield` 而不是 `return`，并把这些额外步骤（代码）写在后面。
 
-def get_tx():
-    try:
-        yield {"tx": True}
-    except Exception:
-        rollback(); raise
-    else:
-        commit()
-    finally:
-        close()
-```
+例如，你可以用这种方式创建一个数据库会话，并在完成后将其关闭。
+
+官方本节结构：
+
+- 使用 `yield` 的数据库依赖项
+- 生命周期依赖项
+- 同时使用 `yield` 和 `try` 的依赖项
+- 使用 `yield` 的子依赖项
+- 同时使用 `yield` 和 `HTTPException` 的依赖项
+- 同时使用 `yield` 和 `except` 的依赖项
+- 在带有 `yield` 和 `except` 的依赖中务必 `raise`
+- 使用 `yield` 的依赖项的执行
+- 提前退出与 `scope`
+- 子依赖的 `scope`
+- 包含 `yield`、`HTTPException`、`except` 和后台任务的依赖项
+- 上下文管理器
+- 什么是“上下文管理器”
+- 将装饰后的函数用作依赖项
+- 在带有 `yield` 的依赖中使用上下文管理器
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -82,17 +85,27 @@ def get_tx():<br>
 &nbsp;&nbsp;&nbsp;&nbsp;finally:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;close()
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">yield db</b>：yield 前是准备、yield 出去给接口用、之后是清理，类似上下文管理器。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">finally: db.close()</b>：不管接口成功失败，finally 保证连接关闭。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">except: rollback</b>：接口抛异常会传回 yield 处，可据此回滚事务再抛出。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 将来数据库会话、模型客户端连接、文件句柄都用 yield 依赖管理，一请求一获取一释放。
 - Agent 执行的事务边界：工具写操作成功才提交会话记录，失败回滚，避免半截状态。
 - 示例用事件列表验证顺序：opened → handler → closed，异常路径同样 closed，可搬进项目测试。
 - 与 41 节 SQL 数据库衔接：那里的 `get_db` 正是本节形态，先学机制再接真库。
 
-## 一问一答
+## 延伸（增补）
+
+官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-with-yield/，下一节 34 安全总览。
+
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. yield 后的代码在什么时候执行？
 2. 接口抛异常时资源还释放吗，靠什么保证？
@@ -111,7 +124,3 @@ def get_tx():<br>
 - 结构：`db = get_conn(); try: yield db; finally: db.close()`，与 `with` 上下文管理器同一思想。
 - 时机：yield 前在接口执行前跑，yield 后在**响应发出之后**跑，接口里拿到的资源在整个处理期间有效。
 - **finally 保证释放**：接口正常返回、抛 HTTPException、抛未预料异常，释放代码都执行，连接不会泄漏。
-
-## 延伸
-
-官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-with-yield/，下一节 34 安全总览。

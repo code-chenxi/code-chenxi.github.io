@@ -12,8 +12,7 @@ summary: "这一节先不验真假，只把 OAuth2 密码模式的形状搭出�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 35-security-first-steps</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/security-first-steps/">https://fastapi.tiangolo.com/tutorial/security-first-steps/</a></small>
 
-这一节先不验真假，只把 OAuth2 密码模式的**形状**搭出来：客户端拿用户名密码换 token，之后每个请求在请求头里带 token。
-理解形状之后，后面三节才逐步把假 token 换成真校验、真哈希、真 JWT。
+这一节先不验真假，只把 OAuth2 密码模式的**形状**搭出来：客户端拿用户名密码换 token，之后每个请求在请求头里带 token。 理解形状之后，后面三节才逐步把假 token 换成真校验、真哈希、真 JWT。
 
 ## 本节目标
 
@@ -31,45 +30,29 @@ summary: "这一节先不验真假，只把 OAuth2 密码模式的形状搭出�
 - **文档页能直接试**：打开 `/docs` 点 Authorize，填用户名密码，Swagger UI 会自动调 `/token` 并给后续请求带上头——这正是 `tokenUrl` 声明的作用。
 - **401 与 WWW-Authenticate**：没带或带错 token 时返回 401，并带 `WWW-Authenticate: Bearer` 头告诉客户端该用什么方式认证。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/security/first-steps/)。
 
-```python
-from typing import Annotated
-from fastapi import Depends, FastAPI
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+假设你的**后端** API 位于某个域名下。
 
-app = FastAPI()
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
+而**前端**在另一个域名，或同一域名的不同路径（或在移动应用中）。
 
-@app.post("/token")
-async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):
-    return {"access_token": form.username, "token_type": "bearer"}  # 假 token，仅演示
+你希望前端能通过**username** 和 **password** 与后端进行身份验证。
 
-@app.get("/items/")
-async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):
-    return {"token": token}
-```
+官方本节结构：
 
-### 看图学示例
+- 效果预览
+- 创建 `main.py`
+- 运行
+- 查看
+- `password` 流
+- **FastAPI** 的 `OAuth2PasswordBearer`
+- 使用
+- 它做了什么
+- 小结
 
-```python
-from typing import Annotated
-from fastapi import Depends, FastAPI
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-
-app = FastAPI()
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
-
-@app.post("/token")
-async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):
-    return {"access_token": form.username, "token_type": "bearer"}  # 假 token，仅演示
-
-@app.get("/items/")
-async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):
-    return {"token": token}
-```
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -88,29 +71,21 @@ async def login(<span style="border:2.5px dashed #16a34a;background:rgba(22,163,
 async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;token&quot;: token}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">tokenUrl=&quot;token&quot;</b>：告诉 /docs 去哪个接口拿 token，Authorize 按钮靠它工作。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">OAuth2PasswordRequestForm</b>：登录表单模型：username/password 按 OAuth2 规范以表单提交。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">access_token + token_type</b>：规范要求的返回形状，本节是假 token 仅演示流程。</span></div></div>
-</div>
 
-### 官方示意图
-
-![/docs 中的 Authorize 按钮与锁图标](/post-images/fastapi-official/35-security-first-steps-image01.png)
-
-<small>图：/docs 中的 Authorize 按钮与锁图标。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-first-steps/](https://fastapi.tiangolo.com/tutorial/security-first-steps/)</small>
-
-![授权表单（填 username/password）](/post-images/fastapi-official/35-security-first-steps-image02.png)
-
-<small>图：授权表单（填 username/password）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-first-steps/](https://fastapi.tiangolo.com/tutorial/security-first-steps/)</small>
-
-![带 token 调用接口](/post-images/fastapi-official/35-security-first-steps-image03.png)
-
-<small>图：带 token 调用接口。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-first-steps/](https://fastapi.tiangolo.com/tutorial/security-first-steps/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 agent-starter 现在的 `/agent` 谁都能调。真要对外提供服务，第一步就是给它套上这层：先 `/token` 换 token，
 `/agent` 参数里加 `Depends(oauth2_scheme)`，没 token 的请求在进路由前就被 401 拦下，模型调用的费用不会被陌生人刷。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. `/token` 为什么收表单而不是 JSON？
 2. 请求没带 Authorization 头会发生什么？

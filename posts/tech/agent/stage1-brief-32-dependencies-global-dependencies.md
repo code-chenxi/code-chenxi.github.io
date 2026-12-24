@@ -32,20 +32,21 @@ summary: "应用级全局依赖写在 FastAPI(dependencies=[...])，所有接口
 - 测试覆盖：全局依赖也可被 `dependency_overrides` 替换，测试时关掉鉴权（阶段2）。
 - 类比 Spring：全局过滤器/拦截器管全部请求，路由器级像按路径配置的拦截器链。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/global-dependencies/)。
 
-```python
-def verify_token(x_token: Annotated[str | None, Header()] = None):
-    if x_token != "secret-token":
-        raise HTTPException(status_code=403, detail="X-Token header invalid")
+有时，我们要为整个应用添加依赖项。
 
-app = FastAPI(dependencies=[Depends(verify_token)])
+通过与[将 `dependencies` 添加到*路径操作装饰器*](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-in-path-operation-decorators/) 类似的方式，可以把依赖项添加至整个 `FastAPI` 应用。
 
-admin_router = APIRouter(prefix="/admin", dependencies=[Depends(verify_key)])
-app.include_router(admin_router)
-```
+这样一来，就可以为所有*路径操作*应用该依赖项：
+
+官方本节结构：
+
+- 为一组路径操作定义依赖项
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -58,17 +59,27 @@ def verify_token(x_token: Annotated[str | None, Header()] = None):<br>
 admin_router = <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">APIRouter(prefix=&quot;/admin&quot;, dependencies=[Depends(verify_key)])</span><br>
 <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">app.include_router(admin_router)</span>
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">FastAPI(dependencies=[...])</b>：全局依赖：所有接口都先过这道校验，一处声明全局生效。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">APIRouter(dependencies=[...])</b>：路由级依赖：只作用于这个 router 下的接口。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">include_router</b>：把 router 挂进 app，它的依赖随之生效。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 若 Agent 服务整体对内，全局鉴权一处声明全站生效，新增接口自动受保护。
 - `/health` 与登录接口必须公开：把它们放独立路由器且不挂全局，或应用级不挂、改路由器级分域挂。
 - 请求日志/耗时统计做全局依赖，比每个接口手写埋点可靠；但日志类更适合中间件（39 节），按需选。
 - 分层规划先于编码：公开组、用户组、admin 组三层校验强度不同，路由器划分就是权限划分。
 
-## 一问一答
+## 延伸（增补）
+
+官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-global-dependencies/ 下一节 33 讲 yield 依赖的资源释放。
+
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 全局依赖对未单独声明的接口生效吗？
 2. 全局鉴权时登录接口怎么办？
@@ -87,7 +98,3 @@ admin_router = <span style="border:2.5px dashed #16a34a;background:rgba(22,163,7
 - 写法：`app = FastAPI(dependencies=[Depends(verify_token)])`，未单独声明的接口也受它管，不怕漏加。
 - 执行层级自外向内：全局 → 路由器 → 接口装饰器 → 参数依赖链，任一抛错短路。
 - 典型用途：全站鉴权、请求日志、租户解析、维护模式、统一限流。
-
-## 延伸
-
-官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-global-dependencies/ 下一节 33 讲 yield 依赖的资源释放。

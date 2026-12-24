@@ -30,87 +30,153 @@ summary: "会把纯校验依赖放进装饰器 dependencies 列表。理解执�
 - 典型用途：token/key 双头校验、IP 白名单、请求日志、维护模式开关。
 - 类比 Spring：像方法上的 `@PreAuthorize` 注解，只管放行与否、不传数据。
 
-## 分段学
+## 官方教程原文
 
-### 为什么需要装饰器依赖
+> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-in-path-operation-decorators/)。增补内容单独标注，不与官方混排。
 
-有些依赖只负责放行判断：token 对不对、key 对不对、IP 在不在白名单。返回值没人用，若写成参数依赖，接口签名里会多出用不上的参数，还容易被误以为业务需要它。
-装饰器写法把这类校验声明在接口头上：
+有时，我们并不需要在*路径操作函数*中使用依赖项的返回值。
+
+或者说，有些依赖项不返回值。
+
+但仍要执行或解析该依赖项。
+
+对于这种情况，不必在声明*路径操作函数*的参数时使用 `Depends`，而是可以在*路径操作装饰器*中添加一个由 `dependencies` 组成的 `list`。
+
+### 在*路径操作装饰器*中添加 `dependencies` 参数
+
+*路径操作装饰器*支持可选参数 `dependencies`。
+
+本例使用由 `Depends()` 对象组成的 `list`。
 
 ```python
-def verify_token(x_token: Annotated[str | None, Header()] = None):
-    if x_token != "secret-token":
-        raise HTTPException(status_code=403, detail="X-Token header invalid")
+from typing import Annotated
 
-def verify_key(x_key: Annotated[str | None, Header()] = None):
-    if x_key != "secret-key":
-        raise HTTPException(status_code=403, detail="X-Key header invalid")
+from fastapi import Depends, FastAPI, Header, HTTPException
+
+app = FastAPI()
+
+async def verify_token(x_token: Annotated[str, Header()]):
+    if x_token != "fake-super-secret-token":
+        raise HTTPException(status_code=400, detail="X-Token header invalid")
+
+async def verify_key(x_key: Annotated[str, Header()]):
+    if x_key != "fake-super-secret-key":
+        raise HTTPException(status_code=400, detail="X-Key header invalid")
+    return x_key
 
 @app.get("/items/", dependencies=[Depends(verify_token), Depends(verify_key)])
-def list_items():
-    return [{"name": "item-1"}]
+async def read_items():
+    return [{"item": "Foo"}, {"item": "Bar"}]
 ```
 
-类比 Spring：像方法上的 `@PreAuthorize`，只管放行不传数据。接口签名只剩业务参数，一眼看清接口要什么。
+路径操作装饰器依赖项的执行或解析方式和普通依赖项一样，但就算这些依赖项会返回值，它们的值也不会传递给*路径操作函数*。
 
-### 执行顺序与短路
+如果你已经使用 `VerifiedKey = Annotated[str, Depends(verify_key)]` 作为函数参数类型，就可以向装饰器传入 `dependencies=[Depends(verify_token), VerifiedKey]`。你可以在 FastAPI 接受 `dependencies=` 的任何地方复用同一个别名。
 
-- 列表按顺序执行：先 verify_token 再 verify_key，示例验证只有 token 时被第二个依赖拦下并报 X-Key 错误。
-- 任一依赖抛 `HTTPException` 立即短路：后续依赖与接口函数都不执行，错误直接返回。
-- 依赖参数规则不变：Header/Query 声明、校验、进 OpenAPI 文档都照常，调用方在文档里能看到要带哪些头。
-- 与参数依赖同接口并存时，框架统一解析依赖树；同一依赖多处出现仍走缓存只执行一次（30 节）。
+> **提示**
+>
+> 有些编辑器会检查代码中没使用过的函数参数，并显示错误提示。
+>
+> 在*路径操作装饰器*中使用 `dependencies` 参数，可以确保在执行依赖项的同时，避免编辑器/工具报错。
+>
+> 使用路径装饰器依赖项还可以避免开发新人误会代码中包含无用的未使用参数。
 
-### 与参数依赖的分工
+> **注意**
+>
+> 本例中，使用的是自定义请求头 `X-Key` 和 `X-Token`。
+>
+> 但实际开发中，尤其是在实现安全措施时，最好使用 FastAPI 内置的[安全工具（下一章）](https://fastapi.tiangolo.com/zh/tutorial/security/)。
 
-- **要数据**（当前用户、分页参数、数据库连接）：参数依赖，返回值注入使用。
-- **只要放行**（校验、限流、日志、维护开关）：装饰器依赖，返回值丢弃。
-- 拿不准时问一句：接口函数体里会用到这个值吗？会就参数，不会就装饰器。
-- 反模式：装饰器依赖里把结果塞进全局变量给接口读——并发串话且隐蔽，要传数据就老老实实走参数。
+### 依赖项错误和返回值
 
-### 路由器级依赖
+路径装饰器依赖项也可以使用普通的依赖项*函数*。
 
-一组接口共享校验时，声明在路由器上：
+#### 依赖项的需求项
 
-```python
-router = APIRouter(prefix="/admin", dependencies=[Depends(verify_token)])
-
-@router.get("/stats")
-def stats():
-    return {"users": 2}
-
-app.include_router(router)
-```
-
-组内每个接口自动带上校验，新增接口不怕漏加。层级关系：应用全局（32 节）管全部，路由器管一组，接口装饰器管单个；三层可叠加，执行顺序自外向内。
-这也是大型应用拆分（42 节 APIRouter）的基础：按域分路由器，每组带自己的校验与标签。
-
-### 常见坑
-
-- **要返回值却放装饰器**：值被丢弃，接口里拿不到，改参数依赖。
-- **顺序依赖没想清**：便宜的校验放前面先短路，贵的查库校验放后面，省资源。
-- **路由器级与接口级重复声明同一依赖**：缓存会去重执行，但代码冗余，留一层即可。
-- **把校验写成中间件硬拦所有路径**：粒度太粗，依赖分层更精确（中间件是 39 节主题）。
-
-### 文档里长什么样
-
-装饰器依赖的参数会出现在接口的 OpenAPI 描述中：`/items/` 的文档里能看到 `X-Token` 与 `X-Key` 两个必填头，调用方照文档带头即可。
-但依赖本身「为什么校验」文档不会自动说明，summary/description 里应写清所需凭证与失败码（25 节配置），避免调用方只看到头名不知道去哪拿。
-
-### 看图学示例
+路径装饰器依赖项可以声明请求的需求项（比如请求头）或其他子依赖项：
 
 ```python
-def verify_token(x_token: Annotated[str | None, Header()] = None):
-    if x_token != "secret-token":
-        raise HTTPException(status_code=403, detail="X-Token header invalid")
+from typing import Annotated
 
-def verify_key(x_key: Annotated[str | None, Header()] = None):
-    if x_key != "secret-key":
-        raise HTTPException(status_code=403, detail="X-Key header invalid")
+from fastapi import Depends, FastAPI, Header, HTTPException
+
+app = FastAPI()
+
+async def verify_token(x_token: Annotated[str, Header()]):
+    if x_token != "fake-super-secret-token":
+        raise HTTPException(status_code=400, detail="X-Token header invalid")
+
+async def verify_key(x_key: Annotated[str, Header()]):
+    if x_key != "fake-super-secret-key":
+        raise HTTPException(status_code=400, detail="X-Key header invalid")
+    return x_key
 
 @app.get("/items/", dependencies=[Depends(verify_token), Depends(verify_key)])
-def list_items():
-    return [{"name": "item-1"}]
+async def read_items():
+    return [{"item": "Foo"}, {"item": "Bar"}]
 ```
+
+#### 触发异常
+
+路径装饰器依赖项与正常的依赖项一样，可以 `raise` 异常：
+
+```python
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, Header, HTTPException
+
+app = FastAPI()
+
+async def verify_token(x_token: Annotated[str, Header()]):
+    if x_token != "fake-super-secret-token":
+        raise HTTPException(status_code=400, detail="X-Token header invalid")
+
+async def verify_key(x_key: Annotated[str, Header()]):
+    if x_key != "fake-super-secret-key":
+        raise HTTPException(status_code=400, detail="X-Key header invalid")
+    return x_key
+
+@app.get("/items/", dependencies=[Depends(verify_token), Depends(verify_key)])
+async def read_items():
+    return [{"item": "Foo"}, {"item": "Bar"}]
+```
+
+#### 返回值
+
+无论路径装饰器依赖项是否返回值，路径操作都不会使用这些值。
+
+因此，可以复用在其他位置使用过的、（能返回值的）普通依赖项，即使没有使用这个值，也会执行该依赖项：
+
+```python
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, Header, HTTPException
+
+app = FastAPI()
+
+async def verify_token(x_token: Annotated[str, Header()]):
+    if x_token != "fake-super-secret-token":
+        raise HTTPException(status_code=400, detail="X-Token header invalid")
+
+async def verify_key(x_key: Annotated[str, Header()]):
+    if x_key != "fake-super-secret-key":
+        raise HTTPException(status_code=400, detail="X-Key header invalid")
+    return x_key
+
+@app.get("/items/", dependencies=[Depends(verify_token), Depends(verify_key)])
+async def read_items():
+    return [{"item": "Foo"}, {"item": "Bar"}]
+```
+
+### 为一组路径操作定义依赖项
+
+稍后，[大型应用 - 多文件](https://fastapi.tiangolo.com/zh/tutorial/bigger-applications/)一章中会介绍如何使用多个文件创建大型应用程序，在这一章中，您将了解到如何为一组*路径操作*声明单个 `dependencies` 参数。
+
+### 全局依赖项
+
+接下来，我们将学习如何为 `FastAPI` 应用程序添加全局依赖项，创建应用于每个*路径操作*的依赖项。
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -126,17 +192,23 @@ def verify_key(x_key: Annotated[str | None, Header()] = None):<br>
 <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">def list_items():</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;return [{&quot;name&quot;: &quot;item-1&quot;}]
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">dependencies=[...]</b>：只做校验、不需要返回值的依赖写装饰器里，接口签名保持干净。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">校验失败抛 403</b>：依赖里抛异常，接口函数根本不会执行。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">list_items() 无参</b>：依赖返回值被丢弃，只借它的校验副作用。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 敏感操作接口（删除会话、改工具配置）加装饰器校验，业务签名不被污染。
 - admin 组用路由器级依赖统一拦，配合 30 节的权限层子依赖做角色判断。
 - `/agent` 若只需校验配额放行用装饰器；需要当前用户数据做个性化时用参数依赖，两者按需组合。
 - 错误码保持分工一致：凭证无效与权限不足按 30 节规则，别每个依赖自创一套。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-in-path-operation-decorators/
 
