@@ -14,14 +14,15 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/first-steps/"
 
 ## 本节目标
 
-- 能在 Windows 上用 uv 装好 FastAPI 并用 uv run fastapi dev 跑起官方最小示例
-- 能独立写出最小应用并用 TestClient 调通
-- 能解释 uvicorn app:app 的含义
-- 知道返回值自动转 JSON 的规则
-- 能按状态码判断问题出在匹配/校验/函数哪一环
+- 能在 Windows 上用 uv 装好 FastAPI 并用 `uv run fastapi dev` 跑起官方最小示例
+- 能装 FastAPI 技能并验证
+- 知道 `@app.get` 路径操作装饰器与函数的对应关系
+- 能在浏览器查看 `/`、`/docs`、`/redoc` 并知道各自是什么
+- 知道返回值自动转 JSON
 
-<details>
-<summary>核心要点速览</summary>
+## 核心要点速览
+
+<details><summary>点击展开核心要点速览</summary>
 
 - **`app = FastAPI()` 是应用实例**，所有路由都挂在它上面；uvicorn 启动时找的就是这个变量（`uvicorn app:app` 前一个是模块、后一个是变量名）。
 - **`@app.get("/health")` 是路径操作装饰器**：get/post/put/delete 对应 HTTP 方法，括号里是路径；被装饰的函数叫路径操作函数。
@@ -33,7 +34,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/first-steps/"
 
 </details>
 
-## 前置准备（Windows）
+## 安装与环境准备（Windows）
 
 这一节全部按官方文档来，先在自己电脑上把 FastAPI 装好、跑起来，再看后面的讲解。官方教程用 `uv` 管理项目和依赖（[官方安装说明](https://fastapi.tiangolo.com/zh/tutorial/#install-fastapi)），下面就按 uv 路线走。
 
@@ -157,7 +158,7 @@ uv run fastapi dev main.py
 - http://127.0.0.1:8000/docs —— Swagger UI 交互式 API 文档（下文有官方图）
 - http://127.0.0.1:8000/redoc —— ReDoc 备选 API 文档
 
-`fastapi dev` 是开发模式，改代码会自动重启；停服务按 `Ctrl+C`。三个地址都打开了，前置准备完成，接着往下学。
+`fastapi dev` 是开发模式，改代码会自动重启；停服务按 `Ctrl+C`。三个地址都打开了，安装与环境准备完成，接着往下学。
 
 **第 6 步：安装 FastAPI 技能（AI Agent 技能）。** 官方第一步还提到给 AI 编程助手装 FastAPI 技能，装完 FastAPI 后在项目目录运行：
 
@@ -170,7 +171,7 @@ Test-Path .agents\skills\fastapi
 
 > 不用 uv 也可以：手动建虚拟环境后 `pip install "fastapi[standard]"`，官方同样支持，只是本教程后面都按 uv 写。
 
-## 官方要点提炼
+## 官方教程
 
 > 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/first-steps/)。
 
@@ -234,9 +235,9 @@ def echo() -&gt; dict:<br>
 
 ## 一问一答
 
-1. `uvicorn app:app` 两个 app 分别指什么？
+1. `uv run fastapi dev main.py` 做了什么？为什么开发时用它？
    <details><summary>看答案</summary>
-   第一个是模块名（app.py），第二个是模块里的 FastAPI 实例变量名。
+   它在项目环境里启动 FastAPI 开发服务器（默认 http://127.0.0.1:8000），改代码会自动重启；浏览器打开 `/` 看返回、`/docs` 看交互式文档、`/redoc` 看备选文档。
    </details>
 2. 路径操作函数返回 dict 后谁负责转 JSON？
    <details><summary>看答案</summary>
