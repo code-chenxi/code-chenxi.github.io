@@ -33,10 +33,9 @@ const duration = ref(0)
 const audio = ref(null)
 const lyrics = ref([])
 const lyricEl = ref(null)
-const showLyrics = ref(true)
 const immersive = ref(false)
-const sideTab = ref('charts')
-const showQueue = ref(false)
+const topTab = ref('charts') // charts | artists | search | queue | now
+const listEl = ref(null)
 const myQueue = ref((() => { try { return JSON.parse(localStorage.getItem('music-queue') || '[]') } catch { return [] } })())
 const dragIdx = ref(-1)
 function saveQueue() { try { localStorage.setItem('music-queue', JSON.stringify(myQueue.value)) } catch { /* ignore */ } }
@@ -49,7 +48,7 @@ function syncCurrentAfterQueueChange() {
 }
 function addToQueue(tr) {
   if (!myQueue.value.some((x) => x.id === tr.id)) myQueue.value.push({ id: tr.id, name: tr.name, artist: tr.artist, album: tr.album, cover: tr.cover || '', picId: tr.picId, duration: tr.duration || 0 })
-  saveQueue(); showQueue.value = true
+  saveQueue(); topTab.value = 'queue'
 }
 function removeFromQueue(i) { myQueue.value.splice(i, 1); saveQueue(); syncCurrentAfterQueueChange() }
 function moveQueue(i, d) {
@@ -158,7 +157,7 @@ function drawViz() {
   }
   vizRaf = requestAnimationFrame(tick)
 }
-watch([playing, showLyrics, immersive], async () => { await nextTick(); if (playing.value) ensureAnalyser(); drawViz() })
+watch([playing, topTab, immersive], async () => { await nextTick(); if (playing.value) ensureAnalyser(); drawViz() })
 onMounted(async () => { await nextTick(); drawViz() })
 async function loadLyrics(id) {
   lyrics.value = []
@@ -277,7 +276,7 @@ async function searchOnline(page = 1) {
       cover: '', picId: x.pic_id, duration: 0 })) }
     const old = playlists.value.findIndex((p) => p.kind === 'search')
     if (old >= 0) playlists.value.splice(old, 1, list); else playlists.value.push(list)
-    activeList.value = playlists.value.indexOf(list)
+    activeList.value = playlists.value.indexOf(list); topTab.value = 'search'
     searchKw.value = kw; searchPage.value = page; searchHasMore.value = d.length >= PAGE_SIZE
     keyword.value = '' // 只切列表，不打断正在播放
     fetchCover(list.tracks[0])
@@ -314,9 +313,14 @@ async function fetchCover(tr) {
     if (d.url) tr.cover = d.url
   } catch { /* cover optional */ }
 }
-function setList(i) {
-  if (i === activeList.value) return
+function openTab(tab) {
+  topTab.value = tab
+  if (tab === 'charts' && active.value?.kind !== 'chart' && charts.value.length) activeList.value = charts.value[0].i
+  if (tab === 'artists' && active.value?.kind !== 'artist' && artists.value.length) activeList.value = artists.value[0].i
+}
+async function setList(i) {
   activeList.value = i; keyword.value = '' // 只切浏览列表，播放队列不动
+  await nextTick(); listEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 </script>
 
@@ -336,25 +340,35 @@ function setList(i) {
         </div>
       </div>
 
-      <div class="app">
-        <!-- 左侧导航 -->
-        <aside class="app-side">
-          <div class="side-tabs">
-            <button class="side-tab" :class="{ active: sideTab === 'charts' }" @click="sideTab = 'charts'">🔥 {{ t('charts') }}</button>
-            <button class="side-tab" :class="{ active: sideTab === 'artists' }" @click="sideTab = 'artists'">🎤 {{ t('artists') }}</button>
-          </div>
-          <div class="side-cards">
-            <button v-for="p in (sideTab === 'charts' ? charts : artists)" :key="p.name" class="side-card" :class="{ active: p.i === activeList }" @click="setList(p.i)">
-              <img v-if="p.tracks[0]?.cover" class="side-card__cover" :src="p.tracks[0].cover" alt="" loading="lazy" />
-              <span v-else class="side-card__cover side-card__cover--ph">{{ sideTab === 'charts' ? '🔥' : '🎤' }}</span>
-              <span class="side-card__name">{{ p.name }}</span>
-              <span class="side-card__count">{{ p.tracks.length }} {{ t('tracksUnit') }}</span>
-            </button>
-          </div>
-        </aside>
+      <nav v-if="!immersive" class="music-tabs" role="tablist">
+        <button class="music-tab" :class="{ active: topTab === 'charts' }" @click="openTab('charts')">🔥 {{ t('charts') }}</button>
+        <button class="music-tab" :class="{ active: topTab === 'artists' }" @click="openTab('artists')">🎤 {{ t('artists') }}</button>
+        <button class="music-tab" :class="{ active: topTab === 'search' }" @click="openTab('search')">🔎 {{ t('searchOnline') }}</button>
+        <button class="music-tab" :class="{ active: topTab === 'queue' }" @click="openTab('queue')">🎧 {{ t('queue') }}<span v-if="myQueue.length" class="music-tab__badge">{{ myQueue.length }}</span></button>
+        <button class="music-tab" :class="{ active: topTab === 'now' }" @click="openTab('now')">💿 {{ t('nowPlaying') }}</button>
+      </nav>
 
-        <!-- 中间歌曲列表 -->
-        <section class="app-main">
+      <div class="app">
+        <section v-if="!immersive && (topTab === 'charts' || topTab === 'artists')" class="tab-cards">
+          <button v-for="p in (topTab === 'charts' ? charts : artists)" :key="p.name" class="side-card" :class="{ active: p.i === activeList }" @click="setList(p.i)">
+            <img v-if="p.tracks[0]?.cover" class="side-card__cover" :src="p.tracks[0].cover" alt="" loading="lazy" />
+            <span v-else class="side-card__cover side-card__cover--ph">{{ topTab === 'charts' ? '🔥' : '🎤' }}</span>
+            <span class="side-card__name">{{ p.name }}</span>
+            <span class="side-card__count">{{ p.tracks.length }} {{ t('tracksUnit') }}</span>
+          </button>
+        </section>
+
+        <section v-if="!immersive && topTab === 'search'" class="search-panel">
+          <div class="search-panel__row">
+            <input v-model="keyword" class="song-search song-search--big" type="search" :placeholder="t('searchSong')" @keyup.enter="searchOnline(1)" />
+            <button class="search-online search-online--big" :disabled="searching || !keyword.trim()" @click="searchOnline(1)">{{ searching ? t('searching') : t('searchOnline') }}</button>
+          </div>
+          <p v-if="searchError" class="empty-tip">{{ searchError }}</p>
+          <p v-else-if="active?.kind !== 'search'" class="empty-tip">{{ t('searchSong') }}</p>
+        </section>
+
+        <!-- 歌曲列表：榜单/歌手选中项或搜索结果，全宽展示 -->
+        <section v-if="!immersive && (topTab === 'charts' || topTab === 'artists' || (topTab === 'search' && active?.kind === 'search'))" ref="listEl" class="app-main">
           <div class="list-head">
             <img v-if="headerCover" class="list-head__cover" :src="headerCover" alt="" />
             <div v-else class="list-head__cover list-head__cover--ph">🎵</div>
@@ -364,8 +378,6 @@ function setList(i) {
               <p class="list-head__sub">{{ tracks.length }} {{ t('tracksUnit') }}</p>
               <div class="list-head__actions">
                 <button class="play-all" :disabled="!tracks.length" @click="play(0)"><span v-html="ICONS.play"></span>{{ t('playAll') }}</button>
-                <input v-model="keyword" class="song-search" type="search" :placeholder="t('searchSong')" @keyup.enter="searchOnline(1)" />
-                <button class="search-online" :disabled="searching || !keyword.trim()" @click="searchOnline(1)">{{ searching ? t('searching') : t('searchOnline') }}</button>
               </div>
             </div>
           </div>
@@ -409,8 +421,8 @@ function setList(i) {
           </template>
         </section>
 
-        <!-- 右侧正在播放 / 歌词 -->
-        <aside v-if="showLyrics" class="app-now">
+        <!-- 正在播放 / 歌词 -->
+        <aside v-if="immersive || topTab === 'now'" class="app-now">
           <div class="now-left">
             <div class="vinyl-wrap">
               <div class="vinyl" :class="{ spinning: playing }">
@@ -432,12 +444,11 @@ function setList(i) {
         </aside>
       </div>
 
-      <div v-if="showQueue" class="queue-panel">
+      <div v-if="!immersive && topTab === 'queue'" class="queue-panel queue-panel--page">
         <div class="queue-head"><strong>{{ t('queue') }} · {{ myQueue.length }}</strong>
           <span class="queue-head__ops">
             <button class="pager-btn" :disabled="!myQueue.length" @click="playQueue(0)">{{ t('playAll') }}</button>
             <button class="pager-btn" :disabled="!myQueue.length" @click="clearQueue">{{ t('clearQueue') }}</button>
-            <button class="pager-btn" @click="showQueue = false">✕</button>
           </span></div>
         <p v-if="!myQueue.length" class="empty-tip">{{ t('queueEmpty') }}</p>
         <div v-for="(tr, i) in myQueue" :key="tr.id" class="queue-row" :class="{ active: cur && tr.id === cur.id }"
@@ -471,9 +482,9 @@ function setList(i) {
               <button class="pb-btn" @click="step(-1)" v-html="ICONS.prev"></button>
               <button class="pb-btn play" @click="toggle" v-html="playing ? ICONS.pause : ICONS.play"></button>
               <button class="pb-btn" @click="step(1)" v-html="ICONS.next"></button>
-              <button class="pb-btn" :class="{ on: showLyrics }" :title="t('lyrics')" @click="showLyrics = !showLyrics" v-html="ICONS.lyrics"></button>
-              <button class="pb-btn" :class="{ on: showQueue }" :title="t('queue')" @click="showQueue = !showQueue" v-html="ICONS.list"></button>
-              <button class="pb-btn" :class="{ on: immersive }" title="沉浸式" @click="immersive = !immersive; if (immersive) showLyrics = true" v-html="ICONS.expand"></button>
+              <button class="pb-btn" :class="{ on: topTab === 'now' }" :title="t('lyrics')" @click="openTab('now')" v-html="ICONS.lyrics"></button>
+              <button class="pb-btn" :class="{ on: topTab === 'queue' }" :title="t('queue')" @click="openTab('queue')" v-html="ICONS.list"></button>
+              <button class="pb-btn" :class="{ on: immersive }" title="沉浸式" @click="immersive = !immersive" v-html="ICONS.expand"></button>
             </div>
             <div class="pb-time">{{ fmt(progress) }} / {{ fmt(duration) }}<span v-if="cur"> · {{ modeLabel }}</span></div>
           </div>
@@ -1012,5 +1023,61 @@ function setList(i) {
   background: linear-gradient(90deg, #a5b0ff, #ffb38a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (max-width: 820px) {
   .song-table__head, .song-row { grid-template-columns: 28px minmax(0, 1fr) 44px 32px; }
+}
+
+/* ===== 顶层 tab 页（2026-12-24：不再三栏挤） ===== */
+.music-inner { width: min(1440px, 100%); margin: 0 auto; }
+.music-tabs { display: flex; gap: 8px; margin: 4px 0 22px; padding: 6px; width: fit-content; max-width: 100%;
+  border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(16px) saturate(150%); overflow-x: auto; scrollbar-width: none; }
+.music-tabs::-webkit-scrollbar { display: none; }
+.music-tab { flex: none; display: inline-flex; align-items: center; gap: 7px; border: none; cursor: pointer;
+  padding: 10px 22px; border-radius: 999px; background: transparent; color: rgba(255,255,255,.78);
+  font-size: 15px; font-weight: 800; transition: all .22s ease; white-space: nowrap; }
+.music-tab:hover { background: rgba(255,255,255,.13); color: #fff; }
+.music-tab.active { background: linear-gradient(120deg, #5b6cff, #a855f7 55%, #ff9a62); color: #fff;
+  box-shadow: 0 12px 28px rgba(168,85,247,.45); }
+.music-tab__badge { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,.24);
+  font-size: 12px; line-height: 1.5; text-align: center; }
+.app { display: block; }
+.tab-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.tab-cards .side-card { padding: 18px 12px 14px; border-radius: 20px; }
+.tab-cards .side-card__cover { width: 88px; height: 88px; border-radius: 16px; }
+.tab-cards .side-card__name { font-size: 15px; }
+.app-main { padding: 24px; border-radius: 24px; min-height: 0;
+  background: linear-gradient(160deg, rgba(91,108,255,.14), rgba(255,154,98,.07)), rgba(10,14,30,.42);
+  border: 1px solid rgba(168,140,255,.28); backdrop-filter: blur(14px); }
+.song-list { max-height: 640px; }
+.search-panel { padding: 28px; margin-bottom: 22px; border-radius: 24px;
+  background: linear-gradient(160deg, rgba(91,108,255,.16), rgba(255,154,98,.08)), rgba(10,14,30,.42);
+  border: 1px solid rgba(168,140,255,.28); backdrop-filter: blur(14px); }
+.search-panel .empty-tip, .queue-panel .empty-tip { background: transparent !important; border: none !important; box-shadow: none !important; color: rgba(255,255,255,.68) !important; padding: 22px 0 4px; }
+.search-panel__row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.song-search--big { width: min(560px, 100%); padding: 14px 24px; font-size: 16px; }
+.search-online--big { padding: 13px 30px; font-size: 15px; }
+.app-now { display: grid; grid-template-columns: minmax(320px, .9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 72px); align-items: center; width: min(1240px, 100%); margin: 0 auto; padding: 2vh 0 0; }
+.now-left { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.vinyl-wrap { margin: 0; }
+.vinyl { width: min(360px, 32vw); height: min(360px, 32vw); }
+.viz { width: min(360px, 32vw); }
+.app-now .lyrics { height: 56vh; margin-top: 0; padding: 24vh 28px; text-align: left; }
+.queue-panel--page { position: static; width: min(860px, 100%); max-height: none; margin: 0 auto; padding: 24px; box-sizing: border-box; }
+.queue-panel--page .queue-row { padding: 13px 14px; }
+@media (max-width: 820px) {
+  .music-tabs { width: 100%; box-sizing: border-box; margin-bottom: 16px; }
+  .music-tab { padding: 9px 16px; font-size: 14px; }
+  .tab-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .tab-cards .side-card { padding: 12px 6px 10px; border-radius: 16px; }
+  .tab-cards .side-card__cover { width: 56px; height: 56px; border-radius: 12px; }
+  .tab-cards .side-card__name { font-size: 13px; }
+  .app-main { padding: 16px 12px; border-radius: 20px; }
+  .search-panel { padding: 18px 14px; }
+  .song-search--big { font-size: 16px; }
+  .app-now { grid-template-columns: 1fr; gap: 18px; }
+  .vinyl { width: min(240px, 62vw); height: min(240px, 62vw); }
+  .viz { width: min(240px, 62vw); }
+  .app-now .lyrics { height: 38vh; padding: 14vh 16px; text-align: center; }
+  .queue-panel--page { padding: 16px 12px; }
 }
 </style>
