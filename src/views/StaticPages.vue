@@ -27,7 +27,7 @@ const hot = computed(() => [...posts].sort((a, b) => (b.top - a.top) || b.date.l
 const hostOf = (u) => { try { return new URL(u).host } catch { return '' } }
 const initial = (name) => name.trim().charAt(0).toUpperCase()
 const lightbox = ref('')
-// 留言：站内渲染 GitHub Issue #28 评论（IssueComments），回复跳 GitHub
+// 留言：giscus（GitHub Discussions General / guestbook）
 // 热门：微博热搜走酷酷API wbrs，拉不到或为空时如实提示
 const hotSearch = ref([])
 const hotSearchState = ref('loading')
@@ -171,7 +171,7 @@ onMounted(() => { loadHotSearch(); loadMoments() })
       </a>
     </div>
 
-    <!-- 留言：站内渲染 GitHub Issue #28 评论 -->
+    <!-- 留言：giscus（GitHub Discussions） -->
     <div v-else-if="kind === 'message'" class="list-card pad">
       <p class="guestbook-tip">💬 {{ t('guestbookTip') }}</p>
       <GiscusComments term="guestbook" category="General" category-id="DIC_kwDOWeS78c4DOOgk" />
