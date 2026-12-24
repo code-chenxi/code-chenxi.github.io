@@ -68,7 +68,7 @@ summary: 一句话摘要，不写会自动截取正文开头
 
 - `category` 只能取固定 7 分类之一；`tags` 自由，不与分类重名
 - `column` / `series` 可选，决定专栏与系列聚合
-- 写完按 [docs/WORKFLOW.md](docs/WORKFLOW.md) 走 Issue + PR 合并到 `main`
+- 写完按 [docs/WORKFLOW.md](docs/WORKFLOW.md) 走 Issue + PR 先合并到 `dev`，大阶段再合 `main` 发布
 
 ## 发说说
 
@@ -98,6 +98,6 @@ npm run build   # 构建到 dist/
 
 ## 协作规范
 
-全部任务走 Issue + PR（文档类也不直推 `main`），commit 多行
+全部任务走 Issue + PR：日常 PR 先合 `dev`，大阶段结束再把 `dev` 合进 `main` 发布（`main` 已开启分支保护，必须走 PR、禁强推与删除），commit 多行
 （英文标题 + `-` 改动列表 + `验证：` 真实结果），见
 [docs/WORKFLOW.md](docs/WORKFLOW.md)。
