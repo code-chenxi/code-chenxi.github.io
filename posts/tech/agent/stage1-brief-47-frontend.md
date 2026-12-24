@@ -12,8 +12,7 @@ summary: "前端框架（Vue/React + Vite 等）构建后产出一堆静态文�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 47-frontend</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/frontend/">https://fastapi.tiangolo.com/tutorial/frontend/</a></small>
 
-前端框架（Vue/React + Vite 等）构建后产出一堆静态文件。`app.frontend()` 把这个目录挂到 FastAPI 上，**一个进程同时 serve 页面和 API**。
-API 路由优先匹配，匹配不到才去找前端文件；SPA 的前端路由靠 fallback 回退到 `index.html`。
+前端框架（Vue/React + Vite 等）构建后产出一堆静态文件。`app.frontend()` 把这个目录挂到 FastAPI 上，**一个进程同时 serve 页面和 API**。 API 路由优先匹配，匹配不到才去找前端文件；SPA 的前端路由靠 fallback 回退到 `index.html`。
 
 ## 本节目标
 
@@ -30,37 +29,29 @@ API 路由优先匹配，匹配不到才去找前端文件；SPA 的前端路由
 - **check_dir 控制启动检查**：默认 auto：开发环境目录缺失只警告，生产直接报错。构建产物后到时可 `check_dir=False`，但请求时目录仍缺会报错。
 - **同域免 CORS**：页面与 API 同域后，40 节的跨域配置在生产可去掉；开发期仍用 Vite dev server + 代理或 CORS 联调。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/frontend/)。
 
-```python
-from fastapi import FastAPI
+你可以使用 `app.frontend()`（或 `router.frontend()`）来提供静态前端应用。
 
-app = FastAPI()
+这对会生成静态文件的前端工具很有用，例如使用 Vite 的 React、TanStack Router、Astro、Vue、Svelte、Angular、Solid 等。
 
-@app.get("/api/health")
-async def health():
-    return {"status": "ok"}
+使用这些工具时，通常会有一个构建前端的步骤，命令类似：
 
-# dist 是前端 npm run build 的产物目录
-app.frontend("/", directory="dist", fallback="index.html")
-```
+官方本节结构：
 
-### 看图学示例
+- 提供前端服务
+- 客户端路由
+- 自定义 404 页面
+- 自动 Fallback
+- 禁用 Fallback
+- 检查目录
+- 与 `APIRouter` 一起使用
+- 依赖项和中间件
+- 仅限静态构建输出
 
-```python
-from fastapi import FastAPI
-
-app = FastAPI()
-
-@app.get("/api/health")
-async def health():
-    return {"status": "ok"}
-
-# dist 是前端 npm run build 的产物目录
-app.frontend("/", directory="dist", fallback="index.html")
-```
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -75,15 +66,21 @@ app = FastAPI()<br>
 # dist 是前端 npm run build 的产物目录<br>
 <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">app.frontend(&quot;/&quot;, directory=&quot;dist&quot;, fallback=&quot;index.html&quot;)</span>
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">/api 前缀</b>：接口统一 /api 前缀，和前端页面路由分开不冲突。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">app.frontend</b>：挂载前端构建产物，fallback 让 SPA 路由刷新不 404。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">async def health</b>：API 接口照常写，前端挂载不影响接口路由。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 agent-starter 将来做网页聊天界面：前端构建出 dist，FastAPI 一挂，部署只剩一个进程一个端口。
 开发期前端用 Vite 热更新、API 单独跑，靠代理转发 `/api`；上线切到 frontend() 同域 serving，代码不用改。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 访问前端路由 /dashboard/settings 返回什么？
 2. 缺失的 JS 文件会回退 index.html 吗？

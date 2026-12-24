@@ -12,8 +12,7 @@ summary: "路由全挤在 app.py 里迟早失控。APIRouter 把接口按业务�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 42-bigger-applications</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/bigger-applications/">https://fastapi.tiangolo.com/tutorial/bigger-applications/</a></small>
 
-路由全挤在 `app.py` 里迟早失控。`APIRouter` 把接口按业务拆到不同模块，每个模块管自己的前缀、标签和依赖，主文件只负责组装。
-类比 Spring 的多个 `@RestController`：每个类管一个资源，框架统一注册。FastAPI 里这个注册动作叫 `include_router`。
+路由全挤在 `app.py` 里迟早失控。`APIRouter` 把接口按业务拆到不同模块，每个模块管自己的前缀、标签和依赖，主文件只负责组装。 类比 Spring 的多个 `@RestController`：每个类管一个资源，框架统一注册。FastAPI 里这个注册动作叫 `include_router`。
 
 ## 本节目标
 
@@ -32,61 +31,40 @@ summary: "路由全挤在 app.py 里迟早失控。APIRouter 把接口按业务�
 - **主文件只做组装**：`main.py` 创建 app、加中间件、include 各 router，不写业务路由。看到主文件就知道应用由哪些模块构成。
 - **共享代码放 dependencies 模块**：`get_db`、`get_current_user` 这类跨模块依赖放独立文件，router 们共同 import，避免循环导入。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/bigger-applications/)。
 
-```python
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException
+如果你正在开发一个应用程序或 Web API，很少会将所有的内容都放在一个文件中。
 
-async def verify_token(x_token: str = Header()):
-    if x_token != "demo-token":
-        raise HTTPException(400, "X-Token 头不正确")
+**FastAPI** 提供了一个方便的工具，可以在保持所有灵活性的同时构建你的应用程序。
 
-users = APIRouter(prefix="/users", tags=["users"],
-                  dependencies=[Depends(verify_token)])
-items = APIRouter(prefix="/items", tags=["items"],
-                  dependencies=[Depends(verify_token)])
+假设你的文件结构如下：
 
-@users.get("/me")
-async def read_me():
-    return {"username": "chenxi"}
+官方本节结构：
 
-@items.get("/")
-async def list_items():
-    return [{"name": "键盘"}]
+- 一个文件结构示例
+- `APIRouter`
+- 导入 `APIRouter`
+- 使用 `APIRouter` 的*路径操作*
+- 依赖项
+- 其他使用 `APIRouter` 的模块
+- 导入依赖项
+- 添加一些自定义的 `tags`、`responses` 和 `dependencies`
+- `FastAPI` 主体
+- 导入 `FastAPI`
+- 导入 `APIRouter`
+- 导入是如何工作的
+- 避免名称冲突
+- 包含 `users` 和 `items` 的 `APIRouter`
+- 包含一个有自定义 `prefix`、`tags`、`responses` 和 `dependencies` 的 `APIRouter`
+- 包含一个*路径操作*
+- 在 `pyproject.toml` 中配置 `entrypoint`
+- 查看自动化的 API 文档
+- 多次使用不同的 `prefix` 包含同一个路由器
+- 在另一个 `APIRouter` 中包含一个 `APIRouter`
 
-app = FastAPI()
-app.include_router(users)
-app.include_router(items)
-```
-
-### 看图学示例
-
-```python
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException
-
-async def verify_token(x_token: str = Header()):
-    if x_token != "demo-token":
-        raise HTTPException(400, "X-Token 头不正确")
-
-users = APIRouter(prefix="/users", tags=["users"],
-                  dependencies=[Depends(verify_token)])
-items = APIRouter(prefix="/items", tags=["items"],
-                  dependencies=[Depends(verify_token)])
-
-@users.get("/me")
-async def read_me():
-    return {"username": "chenxi"}
-
-@items.get("/")
-async def list_items():
-    return [{"name": "键盘"}]
-
-app = FastAPI()
-app.include_router(users)
-app.include_router(items)
-```
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -113,25 +91,21 @@ app = FastAPI()<br>
 <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">app.include_router(users)</span><br>
 app.include_router(items)
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">APIRouter(prefix, tags)</b>：按模块拆 router：统一前缀、文档分组、公共依赖一处声明。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">@users.get</b>：路由挂在 router 上，最终路径是 prefix + 这里的路径。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">include_router</b>：主 app 只负责组装各模块 router，结构随项目长大不乱。</span></div></div>
-</div>
 
-### 官方示意图
-
-![官方示例文件结构（包/子包/模块）](/post-images/fastapi-official/42-bigger-applications-package.drawio.svg)
-
-<small>图：官方示例文件结构（包/子包/模块）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/bigger-applications/](https://fastapi.tiangolo.com/tutorial/bigger-applications/)</small>
-
-![文档中的接口分组](/post-images/fastapi-official/42-bigger-applications-image01.png)
-
-<small>图：文档中的接口分组。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/bigger-applications/](https://fastapi.tiangolo.com/tutorial/bigger-applications/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 agent-starter 现在 `app.py` 只有两个接口还撑得住；加认证、会话、历史、评估接口后必须拆。
 建议结构：`routers/agent.py`、`routers/conversations.py`、`routers/auth.py`、`dependencies.py`（get_db/current_user）、`schemas.py`，主文件只组装。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. router 级 dependencies 有什么用？
 2. include_router 时加 prefix 会怎样？
