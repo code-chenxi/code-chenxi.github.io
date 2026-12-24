@@ -43,9 +43,9 @@ function grad(slug) {
           <span class="author-name">{{ t('authorName') }}</span>
         </span>
         <span class="card-tags">
-          <a v-if="post.column" class="tag-chip col" :href="`#/column/${encodeURIComponent(post.column)}`" @click.stop>📚 {{ term(post.column) }}</a>
-          <a v-if="post.series" class="tag-chip ser" :href="`#/series/${encodeURIComponent(post.series)}`" @click.stop>🧵 {{ term(post.series) }}</a>
-          <a v-for="tag in post.tags.slice(0, 2)" :key="tag" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(tag)}`" @click.stop>{{ term(tag) }}</a>
+          <span v-if="post.column" class="chip-row"><a class="tag-chip col" :href="`#/column/${encodeURIComponent(post.column)}`" @click.stop>📚 {{ term(post.column) }}</a></span>
+          <span v-if="post.series" class="chip-row"><a class="tag-chip ser" :href="`#/series/${encodeURIComponent(post.series)}`" @click.stop>🧵 {{ term(post.series) }}</a></span>
+          <span v-if="post.tags.length" class="chip-row"><a v-for="tag in post.tags.slice(0, 3)" :key="tag" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(tag)}`" @click.stop>{{ term(tag) }}</a></span>
         </span>
       </div>
     </div>
@@ -105,7 +105,8 @@ function grad(slug) {
 }
 .footer-author { display: inline-flex; align-items: center; gap: 8px; }
 .author-name { font-weight: 700; color: var(--front-text-secondary); }
-.card-tags { display: flex; gap: 6px; flex-wrap: wrap; min-height: 26px; }
+.card-tags { display: flex; flex-direction: column; gap: 6px; }
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .card-tags .tag-chip { white-space: normal; word-break: break-all; line-height: 1.45; }
 .tag-chip.col { color: #15803d; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4); }
 .tag-chip.ser { color: #b45309; background: rgba(245,158,11,.12); border: 1px dashed rgba(245,158,11,.55); }
