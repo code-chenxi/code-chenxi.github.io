@@ -8,6 +8,8 @@ const playlists = ref([])
 const activeList = ref(0)
 const state = ref('loading')
 const keyword = ref('')
+const searching = ref(false)
+const searchError = ref('')
 const charts = computed(() => playlists.value.map((p, i) => ({ ...p, i })).filter((p) => p.kind !== 'artist'))
 const artists = computed(() => playlists.value.map((p, i) => ({ ...p, i })).filter((p) => p.kind === 'artist'))
 const active = computed(() => playlists.value[activeList.value] || null)
@@ -111,7 +113,7 @@ function onMeta() {
   const a = audio.value
   duration.value = a.duration || duration.value
   const expect = cur.value?.duration || 0
-  if (sourceIdx === 0 && expect > 90 && a.duration && a.duration < expect * 0.6) {
+  if (sourceIdx === 0 && a.duration && ((expect > 90 && a.duration < expect * 0.6) || (!expect && a.duration <= 60))) {
     sourceIdx = 1
     if (cur.value) loadSource(cur.value)
   }
@@ -123,6 +125,7 @@ function play(i) {
   duration.value = tracks.value[i]?.duration || 0
   const tr = tracks.value[i]
   loadLyrics(tr.id)
+  fetchCover(tr)
   const a = audio.value
   a.volume = volume.value; a.muted = muted.value
   // injahow Meting 主源（实测整首），GDStudio 兜底；试听时长自动切源
@@ -157,6 +160,34 @@ function seek(e) {
 }
 function randomSong() { if (tracks.value.length) play(Math.floor(Math.random() * tracks.value.length)) }
 function cycleList() { if (playlists.value.length) setList((activeList.value + 1) % playlists.value.length) }
+// 全网搜索：GDStudio 免费 API（实测 CORS 可用），结果作为临时歌单可直接播放
+async function searchOnline() {
+  const kw = keyword.value.trim()
+  if (!kw || searching.value) return
+  searching.value = true; searchError.value = ''
+  try {
+    const r = await fetch(`https://music-api.gdstudio.xyz/api.php?types=search&source=netease&name=${encodeURIComponent(kw)}&count=30&pages=1`)
+    const d = await r.json()
+    if (!Array.isArray(d) || !d.length) { searchError.value = t('searchNone'); return }
+    const list = { name: `${t('searchResult')}：${kw}`, kind: 'search', tracks: d.map((x) => ({
+      id: Number(x.id), name: x.name, artist: (x.artist || []).join(' / '), album: x.album || '',
+      cover: '', picId: x.pic_id, duration: 0 })) }
+    const old = playlists.value.findIndex((p) => p.kind === 'search')
+    if (old >= 0) playlists.value.splice(old, 1, list); else playlists.value.push(list)
+    activeList.value = playlists.value.indexOf(list)
+    keyword.value = ''; current.value = -1; playing.value = false; lyrics.value = []
+    progress.value = 0; duration.value = 0; audio.value?.pause()
+    fetchCover(list.tracks[0])
+  } catch { searchError.value = t('searchFail') } finally { searching.value = false }
+}
+async function fetchCover(tr) {
+  if (!tr || tr.cover || !tr.picId) return
+  try {
+    const r = await fetch(`https://music-api.gdstudio.xyz/api.php?types=pic&source=netease&id=${tr.picId}&size=400`)
+    const d = await r.json()
+    if (d.url) tr.cover = d.url
+  } catch { /* cover optional */ }
+}
 function setList(i) {
   if (i === activeList.value) return
   activeList.value = i; keyword.value = ''; current.value = -1
@@ -200,12 +231,13 @@ function setList(i) {
             <img v-if="headerCover" class="list-head__cover" :src="headerCover" alt="" />
             <div v-else class="list-head__cover list-head__cover--ph">🎵</div>
             <div class="list-head__meta">
-              <span class="list-head__kind">{{ active?.kind === 'artist' ? '🎤 ' + t('artists') : '🔥 ' + t('charts') }}</span>
+              <span class="list-head__kind">{{ active?.kind === 'artist' ? '🎤 ' + t('artists') : active?.kind === 'search' ? '🔎 ' + t('searchOnline') : '🔥 ' + t('charts') }}</span>
               <h2 class="list-head__name">{{ active?.name || t('music') }}</h2>
               <p class="list-head__sub">{{ tracks.length }} {{ t('tracksUnit') }}</p>
               <div class="list-head__actions">
                 <button class="play-all" :disabled="!tracks.length" @click="play(0)"><span v-html="ICONS.play"></span>{{ t('playAll') }}</button>
-                <input v-model="keyword" class="song-search" type="search" :placeholder="t('searchSong')" />
+                <input v-model="keyword" class="song-search" type="search" :placeholder="t('searchSong')" @keyup.enter="searchOnline" />
+                <button class="search-online" :disabled="searching || !keyword.trim()" @click="searchOnline">{{ searching ? t('searching') : t('searchOnline') }}</button>
               </div>
             </div>
           </div>
@@ -232,7 +264,8 @@ function setList(i) {
                 <span class="col-album">{{ tr.album }}</span>
                 <span class="col-dur">{{ tr.duration ? fmt(tr.duration) : '—' }}</span>
               </button>
-              <p v-if="!shown.length" class="empty-tip">{{ t('noResult') }}</p>
+              <p v-if="searchError" class="empty-tip">{{ searchError }}</p>
+              <p v-else-if="!shown.length" class="empty-tip">{{ t('noResult') }}</p>
             </div>
           </template>
         </section>
@@ -618,5 +651,25 @@ function setList(i) {
 @media (max-width: 820px) {
   .music-page.immersive .vinyl, .music-page.immersive .vinyl-cover { width: 220px; height: 220px; }
   .music-page.immersive .lyrics { height: 34vh; }
+}
+
+/* ===== 按钮再缩小（用户 2026-12-24：还是太大） ===== */
+.pb-btn { width: 32px; height: 32px; }
+.pb-btn .ic { width: 16px; height: 16px; stroke-width: 1.6; }
+.pb-btn.play { width: 38px; height: 38px; }
+.pb-btn.play .ic { width: 19px; height: 19px; }
+.pb-btn.small { width: 28px; height: 28px; }
+.pb-btn.small .ic { width: 15px; height: 15px; }
+.float-btn { width: 34px; height: 34px; }
+.float-btn .ic { width: 16px; height: 16px; stroke-width: 1.6; }
+.pb-controls { gap: 4px; }
+.song-search { width: 224px; }
+.search-online { white-space: nowrap; border: 1px solid rgba(255,255,255,.35); cursor: pointer; padding: 10px 18px; border-radius: 999px;
+  color: #fff; font-size: 14px; font-weight: 800; background: rgba(255,255,255,.14); transition: all .2s ease; }
+.search-online:hover:not(:disabled) { background: rgba(255,255,255,.28); }
+.search-online:disabled { opacity: .45; cursor: default; }
+@media (max-width: 820px) {
+  .pb-btn { width: 32px; height: 32px; } .pb-btn.play { width: 38px; height: 38px; }
+  .float-btn { width: 34px; height: 34px; }
 }
 </style>
