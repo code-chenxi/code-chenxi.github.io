@@ -28,8 +28,10 @@ const audio = ref(null)
 const lyrics = ref([])
 const lyricEl = ref(null)
 const showLyrics = ref(true)
+const immersive = ref(false)
 const mode = ref('loop') // loop | shuffle | one
-const volume = ref(0.8)
+const savedVol = Number(localStorage.getItem('music-volume'))
+const volume = ref(Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1 && localStorage.getItem('music-volume') !== null ? savedVol : 1)
 const muted = ref(false)
 const cur = computed(() => tracks.value[current.value] || null)
 const activeLyric = computed(() => {
@@ -45,17 +47,18 @@ const modeIcon = computed(() => ({ loop: 'repeat', shuffle: 'shuffle', one: 'rep
 const modeLabel = computed(() => t('mode_' + mode.value))
 
 const ICONS = {
-  repeat: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
-  repeat1: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/></svg>',
-  shuffle: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l10-12h4"/><path d="m18 4 2 2-2 2"/><path d="M2 6h4l2.5 3"/><path d="M13.5 15 16 18h4"/><path d="m18 16 2 2-2 2"/></svg>',
-  prev: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 9 12l10-8v16Z" fill="currentColor" stroke="none"/><path d="M5 5v14"/></svg>',
-  next: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4 10 8-10 8V4Z" fill="currentColor" stroke="none"/><path d="M19 5v14"/></svg>',
-  play: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="currentColor" stroke="none"/></svg>',
-  pause: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></svg>',
-  lyrics: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
-  vol: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>',
-  mute: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>',
-  list: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg>'
+  repeat: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+  repeat1: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/></svg>',
+  shuffle: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h4l10-12h4"/><path d="m18 4 2 2-2 2"/><path d="M2 6h4l2.5 3"/><path d="M13.5 15 16 18h4"/><path d="m18 16 2 2-2 2"/></svg>',
+  prev: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20 9 12l10-8v16Z" fill="currentColor" stroke="none"/><path d="M5 5v14"/></svg>',
+  next: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4 10 8-10 8V4Z" fill="currentColor" stroke="none"/><path d="M19 5v14"/></svg>',
+  play: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="currentColor" stroke="none"/></svg>',
+  pause: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></svg>',
+  lyrics: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  vol: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>',
+  mute: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>',
+  expand: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>',
+  list: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg>'
 }
 onMounted(async () => {
   try {
@@ -69,9 +72,12 @@ onUnmounted(() => { audio.value?.pause() })
 watch(activeLyric, async () => {
   await nextTick()
   const box = lyricEl.value; const line = box?.querySelector('.lyric-line.active')
-  if (box && line) box.scrollTo({ top: line.offsetTop - box.clientHeight / 2 + line.clientHeight / 2, behavior: 'smooth' })
+  if (box && line) {
+    const delta = line.getBoundingClientRect().top - box.getBoundingClientRect().top
+    box.scrollTo({ top: box.scrollTop + delta - box.clientHeight / 2 + line.clientHeight / 2, behavior: 'smooth' })
+  }
 })
-watch([volume, muted], () => { if (audio.value) { audio.value.volume = volume.value; audio.value.muted = muted.value } })
+watch([volume, muted], () => { localStorage.setItem('music-volume', String(volume.value)); if (audio.value) { audio.value.volume = volume.value; audio.value.muted = muted.value } })
 
 async function loadLyrics(id) {
   lyrics.value = []
@@ -160,7 +166,7 @@ function setList(i) {
 </script>
 
 <template>
-  <div class="music-page">
+  <div class="music-page" :class="{ immersive }">
     <div class="music-bg" :style="cur?.cover ? { backgroundImage: `url(${cur.cover})` } : {}"></div>
     <div class="music-veil"></div>
     <div class="music-inner">
@@ -269,6 +275,7 @@ function setList(i) {
               <button class="pb-btn play" @click="toggle" v-html="playing ? ICONS.pause : ICONS.play"></button>
               <button class="pb-btn" @click="step(1)" v-html="ICONS.next"></button>
               <button class="pb-btn" :class="{ on: showLyrics }" :title="t('lyrics')" @click="showLyrics = !showLyrics" v-html="ICONS.lyrics"></button>
+              <button class="pb-btn" :class="{ on: immersive }" title="沉浸式" @click="immersive = !immersive; if (immersive) showLyrics = true" v-html="ICONS.expand"></button>
             </div>
             <div class="pb-time">{{ fmt(progress) }} / {{ fmt(duration) }}<span v-if="cur"> · {{ modeLabel }}</span></div>
           </div>
@@ -339,7 +346,7 @@ function setList(i) {
 .play-all:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(168,85,247,.6); }
 .play-all:disabled { opacity: .5; cursor: default; }
 .song-search { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.10); color: #fff;
-  border-radius: 999px; padding: 10px 18px; font-size: 14px; outline: none; width: 210px; }
+  border-radius: 999px; padding: 10px 18px; font-size: 14px; outline: none; width: 264px; max-width: 100%; box-sizing: border-box; }
 .song-search::placeholder { color: rgba(255,255,255,.55); }
 .song-search:focus { border-color: rgba(255,179,138,.8); background: rgba(255,255,255,.16); }
 
@@ -452,7 +459,7 @@ function setList(i) {
   .list-head__sub { margin-bottom: 10px; }
   .list-head__actions { gap: 9px; }
   .play-all { padding: 10px 20px; min-height: 42px; font-size: 14px; }
-  .song-search { width: 150px; padding: 10px 15px; font-size: 16px; }
+  .song-search { width: 216px; padding: 10px 15px; font-size: 15px; }
   .col-artist, .col-album { display: none; }
   .song-table__head, .song-row { grid-template-columns: 30px minmax(0, 1fr) 46px; gap: 10px; padding: 9px 8px; }
   .song-list { max-height: 520px; }
@@ -565,5 +572,45 @@ function setList(i) {
 .float-btns { bottom: 168px; }
 .play-all span { display: inline-flex; }
 @media (max-width: 820px) { .float-btns { bottom: 210px; }
+}
+
+/* ===== 播放栏按钮统一 + 音量 ===== */
+.pb-controls { align-items: center; gap: 10px; }
+.pb-btn { width: 44px; height: 44px; flex: none; }
+.pb-btn .ic { width: 22px; height: 22px; }
+.pb-btn.play { width: 52px; height: 52px; }
+.pb-btn.play .ic { width: 25px; height: 25px; }
+.pb-btn.small { width: 40px; height: 40px; }
+.pb-btn.small .ic { width: 21px; height: 21px; }
+.float-btn { width: 48px; height: 48px; }
+.float-btn .ic { width: 22px; height: 22px; }
+@media (max-width: 820px) {
+  .pb-btn { width: 42px; height: 42px; }
+  .pb-btn.play { width: 50px; height: 50px; }
+}
+
+.player-bar-wrap { left: 0; right: 0; transform: none; bottom: 0; width: 100%;
+  border-radius: 0; border-left: none; border-right: none; border-bottom: none;
+  padding: 14px 28px 10px; box-sizing: border-box; }
+.float-btns { bottom: 150px; }
+@media (max-width: 820px) {
+  .player-bar-wrap { bottom: 0; width: 100%; padding: 12px 16px 8px; }
+  .float-btns { bottom: 190px; }
+}
+
+/* ===== 沉浸式模式 ===== */
+.music-page.immersive .music-head,
+.music-page.immersive .app-side,
+.music-page.immersive .app-main,
+.music-page.immersive .float-btns { display: none; }
+.music-page.immersive .app { grid-template-columns: 1fr; justify-items: center; }
+.music-page.immersive .app-now { display: block; position: static; width: min(880px, 100%); padding-top: 4vh; }
+.music-page.immersive .vinyl, .music-page.immersive .vinyl-cover { width: min(340px, 62vw); height: min(340px, 62vw); border-radius: 50%; }
+.music-page.immersive .now-title { font-size: 2.4rem; }
+.music-page.immersive .lyrics { height: 38vh; }
+.music-page.immersive .music-bg { filter: blur(60px) saturate(160%); opacity: .75; }
+@media (max-width: 820px) {
+  .music-page.immersive .vinyl, .music-page.immersive .vinyl-cover { width: 220px; height: 220px; }
+  .music-page.immersive .lyrics { height: 34vh; }
 }
 </style>
