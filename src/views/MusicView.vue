@@ -36,6 +36,36 @@ const lyricEl = ref(null)
 const showLyrics = ref(true)
 const immersive = ref(false)
 const sideTab = ref('charts')
+const showQueue = ref(false)
+const myQueue = ref((() => { try { return JSON.parse(localStorage.getItem('music-queue') || '[]') } catch { return [] } })())
+const dragIdx = ref(-1)
+function saveQueue() { try { localStorage.setItem('music-queue', JSON.stringify(myQueue.value)) } catch { /* ignore */ } }
+function syncCurrentAfterQueueChange() {
+  if (playingList.value?.kind !== 'queue') return
+  const id = cur.value?.id
+  playingList.value = { name: t('queue'), kind: 'queue', tracks: myQueue.value }
+  const ni = myQueue.value.findIndex((x) => x.id === id)
+  if (ni >= 0) current.value = ni
+}
+function addToQueue(tr) {
+  if (!myQueue.value.some((x) => x.id === tr.id)) myQueue.value.push({ id: tr.id, name: tr.name, artist: tr.artist, album: tr.album, cover: tr.cover || '', picId: tr.picId, duration: tr.duration || 0 })
+  saveQueue(); showQueue.value = true
+}
+function removeFromQueue(i) { myQueue.value.splice(i, 1); saveQueue(); syncCurrentAfterQueueChange() }
+function moveQueue(i, d) {
+  const j = i + d; if (j < 0 || j >= myQueue.value.length) return
+  const [x] = myQueue.value.splice(i, 1); myQueue.value.splice(j, 0, x); saveQueue(); syncCurrentAfterQueueChange()
+}
+function dropQueue(i) {
+  if (dragIdx.value < 0 || dragIdx.value === i) return
+  const [x] = myQueue.value.splice(dragIdx.value, 1); myQueue.value.splice(i, 0, x)
+  dragIdx.value = -1; saveQueue(); syncCurrentAfterQueueChange()
+}
+function clearQueue() { myQueue.value = []; saveQueue() }
+function playQueue(i) {
+  playingList.value = { name: t('queue'), kind: 'queue', tracks: myQueue.value }
+  play(i, true)
+}
 const vizEl = ref(null)
 const mode = ref('loop') // loop | shuffle | one
 const savedVol = Number(localStorage.getItem('music-volume'))
@@ -298,7 +328,12 @@ function setList(i) {
       <div class="music-head">
         <a class="back-blog" href="#/">← {{ t('backHome') }}</a>
         <span class="music-head__eyebrow">MUSIC HALL</span>
-        <p class="music-head__desc">{{ t('musicDesc') }}<span v-if="totalTracks"> · {{ playlists.length }} {{ t('playlistsUnit') }} / {{ totalTracks }} {{ t('tracksUnit') }}</span></p>
+        <div v-if="totalTracks" class="music-stats">
+          <span class="music-stat"><strong>{{ charts.length }}</strong>{{ t('charts') }}</span>
+          <span class="music-stat"><strong>{{ artists.length }}</strong>{{ t('artists') }}</span>
+          <span class="music-stat"><strong>{{ playlists.length }}</strong>{{ t('playlistsUnit') }}</span>
+          <span class="music-stat"><strong>{{ totalTracks }}</strong>{{ t('tracksUnit') }}</span>
+        </div>
       </div>
 
       <div class="app">
@@ -349,7 +384,7 @@ function setList(i) {
               <span class="col-dur">{{ t('duration') }}</span>
             </div>
             <div class="song-list">
-              <button v-for="{ tr, i } in shown" :key="tr.id + '-' + i" class="song-row" :class="{ active: cur && tr.id === cur.id }" @click="play(i)">
+              <div v-for="{ tr, i } in shown" :key="tr.id + '-' + i" class="song-row" :class="{ active: cur && tr.id === cur.id }" @click="play(i)">
                 <span class="col-idx">
                   <span v-if="cur && tr.id === cur.id && playing" class="eq-mini"><i></i><i></i><i></i></span>
                   <template v-else>{{ i + 1 }}</template>
@@ -361,7 +396,8 @@ function setList(i) {
                 <span class="col-artist">{{ tr.artist }}</span>
                 <span class="col-album">{{ tr.album }}</span>
                 <span class="col-dur">{{ tr.duration ? fmt(tr.duration) : tr.durationLoading ? '…' : '—' }}</span>
-              </button>
+                <button class="row-add" :title="t('addQueue')" @click.stop="addToQueue(tr)">+</button>
+              </div>
               <div v-if="active?.kind === 'search'" class="search-pager">
                 <button class="pager-btn" :disabled="searchPage <= 1 || searching" @click="searchOnline(searchPage - 1)">{{ t('prevPage') }}</button>
                 <span class="pager-info">{{ searchKw }} · {{ t('pageUnit') }} {{ searchPage }}</span>
@@ -375,20 +411,44 @@ function setList(i) {
 
         <!-- 右侧正在播放 / 歌词 -->
         <aside v-if="showLyrics" class="app-now">
-          <div class="vinyl" :class="{ spinning: playing }">
-            <img v-if="cur?.cover" class="vinyl-cover" :src="cur.cover" alt="" />
-            <span v-else class="vinyl-emoji">🎵</span>
-            <span class="vinyl-hole"></span>
+          <div class="now-left">
+            <div class="vinyl-wrap">
+              <div class="vinyl" :class="{ spinning: playing }">
+                <img v-if="cur?.cover" class="vinyl-cover" :src="cur.cover" alt="" />
+                <span v-else class="vinyl-emoji">🎵</span>
+                <span class="vinyl-hole"></span>
+              </div>
+              <svg class="tonearm" :class="{ on: playing }" viewBox="0 0 100 150" aria-hidden="true"><line x1="84" y1="16" x2="30" y2="122" stroke="#c9c9d4" stroke-width="5" stroke-linecap="round"/><rect x="18" y="116" width="15" height="30" rx="4" fill="url(#taGrad)" transform="rotate(27 25 131)"/><defs><linearGradient id="taGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a62"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><circle cx="84" cy="16" r="15" fill="#b9b9c6"/><circle cx="84" cy="16" r="7" fill="#55555f"/></svg>
+            </div>
+            <canvas ref="vizEl" class="viz"></canvas>
+            <h3 class="now-title">{{ cur ? cur.name : t('musicPick') }}</h3>
+            <p class="now-artist">{{ cur ? cur.artist : '' }}</p>
           </div>
-          <canvas ref="vizEl" class="viz"></canvas>
-          <h3 class="now-title">{{ cur ? cur.name : t('musicPick') }}</h3>
-          <p class="now-artist">{{ cur ? cur.artist : t('musicDesc') }}</p>
           <div ref="lyricEl" class="lyrics">
             <p v-if="!cur" class="lyric-line">🎵</p>
             <p v-else-if="!lyrics.length" class="lyric-line">{{ t('lyricLoading') }}</p>
             <p v-for="(l, i) in lyrics" :key="i" class="lyric-line" :class="{ active: i === activeLyric }">{{ l.text }}</p>
           </div>
         </aside>
+      </div>
+
+      <div v-if="showQueue" class="queue-panel">
+        <div class="queue-head"><strong>{{ t('queue') }} · {{ myQueue.length }}</strong>
+          <span class="queue-head__ops">
+            <button class="pager-btn" :disabled="!myQueue.length" @click="playQueue(0)">{{ t('playAll') }}</button>
+            <button class="pager-btn" :disabled="!myQueue.length" @click="clearQueue">{{ t('clearQueue') }}</button>
+            <button class="pager-btn" @click="showQueue = false">✕</button>
+          </span></div>
+        <p v-if="!myQueue.length" class="empty-tip">{{ t('queueEmpty') }}</p>
+        <div v-for="(tr, i) in myQueue" :key="tr.id" class="queue-row" :class="{ active: cur && tr.id === cur.id }"
+          draggable="true" @dragstart="dragIdx = i" @dragover.prevent @drop="dropQueue(i)">
+          <span class="queue-grip">⠿</span>
+          <span class="queue-meta" @click="playQueue(i)"><span class="queue-name">{{ tr.name }}</span><span class="queue-artist">{{ tr.artist }}</span></span>
+          <span class="queue-ops">
+            <button @click="moveQueue(i, -1)">↑</button><button @click="moveQueue(i, 1)">↓</button>
+            <button @click="removeFromQueue(i)">✕</button>
+          </span>
+        </div>
       </div>
 
       <!-- 底部播放栏 -->
@@ -412,6 +472,7 @@ function setList(i) {
               <button class="pb-btn play" @click="toggle" v-html="playing ? ICONS.pause : ICONS.play"></button>
               <button class="pb-btn" @click="step(1)" v-html="ICONS.next"></button>
               <button class="pb-btn" :class="{ on: showLyrics }" :title="t('lyrics')" @click="showLyrics = !showLyrics" v-html="ICONS.lyrics"></button>
+              <button class="pb-btn" :class="{ on: showQueue }" :title="t('queue')" @click="showQueue = !showQueue" v-html="ICONS.list"></button>
               <button class="pb-btn" :class="{ on: immersive }" title="沉浸式" @click="immersive = !immersive; if (immersive) showLyrics = true" v-html="ICONS.expand"></button>
             </div>
             <div class="pb-time">{{ fmt(progress) }} / {{ fmt(duration) }}<span v-if="cur"> · {{ modeLabel }}</span></div>
@@ -846,5 +907,110 @@ function setList(i) {
   .side-card__cover { width: 40px; height: 40px; }
   .list-head__actions { flex-wrap: wrap; }
   .song-search { width: 150px; }
+}
+
+/* ===== 黑胶唱片 + 沉浸式左右分栏 + 朦胧歌词（2026-12-24 用户要求） ===== */
+.now-left { display: contents; }
+.vinyl-wrap { position: relative; width: fit-content; margin: 0 auto; }
+.vinyl { border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(circle at 32% 30%, rgba(255,255,255,.20), transparent 42%),
+    repeating-radial-gradient(circle, #17171c 0 2px, #23232b 2px 4px, #101014 4px 6px);
+  box-shadow: 0 30px 70px rgba(0,0,0,.7), 0 0 80px rgba(138,92,246,.35), inset 0 0 0 2px rgba(255,255,255,.08), inset 0 0 46px rgba(0,0,0,.8); }
+.vinyl.spinning { animation: vinyl-spin 7s linear infinite; }
+.vinyl-cover { width: 44%; height: 44%; border-radius: 50%; object-fit: cover;
+  border: 3px solid rgba(255,255,255,.28); box-shadow: 0 0 0 6px rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.6); }
+.vinyl-hole { display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: 14px; height: 14px; border-radius: 50%; background: #0b0f1e; border: 3px solid rgba(255,255,255,.5); z-index: 2; }
+.tonearm { position: absolute; top: -4%; right: -7%; width: 46%; height: 62%; pointer-events: none; z-index: 3;
+  transform-origin: 88% 8%; transform: rotate(-24deg); transition: transform 1.1s cubic-bezier(.34,1.3,.5,1); }
+.tonearm.on { transform: rotate(4deg); }
+.tonearm-pivot { position: absolute; top: 0; right: 0; width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f4f4f8, #9a9aa8 55%, #55555f);
+  box-shadow: 0 6px 16px rgba(0,0,0,.6), inset 0 0 0 5px rgba(0,0,0,.18); }
+.tonearm-arm { position: absolute; top: 13px; right: 13px; width: 5px; height: 88%; border-radius: 4px;
+  background: linear-gradient(90deg, #d9d9e2, #8b8b98 60%, #c9c9d4); transform-origin: top center; transform: rotate(24deg);
+  box-shadow: 3px 4px 10px rgba(0,0,0,.45); }
+.tonearm-head { position: absolute; bottom: 0; left: 6%; width: 13px; height: 30px; border-radius: 4px;
+  background: linear-gradient(160deg, #ff9a62, #a855f7); transform: rotate(24deg); box-shadow: 0 6px 14px rgba(0,0,0,.55); }
+
+/* 歌词通透朦胧：毛玻璃底 + 当前行发光 + 上下渐隐模糊 */
+.lyrics { border-radius: 20px; background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(16px) saturate(150%);
+  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent); }
+.lyric-line { filter: blur(.6px); opacity: .42; transition: all .45s ease; }
+.lyric-line.active { filter: none; opacity: 1; color: #fff;
+  text-shadow: 0 0 18px rgba(255,179,138,.95), 0 0 42px rgba(168,85,247,.75), 0 2px 10px rgba(0,0,0,.5); }
+
+/* 沉浸式：唱片左 / 歌词右 */
+.music-page.immersive .app { grid-template-columns: 1fr; justify-items: stretch; }
+.music-page.immersive .app-now { display: grid; grid-template-columns: minmax(320px, .9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 72px); align-items: center; width: min(1240px, 100%); margin: 0 auto; padding: 3vh 0 0; }
+.music-page.immersive .now-left { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.music-page.immersive .vinyl-wrap { margin: 0; }
+.music-page.immersive .vinyl { width: min(400px, 34vw); height: min(400px, 34vw); }
+.music-page.immersive .viz { width: min(400px, 34vw); }
+.music-page.immersive .lyrics { height: 62vh; margin-top: 0; padding: 26vh 28px; text-align: left; }
+.music-page.immersive .lyric-line { font-size: 21px; line-height: 2; }
+.music-page.immersive .lyric-line.active { font-size: 25px; }
+@media (max-width: 820px) {
+  .music-page.immersive .app-now { grid-template-columns: 1fr; gap: 18px; padding-top: 1vh; }
+  .music-page.immersive .vinyl { width: min(240px, 62vw); height: min(240px, 62vw); }
+  .music-page.immersive .viz { width: min(240px, 62vw); }
+  .music-page.immersive .lyrics { height: 36vh; padding: 13vh 16px; text-align: center; }
+  .music-page.immersive .lyric-line { font-size: 17px; }
+  .music-page.immersive .lyric-line.active { font-size: 19px; }
+  .tonearm-pivot { width: 22px; height: 22px; }
+}
+
+/* 唱针 SVG + 中心封面兜底 + 布局重排（左宽右实） */
+.tonearm { top: -6%; right: -4%; width: 38%; height: 72%; transform-origin: 84% 11%; transform: rotate(-20deg); }
+.tonearm.on { transform: rotate(2deg); }
+.vinyl-cover { background: linear-gradient(145deg, #5b6cff, #a855f7 55%, #ff9a62); }
+.app { grid-template-columns: 248px minmax(0, 1fr) 330px; gap: 20px; }
+.side-card__cover { width: 64px; height: 64px; }
+.app-now { min-height: 0; }
+@media (max-width: 1180px) { .app { grid-template-columns: 220px minmax(0,1fr); } }
+@media (max-width: 820px) { .app { grid-template-columns: minmax(0,1fr); } .side-card__cover { width: 44px; height: 44px; } }
+
+/* 播放列表 */
+.song-row { cursor: pointer; }
+.row-add { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.10); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; transition: all .18s ease; }
+.row-add:hover { background: linear-gradient(135deg, #5b6cff, #a855f7, #ff9a62); border-color: transparent; transform: scale(1.12); }
+.queue-panel { position: fixed; right: 18px; bottom: 118px; width: min(380px, calc(100vw - 32px)); max-height: 56vh; overflow-y: auto;
+  z-index: 30; padding: 16px; border-radius: 20px; color: #fff; scrollbar-width: thin;
+  background: linear-gradient(160deg, rgba(91,108,255,.28), rgba(255,154,98,.14)), rgba(12,12,24,.88);
+  border: 1px solid rgba(168,140,255,.45); box-shadow: 0 26px 60px rgba(0,0,0,.6); backdrop-filter: blur(18px) saturate(150%); }
+.queue-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.queue-head__ops { display: flex; gap: 6px; }
+.queue-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 13px; cursor: grab; }
+.queue-row:hover { background: rgba(255,255,255,.10); }
+.queue-row.active { background: linear-gradient(90deg, rgba(91,108,255,.45), rgba(255,154,98,.22)); }
+.queue-row.active .queue-name { color: #ffb38a; }
+.queue-grip { color: rgba(255,255,255,.45); cursor: grab; }
+.queue-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; cursor: pointer; }
+.queue-name { font-weight: 800; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.queue-artist { font-size: 12.5px; color: rgba(255,255,255,.6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.queue-ops { display: flex; gap: 4px; }
+.queue-ops button { width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.08); color: #fff; cursor: pointer; font-size: 13px; }
+.queue-ops button:hover { background: rgba(255,255,255,.22); }
+@media (max-width: 820px) { .queue-panel { right: 10px; bottom: 150px; } }
+
+/* 中心封面尺寸修正 + 行内加入钮列 + 统计单独展示 */
+.music-page.immersive .vinyl-cover { width: 44%; height: 44%; }
+.song-table__head, .song-row { grid-template-columns: 40px minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.1fr) 52px 34px; }
+.queue-head .pager-btn { white-space: nowrap; padding: 6px 12px; }
+.queue-head strong { white-space: nowrap; }
+.music-stats { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.music-stat { display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 16px; border-radius: 999px;
+  background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.75);
+  font-size: 13px; font-weight: 700; backdrop-filter: blur(10px); }
+.music-stat strong { font-size: 19px; font-weight: 900;
+  background: linear-gradient(90deg, #a5b0ff, #ffb38a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 820px) {
+  .song-table__head, .song-row { grid-template-columns: 28px minmax(0, 1fr) 44px 32px; }
 }
 </style>
