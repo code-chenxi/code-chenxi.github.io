@@ -30,19 +30,26 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-multiple-par
 - **路径、查询、请求体多参数可任意组合**，判定规则不变：模型/Body 标注进请求体，简单类型默认进查询。
 - **设计建议**：对外接口优先单模型不嵌入（调用方少套一层）；多模型场景多见于内部接口或批量操作。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/body-multiple-params/)。
 
-```python
-from typing import Annotated
-from fastapi import Body
+既然我们已经知道了如何使用 `Path` 和 `Query`，下面让我们来了解一下请求体声明的更高级用法。
 
-@app.post("/agent/run")
-def run(req: AgentRequest, importance: Annotated[int, Body(ge=1, le=5)]):
-    return {"text": req.text, "importance": importance}
-# 请求体: {"req": {"text": "..."}, "importance": 3}  # 注意 req 被嵌入
-```
+首先，毫无疑问地，你可以随意地混合使用 `Path`、`Query` 和请求体参数声明，**FastAPI** 会知道该如何处理。
+
+你还可以通过将默认值设置为 `None` 来将请求体参数声明为可选参数：
+
+官方本节结构：
+
+- 混合使用 `Path`、`Query` 和请求体参数
+- 多个请求体参数
+- 请求体中的单一值
+- 多个请求体参数和查询参数
+- 嵌入单个请求体参数
+- 总结
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -54,16 +61,22 @@ from fastapi import Body<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;text&quot;: req.text, &quot;importance&quot;: importance}<br>
 # 请求体: <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">{&quot;req&quot;: {&quot;text&quot;: &quot;...&quot;}, &quot;importance&quot;: 3}</span>  # 注意 req 被嵌入
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">模型 + Body() 标量</b>：两个请求体参数并存：模型字段被嵌入，标量要用 Body() 声明。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">请求体形状</b>：注意 req 被嵌入成一层键，单模型时则没有这层，别搞混。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 若 /agent 将来要同时传请求和上下文（如 user 模型+request 模型），就是多参数请求体，调用方要按参数名套键。
 - 只加一个标量开关（如 stream: bool）时，用 Body() 标注它进请求体，避免被当查询参数。
 - 更常见做法是把标量直接加进 AgentRequest 字段，结构更扁平；多参数是备选不是首选。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 两个模型参数时请求体长什么样？
    <details><summary>看答案</summary>

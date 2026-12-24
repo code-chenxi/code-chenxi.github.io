@@ -31,50 +31,271 @@ URL 问号后面的 `?limit=10&offset=0` 就是查询参数。函数参数只要
 - **默认值写在函数签名里就是文档默认值**，/docs 会展示，调用方不传就用它。
 - **和 Spring 对照**：≈ `@RequestParam`，只是 FastAPI 靠「不在路径里」自动推断，不用逐个标注。
 
-## 分段学
+## 官方教程原文
 
-### 可选、必填与默认值
+> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/query-params/)。增补内容单独标注，不与官方混排。
 
-`limit: int = 10`：不传用 10，传了用传的并转 int。
-
-`q: str | None = None`：不传是 None，函数里据此判断「没给过滤条件」。
-
-`token: str`（无默认值）：必填，缺失 422，detail 的 loc 是 ['query','token']。
-
-注意 Python 语法：有默认值的参数必须排在无默认值参数后面，路径参数通常写前面。
-
-### 类型转换细节
-
-查询字符串本质全是文本，转换规则与路径参数相同：int/float/bool/datetime 都由 Pydantic 解析。
-
-bool 的可接受值较宽：true/false、1/0、yes/no、on/off（大小写不敏感），传 'maybe' 则 422。
-
-列表型查询参数要写 `list[str]` 并配合 Query()（第5节），裸写在旧版本行为不同，记住用 Annotated + Query。
+声明的参数不是路径参数时，路径操作函数会把该参数自动解释为“查询”参数。
 
 ```python
-@app.get('/calls')
-def list_calls(limit: int = 10, only_failed: bool = False):
-    return {'limit': limit, 'only_failed': only_failed}
+from fastapi import FastAPI
+
+app = FastAPI()
+
+fake_items_db = [{"item_name": "Foo"}, {"item_name": "Bar"}, {"item_name": "Baz"}]
+
+@app.get("/items/")
+async def read_item(skip: int = 0, limit: int = 10):
+    return fake_items_db[skip : skip + limit]
 ```
 
-### 与路径参数的搭配与分工
+查询字符串是键值对的集合，这些键值对位于 URL 的 `?` 之后，以 `&` 分隔。
 
-一个接口可同时有路径、查询、请求体三类参数，FastAPI 按声明位置和类型自动分拣：路径模板里的进路径，简单类型进查询，BaseModel 进请求体。
+例如，以下 URL 中：
 
-分工原则：资源身份进路径（/sessions/3），展示/过滤选项进查询（?limit=20），结构化数据进请求体（POST 的 JSON）。
+```text
+http://127.0.0.1:8000/items/?skip=0&limit=10
+```
 
-把过滤条件塞进路径（如 /calls/tool/calc）会让组合爆炸，查询参数天然支持任意组合。
+...查询参数为：
 
-### 完整示例
+- `skip`：值为 `0`
+- `limit`：值为 `10`
 
-示例中，它用 TestClient 自测并打印结果，核心片段：
+这些值都是 URL 的组成部分，因此，它们的类型“本应”是字符串。
+
+但声明 Python 类型（上例中为 `int`）之后，这些值就会转换为声明的类型，并进行类型校验。
+
+所有应用于路径参数的流程也适用于查询参数：
+
+- （显而易见的）编辑器支持
+- 数据"解析"
+- 数据校验
+- 自动文档
+
+### 默认值
+
+查询参数不是路径的固定内容，它可以是可选的，还支持默认值。
+
+上例用 `skip=0` 和 `limit=10` 设定默认值。
+
+访问 URL：
+
+```text
+http://127.0.0.1:8000/items/
+```
+
+与访问以下地址相同：
+
+```text
+http://127.0.0.1:8000/items/?skip=0&limit=10
+```
+
+但如果访问：
+
+```text
+http://127.0.0.1:8000/items/?skip=20
+```
+
+查询参数的值就是：
+
+- `skip=20`：在 URL 中设定的值
+- `limit=10`：使用默认值
+
+### 可选参数
+
+同理，把默认值设为 `None` 即可声明可选的查询参数：
 
 ```python
-@app.get("/sessions/{session_id}/messages")
-def list_messages(session_id: int, limit: int = 10, keyword: str | None = None):
-    return {"session_id": session_id, "limit": limit, "keyword": keyword}
-# GET /sessions/3/messages?limit=5&keyword=calc
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/items/{item_id}")
+async def read_item(item_id: str, q: str | None = None):
+    if q:
+        return {"item_id": item_id, "q": q}
+    return {"item_id": item_id}
 ```
+
+本例中，查询参数 `q` 是可选的，默认值为 `None`。
+
+> **提示**
+>
+> 注意，**FastAPI** 可以识别出 `item_id` 是路径参数，`q` 不是路径参数，而是查询参数。
+
+### 查询参数类型转换
+
+参数还可以声明为 `bool` 类型，FastAPI 会自动转换参数类型：
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/items/{item_id}")
+async def read_item(item_id: str, q: str | None = None, short: bool = False):
+    item = {"item_id": item_id}
+    if q:
+        item.update({"q": q})
+    if not short:
+        item.update(
+            {"description": "This is an amazing item that has a long description"}
+        )
+    return item
+```
+
+本例中，访问：
+
+```text
+http://127.0.0.1:8000/items/foo?short=1
+```
+
+或
+
+```text
+http://127.0.0.1:8000/items/foo?short=True
+```
+
+或
+
+```text
+http://127.0.0.1:8000/items/foo?short=true
+```
+
+或
+
+```text
+http://127.0.0.1:8000/items/foo?short=on
+```
+
+或
+
+```text
+http://127.0.0.1:8000/items/foo?short=yes
+```
+
+或其它任意大小写形式（大写、首字母大写等），函数接收的 `short` 参数都是布尔值 `True`。
+
+`0`、`false`、`off` 和 `no` 等值（包括大小写变体）会转换为 `False`。
+
+如果省略 `short`，**FastAPI** 会使用它的默认值，本例中为 `False`。
+
+空值（`?short=`）或无法识别的值（例如 `?short=maybe`）会导致 `422` 校验错误。
+
+### 多个路径和查询参数
+
+**FastAPI** 可以识别同时声明的多个路径参数和查询参数。
+
+而且声明这些参数的顺序并不重要。
+
+FastAPI 通过参数名进行检测：
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/users/{user_id}/items/{item_id}")
+async def read_user_item(
+    user_id: int, item_id: str, q: str | None = None, short: bool = False
+):
+    item = {"item_id": item_id, "owner_id": user_id}
+    if q:
+        item.update({"q": q})
+    if not short:
+        item.update(
+            {"description": "This is an amazing item that has a long description"}
+        )
+    return item
+```
+
+### 必选查询参数
+
+为不是路径参数的参数声明默认值（至此，仅有查询参数），该参数就不是必选的了。
+
+如果只想把参数设为可选，但又不想指定参数的值，则要把默认值设为 `None`。
+
+如果要把查询参数设置为必选，就不要声明默认值：
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/items/{item_id}")
+async def read_user_item(item_id: str, needy: str):
+    item = {"item_id": item_id, "needy": needy}
+    return item
+```
+
+这里的查询参数 `needy` 是类型为 `str` 的必选查询参数。
+
+在浏览器中打开如下 URL：
+
+```text
+http://127.0.0.1:8000/items/foo-item
+```
+
+...因为没有添加必选参数 `needy`，返回的响应中会显示如下错误信息：
+
+```json
+{
+  "detail": [
+    {
+      "type": "missing",
+      "loc": [
+        "query",
+        "needy"
+      ],
+      "msg": "Field required",
+      "input": null
+    }
+  ]
+}
+```
+
+`needy` 是必选参数，因此要在 URL 中设置值：
+
+```text
+http://127.0.0.1:8000/items/foo-item?needy=sooooneedy
+```
+
+...这样就正常了：
+
+```json
+{
+    "item_id": "foo-item",
+    "needy": "sooooneedy"
+}
+```
+
+当然，把一些参数定义为必选，为另一些参数设置默认值，再把其它参数定义为可选，这些操作都是可以的：
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/items/{item_id}")
+async def read_user_item(
+    item_id: str, needy: str, skip: int = 0, limit: int | None = None
+):
+    item = {"item_id": item_id, "needy": needy, "skip": skip, "limit": limit}
+    return item
+```
+
+本例中有 3 个查询参数：
+
+- `needy`，必选的 `str` 类型参数
+- `skip`，默认值为 `0` 的 `int` 类型参数
+- `limit`，可选的 `int` 类型参数
+
+> **提示**
+>
+> 还可以像在[路径参数](https://fastapi.tiangolo.com/zh/tutorial/path-params/#predefined-values)中那样使用 `Enum`。
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -83,24 +304,23 @@ def list_messages(session_id: int, <span style="border:2.5px dashed #2563eb;back
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;session_id&quot;: session_id, &quot;limit&quot;: limit, &quot;keyword&quot;: keyword}<br>
 # GET /sessions/3/messages<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">?limit=5&amp;keyword=calc</span>
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">limit: int = 10</b>：有默认值就是可选查询参数，不传用 10，传了自动转 int。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">keyword: str | None = None</b>：可选且可空：不传是 None，函数里要判空。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">?limit=5&amp;keyword=calc</b>：查询参数在 ? 后面用 & 连接，不在路径模板里声明。</span></div></div>
-</div>
 
-### 常见坑
-
-- 必填查询参数忘了给默认值，调用方不传就 422 还以为是 bug。
-- 用 `q: str = None` 而不写 `str | None`，类型标注与实际不符。
-- 把密钥/令牌放查询参数，进访问日志和浏览器历史。
-- limit 不设上限，调用方传 1000000 把接口拖垮（校验见第5/6节思路）。
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 给 Agent 加调用历史列表时，`GET /calls?limit=20&tool=calc` 的 limit/tool 就是查询参数。
 - 分页三件套 limit/offset 或 page/size 是查询参数的经典场景，默认值给合理上限防止一次拉爆。
 - 调试开关如 `?debug=true` 也放查询参数，但别把密钥放 URL 里（会进日志）。
 - ⭐ 项要求落进项目：学完本节后，对照 app.py 找到对应代码行，能讲清它为什么这样写、改错会怎样，才算过关。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 参数有默认值和没默认值，调用方不传时分别怎样？
    <details><summary>看答案</summary>

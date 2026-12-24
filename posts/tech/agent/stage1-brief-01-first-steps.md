@@ -14,7 +14,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/first-steps/"
 
 最小 FastAPI 应用就三件事：建 `FastAPI()` 实例、用装饰器把函数绑到路径+方法、返回能转 JSON 的值。剩下全是往这骨架上加参数与校验。
 
-## 前置准备（Windows）
+## 前置准备（Windows）（增补）
 
 先在自己的 Windows 电脑上把环境装好、把官方最小示例跑起来，再看后面的讲解。顺序按官方教程来。
 
@@ -94,23 +94,38 @@ fastapi dev main.py
 - **启动命令 `uvicorn app:app --reload`**：--reload 改代码自动重启，只适合开发；本仓库示例用 TestClient，不起真服务器。
 - **和 Spring 对照**：`@app.get` ≈ `@GetMapping`，返回 dict ≈ 返回对象被 Jackson 序列化，uvicorn ≈ 内嵌 Tomcat。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/first-steps/)。
 
-```python
-from fastapi import FastAPI
+最简单的 FastAPI 文件可能像下面这样：
 
-app = FastAPI(title="Mock Agent")
+app = FastAPI()
 
-@app.get("/health")
-def health() -> dict:
-    return {"status": "ok"}
-
-@app.post("/echo")
-def echo() -> dict:
-    return {"echo": True}
+@app.get("/")
+async def root():
+    return {"message": "Hello World"}
 ```
+
+官方本节结构：
+
+- 查看
+- 交互式 API 文档
+- 可选的 API 文档
+- OpenAPI
+- 在 `pyproject.toml` 中配置应用 `entrypoint`
+- 带路径或使用 `--entrypoint` CLI 选项的 `fastapi dev`
+- 部署你的应用（可选）
+- 分步概括
+- 步骤 1：导入 `FastAPI`
+- 步骤 2：创建一个 `FastAPI`「实例」
+- 步骤 3：创建一个*路径操作*
+- 步骤 4：定义**路径操作函数**
+- 步骤 5：返回内容
+- 步骤 6：部署
+- 总结
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -126,26 +141,22 @@ def <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);colo
 def echo() -&gt; dict:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {"echo": True}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">app = FastAPI(...)</b>：应用实例，所有路由挂它上面。uvicorn 启动找的就是这个变量。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">@app.get / @app.post</b>：路径操作装饰器，约等于 @GetMapping / @PostMapping。导入时就完成注册。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">health</b>：函数名随便起，不决定路径。路径只看装饰器里的字符串。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.18);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">return dict</b>：自动转 JSON，不用自己 dumps，约等于 Spring 返回对象被 Jackson 序列化。</span></div></div>
-</div>
 
-### 官方示意图
-
-![交互式 API 文档（Swagger UI，/docs）](/post-images/fastapi-official/01-first-steps-index-01-swagger-ui-simple.png)
-
-<small>图：交互式 API 文档（Swagger UI，/docs）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/first-steps/](https://fastapi.tiangolo.com/tutorial/first-steps/)</small>
-
-![备选 API 文档（ReDoc，/redoc）](/post-images/fastapi-official/01-first-steps-index-02-redoc-simple.png)
-
-<small>图：备选 API 文档（ReDoc，/redoc）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/first-steps/](https://fastapi.tiangolo.com/tutorial/first-steps/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - app.py 里 `app = FastAPI(title="Mock Agent")` 加 `/health`、`/agent` 两个装饰器，就是这一节的全部骨架。
 - 以后拆 APIRouter（阶段1 第42节）时，装饰器从 @app 变成 @router，原理不变。
 - 函数名 health/agent 不影响路由，只影响 /docs 里的 operationId 和日志可读性，起名要有意义。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. `uvicorn app:app` 两个 app 分别指什么？
    <details><summary>看答案</summary>
