@@ -32,31 +32,26 @@ summary: "类也能作依赖：__init__ 参数即依赖参数、注入的是实�
 - 选型：参数打包成对象用方式一；带配置/状态的行为用方式二；无状态纯逻辑用普通函数依赖即可。
 - 类比 Spring：方式一像请求作用域 Bean，方式二像带配置的单例组件。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/classes-as-dependencies/)。
 
-```python
-class Pagination:
-    def __init__(self, skip: int = Query(0, ge=0),
-                 limit: int = Query(5, ge=1, le=50)):
-        self.skip = skip
-        self.limit = limit
+在深入探究 **依赖注入** 系统之前，让我们升级之前的例子。
 
-@app.get("/items/")
-def list_items(page: Annotated[Pagination, Depends()]):
-    return {"skip": page.skip, "limit": page.limit}
+在前面的例子中, 我们从依赖项 ("可依赖对象") 中返回了一个 `dict`:
 
-class RateLimiter:
-    def __init__(self, max_calls: int):
-        self.max_calls = max_calls
-        self.calls = 0
-    def __call__(self, request: Request):
-        self.calls += 1
-        if self.calls > self.max_calls:
-            raise HTTPException(status_code=429, detail="rate limit exceeded")
-        return self.calls
-```
+from fastapi import Depends, FastAPI
+
+官方本节结构：
+
+- 来自前一个例子的`dict`
+- 什么构成了依赖项
+- 类作为依赖项
+- 使用它
+- 类型注解 vs `Depends`
+- 快捷方式
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -80,17 +75,27 @@ class RateLimiter:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise HTTPException(status_code=429, detail=&quot;rate limit exceeded&quot;)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return self.calls
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">class Pagination</b>：类当依赖：__init__ 参数就是依赖参数，实例注入接口。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Depends() 无参</b>：类型已写明是类，Depends() 不用再传，FastAPI 自动实例化。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">__call__ 可调用类</b>：带状态的依赖（如限流计数）用可调用实例，状态存在 self 上。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 分页参数升级为 `Pagination` 类，会话/工具/历史列表共用，字段访问有提示。
 - Agent 接口限流可用可调用类做演示版；正式版计数要放 Redis 等共享存储并按用户维度。
 - 模型配置、工具注册表这类带配置的对象，适合构造时注入配置、调用时处理请求。
 - 注意状态类依赖的测试隔离：计数跨用例残留，测试里要重置或新建实例。
 
-## 一问一答
+## 延伸（增补）
+
+官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-classes-as-dependencies/ 下一节 30 讲子依赖与结果缓存。
+
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 类作依赖时注入的是什么，参数从哪来？
 2. 可调用实例依赖比普通函数多什么能力？
@@ -109,7 +114,3 @@ class RateLimiter:<br>
 - 方式一类本身作依赖：`page: Annotated[Pagination, Depends(Pagination)]`，框架用查询参数构造实例注入。
 - 简写 `Annotated[Pagination, Depends()]` 省略类名，框架按类型推断，签名更干净。
 - `__init__` 里照样写 `Query(0, ge=0)` 等校验，失败 422，文档自动带上参数。
-
-## 延伸
-
-官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-classes-as-dependencies/ 下一节 30 讲子依赖与结果缓存。
