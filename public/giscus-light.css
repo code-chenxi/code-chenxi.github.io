@@ -30,7 +30,7 @@ img.gsc-comment-author-avatar, .gsc-comment-author-avatar img { border-radius: 1
 /* Comment box polish */
 .gsc-comment-box { border-radius: 20px !important; overflow: hidden; }
 .gsc-comment-box-tabs { border-bottom: 1px solid rgba(138,92,246,.25) !important; }
-.gsc-comment-box-tabs button { border-radius: 12px 12px 0 0 !important; font-weight: 700; padding: 8px 18px !important; }
+.gsc-comment-box-tabs > div > button { border-radius: 12px 12px 0 0 !important; font-weight: 700; padding: 8px 18px !important; }
 .gsc-comment-box-textarea { border-radius: 16px !important; padding: 14px 16px !important; line-height: 1.7; transition: border-color .2s, box-shadow .2s; }
 .gsc-comment-box-textarea:focus { border-color: #8a5cf6 !important; box-shadow: 0 0 0 3px rgba(138,92,246,.25), 0 8px 24px rgba(138,92,246,.18) !important; outline: none !important; }
 .gsc-comment-box-buttons button { padding: 8px 22px !important; }
@@ -53,8 +53,8 @@ img.gsc-comment-author-avatar, .gsc-comment-author-avatar img { border-radius: 1
   background: linear-gradient(90deg, rgba(91,108,255,.12), rgba(168,85,247,.12), rgba(255,154,98,.14)) !important;
   border-bottom: 1px solid rgba(138,92,246,.28) !important;
 }
-.gsc-comment-box-tabs button { color: #8b84ad !important; background: transparent !important; border-color: transparent !important; font-weight: 600 !important; opacity: .75; }
-.gsc-comment-box-tabs button[aria-selected="true"] {
+.gsc-comment-box-tabs > div > button { color: #8b84ad !important; background: transparent !important; border-color: transparent !important; font-weight: 600 !important; opacity: .75; }
+.gsc-comment-box-tabs > div > button.color-bg-canvas {
   color: #fff !important; font-weight: 800 !important; opacity: 1;
   background: linear-gradient(90deg, #5b6cff, #8a5cf6 55%, #ff9a62) !important;
   border-color: transparent !important;
