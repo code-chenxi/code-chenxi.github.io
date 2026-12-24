@@ -13,19 +13,23 @@ const box = ref(null)
 const themeUrl = () =>
   'https://code-chenxi.github.io/giscus-' +
   (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light') +
-  '.css?v=20261224g'
+  '.css?v=20261224h'
 
 // 站点自写 emoji 区：giscus 官方 postMessage 只支持 setConfig（主题/语言等），
 // 没有注入文本的接口，iframe 又跨域，站点 JS 写不进它的输入框。
 // 所以做成紧凑浮层：点选即复制单个 emoji、收起浮层、聚焦评论框，粘贴即成为评论内容。
-const EMOJIS = [
-  '😀', '😄', '😂', '🤣', '😊', '😍', '🥰', '😘',
-  '😎', '🤔', '😅', '😭', '🥺', '😴', '🤯', '🥳',
-  '👍', '👏', '🙏', '💪', '👀', '❤️', '🔥', '✨',
-  '🎉', '🌅', '☕', '🍵', '🎵', '📚', '💻', '🚗',
-  '🌸', '🌙', '⭐', '💯', '✅', '💡', '🫡', '🫶'
+const EMOJI_CATS = [
+  { name: '😀 笑脸', list: '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🥸 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾'.split(' ') },
+  { name: '👋 手势', list: '👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 🫵 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 🫶 👐 🤲 🤝 🙏 ✍️ 💅 🤳 💪 🦾 🦿 🦵 🦶 👂 🦻 👃 🧠 🫀 🫁 🦷 🦴 👀 👁️ 👅 👄 🫦 👶 🧒 👦 👧 🧑 👱 👨 🧔 👩 🧓 👴 👵 🙍 🙎 🙅 🙆 💁 🙋 🧏 🙇 🤦 🤷 👮 🕵️ 💂 🥷 👷 🫅 🤴 👸 👳 👲 🧕 🤵 👰 🤰 🤱 👼 🎅 🤶 🦸 🦹 🧙 🧚 🧛 🧜 🧝 🧞 🧟'.split(' ') },
+  { name: '❤️ 爱心', list: '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ 🉑 ☢️ ☣️ 📴 📳 🈶 🈚 🈸 🈺 🈷️ ✴️ 🆚 💮 🉐 ㊙️ ㊗️ 🈴 🈵 🈹 🈲 🅰️ 🅱️ 🆎 🆑 🅾️ 🆘 ❌ ⭕ 🛑 ⛔ 📛 🚫 💯 💢 ♨️ 🚷 🚯 🚳 🚱 🔞 📵 🚭 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔅 🔆 〽️ ⚠️ 🚸 🔱 ⚜️ 🔰 ♻️ ✅ 🈯 💹 ❇️ ✳️ ❎ 🌐 💠 Ⓜ️ 🌀 💤 🏧 🚾 ♿ 🅿️ 🈳 🈂️ 🛂 🛃 🛄 🛅 🚹 🚺 🚼 ⚧️ 🚻 🚮 🎦 📶 🈁 🔣 ℹ️ 🔤 🔡 🔠 🆖 🆗 🆙 🆒 🆕 🆓'.split(' ') },
+  { name: '🍔 食物', list: '🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🫑 🌽 🥕 🫒 🧄 🧅 🥔 🍠 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🦴 🌭 🍔 🍟 🍕 🫓 🥪 🥙 🧆 🌮 🌯 🫔 🥗 🥘 🫕 🥫 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🦪 🍤 🍙 🍚 🍘 🍥 🥠 🥮 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍼 🫖 ☕ 🍵 🧃 🥤 🧋 🍶 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧉 🍾 🧊 🥄 🍴 🍽️ 🥣 🥡 🥢 🧂'.split(' ') },
+  { name: '⚽ 活动', list: '⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🏑 🥍 🏏 🪃 🥅 ⛳ 🪁 🏹 🎣 🤿 🥊 🥋 🎽 🛹 🛼 🛷 ⛸️ 🥌 🎿 ⛷️ 🏂 🪂 🏋️ 🤼 🤸 ⛹️ 🤺 🤾 🏌️ 🏇 🧘 🏄 🏊 🤽 🚣 🧗 🚵 🚴 🏆 🥇 🥈 🥉 🏅 🎖️ 🏵️ 🎗️ 🎫 🎟️ 🎪 🤹 🎭 🩰 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🪘 🎷 🎺 🪗 🎸 🪕 🎻 🎲 ♟️ 🎯 🎳 🎮 🎰 🧩'.split(' ') },
+  { name: '🚗 旅行', list: '🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🚛 🚜 🦽 🦼 🛴 🚲 🛵 🏍️ 🛺 🚨 🚔 🚍 🚘 🚖 🚡 🚠 🚟 🚃 🚋 🚞 🚝 🚄 🚅 🚈 🚂 🚆 🚇 🚊 🚉 ✈️ 🛫 🛬 🛩️ 💺 🛰️ 🚀 🛸 🚁 🛶 ⛵ 🚤 🛥️ 🛳️ ⛴️ 🚢 ⚓ ⛽ 🚧 🚦 🚥 🗺️ 🗿 🗽 🗼 🏰 🏯 🏟️ 🎡 🎢 🎠 ⛲ ⛱️ 🏖️ 🏝️ 🏜️ 🌋 ⛰️ 🏔️ 🗻 🏕️ ⛺ 🏠 🏡 🏘️ 🏚️ 🏗️ 🏭 🏢 🏬 🏣 🏤 🏥 🏦 🏨 🏪 🏫 🏩 💒 🏛️ ⛪ 🕌 🕍 🛕 🕋'.split(' ') },
+  { name: '💡 物品', list: '⌚ 📱 📲 💻 ⌨️ 🖥️ 🖨️ 🖱️ 🖲️ 🕹️ 🗜️ 💽 💾 💿 📀 📼 📷 📸 📹 🎥 📽️ 🎞️ 📞 ☎️ 📟 📠 📺 📻 🎙️ 🎚️ 🎛️ 🧭 ⏱️ ⏲️ ⏰ 🕰️ ⌛ ⏳ 📡 🔋 🪫 🔌 💡 🔦 🕯️ 🪔 🧯 🛢️ 💸 💵 💴 💶 💷 🪙 💰 💳 💎 ⚖️ 🪜 🧰 🔧 🔨 ⚒️ 🛠️ ⛏️ 🪚 🔩 ⚙️ 🪤 🧱 ⛓️ 🧲 🔫 💣 🧨 🪓 🔪 🗡️ ⚔️ 🛡️ 🚬 ⚰️ 🪦 ⚱️ 🏺 🔮 📿 🧿 💈 ⚗️ 🔭 🔬 🕳️ 🩹 🩺 💊 💉 🩸 🧬 🦠 🧫 🧪 🌡️ 🧹 🪠 🧺 🧻 🚽 🚰 🚿 🛁 🛀 🧼 🪥 🪒 🧽 🪣 🧴 🛎️ 🔑 🗝️ 🚪 🪑 🛏️ 🛋️ 🪟 🪞 🖼️ 🛍️ 🛒 🎁 🎈 🎏 🎀 🪄 🪅 🎊 🎉 🎎 🏮 🎐 🧧 ✉️ 📩 📨 📧 💌 📥 📤 📦 🏷️ 📪 📫 📬 📭 📮 📯 📜 📃 📄 📑 🧾 📊 📈 📉 🗒️ 🗓️ 📆 📅 🗑️ 📇 🗃️ 🗳️ 🗄️ 📋 📁 📂 🗂️ 🗞️ 📰 📓 📔 📒 📕 📗 📘 📙 📚 📖 🔖 🧷 🔗 📎 🖇️ 📐 📏 🧮 📌 📍 ✂️ 🖊️ 🖋️ ✒️ 🖌️ 🖍️ 📝 ✏️ 🔍 🔎 🔏 🔐 🔒 🔓'.split(' ') },
+  { name: '🌸 自然', list: '🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐽 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🪱 🐛 🦋 🐌 🐞 🐜 🪰 🪲 🪳 🦟 🦗 🕷️ 🕸️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🦧 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🦬 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🦮 🐕‍🦺 🐈 🐈‍⬛ 🪶 🐓 🦃 🦤 🦚 🦜 🦢 🦩 🕊️ 🐇 🦝 🦨 🦡 🦫 🦦 🦥 🐁 🐀 🐿️ 🦔 🌵 🎄 🌲 🌳 🌴 🪵 🌱 🌿 ☘️ 🍀 🎍 🪴 🎋 🍃 🍂 🍁 🍄 🐚 🪨 🌾 💐 🌷 🌹 🥀 🌺 🌸 🌼 🌻 🌞 🌝 🌛 🌜 🌚 🌕 🌖 🌗 🌘 🌑 🌒 🌓 🌔 🌙 🌎 🌍 🌏 🪐 💫 ⭐ 🌟 ✨ ⚡ ☄️ 💥 🔥 🌪️ 🌈 ☀️ 🌤️ ⛅ 🌥️ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️ ☃️ ⛄ 🌬️ 💨 💧 💦 ☔ ☂️ 🌊 🌫️'.split(' ') }
 ]
 const pickerOpen = ref(false)
+const emojiCat = ref(0)
 const toast = ref('')
 const isEn = computed(() => lang.value === 'en')
 let toastTimer = null
@@ -98,7 +102,13 @@ onUnmounted(() => {
         :title="isEn ? 'Insert emoji' : '插入表情'" @click="pickerOpen = !pickerOpen">😀</button>
       <span v-if="toast" class="emoji-toast">{{ toast }}</span>
       <div v-if="pickerOpen" class="emoji-panel">
-        <button v-for="e in EMOJIS" :key="e" type="button" class="emoji-btn" @click="pick(e)">{{ e }}</button>
+        <div class="emoji-tabs">
+          <button v-for="(c, i) in EMOJI_CATS" :key="c.name" type="button"
+            :class="{ active: emojiCat === i }" @click="emojiCat = i">{{ c.name }}</button>
+        </div>
+        <div class="emoji-grid">
+          <button v-for="e in EMOJI_CATS[emojiCat].list" :key="e" type="button" class="emoji-btn" @click="pick(e)">{{ e }}</button>
+        </div>
       </div>
     </div>
     <div ref="box" class="giscus-box"></div>
@@ -125,14 +135,17 @@ onUnmounted(() => {
 }
 @keyframes emoji-toast-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .emoji-panel {
-  position: absolute; left: 0; top: calc(100% + 8px); z-index: 30;
-  display: grid; grid-template-columns: repeat(8, 38px); gap: 2px;
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: min(420px, 92vw);
   padding: 10px; border-radius: 18px;
   background: linear-gradient(160deg, rgba(255, 255, 255, .96), rgba(255, 247, 237, .96));
   border: 1px solid rgba(138, 92, 246, .35);
   box-shadow: 0 22px 48px rgba(76, 52, 160, .28);
   animation: emoji-toast-in .18s ease;
 }
+.emoji-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+.emoji-tabs button { border: 1px solid rgba(138,92,246,.35); background: transparent; cursor: pointer; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: inherit; }
+.emoji-tabs button.active { background: linear-gradient(90deg,#5b6cff,#a855f7,#ff9a62); color: #fff; border-color: transparent; }
+.emoji-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; max-height: 300px; overflow-y: auto; }
 .emoji-btn {
   border: none; background: transparent; cursor: pointer;
   font-size: 21px; line-height: 1.35; padding: 5px 0; border-radius: 11px;
@@ -147,7 +160,10 @@ onUnmounted(() => {
 }
 :global([data-theme='dark'] .emoji-btn:hover) { background: rgba(167, 139, 250, .22); }
 @media (max-width: 640px) {
-  .emoji-panel { grid-template-columns: repeat(8, 34px); }
-  .emoji-btn { font-size: 19px; }
+  .emoji-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+.emoji-tabs button { border: 1px solid rgba(138,92,246,.35); background: transparent; cursor: pointer; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: inherit; }
+.emoji-tabs button.active { background: linear-gradient(90deg,#5b6cff,#a855f7,#ff9a62); color: #fff; border-color: transparent; }
+.emoji-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; max-height: 300px; overflow-y: auto; }
+.emoji-btn { font-size: 19px; }
 }
 </style>
