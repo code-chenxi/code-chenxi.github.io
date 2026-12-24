@@ -35,14 +35,14 @@ function goPage(p) {
 }
 const banner = computed(() => posts[0])
 const heroCoverFailed = ref(false)
-// 说说轮播：最近三条，4 秒自动切换
+// 说说轮播：最近三条，5 秒自动切换
 const latestMoments = moments.slice(0, 3)
 const cur = ref(0)
 let timer = null
 function go(i) { cur.value = i; restart() }
 function restart() {
   clearInterval(timer)
-  timer = setInterval(() => (cur.value = (cur.value + 1) % latestMoments.length), 4000)
+  timer = setInterval(() => (cur.value = (cur.value + 1) % latestMoments.length), 5000)
 }
 onMounted(restart)
 onUnmounted(() => clearInterval(timer))
@@ -50,6 +50,7 @@ onUnmounted(() => clearInterval(timer))
 
 <template>
   <div class="home">
+    <div class="home-top">
     <!-- 头条：杂志分栏 -->
     <a v-if="banner" class="hero" :href="`#/post/${banner.slug}`">
       <div class="hero__text">
@@ -84,24 +85,27 @@ onUnmounted(() => clearInterval(timer))
         <div class="moment-dots">
           <button v-for="(m, i) in latestMoments" :key="i" :class="{ active: i === cur }" @click="go(i)" :aria-label="'moment ' + (i + 1)"></button>
         </div>
-        <a class="moment-strip__all" href="#/moment">{{ t('viewAll') }} →</a>
+        <a class="moment-strip__all" href="#/moment">↗ {{ t('viewAll') }}</a>
       </div>
+    </div>
+
     </div>
 
     <!-- 文章区 -->
-    <div class="section-head">
-      <div>
-        <div class="section-head__eyebrow">Articles</div>
-        <h2 class="section-head__title">📝 {{ t('navArticles') }}</h2>
+    <div class="articles-head-card">
+      <div class="section-head">
+        <div>
+          <div class="section-head__eyebrow">Articles</div>
+          <h2 class="section-head__title">📝 {{ t('navArticles') }}</h2>
+        </div>
       </div>
-      <a class="section-head__more" href="#/archive">{{ t('archive') }} →</a>
-    </div>
-
-    <div class="home-filters">
-      <FilterSelect v-for="g in filterGroups" :key="g.kind" :label="g.label" :items="g.items"
-        :all-label="t('all')" :model-value="filter.kind === g.kind ? filter.value : ''"
-        @update:model-value="setFilter(g.kind, $event)" />
-      <button v-if="filter.kind" class="home-filter-clear" @click="filter = { kind: '', value: '' }; page = 1">✕ {{ t('clearFilter') }}（{{ filtered.length }}）</button>
+      <div class="home-filters">
+        <FilterSelect v-for="g in filterGroups" :key="g.kind" :label="g.label" :items="g.items"
+          :all-label="t('all')" :model-value="filter.kind === g.kind ? filter.value : ''"
+          @update:model-value="setFilter(g.kind, $event)" />
+        <button v-if="filter.kind" class="home-filter-clear" @click="filter = { kind: '', value: '' }; page = 1">✕ {{ t('clearFilter') }}（{{ filtered.length }}）</button>
+        <a class="section-head__more" href="#/archive">{{ t('archive') }} →</a>
+      </div>
     </div>
 
     <div class="article-grid">
@@ -200,4 +204,30 @@ onUnmounted(() => clearInterval(timer))
   .moment-strip__side { flex-direction: row; align-items: center; margin-left: auto; }
   .home-filters { gap: 8px; }
 }
+
+.articles-head-card { margin: 26px 0 20px; padding: 24px 26px 20px; border-radius: 26px; color: #fff;
+  background: linear-gradient(125deg, #5b6cff, #8a5cf6 58%, #ff9a62 135%);
+  box-shadow: 0 24px 52px rgba(124,92,246,.35); }
+.articles-head-card .section-head { margin: 0 0 16px; }
+.articles-head-card .section-head__title { color: #fff; }
+.articles-head-card .section-head__eyebrow { color: rgba(255,255,255,.75); }
+.articles-head-card .home-filters { margin: 0; align-items: center; }
+.articles-head-card .section-head__more { margin-left: auto; background: #fff; color: #6d4ce0; }
+.moment-strip__all { font-size: 12.5px; font-weight: 700; opacity: .75; margin-left: 6px; }
+.moment-strip__all:hover { opacity: 1; text-decoration: underline; }
+@media (max-width: 820px) { .articles-head-card { padding: 20px 18px 16px; } .articles-head-card .section-head__more { margin-left: 0; } }
+
+.home-top { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: var(--sp-5); align-items: stretch; }
+.home-top .moment-strip { margin-top: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 14px; }
+.home-top .moment-slide { flex-direction: column; align-items: flex-start; }
+.home-top .moment-slide__text { -webkit-line-clamp: 5; }
+.home-top .moment-slide__img { width: 100%; height: 130px; border-radius: 16px; }
+.home-top .moment-strip__side { margin-top: auto; flex-direction: row; justify-content: space-between; align-items: center; }
+@media (max-width: 1100px) { .home-top { grid-template-columns: 1fr; } .home-top .moment-slide__text { -webkit-line-clamp: 2; } .home-top .moment-slide__img { height: 90px; } }
+
+.home-top .moment-strip__all { margin-left: auto; padding: 9px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+  color: #fff !important; background: rgba(20,20,26,.72); backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.25); box-shadow: 0 12px 28px rgba(0,0,0,.28); opacity: 1; text-decoration: none; }
+.home-top .moment-strip__all:hover { background: rgba(20,20,26,.88); transform: translateY(-2px); text-decoration: none; }
+.articles-head-card a.section-head__more { color: #6d4ce0 !important; font-weight: 800; }
 </style>

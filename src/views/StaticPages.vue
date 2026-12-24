@@ -48,7 +48,7 @@ async function loadHotSearch() {
     } catch { hotSearchState.value = 'empty' }
   }
 }
-// 说说托管在 GitHub Issues（label=moment），评论即回复；拉不到时用本地数据兜底
+// 说说数据以本地 extra-data.js 为准，回复走 giscus（不再写 Issue）
 const moments = ref(localMoments)
 const shown = ref(10)
 const pagedMoments = computed(() => moments.value.slice(0, shown.value))
@@ -71,32 +71,11 @@ function goDetailPage(p) {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 const openReply = ref(null)
-async function loadMoments() {
-  if (props.kind !== 'moment') return
-  try {
-    const r = await fetch('https://api.github.com/repos/code-chenxi/code-chenxi.github.io/issues?labels=moment&state=open&per_page=50', { cache: 'no-store' })
-    const data = await r.json()
-    if (!Array.isArray(data) || !data.length) return
-    moments.value = data.map((issue) => {
-      const meta = {}
-      const m = (issue.body || '').match(/<!-- moment-meta([\s\S]*?)-->/)
-      if (m) for (const line of m[1].trim().split('\n')) {
-        const i = line.indexOf(':')
-        if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim()
-      }
-      return {
-        issue: issue.number, comments: issue.comments,
-        content: (issue.body || '').replace(/<!-- moment-meta[\s\S]*?-->/, '').trim(),
-        datetime: meta.datetime, date: meta.date || issue.created_at.slice(0, 10),
-        location: meta.location, images: meta.images ? meta.images.split(',').map((x) => x.trim()) : []
-      }
-    }).sort((a, b) => (b.datetime || b.date).localeCompare(a.datetime || a.date))
-  } catch (e) { /* 本地兜底 */ }
-}
+const momentTerm = (m) => 'moment-' + (m.datetime || m.date).replace(/[^0-9]/g, '')
 function toggleReply(m) {
-  openReply.value = openReply.value === m.issue ? null : m.issue
+  const k = momentTerm(m); openReply.value = openReply.value === k ? null : k
 }
-onMounted(() => { loadMoments(); loadHotSearch() })
+onMounted(() => { loadHotSearch() })
 </script>
 
 <template>
@@ -153,11 +132,10 @@ onMounted(() => { loadMoments(); loadHotSearch() })
         <div v-if="m.images?.length" class="moment-images" :class="'n' + Math.min(m.images.length, 3)">
           <img v-for="img in m.images" :key="img" :src="img" alt="" loading="lazy" @click="lightbox = img" />
         </div>
-        <div v-if="m.issue" class="moment-actions">
-          <button class="reply-btn" @click="toggleReply(m)">💬 {{ t('reply') }}<span v-if="m.comments"> ({{ m.comments }})</span></button>
-          <a class="reply-link" :href="`https://github.com/code-chenxi/code-chenxi.github.io/issues/${m.issue}`" target="_blank" rel="noopener">#{{ m.issue }} ↗</a>
+        <div class="moment-actions">
+          <button class="reply-btn" @click="toggleReply(m)">💬 {{ t('reply') }}</button>
         </div>
-        <GiscusComments v-if="m.issue && openReply === m.issue" :term="`moment-${m.issue}`" category="Ideas" category-id="DIC_kwDOWeS78c4DOOgm" />
+        <GiscusComments v-if="openReply === momentTerm(m)" :term="momentTerm(m)" category="Ideas" category-id="DIC_kwDOWeS78c4DOOgm" />
       </div>
       <button v-if="shown < moments.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ moments.length - shown }}）</button>
       <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" loading="lazy" decoding="async" /></div>

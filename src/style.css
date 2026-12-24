@@ -605,3 +605,6 @@ body { -webkit-tap-highlight-color: transparent; }
   .hot-item { padding: 14px 16px; min-height: 52px; }
   .row-item { min-height: 48px; }
 }
+
+/* 首页作者卡下移，与头条+说说行错开 */
+@media (min-width: 1101px) { .front-main--home .front-main__right { margin-top: 348px; } }
