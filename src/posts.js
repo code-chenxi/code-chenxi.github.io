@@ -85,6 +85,18 @@ const COVER_TOPIC = { '车联网': '汽车', '生活': '清新', '技术': '风�
 export const randomCover = (post) =>
   `https://api.zxki.cn/api/gqbjt?msg=${encodeURIComponent(COVER_TOPIC[post.category] || '风景')}&seed=${post.slug}`
 
+// 摘要清洗：去掉相对路径/代码路径引用，卡片上不露原始路径
+function cleanSummary(text) {
+  return String(text || '')
+    .replace(/配套代码[：:]\s*[^，。；]*[，。；]?/g, '')
+    .replace(/(?:\.\.\/)+[^\s，。；）)]+/g, '')
+    .replace(/(?:examples|docs|src)\/[^\s，。；）)]+/g, '')
+    .replace(/[\w.-]+\.(?:md|py)\b/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/[，。；]\s*([，。；])/g, '$1')
+    .trim()
+}
+
 export const posts = Object.entries(files)
   .map(([path, raw]) => {
     const fileSlug = path.split('/').pop().replace(/\.md$/, '')
@@ -99,7 +111,7 @@ export const posts = Object.entries(files)
       seriesOrder: Number(meta.seriesOrder) || 0,
       tags: Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : [],
       cover: meta.cover || '',
-      summary: meta.summary || excerpt(body),
+      summary: cleanSummary(meta.summary || excerpt(body)),
       top: meta.top === 'true',
       body,
       get html() { return (headingSeq = 0, marked.parse(renderMath(body))) },

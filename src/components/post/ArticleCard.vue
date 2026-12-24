@@ -101,8 +101,8 @@ function grad(slug) {
 }
 .footer-author { display: inline-flex; align-items: center; gap: 8px; }
 .author-name { font-weight: 700; color: var(--front-text-secondary); }
-.card-tags { display: flex; gap: 6px; flex-wrap: nowrap; overflow: hidden; min-height: 26px; }
-.card-tags .tag-chip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46%; }
+.card-tags { display: flex; gap: 6px; flex-wrap: wrap; min-height: 26px; }
+.card-tags .tag-chip { white-space: normal; word-break: break-all; line-height: 1.45; }
 .tag-chip.col { color: #15803d; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4); }
 .tag-chip.ser { color: #b45309; background: rgba(245,158,11,.12); border: 1px dashed rgba(245,158,11,.55); }
 @media (max-width: 560px) {
