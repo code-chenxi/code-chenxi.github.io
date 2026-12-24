@@ -1,6 +1,6 @@
 ---
 title: "大型应用拆分：APIRouter 分模块（清单 阶段1 42-bigger-applications） ⭐"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习

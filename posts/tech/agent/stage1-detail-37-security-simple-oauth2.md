@@ -1,6 +1,6 @@
 ---
 title: "简单 OAuth2：把登录校验补真（清单 阶段1 37-security-simple-oauth2）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习

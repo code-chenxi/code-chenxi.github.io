@@ -1,6 +1,6 @@
 ---
 title: "Week 3: Build an Agent Loop from scratch"
-date: 2026-12-23
+date: 2026-12-19
 category: 技术
 tags: [Python, Agent, 学习计划]
 column: Python Agent 学习

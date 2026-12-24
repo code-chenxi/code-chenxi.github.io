@@ -1,6 +1,6 @@
 ---
 title: "阶段 0-09 详细版：装饰器原理（清单 0.4）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, 编程基础]
 column: Python Agent 学习

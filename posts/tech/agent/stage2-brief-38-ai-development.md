@@ -1,6 +1,6 @@
 ---
 title: "AI 辅助开发（清单 阶段2 38-ai-development）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习

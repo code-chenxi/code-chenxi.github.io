@@ -1,6 +1,6 @@
 ---
 title: "路径参数数值校验（清单 阶段1 06-path-params-numeric-validations） ⭐（12 周计划必学）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习

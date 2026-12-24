@@ -1,6 +1,6 @@
 ---
 title: "阶段 0-05 详细版：用户输入和 while 循环（清单 0.1）"
-date: 2026-12-23
+date: 2026-12-16
 category: 技术
 tags: [Python, 编程基础]
 column: Python Agent 学习

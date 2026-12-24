@@ -1,6 +1,6 @@
 ---
 title: "版本管理（清单 阶段3 01-versions）"
-date: 2026-12-23
+date: 2026-12-18
 category: 技术
 tags: [Python, Agent, RAG]
 column: Python Agent 学习

@@ -1,6 +1,6 @@
 ---
 title: "Python 异步编程详解：从 async def root() 开始"
-date: 2026-12-23
+date: 2026-12-16
 category: 技术
 tags: [FastAPI, Python, 参考]
 column: Python Agent 学习
