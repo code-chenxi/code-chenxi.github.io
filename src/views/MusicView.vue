@@ -210,16 +210,26 @@ async function searchOnline(page = 1) {
   } catch { searchError.value = t('searchFail') } finally { searching.value = false }
 }
 // GDStudio 搜索无时长字段：用播放地址 size/码率推算时长（实测与真实时长误差 <1s），播放时再校正
+// 全行并行补查 + 失败重试 + localStorage 缓存，避免后排一直是「—」
+const durCache = (() => { try { return JSON.parse(localStorage.getItem('music-durations') || '{}') } catch { return {} } })()
 async function fillDurations(list) {
-  for (let i = 0; i < list.length; i += 5) {
-    await Promise.all(list.slice(i, i + 5).map(async (tr) => {
+  await Promise.all(list.map(async (tr) => {
+    if (durCache[tr.id]) { tr.duration = durCache[tr.id]; return }
+    tr.durationLoading = true
+    for (let attempt = 0; attempt < 3 && !tr.duration; attempt++) {
       try {
         const r = await fetch(`https://music-api.gdstudio.xyz/api.php?types=url&source=netease&id=${tr.id}&br=320`)
         const d = await r.json()
         if (d.size && d.br) tr.duration = Math.round(d.size * 8 / (d.br * 1000))
-      } catch { /* duration optional */ }
-    }))
-  }
+      } catch { /* retry below */ }
+      if (!tr.duration && attempt < 2) await new Promise((res) => setTimeout(res, 600 * (attempt + 1)))
+    }
+    tr.durationLoading = false
+    if (tr.duration) {
+      durCache[tr.id] = tr.duration
+      try { localStorage.setItem('music-durations', JSON.stringify(durCache)) } catch { /* ignore */ }
+    }
+  }))
 }
 async function fetchCover(tr) {
   if (!tr || tr.cover || !tr.picId) return
@@ -286,6 +296,11 @@ function setList(i) {
           <div v-if="state === 'loading'" class="music-skeleton"><div v-for="n in 8" :key="n" class="sk-row"></div></div>
           <p v-else-if="state === 'empty'" class="empty-tip">{{ t('musicEmpty') }}</p>
           <template v-else>
+            <div v-if="active?.kind === 'search'" class="search-pager search-pager--top">
+              <button class="pager-btn" :disabled="searchPage <= 1 || searching" @click="searchOnline(searchPage - 1)">{{ t('prevPage') }}</button>
+              <span class="pager-info">{{ searchKw }} · {{ t('pageUnit') }} {{ searchPage }}</span>
+              <button class="pager-btn" :disabled="!searchHasMore || searching" @click="searchOnline(searchPage + 1)">{{ searching ? t('searching') : t('nextPage') }}</button>
+            </div>
             <div class="song-table__head">
               <span class="col-idx">#</span><span class="col-name">{{ t('song') }}</span>
               <span class="col-artist">{{ t('singer') }}</span><span class="col-album">{{ t('album') }}</span>
@@ -303,7 +318,7 @@ function setList(i) {
                 </span>
                 <span class="col-artist">{{ tr.artist }}</span>
                 <span class="col-album">{{ tr.album }}</span>
-                <span class="col-dur">{{ tr.duration ? fmt(tr.duration) : '—' }}</span>
+                <span class="col-dur">{{ tr.duration ? fmt(tr.duration) : tr.durationLoading ? '…' : '—' }}</span>
               </button>
               <div v-if="active?.kind === 'search'" class="search-pager">
                 <button class="pager-btn" :disabled="searchPage <= 1 || searching" @click="searchOnline(searchPage - 1)">{{ t('prevPage') }}</button>
@@ -737,6 +752,7 @@ function setList(i) {
 .lyric-line.active { font-size: 19px; }
 .song-list .empty-tip { background: transparent !important; border: none !important; box-shadow: none !important; color: rgba(255,255,255,.7) !important; }
 .search-pager { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 16px 0 6px; }
+.search-pager--top { justify-content: flex-end; padding: 0 0 10px; }
 .pager-btn { border: 1px solid rgba(255,255,255,.3); cursor: pointer; padding: 7px 18px; border-radius: 999px;
   color: #fff; font-size: 13.5px; font-weight: 700; background: rgba(255,255,255,.10); transition: all .2s ease; }
 .pager-btn:hover:not(:disabled) { background: rgba(255,255,255,.24); }
