@@ -31,10 +31,6 @@ summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/metadata/)。增补内容单独标注，不与官方混排。
-
 你可以在 **FastAPI** 应用程序中自定义多个元数据配置。
 
 ### API 元数据
@@ -302,7 +298,7 @@ async def read_items():
     return [{"name": "Foo"}]
 ```
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -327,12 +323,12 @@ async def health():<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;status&quot;: &quot;ok&quot;}
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 元数据落地方案：title=「Agent Starter API」，description 写三件事——认证流程（/token + Bearer）、
 流式事件格式（type 字段约定）、错误响应格式（detail 字段）。openapi_tags 按 auth/agent/conversations/system 四组写说明。本地开发开文档，部署到公网时用环境变量控制是否关闭三件套。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -340,7 +336,7 @@ agent-starter 元数据落地方案：title=「Agent Starter API」，descriptio
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 关文档要关哪三个参数？
 2. 函数 docstring 在文档里起什么作用？

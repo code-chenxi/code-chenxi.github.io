@@ -66,7 +66,7 @@ summary: "Agent 的会话历史、工具调用记录都要落库。这一节用 
 - （再次）运行应用
 - 总结
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -96,12 +96,12 @@ class Message(Base):<br>
 Base.metadata.create_all(engine)  # 仅起步阶段，正式项目用 Alembic 迁移
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 现在无状态，聊完就忘。落库后：每次 `/agent` 调用先建/找会话，用户消息、工具调用、模型回复各存一条 Message，
 前端就能拉历史、继续对话；评估时也能回放真实调用记录。这正是 12 周计划里持久化那一周的地基。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -109,7 +109,7 @@ agent-starter 现在无状态，聊完就忘。落库后：每次 `/agent` 调�
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 为什么每请求一个 Session 而不是全局共用？
 2. add 之后为什么还要 commit 和 refresh？

@@ -53,7 +53,7 @@ summary: "TestClient 在进程内直接调 ASGI 应用，不用起服务器、�
 - 扩展后的测试文件
 - 运行起来
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -77,12 +77,12 @@ def test_empty_text_rejected():<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">assert r.status_code == 422</span>
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 的 `tests/test_app.py` 已覆盖健康检查、计算器、待办、除零、空输入等用例，是第 1 周的成果。
 后续每加一个接口（认证、会话、流式）同步加测试：正常路径、错误路径、权限路径各至少一条，推送前全量跑一遍。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -90,7 +90,7 @@ agent-starter 的 `tests/test_app.py` 已覆盖健康检查、计算器、待办
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 为什么测试里要 mock 模型 API？
 2. 只断言 status_code==200 够吗？

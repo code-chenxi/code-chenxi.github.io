@@ -30,10 +30,6 @@ summary: "StaticFiles 把一个目录挂到某个 URL 前缀下，目录里的�
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/static-files/)。增补内容单独标注，不与官方混排。
-
 你可以使用 `StaticFiles` 从目录中自动提供静态文件。
 
 > **提示**
@@ -84,7 +80,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 更多细节和选项请查阅 [Starlette 的静态文件文档](https://starlette.dev/staticfiles/)。
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -99,7 +95,7 @@ async def logo_url(request: Request):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;url&quot;: str(<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">request.url_for(&quot;static&quot;, path=&quot;logo.png&quot;)</span>)}
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 静态文件规划：前端构建产物走 47 节 frontend()；用户上传附件单独目录挂 `/files` 并做类型/大小校验与随机命名；
 生成的图表图片等产物放独立输出目录挂载只读。三个目录互不混放，挂载前逐个确认里面没有不该公开的文件。
@@ -112,7 +108,7 @@ agent-starter 静态文件规划：前端构建产物走 47 节 frontend()；用
 但删除前先记录清单，误删能追溯。
 清理结果写日志，异常时能定位是哪一轮删的。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -120,7 +116,7 @@ agent-starter 静态文件规划：前端构建产物走 47 节 frontend()；用
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. mount 为什么要放在 API 路由之后？
 2. html=True 适合什么？

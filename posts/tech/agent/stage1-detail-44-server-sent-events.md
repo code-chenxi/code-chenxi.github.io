@@ -31,10 +31,6 @@ summary: "SSE（Server-Sent Events）是浏览器原生支持的服务端推送�
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/server-sent-events/)。增补内容单独标注，不与官方混排。
-
 你可以使用**服务器发送事件**（SSE）向客户端流式发送数据。
 
 这类似于[流式传输 JSON Lines](https://fastapi.tiangolo.com/zh/tutorial/stream-json-lines/)，但使用 `text/event-stream` 格式，浏览器原生通过 [`EventSource` API](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) 支持。
@@ -301,7 +297,7 @@ FastAPI 开箱即用地实现了一些 SSE 的最佳实践。
 
 你无需做任何事，它开箱即用。🤓
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -322,12 +318,12 @@ async def stream_chat(prompt: Prompt) -&gt; AsyncIterable[ServerSentEvent]:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">yield ServerSentEvent(raw_data=&quot;[DONE]&quot;, event=&quot;done&quot;)</span>
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 流式二选一建议：主聊天接口用 POST + fetch 手读（能带 JWT、能传长 prompt），格式在 JSON Lines 与 SSE 间选一并写进接口文档；
 若后续做「任务完成通知」这类服务端主动推送，再单独上 SSE + EventSource。无论哪种，事件模型（type 区分 text/tool_call/done/error）保持一致，前端渲染层可复用。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -335,7 +331,7 @@ agent-starter 流式二选一建议：主聊天接口用 POST + fetch 手读（�
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. SSE 心跳用什么形式？
 2. 重连续传靠什么头？

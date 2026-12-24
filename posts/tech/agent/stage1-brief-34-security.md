@@ -53,7 +53,7 @@ summary: "FastAPI 安全是「方案声明 + 依赖注入」：先声明用哪�
 - OpenAPI
 - **FastAPI** 实用工具
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -72,18 +72,18 @@ def me_api_key(key: Annotated[str, Depends(api_key_scheme)]):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;...
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - Agent 服务给人用选 OAuth2 密码模式 + JWT（35–38 节路线），给其他服务调用可加 API Key 通道。
 - 当前 `/agent` 无鉴权，正式部署前必须加；先按本节选型，再逐节落地登录、当前用户、JWT。
 - 工具权限（只读/写操作）是授权层，建在认证之上用子依赖实现（30 节）。
 - 类比 Spring Security：方案声明像 `SecurityFilterChain` 配置，依赖注入像 `@AuthenticationPrincipal` 取当前用户。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/security/ 下一节 35 实现 OAuth2 登录发 token。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -91,7 +91,7 @@ def me_api_key(key: Annotated[str, Depends(api_key_scheme)]):<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. OAuth2PasswordBearer 与 HTTPBearer 区别？
 2. 无凭证时谁返回 401，带什么头？

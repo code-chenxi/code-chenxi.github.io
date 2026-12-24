@@ -65,7 +65,7 @@ summary: "路由全挤在 app.py 里迟早失控。APIRouter 把接口按业务�
 - 多次使用不同的 `prefix` 包含同一个路由器
 - 在另一个 `APIRouter` 中包含一个 `APIRouter`
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -93,12 +93,12 @@ app = FastAPI()<br>
 app.include_router(items)
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 现在 `app.py` 只有两个接口还撑得住；加认证、会话、历史、评估接口后必须拆。
 建议结构：`routers/agent.py`、`routers/conversations.py`、`routers/auth.py`、`dependencies.py`（get_db/current_user）、`schemas.py`，主文件只组装。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -106,7 +106,7 @@ agent-starter 现在 `app.py` 只有两个接口还撑得住；加认证、会�
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. router 级 dependencies 有什么用？
 2. include_router 时加 prefix 会怎样？

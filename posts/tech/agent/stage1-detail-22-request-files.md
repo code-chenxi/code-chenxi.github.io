@@ -33,10 +33,6 @@ summary: "能区分 UploadFile 与 bytes 两种接收方式并正确选型。会
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-files/)。增补内容单独标注，不与官方混排。
-
 你可以使用 `File` 定义由客户端上传的文件。
 
 > **注意**
@@ -342,7 +338,7 @@ async def main():
 
 使用 `File`、`bytes` 和 `UploadFile` 来声明在请求中上传的文件，它们以表单数据发送。
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -356,13 +352,13 @@ async def upload_many(<span style="border:2.5px dashed #9333ea;background:rgba(1
 &nbsp;&nbsp;&nbsp;&nbsp;return [{&quot;filename&quot;: f.filename} for f in files]
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - Agent 支持「上传文档让它读」时：`UploadFile` 收文件 → 限大小/类型 → 解码文本 → 切分后喂模型；超限或类型不对回明确错误码，不要让模型去猜。
 - 上传内容是不可信输入，拼进 prompt 前注意提示注入风险，至少把文档内容与系统指令分段隔离。
 - 示例用内存字节自测不落盘；项目里真落盘按上面规则生成存储名。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -370,7 +366,7 @@ async def upload_many(<span style="border:2.5px dashed #9333ea;background:rgba(1
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 官方链接：https://fastapi.tiangolo.com/tutorial/request-files/
 

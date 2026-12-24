@@ -33,10 +33,6 @@ summary: "会用类本身作依赖，把一组参数打包成有类型提示的�
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/classes-as-dependencies/)。增补内容单独标注，不与官方混排。
-
 在深入探究 **依赖注入** 系统之前，让我们升级之前的例子。
 
 ### 来自前一个例子的`dict`
@@ -434,7 +430,7 @@ async def read_items(commons: Annotated[CommonQueryParams, Depends()]):
 >
 > 这只是一个快捷方式。因为 **FastAPI** 关心的是帮助你减少代码重复。
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -459,14 +455,14 @@ class RateLimiter:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return self.calls
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 分页升级为 `Pagination` 类，会话、工具、历史记录列表共用。
 - Agent 接口演示版限流用可调用类；正式版计数迁共享存储并按用户计，超限回 429 带 Retry-After（24 节）。
 - 工具注册表、模型客户端这类带配置对象，构造时注入配置、作为依赖提供给接口，测试时替换成假实现。
 - 状态类依赖写测试时注意隔离：每个用例新建实例或重置计数。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -474,7 +470,7 @@ class RateLimiter:<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-classes-as-dependencies/
 

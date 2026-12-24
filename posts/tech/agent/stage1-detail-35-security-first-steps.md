@@ -31,10 +31,6 @@ summary: "这一节先不验真假，只把 OAuth2 密码模式的形状搭出�
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/security/first-steps/)。增补内容单独标注，不与官方混排。
-
 假设你的**后端** API 位于某个域名下。
 
 而**前端**在另一个域名，或同一域名的不同路径（或在移动应用中）。
@@ -258,7 +254,7 @@ async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):
 
 只需增加三四行代码，你就已经拥有了一种初步的安全机制。
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -278,12 +274,12 @@ async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;token&quot;: token}
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 后续接真实模型 API 后，`/agent` 每次调用都花钱，认证是防刷的第一道门。落地方案：
 加 `/token` 登录接口（用户先写死在配置里也行），`/agent` 和未来的会话接口加 token 依赖，`/health` 保持公开给探活。这一节先把骨架搭对，校验逻辑按 36–38 节逐步补真。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -291,7 +287,7 @@ agent-starter 后续接真实模型 API 后，`/agent` 每次调用都花钱，�
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. `OAuth2PasswordBearer` 和 `OAuth2PasswordRequestForm` 分别用在哪类接口？
 2. 登录成功返回的两个字段名为什么不能改？

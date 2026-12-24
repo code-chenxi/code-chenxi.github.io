@@ -33,10 +33,6 @@ summary: "会用 yield 依赖管理连接、会话、文件等需释放的资源
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-with-yield/)。增补内容单独标注，不与官方混排。
-
 FastAPI 支持那些在完成后执行一些额外步骤的依赖项。
 
 为此，使用 `yield` 而不是 `return`，并把这些额外步骤（代码）写在后面。
@@ -533,7 +529,7 @@ async def get_db():
         yield db
 ```
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -559,14 +555,14 @@ def get_tx():<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;close()
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 数据库会话：41 节 SQL 数据库的 `get_db` 正是本节形态，一请求一会话、结束自动关，先学机制再接真库。
 - 模型客户端连接、临时文件、工具执行的工作目录，都用 yield 依赖获取与清理，异常路径不留残留。
 - Agent 事务边界：工具写操作与会话记录同事务，成功提交、失败回滚，避免「工具执行了但记录没存」或反之的半截状态。
 - 测试照示例写事件断言：正常与异常两条路径都验证释放发生，连接泄漏在测试期就暴露。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -574,7 +570,7 @@ def get_tx():<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-with-yield/
 

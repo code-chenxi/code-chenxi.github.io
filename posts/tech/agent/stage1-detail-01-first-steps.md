@@ -14,6 +14,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/first-steps/"
 
 ## 本节目标
 
+- 能在 Windows 上用 uv 装好 FastAPI 并用 uv run fastapi dev 跑起官方最小示例
 - 能独立写出最小应用并用 TestClient 调通
 - 能解释 uvicorn app:app 的含义
 - 知道返回值自动转 JSON 的规则
@@ -32,36 +33,42 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/first-steps/"
 
 </details>
 
-## 前置准备（Windows）（增补）
+## 前置准备（Windows）
 
-先在自己的 Windows 电脑上把环境装好、把官方最小示例跑起来，再看后面的讲解。顺序按官方教程来。
+这一节全部按官方文档来，先在自己电脑上把 FastAPI 装好、跑起来，再看后面的讲解。官方教程用 `uv` 管理项目和依赖（[官方安装说明](https://fastapi.tiangolo.com/zh/tutorial/#install-fastapi)），下面就按 uv 路线走。
 
-**第 1 步：确认 Python 已装。** 打开 PowerShell，运行：
-
-```powershell
-python --version
-```
-
-能看到版本号（3.8 以上）就行。看不到就先去 python.org 装 Python，安装时勾选 Add python.exe to PATH。
-
-**第 2 步：建虚拟环境并激活。** 在放代码的文件夹里运行：
+**第 1 步：安装 uv。** 打开 PowerShell，运行官方安装命令：
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+irm https://astral.sh/uv/install.ps1 | iex
 ```
 
-激活成功后命令行前面会出现 `(.venv)`。如果 PowerShell 报脚本被禁用，先运行一次 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 再激活。
-
-**第 3 步：安装 FastAPI。**
+装完关掉 PowerShell 重新打开，验证：
 
 ```powershell
-pip install "fastapi[standard]"
+uv --version
 ```
 
-`[standard]` 是官方推荐装法，带上 `fastapi` 命令行等常用依赖。
+能输出版本号就装好了。uv 的安装、更新和常见问题，站内有专门一篇：[uv 安装与更新（Windows）](https://code-chenxi.github.io/agent-starter/docs/learning/reference/windows-fastapi-setup/01-uv-install-update-windows.html)，装不上先看它。
 
-**第 4 步：写官方最小示例 `main.py`。**
+**第 2 步：用 uv 创建项目。**
+
+```powershell
+uv init awesome-project --bare
+cd awesome-project
+```
+
+`uv init` 创建一个新的 Python 项目，`awesome-project` 是项目目录名，`--bare` 只生成最小的 `pyproject.toml`，不带示例文件，后面自己写。
+
+**第 3 步：添加 FastAPI。**
+
+```powershell
+uv add "fastapi[standard]"
+```
+
+`uv add` 会在 `.venv` 里创建项目虚拟环境，把 FastAPI 写进 `pyproject.toml` 并生成 `uv.lock` 锁定版本。`[standard]` 是官方推荐的标准依赖，包含 `fastapi` 命令行工具，后面启动就靠它；引号不要省。uv 会用系统里兼容的 Python 版本，没有合适的会自己下载，不用先手动装 Python。
+
+**第 4 步：新建 `main.py`，写官方最小示例。**
 
 ```python
 from fastapi import FastAPI
@@ -70,48 +77,34 @@ app = FastAPI()
 
 
 @app.get("/")
-def read_root():
-    return {"Hello": "World"}
-
-
-@app.get("/items/{item_id}")
-def read_item(item_id: int, q: str | None = None):
-    return {"item_id": item_id, "q": q}
+async def root():
+    return {"message": "Hello World"}
 ```
 
-**第 5 步：启动开发服务器。**
+**第 5 步：启动，浏览器验证。**
 
 ```powershell
-fastapi dev main.py
+uv run fastapi dev main.py
 ```
 
-看到 Uvicorn running on http://127.0.0.1:8000 就是起来了。改代码会自动重启，停服务器按 Ctrl+C。
+看到 `Uvicorn running on http://127.0.0.1:8000` 就说明服务起来了。依次打开三个地址：
 
-**第 6 步：浏览器验证。**
+- http://127.0.0.1:8000 —— 应看到 `{"message":"Hello World"}`
+- http://127.0.0.1:8000/docs —— Swagger UI 交互式 API 文档（下文有官方图）
+- http://127.0.0.1:8000/redoc —— ReDoc 备选 API 文档
 
-- 打开 http://127.0.0.1:8000 ，看到 `{"Hello":"World"}`
-- 打开 http://127.0.0.1:8000/items/5?q=somequery ，看到 `{"item_id":5,"q":"somequery"}`
-- 打开 http://127.0.0.1:8000/docs ，这是自动生成的交互式 API 文档（Swagger UI），就是下面官方示意图里的样子；http://127.0.0.1:8000/redoc 是备选文档
+`fastapi dev` 是开发模式，改代码会自动重启；停服务按 `Ctrl+C`。三个地址都打开了，前置准备完成，接着往下学。
 
-三个地址都对，环境就跑通了。后面每一节的代码都在这个环境里改 `main.py` 继续跑。
-
-**第 7 步（增补）：安装 FastAPI 官方技能。** 官方第一步提到给 AI 编程智能体安装与所装版本对应的官方 FastAPI 技能。在项目目录里运行：
+**第 6 步：安装 FastAPI 技能（AI Agent 技能）。** 官方第一步还提到给 AI 编程助手装 FastAPI 技能，装完 FastAPI 后在项目目录运行：
 
 ```powershell
 uvx library-skills --copy
-```
-
-按提示选择 `fastapi` 技能，装到项目的 `.agents/skills` 目录。装完验证：
-
-```powershell
 Test-Path .agents\skills\fastapi
 ```
 
-返回 `True` 就是装好了。装不上（uvx 不存在、下载失败、目录不对）看排障页：[Windows 安装 FastAPI 技能排障](https://code-chenxi.github.io/agent-starter/docs/learning/reference/windows-fastapi-setup/02-fastapi-skills-install-troubleshoot-windows.html)。
+`--copy` 是 Windows 关键：默认符号链接在 Windows 上常因权限失败，`--copy` 直接复制文件绕开。`Test-Path` 返回 `True` 说明技能装好了。详细排障见参考文档：[FastAPI 技能安装与排障（Windows）](https://code-chenxi.github.io/agent-starter/docs/learning/reference/windows-fastapi-setup/02-fastapi-skills-install-troubleshoot-windows.html)。
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/first-steps/)。增补内容单独标注，不与官方混排。
+> 不用 uv 也可以：手动建虚拟环境后 `pip install "fastapi[standard]"`，官方同样支持，只是本教程后面都按 uv 写。
 
 最简单的 FastAPI 文件可能像下面这样：
 
@@ -573,7 +566,7 @@ FastAPI 是开源并基于标准的。你可以将 FastAPI 应用部署到你选
 - 使用命令 `fastapi dev` 运行开发服务器。
 - 可选：使用 `fastapi deploy` 部署你的应用。
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -590,14 +583,14 @@ def echo() -&gt; dict:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {"echo": True}
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - app.py 里 `app = FastAPI(title="Mock Agent")` 加 `/health`、`/agent` 两个装饰器，就是这一节的全部骨架。
 - 以后拆 APIRouter（阶段1 第42节）时，装饰器从 @app 变成 @router，原理不变。
 - 函数名 health/agent 不影响路由，只影响 /docs 里的 operationId 和日志可读性，起名要有意义。
 - ⭐ 项要求落进项目：学完本节后，对照 app.py 找到对应代码行，能讲清它为什么这样写、改错会怎样，才算过关。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -605,7 +598,7 @@ def echo() -&gt; dict:<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. `uvicorn app:app` 两个 app 分别指什么？
    <details><summary>看答案</summary>
