@@ -1,7 +1,7 @@
 ---
 title: "阶段 0-14：模块与包、导入机制（清单 0.9）"
 date: 2026-12-18
-category: 技术
+category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
 series: 阶段0 · Python基础（提炼版）

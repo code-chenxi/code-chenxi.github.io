@@ -1,7 +1,7 @@
 ---
 title: "Pydantic 数据校验详解"
 date: 2026-12-16
-category: 技术
+category: 参考资料
 tags: [FastAPI, Python, 参考]
 column: Python Agent 学习
 series: 参考资料

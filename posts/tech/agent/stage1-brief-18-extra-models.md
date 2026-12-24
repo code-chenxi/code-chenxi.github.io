@@ -1,7 +1,7 @@
 ---
 title: "额外模型（清单 阶段1 18-extra-models）⭐"
 date: 2026-12-18
-category: 技术
+category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）

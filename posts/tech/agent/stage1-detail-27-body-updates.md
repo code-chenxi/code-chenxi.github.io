@@ -1,7 +1,7 @@
 ---
 title: "请求体更新 PUT/PATCH（清单 阶段1 27-body-updates）"
 date: 2026-12-18
-category: 技术
+category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）

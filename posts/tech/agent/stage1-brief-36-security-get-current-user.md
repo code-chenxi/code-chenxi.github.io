@@ -1,7 +1,7 @@
 ---
 title: "获取当前用户：从 token 到用户对象（清单 阶段1 36-security-get-current-user）"
 date: 2026-12-18
-category: 技术
+category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）

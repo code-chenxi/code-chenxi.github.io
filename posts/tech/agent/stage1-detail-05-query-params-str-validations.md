@@ -1,7 +1,7 @@
 ---
 title: "查询参数字符串校验（清单 阶段1 05-query-params-str-validations） ⭐（12 周计划必学）"
 date: 2026-12-18
-category: 技术
+category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）

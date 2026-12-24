@@ -1,7 +1,7 @@
 ---
 title: "Python 标准类型注解详解"
 date: 2026-12-16
-category: 技术
+category: 参考资料
 tags: [FastAPI, Python, 参考]
 column: Python Agent 学习
 series: 参考资料

@@ -1,7 +1,7 @@
 ---
 title: "阶段 0-15 详细版：虚拟环境与包管理（清单 0.10）"
 date: 2026-12-18
-category: 技术
+category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）
