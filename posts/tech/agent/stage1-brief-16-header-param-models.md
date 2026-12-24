@@ -12,20 +12,21 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/header-param-mode
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 16-header-param-models</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/header-param-models/">https://fastapi.tiangolo.com/tutorial/header-param-models/</a></small>
 
-请求头成组出现时收进模型：`Annotated[Headers, Header()]`。与 Cookie 模型同构，注意头名下划线转换在模型字段上同样生效。
-
 ## 本节目标
 
 - 能定义并注入 Header 模型
 - 知道与单参数的取舍和 extra 策略
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **Header 模型 = BaseModel + `Annotated[Model, Header()]`**，字段即头名（下划线转连字符）。
 - **同样慎用 extra='forbid'**：浏览器/代理会带大量标准头，forbid 必误杀。
 - **字段默认值处理缺失头**：追踪 ID 可选、User-Agent 可选，都给 None 默认。
 - **约束照常**：Field(min_length=...) 校验 API Key 格式等。
 - **复用价值**：追踪+鉴权+客户端信息一组头，多个接口共用同一模型，日志字段统一。
+
+</details>
 
 ## 官方要点提炼
 

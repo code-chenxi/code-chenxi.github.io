@@ -12,14 +12,13 @@ summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 46-metadata</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/metadata/">https://fastapi.tiangolo.com/tutorial/metadata/</a></small>
 
-`FastAPI(...)` 的参数决定 OpenAPI 文档的门面：标题、描述、版本、联系方式，以及 `/docs`、`/redoc`、`/openapi.json` 三个地址的开关。 文档是给调用方看的合同，元数据写全能省大量沟通；生产环境则要考虑是否关掉文档入口。
-
 ## 本节目标
 
 - 能配 title/description/openapi_tags
 - 知道元数据只影响文档展示
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **title/version 必写**：`FastAPI(title="Agent API", version="0.1.0")`，显示在文档页顶部并写入 OpenAPI 的 info 段。
 - **description 支持 Markdown**：长描述用 Markdown 写清认证方式、限流、错误码约定，文档页直接渲染。
@@ -29,6 +28,8 @@ summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述
 - **文档地址可改可关**：`docs_url="/api-docs"` 改路径；`docs_url=None, redoc_url=None, openapi_url=None` 全关，生产环境防接口结构裸奔。
 - **路由级 summary/description**：每个路由可写 `summary`、`description`、`deprecated=True`，文档里逐接口说明，废弃接口有醒目标记。
 - **openapi.json 是机器合同**：前端代码生成、接口测试、网关导入都吃这份 JSON；元数据质量直接影响生成物质量。
+
+</details>
 
 ## 官方要点提炼
 

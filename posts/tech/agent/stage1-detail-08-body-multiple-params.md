@@ -12,15 +12,14 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-multiple-par
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 08-body-multiple-params</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/body-multiple-params/">https://fastapi.tiangolo.com/tutorial/body-multiple-params/</a></small>
 
-一个请求体里塞多个模型、或模型加单个标量时，FastAPI 默认把每个参数当请求体的一个键。用 `Body()` 控制嵌入方式与单值接收。
-
 ## 本节目标
 
 - 能预判单/多模型参数的请求体结构
 - 会用 Body() 接收标量并校验
 - 知道加参数会改变请求体结构的连带影响
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **多个模型参数时，每个参数名成为请求体的键**：`def f(a: ModelA, b: ModelB)` 期望 `{"a": {...}, "b": {...}}`。
 - **单个模型默认不嵌入**：`def f(req: AgentRequest)` 期望请求体直接是字段对象，而不是 `{"req": {...}}`。
@@ -29,6 +28,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-multiple-par
 - **Body() 同样带校验与文档参数**：gt/ge、examples、description 与 Query/Field 一致。
 - **路径、查询、请求体多参数可任意组合**，判定规则不变：模型/Body 标注进请求体，简单类型默认进查询。
 - **设计建议**：对外接口优先单模型不嵌入（调用方少套一层）；多模型场景多见于内部接口或批量操作。
+
+</details>
 
 ## 官方教程原文
 

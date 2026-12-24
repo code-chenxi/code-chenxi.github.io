@@ -18,7 +18,8 @@ summary: "会把散写的 Form() 字段收进 Pydantic 模型并正确声明。�
 - 理解 `extra="forbid"` 的价值与表单模型的能力边界。
 - 能判断什么时候用散字段、什么时候用模型。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 写法核心：`data: Annotated[FeedbackForm, Form()]`，模型每个字段就是一个表单字段。
 - 约束写在模型里：`Field(min_length=2)`、`Field(ge=1, le=5)`，与 JSON 请求体模型完全同一套。
@@ -29,6 +30,8 @@ summary: "会把散写的 Form() 字段收进 Pydantic 模型并正确声明。�
 - 函数签名只剩一个参数，字段增删只动模型，不动签名，接口层更干净。
 - 客户端发送不变：`data=` 传字典，列表值自动展开成同名多值。
 - 嵌套模型在表单里基本用不了：表单是扁平键值，需要嵌套就改 JSON。
+
+</details>
 
 ## 官方教程原文
 

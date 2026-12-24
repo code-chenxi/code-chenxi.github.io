@@ -12,8 +12,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params-str-
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 05-query-params-str-validations</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/query-params-str-validations/">https://fastapi.tiangolo.com/tutorial/query-params-str-validations/</a></small>
 
-光有类型不够：搜索词不能太长、不能全是空格、格式要合规。用 `Annotated[str, Query(...)]` 给查询参数加长度、正则、别名等校验与文档信息。
-
 ## 本节目标
 
 - 能用 Annotated + Query 写限长校验
@@ -21,7 +19,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params-str-
 - 会用 alias 处理连字符参数名
 - 会接收列表型查询参数
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **现代写法 `Annotated[str | None, Query(max_length=50)] = None`**：类型和校验规则分开写，默认值仍在等号后。
 - **字符串校验三件套**：`min_length`、`max_length`、`pattern`（正则，旧版叫 regex）；不满足返回 422。
@@ -30,6 +29,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params-str-
 - **列表查询参数**：`Annotated[list[str], Query()] = []` 对应 `?tag=a&tag=b`，同名参数重复出现收成列表。
 - **deprecated=True** 标记参数已弃用，文档里划线提示，适合接口演进时过渡。
 - **校验写在参数声明处而非函数体里**：非法请求在进函数前就被 422 挡掉，函数只处理合法数据。
+
+</details>
 
 ## 官方教程原文
 

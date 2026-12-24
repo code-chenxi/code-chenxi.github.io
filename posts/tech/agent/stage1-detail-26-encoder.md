@@ -18,7 +18,8 @@ summary: "能说清哪些类型不能直接 JSON 序列化，jsonable_encoder �
 - 知道什么时候框架自动编码、什么时候必须手动调。
 - 理解编码单向性与读回还原的方式，留意 Decimal 精度细节。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - JSON 只认 dict/list/str/int/float/bool/None；`datetime`、`UUID`、`Decimal`、`set`、Pydantic 模型都不能直接 `json.dumps`。
 - `jsonable_encoder(obj)` 递归转换：datetime→ISO 字符串、UUID→字符串、set→list、模型→dict，嵌套结构一并处理。
@@ -29,6 +30,8 @@ summary: "能说清哪些类型不能直接 JSON 序列化，jsonable_encoder �
 - 可传 `exclude`/`by_alias` 等参数控制字段，与 `model_dump` 的选项相通。
 - 它解决的是「类型兼容」不是「校验」：数据合不合法仍靠 Pydantic 模型把关。
 - 类比 Java：Jackson 的 `ObjectMapper.convertValue` 把对象转 Map，思路相同。
+
+</details>
 
 ## 官方教程原文
 

@@ -12,15 +12,14 @@ summary: "yield 依赖把「获取资源 → 注入接口 → 释放资源」写
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 33-dependencies-dependencies-with-yield</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-with-yield/">https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-with-yield/</a></small>
 
-**yield 依赖把「获取资源 → 注入接口 → 释放资源」写成一个函数：yield 前获取、yield 值注入、yield 后在响应发出后释放**，异常时也保证释放。
-
 ## 本节目标
 
 - 会用 yield 依赖管理连接、会话、文件等需释放的资源。
 - 理解获取/注入/释放的时机与异常路径保证。
 - 会写事务型依赖（成功提交、失败回滚）。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 结构：`db = get_conn(); try: yield db; finally: db.close()`，与 `with` 上下文管理器同一思想。
 - 时机：yield 前在接口执行前跑，yield 后在**响应发出之后**跑，接口里拿到的资源在整个处理期间有效。
@@ -31,6 +30,8 @@ summary: "yield 依赖把「获取资源 → 注入接口 → 释放资源」写
 - 子依赖链中每层可各自 yield，释放顺序与获取相反（内层先释放），像栈一样。
 - 释放阶段抛错要小心：响应已发出，此时异常只能记录日志，改不了已返回的结果。
 - 类比 Spring：像 `@Transactional` 的环绕通知，或请求作用域 Bean 的销毁回调。
+
+</details>
 
 ## 官方要点提炼
 

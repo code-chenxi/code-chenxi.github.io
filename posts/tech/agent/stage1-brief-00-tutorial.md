@@ -12,8 +12,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/"
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 00-tutorial</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/tutorial/">https://fastapi.tiangolo.com/tutorial/tutorial/</a></small>
 
-这一节没有新语法，是官方教程的地图：告诉你教程按什么顺序展开、每节默认你已会什么、以及怎么用自带文档页边学边试。
-
 ## 本节目标
 
 - 能说出 /docs、/redoc、/openapi.json 的区别
@@ -21,7 +19,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/"
 - 知道 ⭐ 与非 ⭐ 的学法差异
 - 遇到写法对不上时先查官网而非旧博客
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **官方教程（tutorial）是主线，进阶（advanced）在其后**：先把 tutorial 51 节按序过完，再碰 advanced。
 - **教程默认你会 Python 类型注解**：`def f(x: int) -> str` 这种写法贯穿全程，不熟先补阶段 0 的 0.2。
@@ -30,6 +29,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/"
 - **教程代码片段可直接复制运行**：官方每节的代码都是完整可跑的最小应用，边看边改参数看 422 报错是最快的学法。
 - **⭐ 标记是本项目筛过的必学项**：非 ⭐ 先理解概念、用到再深挖，不必每节都落代码进仓库。
 - **查证以官网为准**：仓库里的离线副本只是备份，版本差异时以 fastapi.tiangolo.com 当前页面为准。
+
+</details>
 
 ## 官方要点提炼
 

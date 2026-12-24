@@ -12,15 +12,14 @@ summary: "依赖可以依赖其他依赖，链式组装出「数据库 → 当�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 30-dependencies-sub-dependencies</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/dependencies-sub-dependencies/">https://fastapi.tiangolo.com/tutorial/dependencies-sub-dependencies/</a></small>
 
-**依赖可以依赖其他依赖，链式组装出「数据库 → 当前用户 → 管理员」这类分层**；同一请求内同一依赖默认只执行一次。
-
 ## 本节目标
 
 - 会把依赖链式组装成分层结构（资源 → 身份 → 权限）。
 - 理解同一请求内依赖结果缓存与 `use_cache=False` 的用途。
 - 能区分 401/403 并在对应层抛出。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 子依赖写法与普通依赖相同：依赖函数的参数里写 `Annotated[dict, Depends(get_db)]`，框架递归先执行内层。
 - 典型链：`get_db` 提供连接，`get_current_user` 依赖它 + token 头查用户，`require_admin` 再依赖当前用户查角色。
@@ -31,6 +30,8 @@ summary: "依赖可以依赖其他依赖，链式组装出「数据库 → 当�
 - 依赖树在文档中合并展示：子依赖的查询/请求头参数都会出现在接口的 OpenAPI 描述里。
 - 分层原则：底层依赖管资源（连接、配置），中层管身份（当前用户），上层管权限（角色、配额）。
 - 类比 Spring：Bean 之间互相注入是同一思想，FastAPI 是按请求执行的函数链。
+
+</details>
 
 ## 官方要点提炼
 

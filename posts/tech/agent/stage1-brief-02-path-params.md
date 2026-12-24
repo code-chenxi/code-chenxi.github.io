@@ -12,8 +12,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/path-params/"
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 02-path-params</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/path-params/">https://fastapi.tiangolo.com/tutorial/path-params/</a></small>
 
-把 URL 里的一段变成函数参数：`/sessions/{session_id}`。类型注解决定它被转成 int 还是 str，转换失败自动 422，不用手写校验。
-
 ## 本节目标
 
 - 能写 int 路径参数并预判非法值的 422
@@ -21,7 +19,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/path-params/"
 - 能用 Enum 限定合法取值
 - 知道 :path 转换器的用途与代价
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **路径里 `{名字}` 与函数参数同名**，FastAPI 把该段字符串按注解类型转换后传入，如 `session_id: int` 收到的是整数。
 - **转换失败返回 422** 并在 detail 里指出位置（loc 含 path），函数根本不会被执行。
@@ -30,6 +29,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/path-params/"
 - **想捕获含斜杠的整段路径用 `:path` 转换器**：`/files/{file_path:path}` 能匹配 `a/b/c.txt`。
 - **路径参数永远必填**——它在 URL 里，没有就不匹配路由（404），不存在「可选路径参数」的概念，可选就用查询参数。
 - **和 Spring 对照**：`{session_id}` + 参数 ≈ `@GetMapping("/sessions/{id}")` + `@PathVariable`，只是 FastAPI 靠同名自动绑定。
+
+</details>
 
 ## 官方要点提炼
 

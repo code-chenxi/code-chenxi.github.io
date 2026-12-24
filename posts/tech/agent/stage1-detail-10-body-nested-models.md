@@ -12,15 +12,14 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-nested-model
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 10-body-nested-models</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/body-nested-models/">https://fastapi.tiangolo.com/tutorial/body-nested-models/</a></small>
 
-真实数据是树状的：会话里有消息列表，消息里有工具调用。模型字段标另一个模型（或 list[模型]），校验自动递归下去。
-
 ## 本节目标
 
 - 能写两层嵌套模型并预判 loc
 - 知道 list/set/dict 字段的校验行为
 - 能判断 dict 与模型的取舍
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **字段类型写另一个 BaseModel 即嵌套**：`user: User` 对应 JSON 里 user 键是对象，校验递归执行。
 - **`list[Message]` 表示模型数组**：每个元素逐个校验，某个元素非法时 422 的 loc 精确到下标，如 ['body','messages',1,'role']。
@@ -29,6 +28,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-nested-model
 - **特殊类型直接当字段**：HttpUrl 校验 URL 格式、datetime 解析时间字符串，非法值 422。
 - **嵌套模型可复用可组合**：Message 模型在请求、响应、存库三处共用，改一处全同步。
 - **深层嵌套别过度**：超过三层考虑拆接口或扁平化，调用方组装和报错定位都会变难。
+
+</details>
 
 ## 官方教程原文
 

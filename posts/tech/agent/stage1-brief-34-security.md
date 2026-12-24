@@ -12,15 +12,14 @@ summary: "FastAPI 安全是「方案声明 + 依赖注入」：先声明用哪�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 34-security</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/security/">https://fastapi.tiangolo.com/tutorial/security/</a></small>
 
-**FastAPI 安全是「方案声明 + 依赖注入」：先声明用哪种认证方案，框架负责解析凭证与生成文档，校验逻辑仍是你写**；本节只认形态，后续四节落地。
-
 ## 本节目标
 
 - 能区分认证与授权，以及 401/403 的分工。
 - 认清 OAuth2 密码模式、HTTP Bearer、API Key 三种方案的形态与选型。
 - 理解框架负责解析与文档、校验逻辑自己写的边界。
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - 认证（你是谁）与授权（你能干什么）分开：先验身份得当前用户，再判权限，401 与 403 分工同 30 节。
 - **OAuth2 密码模式**：`OAuth2PasswordBearer(tokenUrl="login")`，登录接口收表单发 token，后续请求带 `Authorization: Bearer <token>`，文档出现 Authorize 按钮。
@@ -31,6 +30,8 @@ summary: "FastAPI 安全是「方案声明 + 依赖注入」：先声明用哪�
 - 方案登记进 OpenAPI 的 `securitySchemes`，文档据此生成授权 UI，调用方知道怎么带凭证。
 - 框架只管解析与文档，**验 token 真伪、查用户、判权限仍是你的代码**（35–38 节）。
 - 密码与 token 底线：密码存慢哈希、token 有过期、传输走 HTTPS、凭证不进日志。
+
+</details>
 
 ## 官方要点提炼
 

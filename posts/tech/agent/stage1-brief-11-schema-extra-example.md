@@ -12,15 +12,14 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/schema-extra-exam
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 11-schema-extra-example</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/schema-extra-example/">https://fastapi.tiangolo.com/tutorial/schema-extra-example/</a></small>
 
-给模型和参数配示例数据，/docs 里就能一键填充试调，调用方照着改。示例分三层：字段级、模型级、参数级。
-
 ## 本节目标
 
 - 能给模型配完整请求体示例
 - 知道三层示例的区别与取舍
 - 知道示例不校验但必须自洽合法
 
-## 核心要点速览
+<details>
+<summary>核心要点速览</summary>
 
 - **字段级示例**：`Field(examples=['calc 1+1'])`，单个字段的示例值（第9节已见）。
 - **模型级示例**：`model_config = ConfigDict(json_schema_extra={'examples': [{...完整对象...}]})`，给整个请求体一个可填充的样例。
@@ -28,6 +27,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/schema-extra-exam
 - **示例只进文档不参与校验**：示例写错类型也不会让接口报错，但会误导调用方，要保证示例本身合法。
 - **示例即活文档**：给 /agent 配一个 calc 示例，别人打开 /docs 点 Try it out 就能跑通，比写十行说明强。
 - **敏感数据别进示例**：示例会出现在公开的 openapi.json 里，不要放真密钥、真用户数据。
+
+</details>
 
 ## 官方要点提炼
 
