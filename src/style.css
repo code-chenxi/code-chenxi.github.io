@@ -71,7 +71,7 @@
 html, body { overflow-x: clip; }
 body {
   /* 字体栈沿用原站 plus-ui：MiSans/鸿蒙优先，英文 Inter 优先，系统字体兜底，无在线字体依赖 */
-  font-family: 'JetBrains Mono', 'MiSans', 'HarmonyOS Sans SC', 'PingFang SC', 'Hiragino Sans GB',
+  font-family: 'JetBrains Mono', 'Maple Mono CN', 'MiSans', 'HarmonyOS Sans SC', 'PingFang SC', 'Hiragino Sans GB',
     'Source Han Sans SC', 'Noto Sans SC', 'Microsoft YaHei', -apple-system, sans-serif;
   font-size: var(--fs-body);
   line-height: 1.7;

@@ -95,7 +95,6 @@ onUnmounted(() => clearInterval(timer))
     <div class="articles-head-card">
       <div class="section-head">
         <div>
-          <div class="section-head__eyebrow">Articles</div>
           <h2 class="section-head__title">📝 {{ t('navArticles') }}</h2>
         </div>
       </div>
