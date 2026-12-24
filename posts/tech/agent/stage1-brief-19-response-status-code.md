@@ -32,21 +32,26 @@ summary: "状态码是接口契约的一部分：创建回 201、已受理回 20
 - 错误码别用这招硬凑：找不到资源抛 `HTTPException(404)`（24 节），校验失败框架自动 422。
 - 2xx 是成功、4xx 是调用方错、5xx 是服务端错；**把业务失败伪装成 200 + `{"ok": false}` 会让监控和重试逻辑全部失效**。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/response-status-code/)。
 
-```python
-from fastapi import status
+与指定响应模型的方式相同，在以下任意*路径操作*中，可以使用 `status_code` 参数声明用于响应的 HTTP 状态码：
 
-@app.post("/tasks/", status_code=status.HTTP_201_CREATED)
-def create_task(task: TaskIn):
-    ...
+app = FastAPI()
 
-@app.delete("/tasks/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_task(task_id: int):
-    ...
+@app.post("/items/", status_code=201)
+async def create_item(name: str):
+    return {"name": name}
 ```
+
+官方本节结构：
+
+- 关于 HTTP 状态码
+- 状态码名称快捷方式
+- 更改默认状态码
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -60,27 +65,28 @@ def create_task(task: TaskIn):<br>
 def delete_task(task_id: int):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;...
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">201 Created</b>：POST 建资源成功用 201，别什么都 200；用 status 常量不写裸数字。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">204 No Content</b>：DELETE 成功无响应体用 204，返回内容会被忽略。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">@app.post(&quot;/tasks/&quot;)</b>：创建类接口配 201，状态码语义和操作对齐。</span></div></div>
-</div>
 
-### 官方示意图
-
-![声明的状态码在 OpenAPI 文档界面中的展示](/post-images/fastapi-official/19-response-status-code-image01.png)
-
-<small>图：声明的状态码在 OpenAPI 文档界面中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/response-status-code/](https://fastapi.tiangolo.com/tutorial/response-status-code/)</small>
-
-![fastapi.status 常量的编辑器自动补全](/post-images/fastapi-official/19-response-status-code-image02.png)
-
-<small>图：fastapi.status 常量的编辑器自动补全。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/response-status-code/](https://fastapi.tiangolo.com/tutorial/response-status-code/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 现在 `/agent` 无论成败细节都回 200 或抛 422；将来「提交 Agent 任务」应回 202 + 任务 id，轮询接口再回结果。
 - 新增「创建会话/保存待办」类接口时回 201，删除会话回 204，前端按码分发不用解析文案。
 - 工具执行失败目前抛 422；要区分「模型输出不合法」（422）与「工具内部崩了」（500 或业务码），状态码就是分界线。
 - 类比 Spring：`@ResponseStatus(HttpStatus.CREATED)` 或返回 `ResponseEntity`，FastAPI 的 `status_code=` 是前者，注入 `Response` 近似后者。
 
-## 一问一答
+## 延伸（增补）
+
+官方链接：https://fastapi.tiangolo.com/tutorial/response-status-code/
+状态码全表不必背，记住 200/201/202/204、400/401/403/404/409/422、500 即可。
+
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 创建资源成功为什么不用默认的 200？
 2. 204 响应里能带 JSON 返回体吗？
@@ -99,8 +105,3 @@ def delete_task(task_id: int):<br>
 - 默认成功码是 200，但语义不对时要改：**新建资源 201 Created** 是最常见的修正。
 - **202 Accepted**：请求已受理但还没处理完，长任务、异步 Agent 执行适合它，客户端之后再查结果。
 - **204 No Content**：成功且没有返回体，典型是 DELETE。
-
-## 延伸
-
-官方链接：https://fastapi.tiangolo.com/tutorial/response-status-code/
-状态码全表不必背，记住 200/201/202/204、400/401/403/404/409/422、500 即可。
