@@ -29,18 +29,34 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/schema-extra-exam
 - **示例即活文档**：给 /agent 配一个 calc 示例，别人打开 /docs 点 Try it out 就能跑通，比写十行说明强。
 - **敏感数据别进示例**：示例会出现在公开的 openapi.json 里，不要放真密钥、真用户数据。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/schema-extra-example/)。
 
-```python
-from pydantic import BaseModel, ConfigDict, Field
+你可以为你的应用将接收的数据声明示例。
 
-class AgentRequest(BaseModel):
-    model_config = ConfigDict(json_schema_extra={"examples": [{"text": "calc 12*8+5", "temperature": 0.7}]})
-    text: str = Field(min_length=1, max_length=500)
-    temperature: float = Field(0.7, ge=0, le=2)
-```
+这里有几种实现方式。
+
+你可以为一个 Pydantic 模型声明 `examples`，它们会被添加到生成的 JSON Schema 中。
+
+官方本节结构：
+
+- Pydantic 模型中的额外 JSON Schema 数据
+- `Field` 的附加参数
+- JSON Schema 中的 `examples` - OpenAPI
+- 带有 `examples` 的 `Body`
+- 文档 UI 中的示例
+- 带有多个 `examples` 的 `Body`
+- OpenAPI 特定的 `examples`
+- 使用 `openapi_examples` 参数
+- 文档 UI 中的 OpenAPI 示例
+- 技术细节
+- JSON Schema 的 `examples` 字段
+- Pydantic 与 FastAPI 的 `examples`
+- Swagger UI 与 OpenAPI 特定的 `examples`
+- 总结
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -51,26 +67,22 @@ class AgentRequest(BaseModel):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">text: str = Field(min_length=1, max_length=500)</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">temperature: float = Field(0.7, ge=0, le=2)</span>
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">json_schema_extra examples</b>：模型级完整示例，进 OpenAPI，/docs 里一键填充试调。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Field(min_length=1, max_length=500)</b>：字段校验照常写，示例只是文档层，不参与校验。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">Field(0.7, ge=0, le=2)</b>：示例里的 temperature 0.7 必须落在校验范围内，否则文档示例自相矛盾。</span></div></div>
-</div>
 
-### 官方示意图
-
-![examples 在 /docs 中的展示](/post-images/fastapi-official/11-schema-extra-example-image01.png)
-
-<small>图：examples 在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/schema-extra-example/](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)</small>
-
-![openapi_examples 在 /docs 中的展示](/post-images/fastapi-official/11-schema-extra-example-image02.png)
-
-<small>图：openapi_examples 在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/schema-extra-example/](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 给 AgentRequest 配 calc 示例后，/docs 试调零门槛，演示项目时直接点。
 - 以后工具参数模型各配一个示例，等于给每个工具写了最小用法说明。
 - 示例数据用假数据：text 用 calc 表达式，别把真实对话粘进去。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 模型级示例写在哪？
    <details><summary>看答案</summary>

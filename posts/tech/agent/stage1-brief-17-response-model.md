@@ -30,24 +30,38 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/response-model/"
 - **请求模型与响应模型要分开**：入参含密码、出参不含，是两个模型，不要共用一个图省事。
 - **响应模型进 OpenAPI**：调用方在 /docs 就能看到准确返回结构，不用猜字段。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/response-model/)。
 
-```python
-from pydantic import BaseModel
+你可以通过为*路径操作函数*的**返回类型**添加注解来声明用于响应的类型。
 
-class UserIn(BaseModel):
-    name: str
-    password: str
+和为输入数据在函数**参数**里做类型注解的方式相同，你可以使用 Pydantic 模型、`list`、`dict`、以及整数、布尔值等标量类型。
 
-class UserOut(BaseModel):
-    name: str
+app = FastAPI()
 
-@app.post("/users", response_model=UserOut)
-def create_user(user: UserIn):
-    return user  # password 被响应模型过滤掉
-```
+官方本节结构：
+
+- `response_model` 参数
+- `response_model` 的优先级
+- 返回与输入相同的数据
+- 添加输出模型
+- `response_model` 还是返回类型
+- 返回类型与数据过滤
+- 类型注解与工具链
+- FastAPI 的数据过滤
+- 在文档中查看
+- 其他返回类型注解
+- 直接返回 Response
+- 注解 Response 的子类
+- 无效的返回类型注解
+- 禁用响应模型
+- 响应模型的编码参数
+- 使用 `response_model_exclude_unset` 参数
+- `response_model_include` 和 `response_model_exclude`
+- 总结
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -64,26 +78,22 @@ from pydantic import BaseModel<br>
 def create_user(user: UserIn):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return user  # password 被响应模型过滤掉
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">UserIn 入参模型</b>：入参含密码字段，只进不出。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">UserOut 出参模型</b>：出参只声明允许暴露的字段，白名单过滤。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">response_model=UserOut</b>：装饰器声明响应模型，返回对象多余字段被过滤掉。</span></div></div>
-</div>
 
-### 官方示意图
-
-![输入/输出模型各自的 JSON Schema](/post-images/fastapi-official/17-response-model-image01.png)
-
-<small>图：输入/输出模型各自的 JSON Schema。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/response-model/](https://fastapi.tiangolo.com/tutorial/response-model/)</small>
-
-![两个模型在交互式文档中的使用](/post-images/fastapi-official/17-response-model-image02.png)
-
-<small>图：两个模型在交互式文档中的使用。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/response-model/](https://fastapi.tiangolo.com/tutorial/response-model/)</small>
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - /agent 的响应应声明 AgentResponse 模型（tool/args/result），内部调试字段不会误发给调用方。
 - 以后用户体系里密码、API Key 只进请求模型，响应模型绝不声明，这是防泄露的硬规矩。
 - health 接口也可声明响应模型，让监控方有稳定契约。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 返回对象含 password 但响应模型没声明，会泄露吗？
    <details><summary>看答案</summary>
