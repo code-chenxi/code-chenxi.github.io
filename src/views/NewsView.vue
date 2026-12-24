@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { t, lang } from '../i18n.js'
+import Pagination from '../components/common/Pagination.vue'
 
 // AI 简报：构建时抓取 Hacker News + 量子位，news.json 每小时随部署刷新
 const items = ref([])
@@ -58,11 +59,7 @@ onMounted(async () => {
         <span class="news-arrow">↗</span>
       </a>
     </div>
-    <div v-if="pageCount > 1" class="pagination">
-      <button class="page-btn" :disabled="page === 1" @click="goto(page - 1)">‹</button>
-      <button v-for="p in pageCount" :key="p" class="page-btn" :class="{ active: p === page }" @click="goto(p)">{{ p }}</button>
-      <button class="page-btn" :disabled="page === pageCount" @click="goto(page + 1)">›</button>
-    </div>
+    <Pagination :page="page" :page-count="pageCount" @change="goto" />
   </div>
 </template>
 
