@@ -38,6 +38,8 @@ const topTab = ref('charts') // charts | artists | search | queue | now
 const listEl = ref(null)
 const myQueue = ref((() => { try { return JSON.parse(localStorage.getItem('music-queue') || '[]') } catch { return [] } })())
 const dragIdx = ref(-1)
+const dragOverIdx = ref(-1)
+const queueTotal = computed(() => myQueue.value.reduce((n, x) => n + (x.duration || 0), 0))
 function saveQueue() { try { localStorage.setItem('music-queue', JSON.stringify(myQueue.value)) } catch { /* ignore */ } }
 function syncCurrentAfterQueueChange() {
   if (playingList.value?.kind !== 'queue') return
@@ -58,7 +60,7 @@ function moveQueue(i, d) {
 function dropQueue(i) {
   if (dragIdx.value < 0 || dragIdx.value === i) return
   const [x] = myQueue.value.splice(dragIdx.value, 1); myQueue.value.splice(i, 0, x)
-  dragIdx.value = -1; saveQueue(); syncCurrentAfterQueueChange()
+  dragIdx.value = -1; dragOverIdx.value = -1; saveQueue(); syncCurrentAfterQueueChange()
 }
 function clearQueue() { myQueue.value = []; saveQueue() }
 function playQueue(i) {
@@ -97,6 +99,10 @@ const ICONS = {
   vol: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>',
   mute: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>',
   expand: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>',
+  grip: '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>',
+  chevUp: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>',
+  chevDown: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  x: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   list: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3.5 6h.01"/><path d="M3.5 12h.01"/><path d="M3.5 18h.01"/></svg>'
 }
 onMounted(async () => {
@@ -445,20 +451,40 @@ async function setList(i) {
       </div>
 
       <div v-if="!immersive && topTab === 'queue'" class="queue-panel queue-panel--page">
-        <div class="queue-head"><strong>{{ t('queue') }} · {{ myQueue.length }}</strong>
+        <div class="queue-head">
+          <strong class="queue-title">🎧 {{ t('queue') }}
+            <span class="queue-count">{{ myQueue.length }} {{ t('tracksUnit') }}<template v-if="queueTotal"> · {{ fmt(queueTotal) }}</template></span>
+          </strong>
           <span class="queue-head__ops">
-            <button class="pager-btn" :disabled="!myQueue.length" @click="playQueue(0)">{{ t('playAll') }}</button>
-            <button class="pager-btn" :disabled="!myQueue.length" @click="clearQueue">{{ t('clearQueue') }}</button>
-          </span></div>
-        <p v-if="!myQueue.length" class="empty-tip">{{ t('queueEmpty') }}</p>
-        <div v-for="(tr, i) in myQueue" :key="tr.id" class="queue-row" :class="{ active: cur && tr.id === cur.id }"
-          draggable="true" @dragstart="dragIdx = i" @dragover.prevent @drop="dropQueue(i)">
-          <span class="queue-grip">⠿</span>
-          <span class="queue-meta" @click="playQueue(i)"><span class="queue-name">{{ tr.name }}</span><span class="queue-artist">{{ tr.artist }}</span></span>
-          <span class="queue-ops">
-            <button @click="moveQueue(i, -1)">↑</button><button @click="moveQueue(i, 1)">↓</button>
-            <button @click="removeFromQueue(i)">✕</button>
+            <button class="queue-playall" :disabled="!myQueue.length" @click="playQueue(0)"><span v-html="ICONS.play"></span>{{ t('playAll') }}</button>
+            <button class="queue-clear" :disabled="!myQueue.length" @click="clearQueue">{{ t('clearQueue') }}</button>
           </span>
+        </div>
+        <div v-if="!myQueue.length" class="queue-empty"><span class="queue-empty__icon">🎧</span><p>{{ t('queueEmpty') }}</p></div>
+        <div v-else class="queue-list">
+          <div v-for="(tr, i) in myQueue" :key="tr.id" class="queue-row"
+            :class="{ active: cur && tr.id === cur.id, dragging: dragIdx === i, 'drop-target': dragOverIdx === i && dragIdx !== i }"
+            draggable="true" @dragstart="dragIdx = i" @dragend="dragIdx = -1; dragOverIdx = -1"
+            @dragover.prevent="dragOverIdx = i" @drop="dropQueue(i)">
+            <span class="queue-grip" v-html="ICONS.grip"></span>
+            <span class="queue-cover" @click="playQueue(i)">
+              <img v-if="tr.cover" :src="tr.cover" alt="" loading="lazy" />
+              <span v-else class="queue-cover__ph">🎵</span>
+              <span v-if="cur && tr.id === cur.id && playing" class="queue-eq"><i></i><i></i><i></i></span>
+              <span v-else class="queue-cover__play" v-html="ICONS.play"></span>
+            </span>
+            <span class="queue-meta" @click="playQueue(i)">
+              <span class="queue-name">{{ tr.name }}</span>
+              <span class="queue-artist">{{ tr.artist }}</span>
+            </span>
+            <span class="queue-album">{{ tr.album || '—' }}</span>
+            <span class="queue-dur">{{ tr.duration ? fmt(tr.duration) : '--:--' }}</span>
+            <span class="queue-ops">
+              <button :disabled="i === 0" title="↑" @click.stop="moveQueue(i, -1)" v-html="ICONS.chevUp"></button>
+              <button :disabled="i === myQueue.length - 1" title="↓" @click.stop="moveQueue(i, 1)" v-html="ICONS.chevDown"></button>
+              <button class="queue-remove" title="✕" @click.stop="removeFromQueue(i)" v-html="ICONS.x"></button>
+            </span>
+          </div>
         </div>
       </div>
 
@@ -1079,5 +1105,97 @@ async function setList(i) {
   .viz { width: min(240px, 62vw); }
   .app-now .lyrics { height: 38vh; padding: 14vh 16px; text-align: center; }
   .queue-panel--page { padding: 16px 12px; }
+}
+/* ===== 播放列表紧凑重做（2026-12-24） ===== */
+.queue-panel--page { width: min(920px, 100%); padding: 20px 22px; border-radius: 24px; }
+.queue-head { margin-bottom: 14px; }
+.queue-title { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; }
+.queue-count { font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.75);
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  padding: 3px 11px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.queue-playall { display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer;
+  padding: 8px 18px; border-radius: 999px; color: #fff; font-size: 14px; font-weight: 800;
+  background: linear-gradient(120deg, #5b6cff, #a855f7 55%, #ff9a62);
+  box-shadow: 0 10px 24px rgba(168,85,247,.45); transition: transform .16s, filter .16s; }
+.queue-playall .ic { width: 15px; height: 15px; }
+.queue-playall:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.1); }
+.queue-playall:disabled, .queue-clear:disabled { opacity: .45; cursor: not-allowed; }
+.queue-clear { border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.07); color: rgba(255,255,255,.85);
+  padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .16s; }
+.queue-clear:hover:not(:disabled) { background: rgba(255,107,107,.22); border-color: rgba(255,107,107,.6); color: #ffd7d7; }
+.queue-empty { text-align: center; padding: 44px 0 36px; color: rgba(255,255,255,.68); }
+.queue-empty__icon { font-size: 44px; display: block; margin-bottom: 12px; opacity: .85; }
+.queue-empty p { margin: 0; font-size: 14.5px; }
+.queue-list { display: flex; flex-direction: column; gap: 4px; }
+.queue-panel--page .queue-row {
+  display: grid; grid-template-columns: 24px 46px minmax(0, 1.5fr) minmax(0, 1fr) 52px auto;
+  align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border-radius: 16px;
+  position: relative; cursor: default;
+  transition: background .16s, transform .16s, box-shadow .16s, opacity .16s;
+}
+.queue-panel--page .queue-row:nth-child(even) { background: rgba(255,255,255,.045); }
+.queue-panel--page .queue-row:hover { background: rgba(255,255,255,.13); transform: translateX(3px);
+  box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+.queue-panel--page .queue-row.active {
+  background: linear-gradient(90deg, rgba(91,108,255,.48), rgba(168,85,247,.3) 55%, rgba(255,154,98,.24));
+  box-shadow: 0 12px 30px rgba(91,108,255,.35); }
+.queue-panel--page .queue-row.active::before { content: ''; position: absolute; left: 0; top: 16%; height: 68%;
+  width: 4px; border-radius: 4px; background: linear-gradient(180deg, #8a5cf6, #ff9a62); }
+.queue-panel--page .queue-row.dragging { opacity: .45; transform: scale(.99); }
+.queue-panel--page .queue-row.drop-target { box-shadow: inset 0 3px 0 #ff9a62; }
+.queue-grip { display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.38);
+  cursor: grab; transition: color .16s; }
+.queue-grip .ic { width: 18px; height: 18px; }
+.queue-row:hover .queue-grip { color: rgba(255,255,255,.9); }
+.queue-grip:active { cursor: grabbing; }
+.queue-cover { position: relative; width: 46px; height: 46px; border-radius: 12px; overflow: hidden;
+  flex: none; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,.42); }
+.queue-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.queue-cover__ph { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+  font-size: 20px; background: linear-gradient(145deg, #5b6cff, #a855f7 55%, #ff9a62); }
+.queue-cover__play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(10,10,26,.52); color: #fff; opacity: 0; transition: opacity .16s; }
+.queue-cover__play .ic { width: 20px; height: 20px; }
+.queue-row:hover .queue-cover__play { opacity: 1; }
+.queue-eq { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+  gap: 3px; padding-bottom: 9px; background: rgba(10,10,26,.45); }
+.queue-eq i { width: 4px; border-radius: 3px; background: linear-gradient(180deg, #ffb38a, #a855f7);
+  animation: queue-eq-bounce .9s ease-in-out infinite; }
+.queue-eq i:nth-child(1) { height: 14px; } .queue-eq i:nth-child(2) { height: 22px; animation-delay: .18s; }
+.queue-eq i:nth-child(3) { height: 11px; animation-delay: .36s; }
+@keyframes queue-eq-bounce { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+.queue-meta { gap: 2px; }
+.queue-name { font-size: 15px; line-height: 1.35; }
+.queue-artist { font-size: 12.5px; line-height: 1.35; }
+.queue-album { font-size: 13px; color: rgba(255,255,255,.55); overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.queue-dur { font-size: 13px; color: rgba(255,255,255,.62); text-align: right;
+  font-variant-numeric: tabular-nums; font-family: 'JetBrains Mono', Consolas, monospace; }
+.queue-panel--page .queue-ops { gap: 5px; opacity: 0; transform: translateX(4px); transition: opacity .16s, transform .16s; }
+.queue-panel--page .queue-row:hover .queue-ops,
+.queue-panel--page .queue-row.active .queue-ops { opacity: 1; transform: none; }
+.queue-panel--page .queue-ops button { width: 29px; height: 29px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,.26); background: rgba(255,255,255,.09); color: #fff;
+  cursor: pointer; transition: all .15s; }
+.queue-panel--page .queue-ops button .ic { width: 15px; height: 15px; }
+.queue-panel--page .queue-ops button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5b6cff, #a855f7); border-color: transparent; transform: scale(1.1); }
+.queue-panel--page .queue-ops button.queue-remove:hover {
+  background: linear-gradient(135deg, #ef4444, #f97316); }
+.queue-panel--page .queue-ops button:disabled { opacity: .32; cursor: not-allowed; }
+@media (max-width: 820px) {
+  .queue-panel--page { padding: 16px 12px; }
+  .queue-head { flex-wrap: wrap; }
+  .queue-head__ops { margin-left: auto; }
+  .queue-playall, .queue-clear { white-space: nowrap; flex: none; padding: 7px 14px; font-size: 13px; }
+  .queue-panel--page .queue-ops button:not(.queue-remove) { display: none; }
+  .queue-panel--page .queue-ops button { width: 27px; height: 27px; }
+  .queue-panel--page .queue-row { grid-template-columns: 20px 44px minmax(0, 1fr) 46px auto; gap: 9px; padding: 7px 8px 7px 4px; }
+  .queue-album { display: none; }
+  .queue-cover { width: 44px; height: 44px; }
+  .queue-panel--page .queue-ops { opacity: .85; transform: none; }
+  .queue-panel--page .queue-row:hover { transform: none; }
+  .queue-title { font-size: 16px; }
 }
 </style>
