@@ -1,4 +1,4 @@
-// 构建时拉 Discussions Ideas 分类的说说帖写入 public/moments.json
+// 构建时拉 Discussions Moments 分类的说说帖写入 public/moments.json
 // 一条一帖，标题 moment-<term>，正文末尾 <!-- moment-meta {json} --> 保留时间/地点/图片
 import { writeFileSync } from 'node:fs'
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN

@@ -27,7 +27,7 @@ const hot = computed(() => [...posts].sort((a, b) => (b.top - a.top) || b.date.l
 const hostOf = (u) => { try { return new URL(u).host } catch { return '' } }
 const initial = (name) => name.trim().charAt(0).toUpperCase()
 const lightbox = ref('')
-// 留言：giscus（GitHub Discussions General / guestbook）
+// 留言：giscus（GitHub Discussions Guestbook / guestbook）
 // 热门：微博热搜走酷酷API wbrs，拉不到或为空时如实提示
 const hotSearch = ref([])
 const hotSearchState = ref('loading')
@@ -136,7 +136,7 @@ onMounted(() => { loadHotSearch(); loadMoments() })
         <div class="moment-actions">
           <button class="reply-btn" @click="toggleReply(m)">💬 {{ t('reply') }}</button>
         </div>
-        <GiscusComments v-if="openReply === momentTerm(m)" :term="momentTerm(m)" category="Ideas" category-id="DIC_kwDOWeS78c4DOOgm" />
+        <GiscusComments v-if="openReply === momentTerm(m)" :term="momentTerm(m)" category="Moments" category-id="DIC_kwDOWeS78c4DOOgm" />
       </div>
       <button v-if="shown < moments.length" class="load-more-btn" @click="shown += 10">{{ t('loadMore') }}（{{ moments.length - shown }}）</button>
       <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img :src="lightbox" alt="" loading="lazy" decoding="async" /></div>
@@ -174,7 +174,7 @@ onMounted(() => { loadHotSearch(); loadMoments() })
     <!-- 留言：giscus（GitHub Discussions） -->
     <div v-else-if="kind === 'message'" class="list-card pad">
       <p class="guestbook-tip">💬 {{ t('guestbookTip') }}</p>
-      <GiscusComments term="guestbook" category="General" category-id="DIC_kwDOWeS78c4DOOgk" />
+      <GiscusComments term="guestbook" category="Guestbook" category-id="DIC_kwDOWeS78c4DOOgk" />
     </div>
 
     <!-- 链接（网址导航） -->

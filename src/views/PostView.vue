@@ -116,7 +116,7 @@ async function onBodyClick(e) {
       </a>
     </div>
     <div class="post-comments">
-      <GiscusComments :key="post.slug" :term="`post-${post.slug}`" category="Show and tell" category-id="DIC_kwDOWeS78c4DOOgn" />
+      <GiscusComments :key="post.slug" :term="`post-${post.slug}`" category="Posts" category-id="DIC_kwDOWeS78c4DOOgn" />
     </div>
     <div v-if="toast" class="copy-toast">✅ {{ toast }}</div>
     <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img loading="lazy" decoding="async" :src="lightbox" alt="" /></div>
