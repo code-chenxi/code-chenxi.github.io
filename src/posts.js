@@ -80,10 +80,17 @@ function renderMath(body) {
   return out.replace(/\u0001(\d+)\u0002/g, (_, i) => stash[Number(i)])
 }
 
-// 随机封面：酷酷API 高清背景图，按分类选主题，slug 做种子参数让每篇固定一张
-const COVER_TOPIC = { '车联网': '汽车', '生活': '清新', '技术': '风景' }
-export const randomCover = (post) =>
-  `https://api.zxki.cn/api/gqbjt?msg=${encodeURIComponent(COVER_TOPIC[post.category] || '风景')}&seed=${post.slug}`
+// 文章封面：本地打包的精选图（public/covers），按分类分组、slug 哈希固定选一张，加载稳不依赖外部接口
+const COVER_GROUP = {
+  'Python基础': 'python', 'FastAPI开发': 'fastapi', 'Agent进阶': 'agent',
+  'RAG与评估': 'rag', '部署工程化': 'deploy', '参考资料': 'ref', '学习路线': 'roadmap'
+}
+export const randomCover = (post) => {
+  const group = COVER_GROUP[post.category] || 'misc'
+  let h = 0
+  for (const c of post.slug) h = (h * 31 + c.codePointAt(0)) >>> 0
+  return `/covers/${group}-${h % 4}.jpg`
+}
 
 // 摘要清洗：去掉相对路径/代码路径引用，卡片上不露原始路径
 function cleanSummary(text) {
