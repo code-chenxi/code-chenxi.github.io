@@ -118,6 +118,64 @@ function cleanSummary(text) {
     .trim()
 }
 
+// 标注图：窗口卡片（三色点表头），图名称在右上角，图下不写名称；
+// 图片图注仍在图下（renderer.image 处理）
+function wrapAnnot(body, docTitle) {
+  const lines = body.split('\n')
+  const out = []
+  let lastHeading = ''
+  let inAnnotSection = false
+  let inCode = false
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    if (line.trim().startsWith('```')) inCode = !inCode
+    if (!inCode) {
+      const h = line.match(/^#{1,6}\s+(.+)$/)
+      if (h) {
+        const t = h[1].replace(/[*`]/g, '').replace(/\{\s*#[\w-]+\s*\}\s*$/, '').trim()
+        inAnnotSection = t === '标注图'
+        if (t !== '标注图') lastHeading = t
+      }
+      if (line.trim().startsWith('<div class="code-annot"') ||
+          line.trim().startsWith('<div class="project-tree"')) {
+        const raw = []
+        let depth = 0
+        while (i < lines.length) {
+          raw.push(lines[i])
+          depth += (lines[i].match(/<div/g) || []).length -
+            (lines[i].match(/<\/div>/g) || []).length
+          i++
+          if (depth <= 0) break
+        }
+        i--
+        let block = raw.join('\n')
+        let caption = ''
+        const cap = block.match(/<div[^>]*>\s*图[：:]\s*([^<]+)<\/div>/)
+        if (cap) { caption = cap[1].trim(); block = block.replace(cap[0], '') }
+        if (block.includes('class="project-tree"')) {
+          const name = caption || '项目目录结构'
+          block = block.replace(
+            /(<span style="margin-left:auto[^"]*">)[^<]*(<\/span>)/,
+            `$1${escapeHtml(name)}$2`)
+          out.push(block)
+        } else {
+          let name = caption ||
+            (!inAnnotSection && lastHeading && lastHeading !== docTitle
+              ? lastHeading : `${docTitle}标注图`)
+          name = name.replace(/^第\s*\d+\s*步[：:]\s*/, '')
+          out.push('<div class="annot-card"><div class="annot-head">' +
+            '<span class="mac-dots"><i></i><i></i><i></i></span>' +
+            `<span class="annot-name">${escapeHtml(name)}</span></div>` +
+            `<div class="annot-body">${block}</div></div>`)
+        }
+        continue
+      }
+    }
+    out.push(line)
+  }
+  return out.join('\n')
+}
+
 export const posts = Object.entries(files)
   .map(([path, raw]) => {
     const fileSlug = path.split('/').pop().replace(/\.md$/, '')
@@ -135,7 +193,7 @@ export const posts = Object.entries(files)
       summary: cleanSummary(meta.summary || excerpt(body)),
       top: meta.top === 'true',
       body,
-      get html() { return (headingSeq = 0, marked.parse(renderMath(body))) },
+      get html() { return (headingSeq = 0, marked.parse(renderMath(wrapAnnot(body, meta.title || fileSlug)))) },
       toc: extractToc(body),
       words: body.replace(/\s/g, '').length
     }
