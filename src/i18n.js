@@ -37,7 +37,7 @@ const dict = {
     bio: '写代码，也写生活。向车载与 AI 的方向，慢慢靠近。',
     signature: '种一棵树最好的时间是十年前，其次是现在。',
     authorTags: ['00后', '全栈开发', '终身学习者'],
-    weather: '天气', quote: '每日一言', enterBlog: '点击进入博客', viewAll: '查看全部', prevPage: '上一页', reply: '回复', weiboHot: '微博热搜', loading: '加载中…', hotSearchEmpty: '热搜暂时没拉到，稍后再来。', backTop: '回到顶部', copyLink: '复制文章链接', copied: '已复制到剪贴板', collapse: '收起', clearFilter: '清除筛选', loadMore: '加载更多', expandAll: (n) => `展开全部 ${n} 个分类`, copyFail: '复制失败，手动复制地址栏吧', toggleToc: '展开/收起大纲', nextPage: '下一页', noCommentsYet: '还没有评论，来写第一条吧', commentsOnGithub: '评论在 GitHub 上，去看看', writeReply: '去 GitHub 写回复', writeReplyHint: '用 GitHub 账号登录即可，回复会同步显示在这里', guestbookTip: '留言存放在 GitHub Issue，站内直接看；写留言去 GitHub，回来就能看到。', toc: '文章大纲', refresh: '换一句', cityPh: '输入城市，如 苏州', query: '查询', loading: '加载中…',
+    weather: '天气', quote: '每日一言', enterBlog: '点击进入博客', viewAll: '查看全部', prevPage: '上一页', reply: '回复', weiboHot: '微博热搜', loading: '加载中…', hotSearchEmpty: '热搜暂时没拉到，稍后再来。', backTop: '回到顶部', copyLink: '复制文章链接', copied: '已复制到剪贴板', collapse: '收起', clearFilter: '清除筛选', loadMore: '加载更多', expandAll: (n) => `展开全部 ${n} 个分类`, copyFail: '复制失败，手动复制地址栏吧', toggleToc: '展开/收起大纲', nextPage: '下一页', noCommentsYet: '还没有评论，来写第一条吧', commentsOnGithub: '评论在 GitHub 上，去看看', writeReply: '去 GitHub 写回复', writeReplyHint: '用 GitHub 账号登录即可，回复会同步显示在这里', guestbookTip: 'Guestbook via giscus (GitHub Discussions). Sign in with GitHub to comment.', toc: '文章大纲', refresh: '换一句', cityPh: '输入城市，如 苏州', query: '查询', loading: '加载中…',
     weatherFail: '天气获取失败，换个城市试试。', yourIp: '你的 IP', close: '关闭', openFirst: '打开第一条'
   },
   en: {
