@@ -103,6 +103,24 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]) -&gt; 
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">jwt.encode(sub+exp)</b>：sub 是主体（用户名），exp 是过期时间，签名防篡改。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">jwt.decode</b>：验签+验过期一次完成，失败抛 InvalidTokenError。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">SECRET_KEY</b>：签名密钥生产必须从环境变量读，绝不写死进代码仓库。</span></div></div>
 </div>
 
+### 官方示意图
+
+![授权表单](/post-images/fastapi-official/38-security-oauth2-jwt-image07.png)
+
+<small>图：授权表单。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/](https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/)</small>
+
+![登录获取 JWT](/post-images/fastapi-official/38-security-oauth2-jwt-image08.png)
+
+<small>图：登录获取 JWT。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/](https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/)</small>
+
+![带 JWT 访问受保护接口](/post-images/fastapi-official/38-security-oauth2-jwt-image09.png)
+
+<small>图：带 JWT 访问受保护接口。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/](https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/)</small>
+
+![JWT 流程文档展示](/post-images/fastapi-official/38-security-oauth2-jwt-image10.png)
+
+<small>图：JWT 流程文档展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/](https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 对外提供 `/agent` 时就该用这套：JWT 验签在依赖层完成，路由只管业务。

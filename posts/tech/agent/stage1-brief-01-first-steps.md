@@ -66,6 +66,16 @@ def echo() -&gt; dict:<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">app = FastAPI(...)</b>：应用实例，所有路由挂它上面。uvicorn 启动找的就是这个变量。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">@app.get / @app.post</b>：路径操作装饰器，约等于 @GetMapping / @PostMapping。导入时就完成注册。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">health</b>：函数名随便起，不决定路径。路径只看装饰器里的字符串。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.18);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">return dict</b>：自动转 JSON，不用自己 dumps，约等于 Spring 返回对象被 Jackson 序列化。</span></div></div>
 </div>
 
+### 官方示意图
+
+![交互式 API 文档（Swagger UI，/docs）](/post-images/fastapi-official/01-first-steps-index-01-swagger-ui-simple.png)
+
+<small>图：交互式 API 文档（Swagger UI，/docs）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/first-steps/](https://fastapi.tiangolo.com/tutorial/first-steps/)</small>
+
+![备选 API 文档（ReDoc，/redoc）](/post-images/fastapi-official/01-first-steps-index-02-redoc-simple.png)
+
+<small>图：备选 API 文档（ReDoc，/redoc）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/first-steps/](https://fastapi.tiangolo.com/tutorial/first-steps/)</small>
+
 ## 项目对照（agent-starter）
 
 - app.py 里 `app = FastAPI(title="Mock Agent")` 加 `/health`、`/agent` 两个装饰器，就是这一节的全部骨架。

@@ -128,6 +128,16 @@ INFO 记关键节点，WARNING 记可恢复异常，ERROR 记失败，DEBUG 记�
 - 日志里打印 token/密钥，日志泄露等于凭据泄露。
 - 没确认测的是哪个进程/哪版代码，改了半天没生效。
 
+### 官方示意图
+
+![VS Code 调试 FastAPI](/post-images/fastapi-official/50-debugging-image01.png)
+
+<small>图：VS Code 调试 FastAPI。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/debugging/](https://fastapi.tiangolo.com/tutorial/debugging/)</small>
+
+![PyCharm 调试 FastAPI](/post-images/fastapi-official/50-debugging-image02.png)
+
+<small>图：PyCharm 调试 FastAPI。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/debugging/](https://fastapi.tiangolo.com/tutorial/debugging/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 调试落地方案：openidea 里配两个运行配置——uvicorn --reload 日常开发、Debug 模式断点调试；

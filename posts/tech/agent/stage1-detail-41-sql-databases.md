@@ -169,6 +169,16 @@ def create_message(cid: int, payload: MessageCreate,
 - `async def` 路由里用同步 Session，阻塞事件循环。
 - 靠 `create_all` 改表结构，已存在的表不会被更新，正式项目用 Alembic。
 
+### 官方示意图
+
+![SQL 数据库示例文档展示（一）](/post-images/fastapi-official/41-sql-databases-image01.png)
+
+<small>图：SQL 数据库示例文档展示（一）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/sql-databases/](https://fastapi.tiangolo.com/tutorial/sql-databases/)</small>
+
+![SQL 数据库示例文档展示（二）](/post-images/fastapi-official/41-sql-databases-image02.png)
+
+<small>图：SQL 数据库示例文档展示（二）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/sql-databases/](https://fastapi.tiangolo.com/tutorial/sql-databases/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 落库设计（可直接照此建表）：`conversations(id, username, title, created_at)`、`messages(id, conversation_id, role, content, created_at)`、

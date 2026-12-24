@@ -126,6 +126,20 @@ async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):
 - 把本节的假 token（用户名本身）当真方案上线，等于没做认证。
 - 以为 `OAuth2PasswordBearer` 会验 token 真假——它只负责抽取，校验是你的依赖函数的事。
 
+### 官方示意图
+
+![/docs 中的 Authorize 按钮与锁图标](/post-images/fastapi-official/35-security-first-steps-image01.png)
+
+<small>图：/docs 中的 Authorize 按钮与锁图标。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-first-steps/](https://fastapi.tiangolo.com/tutorial/security-first-steps/)</small>
+
+![授权表单（填 username/password）](/post-images/fastapi-official/35-security-first-steps-image02.png)
+
+<small>图：授权表单（填 username/password）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-first-steps/](https://fastapi.tiangolo.com/tutorial/security-first-steps/)</small>
+
+![带 token 调用接口](/post-images/fastapi-official/35-security-first-steps-image03.png)
+
+<small>图：带 token 调用接口。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-first-steps/](https://fastapi.tiangolo.com/tutorial/security-first-steps/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 后续接真实模型 API 后，`/agent` 每次调用都花钱，认证是防刷的第一道门。落地方案：

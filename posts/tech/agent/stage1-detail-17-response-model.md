@@ -112,6 +112,16 @@ def create_user(user: UserIn):<br>
 - exclude 选项乱开，调用方字段时有时无。
 - 返回 ORM 对象没开 from_attributes 导致 500。
 
+### 官方示意图
+
+![输入/输出模型各自的 JSON Schema](/post-images/fastapi-official/17-response-model-image01.png)
+
+<small>图：输入/输出模型各自的 JSON Schema。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/response-model/](https://fastapi.tiangolo.com/tutorial/response-model/)</small>
+
+![两个模型在交互式文档中的使用](/post-images/fastapi-official/17-response-model-image02.png)
+
+<small>图：两个模型在交互式文档中的使用。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/response-model/](https://fastapi.tiangolo.com/tutorial/response-model/)</small>
+
 ## 项目对照（agent-starter）
 
 - /agent 的响应应声明 AgentResponse 模型（tool/args/result），内部调试字段不会误发给调用方。

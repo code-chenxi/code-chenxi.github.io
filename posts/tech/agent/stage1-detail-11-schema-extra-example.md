@@ -91,6 +91,16 @@ class AgentRequest(BaseModel):<br>
 - 只写 'string' 占位符，等于没配。
 - 三层示例全配导致维护负担，抓重点即可。
 
+### 官方示意图
+
+![examples 在 /docs 中的展示](/post-images/fastapi-official/11-schema-extra-example-image01.png)
+
+<small>图：examples 在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/schema-extra-example/](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)</small>
+
+![openapi_examples 在 /docs 中的展示](/post-images/fastapi-official/11-schema-extra-example-image02.png)
+
+<small>图：openapi_examples 在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/schema-extra-example/](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)</small>
+
 ## 项目对照（agent-starter）
 
 - 给 AgentRequest 配 calc 示例后，/docs 试调零门槛，演示项目时直接点。

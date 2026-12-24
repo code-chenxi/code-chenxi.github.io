@@ -65,6 +65,28 @@ def old_tasks():<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">tags=[&quot;tasks&quot;]</b>：接口在 /docs 里按 tags 分组，找接口不靠翻。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">summary</b>：一行摘要显示在 /docs 列表，description 是展开后的详情。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">deprecated=True</b>：旧接口标弃用，文档里划线提示，但还能调。</span></div></div>
 </div>
 
+### 官方示意图
+
+![tags 在文档中的分组](/post-images/fastapi-official/25-path-operation-configuration-image01.png)
+
+<small>图：tags 在文档中的分组。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-operation-configuration/](https://fastapi.tiangolo.com/tutorial/path-operation-configuration/)</small>
+
+![docstring 描述在文档中的展示](/post-images/fastapi-official/25-path-operation-configuration-image02.png)
+
+<small>图：docstring 描述在文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-operation-configuration/](https://fastapi.tiangolo.com/tutorial/path-operation-configuration/)</small>
+
+![response_description 的展示](/post-images/fastapi-official/25-path-operation-configuration-image03.png)
+
+<small>图：response_description 的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-operation-configuration/](https://fastapi.tiangolo.com/tutorial/path-operation-configuration/)</small>
+
+![deprecated 标记](/post-images/fastapi-official/25-path-operation-configuration-image04.png)
+
+<small>图：deprecated 标记。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-operation-configuration/](https://fastapi.tiangolo.com/tutorial/path-operation-configuration/)</small>
+
+![deprecated 与正常接口对比](/post-images/fastapi-official/25-path-operation-configuration-image05.png)
+
+<small>图：deprecated 与正常接口对比。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/path-operation-configuration/](https://fastapi.tiangolo.com/tutorial/path-operation-configuration/)</small>
+
 ## 项目对照（agent-starter）
 
 - 给 `/health`、`/agent` 加 tags 与中文 summary，`/docs` 页面立刻可读，演示时不用口头解释。

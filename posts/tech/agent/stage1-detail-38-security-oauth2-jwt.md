@@ -130,6 +130,24 @@ JWT 不存服务端，好处是扩容简单；代价是**签发后难以吊销**
 - `jwt.decode` 不传 `algorithms` 或传错，引入算法混淆风险。
 - token 过期设太长（如 30 天），泄露后长期可用。
 
+### 官方示意图
+
+![授权表单](/post-images/fastapi-official/38-security-oauth2-jwt-image07.png)
+
+<small>图：授权表单。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/](https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/)</small>
+
+![登录获取 JWT](/post-images/fastapi-official/38-security-oauth2-jwt-image08.png)
+
+<small>图：登录获取 JWT。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/](https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/)</small>
+
+![带 JWT 访问受保护接口](/post-images/fastapi-official/38-security-oauth2-jwt-image09.png)
+
+<small>图：带 JWT 访问受保护接口。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/](https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/)</small>
+
+![JWT 流程文档展示](/post-images/fastapi-official/38-security-oauth2-jwt-image10.png)
+
+<small>图：JWT 流程文档展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/](https://fastapi.tiangolo.com/tutorial/security-oauth2-jwt/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 的完整认证落地方案到此齐了：`.env` 放 `SECRET_KEY` 与用户密码哈希，`/token` 登录签发 30 分钟 JWT，

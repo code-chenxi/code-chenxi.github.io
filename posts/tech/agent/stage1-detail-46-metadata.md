@@ -128,6 +128,16 @@ app = FastAPI(openapi_tags=tags_metadata)
 - version 从不更新，调用方无从判断对接版本。
 - tags 名字与 openapi_tags 的 name 对不上，分组说明不生效。
 
+### 官方示意图
+
+![元数据在自动文档中的展示](/post-images/fastapi-official/46-metadata-image01.png)
+
+<small>图：元数据在自动文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/metadata/](https://fastapi.tiangolo.com/tutorial/metadata/)</small>
+
+![tags 元数据在文档中的展示](/post-images/fastapi-official/46-metadata-image02.png)
+
+<small>图：tags 元数据在文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/metadata/](https://fastapi.tiangolo.com/tutorial/metadata/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 元数据落地方案：title=「Agent Starter API」，description 写三件事——认证流程（/token + Bearer）、
