@@ -42,7 +42,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/first-steps/"
 
 ### uv 安装与更新（Windows / PowerShell）
 
-- 整理日期：2026-12-07
 - 适用环境：Windows、PowerShell
 - 内容：安装 uv、验证安装结果、更新 uv。
 - 官方依据：[uv 安装文档](https://docs.astral.sh/uv/getting-started/installation/)
