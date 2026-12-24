@@ -29,19 +29,25 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/header-params/"
 - **校验同构**：Header(min_length=...) 等规则与 Query 一致；必填头缺失 422。
 - **认证头别手读**：Authorization 的标准处理在安全章节（OAuth2/API Key 依赖），手读易漏校验。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/header-params/)。
 
-```python
-from typing import Annotated
-from fastapi import Header
+定义 `Header` 参数的方式与定义 `Query`、`Path`、`Cookie` 参数相同。
 
-@app.get("/whoami")
-def whoami(user_agent: Annotated[str | None, Header()] = None,
-           x_request_id: Annotated[str | None, Header()] = None):
-    return {"user_agent": user_agent, "x_request_id": x_request_id}
-```
+首先，导入 `Header`：
+
+from fastapi import FastAPI, Header
+
+官方本节结构：
+
+- 导入 `Header`
+- 声明 `Header` 参数
+- 自动转换
+- 重复的请求头
+- 小结
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -53,16 +59,22 @@ def whoami(<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.1
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">x_request_id: Annotated[str | None, Header()] = None</span>):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;user_agent&quot;: user_agent, &quot;x_request_id&quot;: x_request_id}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">user_agent + Header()</b>：下划线自动转连字符，匹配 User-Agent 头，不用手写别名。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">x_request_id</b>：对应 X-Request-Id，链路追踪靠它串日志。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">@app.get(&quot;/whoami&quot;)</b>：请求头参数不出现在路径和查询串里，靠 Header() 区分来源。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 给 /agent 加 X-Request-Id 头做链路追踪，日志里带上它，排查问题能串起一次调用。
 - 将来接 API Key 鉴权时，key 放 X-API-Key 头，用 Header 读或走安全依赖。
 - 读 User-Agent 区分调用方是浏览器还是脚本，统计与限流策略可不同。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. 参数 x_request_id 对应哪个头？
    <details><summary>看答案</summary>
