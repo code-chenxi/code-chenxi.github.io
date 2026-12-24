@@ -66,3 +66,8 @@ type(scope): English title (#Issue)
   branches, and opens PRs.
 - Keep keys and tokens out of the repository and out of chat; this
   static site needs no secrets at all.
+
+## Category / Tag Convention
+
+- **Categories are a fixed set** (7): Python基础、FastAPI开发、Agent进阶、RAG与评估、部署工程化、参考资料、学习路线. New posts pick one of these; adding a category needs a deliberate decision, not per-post invention.
+- **Tags are free-form**: specific tech/topic words (e.g. Python, FastAPI, Agent, RAG). A tag must not duplicate a category name.
