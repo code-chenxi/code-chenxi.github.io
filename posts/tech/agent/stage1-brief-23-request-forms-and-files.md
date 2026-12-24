@@ -1,5 +1,5 @@
 ---
-title: "表单与文件（清单 阶段1 23-request-forms-and-files）"
+title: "表单与文件"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,13 +10,17 @@ slug: stage1-brief-23-request-forms-and-files
 summary: "文件和普通字段同传时，编码统一为 multipart/form-data：普通字段用 Form()、文件用 File()/UploadFile，不能再混 JSON。"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/request-forms-and-files/
-
-## 一句话
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 23-request-forms-and-files</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/request-forms-and-files/">https://fastapi.tiangolo.com/tutorial/request-forms-and-files/</a></small>
 
 **文件和普通字段同传时，编码统一为 `multipart/form-data`：普通字段用 `Form()`、文件用 `File()`/`UploadFile`**，不能再混 JSON。
 
-## 要点
+## 本节目标
+
+- 会写普通字段与文件同传的接口，声明与发送都正确。
+- 理解一个请求一种编码的约束，知道复杂元数据的替代方案。
+- 知道凭证不该放表单字段，正式鉴权走请求头。
+
+## 核心要点速览
 
 - 只要请求里有文件，整个请求就是 multipart，普通字段也随之变成表单字段，声明必须写 `Form()`。
 - 典型组合：标题 + token + 文件；或相册名 + 多张照片（`list[UploadFile]`）。
@@ -28,7 +32,9 @@ summary: "文件和普通字段同传时，编码统一为 multipart/form-data�
 - token 这类敏感字段放表单只是演示，正式鉴权应放请求头（34 节安全总览），别把凭证塞进请求体到处留痕。
 - 依赖仍是 python-multipart，与纯表单、纯文件同一套解析。
 
-## 最小代码
+## 分段学
+
+### 看图学示例
 
 ```python
 @app.post("/documents")
@@ -41,6 +47,20 @@ async def create_document(
     return {"title": title, "filename": file.filename, "size": len(content)}
 ```
 
+<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
+<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
+@app.post(&quot;/documents&quot;)<br>
+async def create_document(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">title: Annotated[str, Form(min_length=1)]</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;token: Annotated[str, Form()],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">file: Annotated[UploadFile, File()]</span>,<br>
+):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">content = await file.read()</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;title&quot;: title, &quot;filename&quot;: file.filename, &quot;size&quot;: len(content)}
+</div>
+<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">Form(min_length=1)</b>：表单字段和文件同请求：普通字段走 Form() 并带校验。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Annotated[UploadFile, File()]</b>：文件字段用 File()，整体编码必须是 multipart/form-data。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">await file.read()</b>：先校验字段再读文件，size 用 len(content) 算。</span></div></div>
+</div>
+
 ## 项目对照（agent-starter）
 
 - Agent「上传文档 + 提问」就是这个形态：`question` 表单字段 + `file` 文件字段，一次请求带齐。
@@ -48,7 +68,7 @@ async def create_document(
 - 类比 Spring：`@RequestParam` 收普通字段 + `MultipartFile` 收文件，与此处一一对应。
 - 文件安全规则同上一节：文件名不可信、大小要限、落盘名自生成。
 
-## 自测题
+## 一问一答
 
 1. 有文件时普通字段为什么必须写 `Form()`？
 2. 能在一个请求里同时收 JSON 体和文件吗？替代方案是什么？
@@ -61,6 +81,12 @@ async def create_document(
 3. `data=` 放普通字段、`files=` 放文件，库自动拼 multipart。
 
 </details>
+
+## 总结
+
+- 只要请求里有文件，整个请求就是 multipart，普通字段也随之变成表单字段，声明必须写 `Form()`。
+- 典型组合：标题 + token + 文件。
+- **不能同时收 JSON 请求体**：一个请求只有一种编码，结构化元数据要么拆成表单字段，要么把 JSON 序列化成一个字符串字段再解析（下策）。
 
 ## 延伸
 
