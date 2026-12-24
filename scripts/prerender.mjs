@@ -1,0 +1,82 @@
+// 构建时静态预渲染：每篇文章生成真实 HTML 页（爬虫可读），并生成 sitemap.xml
+// 输出到 public/p/<slug>.html 与 public/sitemap.xml（均 gitignore，构建时生成）
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
+import { join, basename } from 'node:path'
+import { marked } from 'marked'
+
+const SITE = 'https://code-chenxi.github.io'
+const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+function walk(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = join(dir, e.name)
+    if (e.isDirectory()) return e.name === '_templates' ? [] : walk(p)
+    return e.name.endsWith('.md') && e.name !== 'README.md' ? [p] : []
+  })
+}
+function parseFrontmatter(raw) {
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
+  if (!m) return { meta: {}, body: raw }
+  const meta = {}
+  for (const line of m[1].split('\n')) {
+    const i = line.indexOf(':')
+    if (i < 0) continue
+    const key = line.slice(0, i).trim()
+    let val = line.slice(i + 1).trim()
+    if (val.startsWith('[') && val.endsWith(']')) val = val.slice(1, -1).split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean)
+    else val = val.replace(/^['"]|['"]$/g, '')
+    meta[key] = val
+  }
+  return { meta, body: m[2] }
+}
+
+const posts = walk('posts').map((file) => {
+  const { meta, body } = parseFrontmatter(readFileSync(file, 'utf8'))
+  const slug = meta.slug || basename(file, '.md')
+  return { slug, title: meta.title || slug, date: meta.date || '', category: meta.category || '', summary: meta.summary || '', body }
+}).sort((a, b) => b.date.localeCompare(a.date))
+
+rmSync('public/p', { recursive: true, force: true })
+mkdirSync('public/p', { recursive: true })
+for (const post of posts) {
+  const url = `${SITE}/p/${post.slug}.html`
+  const desc = esc(post.summary || post.body.replace(/[#>*`\-![\]()]/g, '').replace(/\s+/g, ' ').trim().slice(0, 140))
+  const html = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(post.title)} · 林晨曦的部落阁</title>
+<meta name="description" content="${desc}">
+<meta name="keywords" content="${esc(post.category)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(post.title)}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${url}">
+<style>body{max-width:780px;margin:0 auto;padding:32px 20px 64px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;color:#1f2430}h1{line-height:1.35}.meta{color:#7a8194;font-size:14px;margin-bottom:24px}a{color:#5b6cff}pre{background:#14161f;color:#e6e8f2;padding:16px;border-radius:12px;overflow:auto}code{font-family:ui-monospace,Menlo,Consolas,monospace}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #d8dce8;padding:6px 10px}.back{display:inline-block;margin-bottom:20px}</style>
+</head>
+<body>
+<a class="back" href="${SITE}/#/post/${post.slug}">← 在博客里打开（完整版）</a>
+<h1>${esc(post.title)}</h1>
+<p class="meta">${esc(post.date)}${post.category ? ' · ' + esc(post.category) : ''} · 林晨曦的部落阁</p>
+${marked.parse(post.body)}
+<p><a href="${SITE}/">林晨曦的部落阁首页</a></p>
+</body>
+</html>
+`
+  writeFileSync(`public/p/${post.slug}.html`, html)
+}
+
+const today = new Date().toISOString().slice(0, 10)
+const urls = [
+  { loc: `${SITE}/`, lastmod: today, priority: '1.0' },
+  ...posts.map((p) => ({ loc: `${SITE}/p/${p.slug}.html`, lastmod: p.date || today, priority: '0.8' }))
+]
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority></url>`).join('\n')}
+</urlset>
+`
+writeFileSync('public/sitemap.xml', sitemap)
+console.log(`prerender: ${posts.length} posts, sitemap ${urls.length} urls`)
