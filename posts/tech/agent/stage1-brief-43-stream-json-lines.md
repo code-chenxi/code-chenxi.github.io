@@ -12,8 +12,7 @@ summary: "模型生成回复是逐 token 出的，等全部生成完再返回，
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 43-stream-json-lines</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/stream-json-lines/">https://fastapi.tiangolo.com/tutorial/stream-json-lines/</a></small>
 
-模型生成回复是逐 token 出的，等全部生成完再返回，用户要干等。流式响应让服务端**边产生边发送**，客户端边收边显示。
-JSON Lines 格式：一行一个完整 JSON 对象，Content-Type 为 `application/jsonl`。FastAPI 0.134 起原生支持，路由里用 `yield` 代替 `return`。
+模型生成回复是逐 token 出的，等全部生成完再返回，用户要干等。流式响应让服务端**边产生边发送**，客户端边收边显示。 JSON Lines 格式：一行一个完整 JSON 对象，Content-Type 为 `application/jsonl`。FastAPI 0.134 起原生支持，路由里用 `yield` 代替 `return`。
 
 ## 本节目标
 
@@ -30,45 +29,27 @@ JSON Lines 格式：一行一个完整 JSON 对象，Content-Type 为 `applicati
 - **状态码在首块前定死**：流一旦开始发送，HTTP 状态码和响应头已发出，中途出错不能改成 500，只能在流里发错误条目或直接断开。
 - **适合机器消费**：JSON Lines 是给程序读的（httpx、fetch 流式读取）；浏览器原生 EventSource 读的是下一节的 SSE 格式。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/stream-json-lines/)。
 
-```python
-from collections.abc import AsyncIterable
-from fastapi import FastAPI
-from pydantic import BaseModel
+当你想以“流”的方式发送一系列数据时，可以使用 JSON Lines。
 
-app = FastAPI()
+“流式传输”数据意味着你的应用会在整段数据全部准备好之前，就开始把每个数据项发送给客户端。
 
-class Chunk(BaseModel):
-    seq: int
-    text: str
+也就是说，它会先发送第一个数据项，客户端会接收并开始处理它，而此时你的应用可能还在生成下一个数据项。
 
-@app.post("/agent/stream")
-async def stream_reply() -> AsyncIterable[Chunk]:
-    for i, piece in enumerate(["计算", "结果", "是 101"]):
-        yield Chunk(seq=i, text=piece)   # 产出一个就发一个
-```
+官方本节结构：
 
-### 看图学示例
+- 什么是流
+- JSON Lines
+- 使用场景
+- 使用 FastAPI 流式传输 JSON Lines
+- 非异步的*路径操作函数*
+- 无返回类型
+- 服务器发送事件（SSE）
 
-```python
-from collections.abc import AsyncIterable
-from fastapi import FastAPI
-from pydantic import BaseModel
-
-app = FastAPI()
-
-class Chunk(BaseModel):
-    seq: int
-    text: str
-
-@app.post("/agent/stream")
-async def stream_reply() -> AsyncIterable[Chunk]:
-    for i, piece in enumerate(["计算", "结果", "是 101"]):
-        yield Chunk(seq=i, text=piece)   # 产出一个就发一个
-```
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -87,15 +68,21 @@ app = FastAPI()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;for i, piece in enumerate([&quot;计算&quot;, &quot;结果&quot;, &quot;是 101&quot;]):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">yield Chunk(seq=i, text=piece)</span>   # 产出一个就发一个
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">AsyncIterable[Chunk]</b>：返回类型声明为异步可迭代，框架逐个把产出序列化发出。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">yield Chunk</b>：产出一个发一个，客户端不用等全部生成完。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">class Chunk(BaseModel)</b>：每行 JSON 的结构用模型声明，流式输出也带校验。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 agent-starter 接流式模型接口后，`/agent/stream` 逐块 yield 文本片段，前端打字机式显示，首字延迟从「整段生成完」降到「第一个 token」。
 工具调用事件也能混在流里：`{"type": "tool_call", ...}` 与 `{"type": "text", ...}` 用 type 字段区分，前端分别渲染。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. JSON Lines 和普通 JSON 数组响应区别？
 2. 流中途模型报错能改状态码吗？

@@ -12,8 +12,7 @@ summary: "StaticFiles 把一个目录挂到某个 URL 前缀下，目录里的�
 
 <small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 48-static-files</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/static-files/">https://fastapi.tiangolo.com/tutorial/static-files/</a></small>
 
-`StaticFiles` 把一个目录挂到某个 URL 前缀下，目录里的文件按相对路径直接访问。图片、CSS、JS、用户上传文件都走它。
-和 47 节 frontend() 的区别：StaticFiles 是通用挂载，没有 SPA fallback 等前端框架约定。
+`StaticFiles` 把一个目录挂到某个 URL 前缀下，目录里的文件按相对路径直接访问。图片、CSS、JS、用户上传文件都走它。 和 47 节 frontend() 的区别：StaticFiles 是通用挂载，没有 SPA fallback 等前端框架约定。
 
 ## 本节目标
 
@@ -30,35 +29,25 @@ summary: "StaticFiles 把一个目录挂到某个 URL 前缀下，目录里的�
 - **别挂敏感目录**：挂载目录里的一切都可被直接访问，`.env`、数据库文件、源码绝不能放进去；上传目录也要防脚本文件被当静态资源下载。
 - **缓存靠文件名哈希**：静态资源长缓存的前提是文件名带内容哈希（如 app.a1b2.js），改内容换文件名；同名文件更新会被浏览器缓存挡住。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/static-files/)。
 
-```python
-from fastapi import FastAPI, Request
-from fastapi.staticfiles import StaticFiles
+你可以使用 `StaticFiles` 从目录中自动提供静态文件。
 
 app = FastAPI()
-app.mount("/static", StaticFiles(directory="static"), name="static")
 
-@app.get("/logo-url")
-async def logo_url(request: Request):
-    return {"url": str(request.url_for("static", path="logo.png"))}
+app.mount("/static", StaticFiles(directory="static"), name="static")
 ```
 
-### 看图学示例
+官方本节结构：
 
-```python
-from fastapi import FastAPI, Request
-from fastapi.staticfiles import StaticFiles
+- 使用 `StaticFiles`
+- 什么是“挂载”（Mounting）
+- 细节
+- 更多信息
 
-app = FastAPI()
-app.mount("/static", StaticFiles(directory="static"), name="static")
-
-@app.get("/logo-url")
-async def logo_url(request: Request):
-    return {"url": str(request.url_for("static", path="logo.png"))}
-```
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -72,15 +61,21 @@ app = FastAPI()<br>
 async def logo_url(request: Request):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;url&quot;: str(<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">request.url_for(&quot;static&quot;, path=&quot;logo.png&quot;)</span>)}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">app.mount + StaticFiles</b>：把目录挂到 /static 下直接 serving，name 用于反查 URL。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">url_for</b>：按挂载名生成静态文件 URL，不手拼路径。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 agent-starter 若支持用户上传附件或展示生成的图片，把上传目录挂到 `/files` 即可下载预览；
 但上传文件要校验类型与大小、文件名随机化，挂载目录与代码目录隔离，别给路径穿越留机会。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. StaticFiles 与 app.frontend() 怎么选？
 2. name 参数的作用？
