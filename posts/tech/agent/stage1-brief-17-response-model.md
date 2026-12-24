@@ -67,6 +67,16 @@ def create_user(user: UserIn):<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">UserIn 入参模型</b>：入参含密码字段，只进不出。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">UserOut 出参模型</b>：出参只声明允许暴露的字段，白名单过滤。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">response_model=UserOut</b>：装饰器声明响应模型，返回对象多余字段被过滤掉。</span></div></div>
 </div>
 
+### 官方示意图
+
+![输入/输出模型各自的 JSON Schema](/post-images/fastapi-official/17-response-model-image01.png)
+
+<small>图：输入/输出模型各自的 JSON Schema。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/response-model/](https://fastapi.tiangolo.com/tutorial/response-model/)</small>
+
+![两个模型在交互式文档中的使用](/post-images/fastapi-official/17-response-model-image02.png)
+
+<small>图：两个模型在交互式文档中的使用。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/response-model/](https://fastapi.tiangolo.com/tutorial/response-model/)</small>
+
 ## 项目对照（agent-starter）
 
 - /agent 的响应应声明 AgentResponse 模型（tool/args/result），内部调试字段不会误发给调用方。

@@ -106,6 +106,16 @@ async def health():<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">tags_metadata</b>：每个 tag 的说明集中声明，/docs 分组带描述。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">title/summary/description</b>：应用元数据只影响文档展示，description 支持 Markdown。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">openapi_tags</b>：把 tag 说明挂到 app，接口用 tags=[...] 对号入座。</span></div></div>
 </div>
 
+### 官方示意图
+
+![元数据在自动文档中的展示](/post-images/fastapi-official/46-metadata-image01.png)
+
+<small>图：元数据在自动文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/metadata/](https://fastapi.tiangolo.com/tutorial/metadata/)</small>
+
+![tags 元数据在文档中的展示](/post-images/fastapi-official/46-metadata-image02.png)
+
+<small>图：tags 元数据在文档中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/metadata/](https://fastapi.tiangolo.com/tutorial/metadata/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 的文档门面：标题写清是 Agent 服务，description 里写认证流程（38 节）和流式接口（43 节）的事件格式约定。

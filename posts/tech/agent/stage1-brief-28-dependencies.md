@@ -75,6 +75,12 @@ def verify_token(x_token: Annotated[str | None, Header()] = None):<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">common_params 依赖函数</b>：公共参数抽成函数，多个接口复用同一套分页/搜索参数。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Depends(common_params)</b>：Depends 声明依赖，FastAPI 先跑它再把返回值注入。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">commons: Commons</b>：接口只管用注入结果，参数解析校验在依赖里完成。</span></div></div>
 </div>
 
+### 官方示意图
+
+![依赖参数集成进 OpenAPI 文档](/post-images/fastapi-official/28-dependencies-image01.png)
+
+<small>图：依赖参数集成进 OpenAPI 文档。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/dependencies/](https://fastapi.tiangolo.com/tutorial/dependencies/)</small>
+
 ## 项目对照（agent-starter）
 
 - 将来每个接口都要的「当前用户、配额检查、模型配置」都做成依赖，接口函数只写业务。

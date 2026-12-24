@@ -116,6 +116,16 @@ app.include_router(items)
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">APIRouter(prefix, tags)</b>：按模块拆 router：统一前缀、文档分组、公共依赖一处声明。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">@users.get</b>：路由挂在 router 上，最终路径是 prefix + 这里的路径。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">include_router</b>：主 app 只负责组装各模块 router，结构随项目长大不乱。</span></div></div>
 </div>
 
+### 官方示意图
+
+![官方示例文件结构（包/子包/模块）](/post-images/fastapi-official/42-bigger-applications-package.drawio.svg)
+
+<small>图：官方示例文件结构（包/子包/模块）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/bigger-applications/](https://fastapi.tiangolo.com/tutorial/bigger-applications/)</small>
+
+![文档中的接口分组](/post-images/fastapi-official/42-bigger-applications-image01.png)
+
+<small>图：文档中的接口分组。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/bigger-applications/](https://fastapi.tiangolo.com/tutorial/bigger-applications/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 现在 `app.py` 只有两个接口还撑得住；加认证、会话、历史、评估接口后必须拆。

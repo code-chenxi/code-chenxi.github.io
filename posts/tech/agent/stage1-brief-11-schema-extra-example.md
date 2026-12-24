@@ -54,6 +54,16 @@ class AgentRequest(BaseModel):<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">json_schema_extra examples</b>：模型级完整示例，进 OpenAPI，/docs 里一键填充试调。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Field(min_length=1, max_length=500)</b>：字段校验照常写，示例只是文档层，不参与校验。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">Field(0.7, ge=0, le=2)</b>：示例里的 temperature 0.7 必须落在校验范围内，否则文档示例自相矛盾。</span></div></div>
 </div>
 
+### 官方示意图
+
+![examples 在 /docs 中的展示](/post-images/fastapi-official/11-schema-extra-example-image01.png)
+
+<small>图：examples 在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/schema-extra-example/](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)</small>
+
+![openapi_examples 在 /docs 中的展示](/post-images/fastapi-official/11-schema-extra-example-image02.png)
+
+<small>图：openapi_examples 在 /docs 中的展示。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/schema-extra-example/](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)</small>
+
 ## 项目对照（agent-starter）
 
 - 给 AgentRequest 配 calc 示例后，/docs 试调零门槛，演示项目时直接点。

@@ -122,6 +122,16 @@ Base.metadata.create_all(engine)  # 仅起步阶段，正式项目用 Alembic �
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">create_engine</b>：引擎管连接池，SQLite 要关同线程检查才能跨线程用。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">sessionmaker</b>：会话工厂：每个请求开一个 Session，用完关闭（配 yield 依赖）。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">class Conversation(Base)</b>：ORM 模型类对应一张表，字段用 Mapped 声明类型。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">relationship</b>：一对多关系声明，back_populates 双向关联。</span></div></div>
 </div>
 
+### 官方示意图
+
+![SQL 数据库示例文档展示（一）](/post-images/fastapi-official/41-sql-databases-image01.png)
+
+<small>图：SQL 数据库示例文档展示（一）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/sql-databases/](https://fastapi.tiangolo.com/tutorial/sql-databases/)</small>
+
+![SQL 数据库示例文档展示（二）](/post-images/fastapi-official/41-sql-databases-image02.png)
+
+<small>图：SQL 数据库示例文档展示（二）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/sql-databases/](https://fastapi.tiangolo.com/tutorial/sql-databases/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 现在无状态，聊完就忘。落库后：每次 `/agent` 调用先建/找会话，用户消息、工具调用、模型回复各存一条 Message，

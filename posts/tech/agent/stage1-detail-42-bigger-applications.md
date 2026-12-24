@@ -150,6 +150,16 @@ include 时的参数与 router 自带参数叠加：prefix 拼接、dependencies
 - 以为 router 级依赖的返回值能进路由参数——它只做拦截，需要值时路由里再声明一次（有缓存不重复执行）。
 - 按 HTTP 方法拆文件（get.py/post.py），同一资源的接口散落各处。
 
+### 官方示意图
+
+![官方示例文件结构（包/子包/模块）](/post-images/fastapi-official/42-bigger-applications-package.drawio.svg)
+
+<small>图：官方示例文件结构（包/子包/模块）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/bigger-applications/](https://fastapi.tiangolo.com/tutorial/bigger-applications/)</small>
+
+![文档中的接口分组](/post-images/fastapi-official/42-bigger-applications-image01.png)
+
+<small>图：文档中的接口分组。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/bigger-applications/](https://fastapi.tiangolo.com/tutorial/bigger-applications/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 拆分落地方案：`app.py` 瘦身为组装层（建 app、CORS/日志中间件、include 三个 router）；

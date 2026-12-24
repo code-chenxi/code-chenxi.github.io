@@ -76,6 +76,20 @@ async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">按用户名查记录</b>：先查用户存不存在，再比密码，两步都失败给同一句错误。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">比对哈希</b>：存的是哈希不是明文；fake_hash 仅演示，生产用 passlib/bcrypt。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">统一错误信息</b>：不区分用户不存在还是密码错，防枚举账号。</span></div></div>
 </div>
 
+### 官方示意图
+
+![授权表单](/post-images/fastapi-official/37-security-simple-oauth2-image04.png)
+
+<small>图：授权表单。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/](https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/)</small>
+
+![登录获取 token](/post-images/fastapi-official/37-security-simple-oauth2-image05.png)
+
+<small>图：登录获取 token。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/](https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/)</small>
+
+![带 token 访问 /users/me](/post-images/fastapi-official/37-security-simple-oauth2-image06.png)
+
+<small>图：带 token 访问 /users/me。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/](https://fastapi.tiangolo.com/tutorial/security-simple-oauth2/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 若先做个单用户版本自用，这套就够了：配置里放一个用户和密码哈希，

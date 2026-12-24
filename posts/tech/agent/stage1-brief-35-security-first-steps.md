@@ -91,6 +91,20 @@ async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):<br>
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">tokenUrl=&quot;token&quot;</b>：告诉 /docs 去哪个接口拿 token，Authorize 按钮靠它工作。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">OAuth2PasswordRequestForm</b>：登录表单模型：username/password 按 OAuth2 规范以表单提交。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">access_token + token_type</b>：规范要求的返回形状，本节是假 token 仅演示流程。</span></div></div>
 </div>
 
+### 官方示意图
+
+![/docs 中的 Authorize 按钮与锁图标](/post-images/fastapi-official/35-security-first-steps-image01.png)
+
+<small>图：/docs 中的 Authorize 按钮与锁图标。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-first-steps/](https://fastapi.tiangolo.com/tutorial/security-first-steps/)</small>
+
+![授权表单（填 username/password）](/post-images/fastapi-official/35-security-first-steps-image02.png)
+
+<small>图：授权表单（填 username/password）。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-first-steps/](https://fastapi.tiangolo.com/tutorial/security-first-steps/)</small>
+
+![带 token 调用接口](/post-images/fastapi-official/35-security-first-steps-image03.png)
+
+<small>图：带 token 调用接口。来源：FastAPI 官方文档（MIT 许可），[https://fastapi.tiangolo.com/tutorial/security-first-steps/](https://fastapi.tiangolo.com/tutorial/security-first-steps/)</small>
+
 ## 项目对照（agent-starter）
 
 agent-starter 现在的 `/agent` 谁都能调。真要对外提供服务，第一步就是给它套上这层：先 `/token` 换 token，
