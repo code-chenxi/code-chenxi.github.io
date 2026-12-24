@@ -1,5 +1,5 @@
 ---
-title: "响应模型（清单 阶段1 17-response-model） ⭐"
+title: "响应模型 ⭐"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,11 +10,17 @@ slug: stage1-brief-17-response-model
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/response-model/"
 ---
 
-官方链接：https://fastapi.tiangolo.com/tutorial/response-model/
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 17-response-model</a> · 官方：<a href="https://fastapi.tiangolo.com/tutorial/response-model/">https://fastapi.tiangolo.com/tutorial/response-model/</a></small>
 
 响应模型决定「出去什么」：声明返回结构，FastAPI 按它过滤、校验、生成文档。内部对象多带密码字段也不会泄露，前提是响应模型里没写它。
 
-## 核心要点
+## 本节目标
+
+- 能声明响应模型并验证过滤效果
+- 知道响应校验失败是 500 的原因
+- 能区分请求/响应模型并用 list/Union 响应
+
+## 核心要点速览
 
 - **两种声明方式**：装饰器 `response_model=UserOut`，或函数返回注解 `-> UserOut`；新版推荐返回注解，编辑器也能检查。
 - **过滤是核心价值**：函数返回含 password 的 dict/对象，响应模型没声明 password 就不会出现在 JSON 里，防敏感字段泄露。
@@ -24,7 +30,9 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/response-model/"
 - **请求模型与响应模型要分开**：入参含密码、出参不含，是两个模型，不要共用一个图省事。
 - **响应模型进 OpenAPI**：调用方在 /docs 就能看到准确返回结构，不用猜字段。
 
-## 最小示例
+## 分段学
+
+### 看图学示例
 
 ```python
 from pydantic import BaseModel
@@ -41,13 +49,31 @@ def create_user(user: UserIn):
     return user  # password 被响应模型过滤掉
 ```
 
+<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
+<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
+from pydantic import BaseModel<br>
+<br>
+<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">class UserIn(BaseModel):</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;name: str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;password: str<br>
+<br>
+<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">class UserOut(BaseModel):</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;name: str<br>
+<br>
+@app.post(&quot;/users&quot;, <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">response_model=UserOut</span>)<br>
+def create_user(user: UserIn):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return user  # password 被响应模型过滤掉
+</div>
+<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">UserIn 入参模型</b>：入参含密码字段，只进不出。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">UserOut 出参模型</b>：出参只声明允许暴露的字段，白名单过滤。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">response_model=UserOut</b>：装饰器声明响应模型，返回对象多余字段被过滤掉。</span></div></div>
+</div>
+
 ## 项目对照（agent-starter）
 
 - /agent 的响应应声明 AgentResponse 模型（tool/args/result），内部调试字段不会误发给调用方。
 - 以后用户体系里密码、API Key 只进请求模型，响应模型绝不声明，这是防泄露的硬规矩。
 - health 接口也可声明响应模型，让监控方有稳定契约。
 
-## 自测题
+## 一问一答
 
 1. 返回对象含 password 但响应模型没声明，会泄露吗？
    <details><summary>看答案</summary>
@@ -61,3 +87,9 @@ def create_user(user: UserIn):
    <details><summary>看答案</summary>
    入参含敏感/可写字段，出参只含可公开字段，职责与安全边界不同。
    </details>
+
+## 总结
+
+- **两种声明方式**：装饰器 `response_model=UserOut`，或函数返回注解 `-> UserOut`。
+- **过滤是核心价值**：函数返回含 password 的 dict/对象，响应模型没声明 password 就不会出现在 JSON 里，防敏感字段泄露。
+- **响应也会被校验**：返回数据不符合响应模型（如缺字段、类型错）会 500 而不是把坏数据发出去——这是保护调用方。
