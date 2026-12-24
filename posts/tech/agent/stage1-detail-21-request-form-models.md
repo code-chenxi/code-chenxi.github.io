@@ -33,10 +33,6 @@ summary: "会把散写的 Form() 字段收进 Pydantic 模型并正确声明。�
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-form-models/)。增补内容单独标注，不与官方混排。
-
 你可以在 FastAPI 中使用 **Pydantic 模型**声明**表单字段**。
 
 > **注意**
@@ -298,7 +294,7 @@ async def create_profile(profile: Annotated[Profile, Form()], avatar: UploadFile
 
 你可以使用 Pydantic 模型在 FastAPI 中声明表单字段。😎
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -313,13 +309,13 @@ def feedback(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234
 &nbsp;&nbsp;&nbsp;&nbsp;return data.model_dump()
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 将来登录接口用 `LoginForm`（username/password/remember）收表单，校验集中一处。
 - 若做无 JS 调试页，表单模型可复用 `AgentRequest` 的长度与去空白规则，避免 JSON 与表单两套标准漂移。
 - 判断标准：字段 ≤3 个且不复用，散写 `Form()` 更直白；字段多、要复用、要单测校验逻辑，就上模型。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -327,7 +323,7 @@ def feedback(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 官方链接：https://fastapi.tiangolo.com/tutorial/request-form-models/
 

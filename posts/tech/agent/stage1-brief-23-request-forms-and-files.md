@@ -49,7 +49,7 @@ app = FastAPI()
 - 定义 `File` 与 `Form` 参数
 - 小结
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -63,19 +63,19 @@ async def create_document(<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;title&quot;: title, &quot;filename&quot;: file.filename, &quot;size&quot;: len(content)}
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - Agent「上传文档 + 提问」就是这个形态：`question` 表单字段 + `file` 文件字段，一次请求带齐。
 - 若元数据变复杂（如多个选项、嵌套配置），优先拆成扁平表单字段；实在嵌套就改两步：先 JSON 创建任务，再单独传文件。
 - 类比 Spring：`@RequestParam` 收普通字段 + `MultipartFile` 收文件，与此处一一对应。
 - 文件安全规则同上一节：文件名不可信、大小要限、落盘名自生成。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/request-forms-and-files/
 表单三节（20–23）到此结束，下一节 24 回到错误处理主线。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -83,7 +83,7 @@ async def create_document(<br>
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 有文件时普通字段为什么必须写 `Form()`？
 2. 能在一个请求里同时收 JSON 体和文件吗？替代方案是什么？

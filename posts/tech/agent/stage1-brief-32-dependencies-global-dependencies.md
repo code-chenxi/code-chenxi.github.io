@@ -47,7 +47,7 @@ summary: "应用级全局依赖写在 FastAPI(dependencies=[...])，所有接口
 
 - 为一组路径操作定义依赖项
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -61,18 +61,18 @@ admin_router = <span style="border:2.5px dashed #16a34a;background:rgba(22,163,7
 <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">app.include_router(admin_router)</span>
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - 若 Agent 服务整体对内，全局鉴权一处声明全站生效，新增接口自动受保护。
 - `/health` 与登录接口必须公开：把它们放独立路由器且不挂全局，或应用级不挂、改路由器级分域挂。
 - 请求日志/耗时统计做全局依赖，比每个接口手写埋点可靠；但日志类更适合中间件（39 节），按需选。
 - 分层规划先于编码：公开组、用户组、admin 组三层校验强度不同，路由器划分就是权限划分。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-global-dependencies/ 下一节 33 讲 yield 依赖的资源释放。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -80,7 +80,7 @@ admin_router = <span style="border:2.5px dashed #16a34a;background:rgba(22,163,7
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 全局依赖对未单独声明的接口生效吗？
 2. 全局鉴权时登录接口怎么办？

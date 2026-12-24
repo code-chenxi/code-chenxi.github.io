@@ -47,7 +47,7 @@ summary: "jsonable_encoder 把模型、datetime、UUID、Decimal、set 等递归
 
 - 使用`jsonable_encoder`
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -60,19 +60,19 @@ stored = <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16)
 <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">fake_db[stored[&quot;id&quot;]] = stored</span>
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - Agent 会话/任务若存 JSON 文件或文档型存储，落盘前用它编码，读回用模型 `model_validate` 还原。
 - 工具结果里常混 datetime、Decimal 等类型，写日志或回前端前统一编码，避免序列化报错。
 - 与 `model_dump(mode="json")` 的分工：纯模型用后者，混合结构（dict 里嵌模型、set、UUID）用 jsonable_encoder 更顺手。
 - 不要在每个 return 前手动编码，框架已自动做，重复编码只添乱。
 
-## 延伸（增补）
+## 延伸
 
 官方链接：https://fastapi.tiangolo.com/tutorial/encoder/
 下一节 27 讲 PUT 全量替换与 PATCH 部分更新的区别。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -80,7 +80,7 @@ stored = <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16)
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 接口 return 含 datetime 的 dict，为什么不用手动编码？
 2. 什么场合必须手动调 jsonable_encoder？

@@ -30,10 +30,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/cookie-params/"
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/cookie-params/)。增补内容单独标注，不与官方混排。
-
 定义 `Cookie` 参数与定义 `Query` 和 `Path` 参数一样。
 
 ### 导入 `Cookie`
@@ -92,7 +88,7 @@ async def read_items(ads_id: Annotated[str | None, Cookie()] = None):
 
 使用 `Cookie` 声明 cookie 参数的方式与 `Query` 和 `Path` 相同。
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -104,13 +100,13 @@ def me(<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);c
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;session_id&quot;: session_id, <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">&quot;logged_in&quot;: session_id is not None</span>}
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 - Agent 若做网页版登录态，会话 id 放 Cookie 里随请求自动带上，接口用 Cookie() 读。
 - 用户偏好如主题、默认模型可存 Cookie，接口读出来决定默认行为。
 - 纯 API 调用（curl/程序）不带 Cookie，所以 /agent 本身别依赖 Cookie 才能工作。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -118,7 +114,7 @@ def me(<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);c
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 不写 Cookie() 会怎样？
    <details><summary>看答案</summary>

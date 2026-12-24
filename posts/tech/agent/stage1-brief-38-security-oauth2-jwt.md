@@ -57,7 +57,7 @@ summary: "JWT 解决上一节的伪造洞：token 里装着用户名和过期时
 - 使用 `scopes` 的高级用法
 - 小结
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -81,12 +81,12 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]) -&gt; 
 &nbsp;&nbsp;&nbsp;&nbsp;...
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 对外提供 `/agent` 时就该用这套：JWT 验签在依赖层完成，路由只管业务。
 密钥放 `.env`（和模型 Key 同级管理），token 过期 30 分钟，刷接口的脚本拿不到密钥就伪造不了。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -94,7 +94,7 @@ agent-starter 对外提供 `/agent` 时就该用这套：JWT 验签在依赖层�
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. JWT 的 payload 能放密码吗？为什么？
 2. 服务端为什么不用存 token 就能认人？

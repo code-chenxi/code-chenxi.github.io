@@ -31,10 +31,6 @@ summary: "JWT 解决上一节的伪造洞：token 里装着用户名和过期时
 
 </details>
 
-## 官方教程原文
-
-> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/security/oauth2-jwt/)。增补内容单独标注，不与官方混排。
-
 现在我们已经有了完整的安全流程，接下来用 JWT 令牌和安全的密码哈希，让应用真正安全起来。
 
 这些代码可以直接用于你的应用，你可以把密码哈希保存到数据库中，等等。
@@ -827,7 +823,7 @@ OAuth2 支持 “scopes”（作用域）。
 
 在**高级用户指南**中，你可以进一步了解如何使用 OAuth2 的 “scopes”，以遵循相同标准实现更细粒度的权限系统。带作用域的 OAuth2 是许多大型身份认证提供商（如 Facebook、Google、GitHub、Microsoft、X（Twitter）等）用来授权第三方应用代表其用户与其 API 交互的机制。
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -851,12 +847,12 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]) -&gt; 
 &nbsp;&nbsp;&nbsp;&nbsp;...
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 的完整认证落地方案到此齐了：`.env` 放 `SECRET_KEY` 与用户密码哈希，`/token` 登录签发 30 分钟 JWT，
 `/agent` 与会话接口用 `get_current_user` 依赖验签并查用户状态，`/health` 公开。后续加多用户时用户表进数据库（41 节），依赖链结构不变。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -864,7 +860,7 @@ agent-starter 的完整认证落地方案到此齐了：`.env` 放 `SECRET_KEY` 
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. JWT 三段分别是什么？
 2. 验签通过后为什么还要查库？

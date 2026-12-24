@@ -48,7 +48,7 @@ app = FastAPI()
 - 关于 `__name__ == "__main__"`
 - 使用你的调试器运行代码
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -67,12 +67,12 @@ async def agent(payload: dict):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;echo&quot;: text}
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 调试习惯：接口异常先看 detail 与 traceback；逻辑不对在工具执行处下断点看模型给的参数；
 复现后补一条回归测试进 tests/test_app.py。模型输出不稳定类问题靠日志记录原始输出，事后回放分析。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -80,7 +80,7 @@ agent-starter 调试习惯：接口异常先看 detail 与 traceback；逻辑不
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 422 响应先看哪里？
 2. breakpoint() 进 pdb 后常用命令？

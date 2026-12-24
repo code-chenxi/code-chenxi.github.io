@@ -57,7 +57,7 @@ OAuth2 规范要求使用“密码流”（也就是我们正在使用的流程�
 - 未激活用户
 - 小结
 
-## 代码标注图（增补）
+## 代码标注图
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -72,12 +72,12 @@ async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;access_token&quot;: form.username, &quot;token_type&quot;: &quot;bearer&quot;}
 </div>
 
-## 项目对照（agent-starter）（增补）
+## 项目对照（agent-starter）
 
 agent-starter 若先做个单用户版本自用，这套就够了：配置里放一个用户和密码哈希，
 `/token` 校验后发 token，`/agent` 带依赖。但 token 可伪造的洞必须在对外前用 38 节的 JWT 堵上。
 
-## 动手任务（增补）
+## 动手任务
 
 在 Windows 的 `main.py` 里做，做完再往下学：
 
@@ -85,7 +85,7 @@ agent-starter 若先做个单用户版本自用，这套就够了：配置里放
 2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
 3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
 
-## 一问一答（增补）
+## 一问一答
 
 1. 为什么库里只存密码哈希不存明文？
 2. 登录失败为什么不区分用户名错还是密码错？

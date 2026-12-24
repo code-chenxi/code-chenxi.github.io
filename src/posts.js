@@ -61,7 +61,7 @@ function extractToc(body) {
     const m = line.match(/^(#{1,6})\s+(.+)$/)
     if (!m) continue
     seq++
-    if (m[1].length === 2 || m[1].length === 3) {
+    if (m[1].length >= 2 && m[1].length <= 4) {
       toc.push({ id: 'h-' + seq, level: m[1].length, text: m[2].replace(/[*`]/g, '').trim() })
     }
   }
