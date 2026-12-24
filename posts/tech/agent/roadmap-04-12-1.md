@@ -1,7 +1,7 @@
 ---
 title: "12 周执行版评审与第 1 周清单"
 date: 2026-12-15
-category: 技术
+category: 学习路线
 tags: [Python, Agent, 学习路线]
 column: Python Agent 学习
 series: 学习路线

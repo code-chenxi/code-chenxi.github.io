@@ -1,7 +1,7 @@
 ---
 title: "日志 logging（清单 阶段4 04-logging）"
 date: 2026-12-18
-category: 技术
+category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
 series: 阶段4 · 部署与工程化（提炼版）

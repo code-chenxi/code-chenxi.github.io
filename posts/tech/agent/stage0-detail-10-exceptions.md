@@ -1,7 +1,7 @@
 ---
 title: "阶段 0-10 详细版：异常处理（清单 0.5）"
 date: 2026-12-18
-category: 技术
+category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）

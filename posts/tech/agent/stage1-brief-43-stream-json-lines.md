@@ -1,7 +1,7 @@
 ---
 title: "流式 JSON Lines：逐条推送结构化数据（清单 阶段1 43-stream-json-lines） ⭐"
 date: 2026-12-18
-category: 技术
+category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）

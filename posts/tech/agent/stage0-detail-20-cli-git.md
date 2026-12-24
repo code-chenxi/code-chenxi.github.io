@@ -1,7 +1,7 @@
 ---
 title: "阶段 0-20 详细版：命令行与 Git 基础（清单 0.15）"
 date: 2026-12-18
-category: 技术
+category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
 series: 阶段0 · Python基础（详细版）

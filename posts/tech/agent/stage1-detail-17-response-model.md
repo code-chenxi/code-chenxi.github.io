@@ -1,7 +1,7 @@
 ---
 title: "响应模型（清单 阶段1 17-response-model） ⭐（12 周计划必学）"
 date: 2026-12-18
-category: 技术
+category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（详细版）

@@ -1,7 +1,7 @@
 ---
 title: "手动部署（清单 阶段3 04-manually）"
 date: 2026-12-18
-category: 技术
+category: RAG与评估
 tags: [Python, Agent, RAG]
 column: Python Agent 学习
 series: 阶段3 · RAG与评估（提炼版）

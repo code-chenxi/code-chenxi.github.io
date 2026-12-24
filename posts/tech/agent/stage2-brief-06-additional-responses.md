@@ -1,7 +1,7 @@
 ---
 title: "额外响应定义（清单 阶段2 06-additional-responses）"
 date: 2026-12-18
-category: 技术
+category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
 series: 阶段2 · Agent进阶（提炼版）

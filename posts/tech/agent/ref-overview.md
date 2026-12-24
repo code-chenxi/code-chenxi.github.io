@@ -1,7 +1,7 @@
 ---
 title: "Windows 环境安装 FastAPI 及配套操作"
 date: 2026-12-16
-category: 技术
+category: 参考资料
 tags: [FastAPI, Python, 参考]
 column: Python Agent 学习
 series: 参考资料

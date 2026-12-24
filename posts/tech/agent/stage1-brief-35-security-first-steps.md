@@ -1,7 +1,7 @@
 ---
 title: "安全第一步：OAuth2 密码模式的骨架（清单 阶段1 35-security-first-steps）"
 date: 2026-12-18
-category: 技术
+category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
 series: 阶段1 · FastAPI与Agent入门（提炼版）

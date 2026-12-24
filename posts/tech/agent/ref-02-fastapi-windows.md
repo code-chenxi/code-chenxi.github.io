@@ -1,7 +1,7 @@
 ---
 title: "FastAPI 技能安装与排障（Windows / uv）"
 date: 2026-12-16
-category: 技术
+category: 参考资料
 tags: [FastAPI, Python, 参考]
 column: Python Agent 学习
 series: 参考资料
