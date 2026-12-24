@@ -1,16 +1,18 @@
 <script setup>
 import { posts, categories, tags, site } from '../../posts.js'
 import { t, term } from '../../i18n.js'
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import SocialIcon from '../common/SocialIcon.vue'
-const catOpen = ref(false)
-const shownCats = computed(() => catOpen.value ? categories : [...categories].sort((a,b)=>b.count-a.count).slice(0,6))
+const shownCats = computed(() => [...categories].sort((a,b)=>b.count-a.count))
 import AuthorAvatar from '../common/AuthorAvatar.vue'
 import Icon from '../common/Icon.vue'
+import MomentCard from '../common/MomentCard.vue'
+defineProps({ showMoments: { type: Boolean, default: false } })
 </script>
 
 <template>
   <aside class="front-sidebar">
+    <MomentCard v-if="showMoments" />
     <!-- 作者信息卡：沿用原站 FrontSidebar 的结构 -->
     <div class="sidebar-card author-card">
       <div class="author-card__avatar-wrap">
@@ -55,6 +57,11 @@ import Icon from '../common/Icon.vue'
       </div>
       <p class="notice-item">{{ t('noticeText') }}</p>
       <div class="notice-welcome">{{ t('noticeWelcome') }}</div>
+      <div class="notice-links">
+        <a href="#/music">🎵 {{ t('music') }}</a>
+        <a href="#/news">📰 {{ t('aiNews') }}</a>
+        <a href="#/moment">💭 {{ t('moment') }}</a>
+      </div>
     </div>
 
     <!-- 分类 -->
@@ -76,7 +83,7 @@ import Icon from '../common/Icon.vue'
         <span>{{ t('tags') }}</span>
       </div>
       <div class="tag-cloud">
-        <a v-for="t in tags" :key="t.name" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(t.name)}`">{{ term(t.name) }} · {{ t.count }}</a>
+        <a v-for="t in tags" :key="t.name" class="tag-chip violet" :href="`#/tag/${encodeURIComponent(t.name)}`">{{ term(t.name) }}<span class="tag-chip__count">{{ t.count }}</span></a>
       </div>
     </div>
   </aside>
@@ -118,6 +125,12 @@ import Icon from '../common/Icon.vue'
 .cat-count { font-size: 12px; background: var(--front-soft-bg); padding: 1px 8px; border-radius: 999px; color: var(--front-text-muted); }
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
 
+.notice-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.notice-links a { flex: 1; text-align: center; padding: 9px 6px; border-radius: 12px; font-size: 13px; font-weight: 800;
+  color: var(--front-text-secondary); background: var(--front-soft-bg); border: 1px solid var(--front-border-light);
+  text-decoration: none; white-space: nowrap; transition: all .2s; }
+.notice-links a:hover { color: var(--brand-primary); transform: translateY(-2px); }
+.tag-chip__count { margin-left: 6px; font-size: 11px; font-weight: 600; opacity: .62; }
 .notice-title { font-size: 17px; font-weight: 900; }
 .notice-welcome { margin-top: 14px; padding: 11px 14px; border-radius: 12px; text-align: center;
   font-size: 13.5px; font-weight: 800; color: #6d4ce0;
