@@ -31,20 +31,24 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/"
 - **⭐ 标记是本项目筛过的必学项**：非 ⭐ 先理解概念、用到再深挖，不必每节都落代码进仓库。
 - **查证以官网为准**：仓库里的离线副本只是备份，版本差异时以 fastapi.tiangolo.com 当前页面为准。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/)。
 
-```python
-from fastapi import FastAPI
+本教程将一步步向你展示如何使用 **FastAPI** 的绝大部分特性。
 
-app = FastAPI(title="Mock Agent")
+各个章节的内容循序渐进，但是又围绕着单独的主题，所以你可以直接跳转到某个章节以解决你的特定 API 需求。
 
-@app.get("/health")
-def health() -> dict:
-    return {"status": "ok"}
-# 启动后浏览器开 /docs 就能看到并试调这个接口
-```
+本教程同样可以作为将来的参考手册，所以你可以随时回到本教程并查阅你需要的内容。
+
+官方本节结构：
+
+- 运行代码
+- 安装 FastAPI
+- AI Agent 技能
+- 进阶用户指南
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -57,16 +61,22 @@ def health() -&gt; dict:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">return {&quot;status&quot;: &quot;ok&quot;}</span><br>
 # 启动后浏览器开 /docs 就能看到并试调这个接口
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">app = FastAPI(...)</b>：应用实例，title 会显示在 /docs 文档顶部。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">@app.get(&quot;/health&quot;)</b>：把函数绑到 GET /health，教程后面所有接口都这个套路。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">return dict</b>：返回 dict 自动转 JSON，/docs 里能直接试调看响应。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - agent-starter 的 app.py 已经能开 /docs：AgentRequest 的字段、/agent 的请求体结构都是自动生成的。
 - 学每一节时先在示例文件里试，再对照 app.py 看项目里对应写法在哪（如 Field 校验、HTTPException）。
 - 以后给 /agent 加参数时，先想「/docs 里会长什么样」，注解和描述写清楚，前端/调用方就少猜。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. /docs、/redoc、/openapi.json 分别是什么？
    <details><summary>看答案</summary>

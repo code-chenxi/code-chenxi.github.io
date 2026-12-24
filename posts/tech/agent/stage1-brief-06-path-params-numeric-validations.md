@@ -30,22 +30,29 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/path-params-numer
 - **浮点参数同样可限范围**：如 temperature 路径/查询参数 ge=0, le=2。
 - **范围校验不替代业务校验**：id>0 是格式层；id 对应的记录存不存在是业务层，要自己查后抛 404。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/path-params-numeric-validations/)。
 
-```python
-from typing import Annotated
-from fastapi import Path, Query
+与使用 `Query` 为查询参数声明更多的校验和元数据的方式相同，你也可以使用 `Path` 为路径参数声明相同类型的校验和元数据。
 
-@app.get("/calls/{call_id}")
-def get_call(call_id: Annotated[int, Path(gt=0, title="调用记录 ID")]):
-    return {"call_id": call_id}
+首先，从 `fastapi` 导入 `Path`，并导入 `Annotated`：
 
-@app.get("/calls")
-def list_calls(limit: Annotated[int, Query(ge=1, le=100)] = 10):
-    return {"limit": limit}
-```
+from fastapi import FastAPI, Path, Query
+
+官方本节结构：
+
+- 导入 `Path`
+- 声明元数据
+- 按需对参数排序
+- 按需对参数排序的技巧
+- 使用 `Annotated` 更好
+- 数值校验：大于等于
+- 数值校验：大于和小于等于
+- 数值校验：浮点数、大于和小于
+- 总结
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -60,16 +67,22 @@ def get_call(call_id: <span style="border:2.5px dashed #2563eb;background:rgba(3
 def list_calls(limit: <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">Annotated[int, Query(ge=1, le=100)] = 10</span>):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;limit&quot;: limit}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">Path(gt=0)</b>：路径参数数值校验：必须大于 0，title 会进 /docs 说明。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">Query(ge=1, le=100) = 10</b>：查询参数范围 1~100 且有默认值 10，超范围 422。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 以后 /calls/{call_id}、/sessions/{session_id} 都应加 Path(gt=0)，负数 id 直接 422 不进业务代码。
 - 历史列表 limit 用 Query(ge=1, le=100) 封顶，这是防滥用的基本功。
 - temperature 若做查询参数，ge=0/le=2 与 LLM 接口的合法范围对齐，非法值在自家接口就拦掉。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. Path(gt=0) 与 Path(ge=0) 区别？
    <details><summary>看答案</summary>

@@ -31,59 +31,109 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/"
 - **⭐ 标记是本项目筛过的必学项**：非 ⭐ 先理解概念、用到再深挖，不必每节都落代码进仓库。
 - **查证以官网为准**：仓库里的离线副本只是备份，版本差异时以 fastapi.tiangolo.com 当前页面为准。
 
-## 分段学
+## 官方教程原文
 
-### 教程的组织方式
+> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/)。增补内容单独标注，不与官方混排。
 
-官方教程按「先请求、后响应、再依赖与安全、最后数据库与部署衔接」的顺序排：路径/查询/请求体在前，响应模型、错误处理居中，依赖注入和安全靠后。
+本教程将一步步向你展示如何使用 **FastAPI** 的绝大部分特性。
 
-这种顺序意味着后面的章节默认你会前面的写法，例如依赖注入一节直接用请求体模型，不再解释 BaseModel。
+各个章节的内容循序渐进，但是又围绕着单独的主题，所以你可以直接跳转到某个章节以解决你的特定 API 需求。
 
-本清单阶段 1 的编号与官方教程顺序一一对应（00 是 async 与总览两个前置页），按编号学就不会跳步。
+本教程同样可以作为将来的参考手册，所以你可以随时回到本教程并查阅你需要的内容。
 
-### 自带文档三件套怎么用
+### 运行代码
 
-`/docs` 里每个接口可展开点 Try it out，填参数直接发请求，返回状态码和 JSON 都能看，省去先写 curl。
+所有代码片段都可以复制后直接使用（它们实际上是经过测试的 Python 文件）。
 
-参数校验失败时 /docs 会展示 422 的 detail 结构，正好用来理解 loc/msg/type 三个字段的含义。
+要运行任何示例，请将代码复制到 `main.py` 文件中，然后使用 `uv run` 启动 `fastapi dev`：
 
-`/openapi.json` 是给工具用的：生成客户端代码、导入 Postman/Apifox、给 LLM 当工具描述，都从它出发。
+```console
+$ <font color="#4E9A06">uv run fastapi</font> dev
 
-生产环境可关文档：`FastAPI(docs_url=None, redoc_url=None)`，但学习阶段务必开着。
+  <span style="background-color:#009485"><font color="#D3D7CF"> FastAPI </font></span>  Starting development server 🚀
 
-```python
-app = FastAPI(title='Mock Agent', version='0.1.0')
-# title/version 会显示在 /docs 顶部
+             Searching for package file structure from directories
+             with <font color="#3465A4">__init__.py</font> files
+             Importing from <font color="#75507B">/home/user/code/</font><font color="#AD7FA8">awesomeapp</font>
+
+   <span style="background-color:#007166"><font color="#D3D7CF"> module </font></span>  🐍 main.py
+
+     <span style="background-color:#007166"><font color="#D3D7CF"> code </font></span>  Importing the FastAPI app object from the module with
+             the following code:
+
+             <u style="text-decoration-style:solid">from </u><u style="text-decoration-style:solid"><b>main</b></u><u style="text-decoration-style:solid"> import </u><u style="text-decoration-style:solid"><b>app</b></u>
+
+      <span style="background-color:#007166"><font color="#D3D7CF"> app </font></span>  Using import string: <font color="#3465A4">main:app</font>
+
+   <span style="background-color:#007166"><font color="#D3D7CF"> server </font></span>  Server started at <font color="#729FCF"><u style="text-decoration-style:solid">http://127.0.0.1:8000</u></font>
+   <span style="background-color:#007166"><font color="#D3D7CF"> server </font></span>  Documentation at <font color="#729FCF"><u style="text-decoration-style:solid">http://127.0.0.1:8000/docs</u></font>
+
+      <span style="background-color:#007166"><font color="#D3D7CF"> tip </font></span>  Running in development mode, for production use:
+             <b>fastapi run</b>
+
+             Logs:
+
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Will watch for changes in these directories:
+             <b>[</b><font color="#4E9A06">&apos;/home/user/code/awesomeapp&apos;</font><b>]</b>
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Uvicorn running on <font color="#729FCF"><u style="text-decoration-style:solid">http://127.0.0.1:8000</u></font> <b>(</b>Press CTRL+C
+             to quit<b>)</b>
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Started reloader process <b>[</b><font color="#34E2E2"><b>383138</b></font><b>]</b> using WatchFiles
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Started server process <b>[</b><font color="#34E2E2"><b>383153</b></font><b>]</b>
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Waiting for application startup.
+     <span style="background-color:#007166"><font color="#D3D7CF"> INFO </font></span>  Application startup complete.
 ```
 
-### 学法建议（配合本仓库）
+**强烈建议**你在本地编写或复制代码，对其进行编辑并运行。
 
-每节先跑对应示例，改一个参数看报错，最后做自测题。
+在编辑器中使用 FastAPI 会真正地展现出它的优势：只需要编写很少的代码，所有的类型检查，代码补全等等。
 
-⭐ 节学完要能指出 agent-starter 里哪行代码用了它；指不出说明还没落到项目，回去对照 app.py。
+---
 
-非 ⭐ 节（如 Cookie 模型）先知道「有这回事、长什么样」，真用到时再回来细看，不阻塞主线。
+### 安装 FastAPI
 
-### 版本与查证
+第一步是设置你的项目并添加 FastAPI。
 
-FastAPI 迭代快，旧博客里的写法（如 `regex=` 参数）可能已被新版改名（`pattern=`），照抄报错时先查官网对应节。
+安装 [`uv`](https://docs.astral.sh/uv/getting-started/installation/)，然后创建一个项目并添加 FastAPI：
 
-本仓库学习环境 .venv-learning 里装的版本可用 `python -c "import fastapi; print(fastapi.__version__)"` 查看，示例都按该版本验证过。
+```console
+$ uv init awesome-project --bare
+$ cd awesome-project
+$ uv add "fastapi[standard]"
 
-### 完整示例
-
-示例中，它用 TestClient 自测并打印结果，核心片段：
-
-```python
-from fastapi import FastAPI
-
-app = FastAPI(title="Mock Agent")
-
-@app.get("/health")
-def health() -> dict:
-    return {"status": "ok"}
-# 启动后浏览器开 /docs 就能看到并试调这个接口
+---> 100%
 ```
+
+`uv add` 会在 `.venv` 中创建项目的虚拟环境，将 FastAPI 添加到 `pyproject.toml`，并创建 `uv.lock`，以便稍后可以安装相同的包版本。
+
+### AI Agent 技能
+
+FastAPI 为 AI coding agent 提供了一个官方 skill。它随包一起提供，因此它的指导会与你项目中安装的 FastAPI 版本保持一致，并在你更新 FastAPI 时随之更新。
+
+在你的项目中安装 FastAPI 后，你可以使用 [Library Skills](https://library-skills.io) 安装该 skill：
+
+```text
+uvx library-skills
+```
+
+> **注意**
+>
+> `uvx` 是 `uv tool run` 的别名。它会在一个临时、隔离的环境中运行 Library Skills，同时 Library Skills 会扫描你项目中安装的包。
+
+该 skill 与 Codex、Claude Code、Cursor、GitHub Copilot、Gemini CLI、Pi、OpenCode 以及大多数其他 coding agent 兼容。对于 Claude Code，当被询问要将该 skill 安装到哪里时，选择 `.claude/skills`。
+
+更多详情请参阅[使用 AI 开发](https://fastapi.tiangolo.com/zh/ai-development/)。
+
+### 进阶用户指南
+
+在本**教程-用户指南**之后，你可以阅读**进阶用户指南**。
+
+**进阶用户指南**以本教程为基础，使用相同的概念，并教授一些额外的特性。
+
+但是你应该先阅读**教程-用户指南**（即你现在正在阅读的内容）。
+
+教程经过精心设计，使你可以仅通过**教程-用户指南**来开发一个完整的应用程序，然后根据你的需要，使用**进阶用户指南**中的一些其他概念，以不同的方式来扩展它。
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -96,23 +146,22 @@ def health() -&gt; dict:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">return {&quot;status&quot;: &quot;ok&quot;}</span><br>
 # 启动后浏览器开 /docs 就能看到并试调这个接口
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">app = FastAPI(...)</b>：应用实例，title 会显示在 /docs 文档顶部。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">@app.get(&quot;/health&quot;)</b>：把函数绑到 GET /health，教程后面所有接口都这个套路。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">return dict</b>：返回 dict 自动转 JSON，/docs 里能直接试调看响应。</span></div></div>
-</div>
 
-### 常见坑
-
-- 跳过类型注解直接学，教程代码看不懂为什么这样写。
-- 只看不跑：校验类章节不亲手触发 422，很难记住 detail 结构。
-- 拿旧博客代码对照新版官网，参数名对不上还以为自己写错。
-- 把 /docs 当摆设——它其实是最快的接口调试工具。
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - agent-starter 的 app.py 已经能开 /docs：AgentRequest 的字段、/agent 的请求体结构都是自动生成的。
 - 学每一节时先在示例文件里试，再对照 app.py 看项目里对应写法在哪（如 Field 校验、HTTPException）。
 - 以后给 /agent 加参数时，先想「/docs 里会长什么样」，注解和描述写清楚，前端/调用方就少猜。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. /docs、/redoc、/openapi.json 分别是什么？
    <details><summary>看答案</summary>
