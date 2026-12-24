@@ -63,7 +63,7 @@ watch([volume, muted], () => { if (audio.value) { audio.value.volume = volume.va
 async function loadLyrics(id) {
   lyrics.value = []
   try {
-    const r = await fetch(`https://api.zxki.cn/api/wyy?server=netease&type=lrc&id=${id}`)
+    const r = await fetch(`https://api.injahow.cn/meting/?server=netease&type=lrc&id=${id}`)
     const text = await r.text()
     lyrics.value = text.split('\n').map((line) => {
       const m = line.match(/\[(\d+):([\d.]+)\](.*)/)
@@ -72,6 +72,31 @@ async function loadLyrics(id) {
   } catch { lyrics.value = [] }
 }
 
+let sourceIdx = 0
+async function loadSource(tr) {
+  const a = audio.value
+  if (sourceIdx === 0) {
+    a.src = `https://api.injahow.cn/meting/?server=netease&type=url&id=${tr.id}`
+  } else {
+    try {
+      const r = await fetch(`https://music-api.gdstudio.xyz/api.php?types=url&source=netease&id=${tr.id}&br=320`)
+      const d = await r.json()
+      if (!d.url) throw new Error('no url')
+      a.src = d.url
+    } catch { playing.value = false; return }
+  }
+  a.onerror = () => { if (sourceIdx === 0) { sourceIdx = 1; loadSource(tr) } }
+  a.play().then(() => { playing.value = true }).catch(() => { playing.value = false })
+}
+function onMeta() {
+  const a = audio.value
+  duration.value = a.duration || duration.value
+  const expect = cur.value?.duration || 0
+  if (sourceIdx === 0 && expect > 90 && a.duration && a.duration < expect * 0.6) {
+    sourceIdx = 1
+    if (cur.value) loadSource(cur.value)
+  }
+}
 function play(i) {
   if (current.value === i) { toggle(); return }
   current.value = i
@@ -81,10 +106,9 @@ function play(i) {
   loadLyrics(tr.id)
   const a = audio.value
   a.volume = volume.value; a.muted = muted.value
-  // 酷酷 Meting 整首源，失败回退 injahow
-  a.src = `https://api.zxki.cn/api/wyy?server=netease&type=url&id=${tr.id}`
-  a.onerror = () => { a.onerror = null; a.src = `https://api.injahow.cn/meting/?server=netease&type=url&id=${tr.id}`; a.play().catch(() => {}) }
-  a.play().then(() => { playing.value = true }).catch(() => { playing.value = false })
+  // injahow Meting 主源（实测整首），GDStudio 兜底；试听时长自动切源
+  sourceIdx = 0
+  loadSource(tr)
 }
 function toggle() {
   const a = audio.value
@@ -247,7 +271,7 @@ function setList(i) {
       <button class="float-btn" title="切换歌单" @click="cycleList">🔁</button>
     </div>
     <audio ref="audio" @timeupdate="progress = audio.currentTime"
-      @loadedmetadata="duration = audio.duration || duration"
+      @loadedmetadata="onMeta"
       @ended="onEnded" @pause="playing = false" @play="playing = true"></audio>
   </div>
 </template>
