@@ -30,55 +30,128 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 - **`frozenset` / `set`**：集合字段去重（第10节）；**`Path`** 类型可表示文件路径（注意与 fastapi.Path 撞名，导入时改名）。
 - **这些类型在路径/查询/请求体/响应里通用**，规则一致，学会一处处处可用。
 
-## 分段学
+## 官方教程原文
 
-### 时间类类型
+> 以下正文完整采用 FastAPI 官方中文教程对应页，顺序、文字、代码、提示与图片以官方为准。来源：[FastAPI 官方文档（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/extra-data-types/)。增补内容单独标注，不与官方混排。
 
-datetime 带时区信息时保留 tzinfo；不带时区是 naive 时间，跨系统传输建议统一带时区（UTC）。
+到目前为止，你一直在使用常见的数据类型，如:
 
-date 只到天、time 只到时刻，选粒度匹配业务，别全用 datetime 硬凑。
+- `int`
+- `float`
+- `str`
+- `bool`
 
-timedelta 序列化为秒数（float）或 ISO 时长，取决于配置；读文档确认调用方预期。
+但是你也可以使用更复杂的数据类型。
 
-### 标识与数值类
+你仍然会拥有现在已经看到的相同的特性:
 
-UUID 字段在路径参数里同样可用：`/calls/{call_id}` 标 UUID，格式不对直接 422，连数据库都不用查。
+- 很棒的编辑器支持。
+- 传入请求的数据转换。
+- 响应数据转换。
+- 数据验证。
+- 自动注解和文档。
 
-Decimal 从字符串解析最精确；传 JSON 数字会先经 float 可能引入误差，金额接口约定传字符串。
+### 其他数据类型
 
-大整数超出 JS 安全范围时，前端会丢精度，这类 id 用字符串传输（UUID 天然是字符串）。
+下面是一些你可以使用的其他数据类型:
+
+- `UUID`:
+  - 一种标准的 "通用唯一标识符" ，在许多数据库和系统中用作ID。
+  - 在请求和响应中将以 `str` 表示。
+- `datetime.datetime`:
+  - 一个 Python `datetime.datetime`.
+  - 在请求和响应中将表示为 ISO 8601 格式的 `str` ，比如: `2008-09-15T15:53:00+05:00`.
+- `datetime.date`:
+  - Python `datetime.date`.
+  - 在请求和响应中将表示为 ISO 8601 格式的 `str` ，比如: `2008-09-15`.
+- `datetime.time`:
+  - 一个 Python `datetime.time`.
+  - 在请求和响应中将表示为 ISO 8601 格式的 `str` ，比如: `14:23:55.003`.
+- `datetime.timedelta`:
+  - 一个 Python `datetime.timedelta`.
+  - 在请求和响应中将表示为 `float` 代表总秒数。
+  - Pydantic 也允许将其表示为 "ISO 8601 时间差异编码", [查看文档了解更多信息](https://pydantic.dev/docs/validation/latest/concepts/serialization/#custom-serializers)。
+- `frozenset`:
+  - 在请求和响应中，作为 `set` 对待：
+    - 在请求中，列表将被读取，消除重复，并将其转换为一个 `set`。
+    - 在响应中 `set` 将被转换为 `list` 。
+    - 产生的模式将指定那些 `set` 的值是唯一的 (使用 JSON Schema 的 `uniqueItems`)。
+- `bytes`:
+  - 标准的 Python `bytes`。
+  - 在请求和响应中被当作 `str` 处理。
+  - 生成的模式将指定这个 `str` 是 `binary` "格式"。
+- `Decimal`:
+  - 标准的 Python `Decimal`。
+  - 在请求和响应中被当做 `float` 一样处理。
+- 你可以在这里检查所有有效的 Pydantic 数据类型: [Pydantic 数据类型](https://pydantic.dev/docs/validation/latest/concepts/types/)。
+
+### 例子
+
+下面是一个*路径操作*的示例，其中的参数使用了上面的一些类型。
 
 ```python
-@app.get('/calls/{call_id}')
-def get_call(call_id: UUID): ...  # 格式非法直接 422
-```
-
-### 字节与集合类
-
-bytes 字段在 JSON 里是字符串（按 utf-8 编码），适合小段文本型字节；真二进制走 multipart 上传。
-
-set/frozenset 去重且无序；需要保序去重自己在 validator 里处理。
-
-类型选得越精确，校验越靠前：能在声明层挡掉的非法数据，不要拖到业务层。
-
-### 完整示例
-
-示例中，它用 TestClient 自测并打印结果，核心片段：
-
-```python
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
+from typing import Annotated
 from uuid import UUID
-from pydantic import BaseModel
 
-class CallRecord(BaseModel):
-    call_id: UUID
-    started_at: datetime
-    timeout: timedelta = timedelta(seconds=30)
+from fastapi import Body, FastAPI
 
-@app.post("/calls")
-def create(rec: CallRecord):
-    return {"call_id": str(rec.call_id), "started_at": rec.started_at.isoformat()}
+app = FastAPI()
+
+@app.put("/items/{item_id}")
+async def read_items(
+    item_id: UUID,
+    start_datetime: Annotated[datetime, Body()],
+    end_datetime: Annotated[datetime, Body()],
+    process_after: Annotated[timedelta, Body()],
+    repeat_at: Annotated[time | None, Body()] = None,
+):
+    start_process = start_datetime + process_after
+    duration = end_datetime - start_process
+    return {
+        "item_id": item_id,
+        "start_datetime": start_datetime,
+        "end_datetime": end_datetime,
+        "process_after": process_after,
+        "repeat_at": repeat_at,
+        "start_process": start_process,
+        "duration": duration,
+    }
 ```
+
+注意，函数内的参数有原生的数据类型，你可以，例如，执行正常的日期操作，如:
+
+```python
+from datetime import datetime, time, timedelta
+from typing import Annotated
+from uuid import UUID
+
+from fastapi import Body, FastAPI
+
+app = FastAPI()
+
+@app.put("/items/{item_id}")
+async def read_items(
+    item_id: UUID,
+    start_datetime: Annotated[datetime, Body()],
+    end_datetime: Annotated[datetime, Body()],
+    process_after: Annotated[timedelta, Body()],
+    repeat_at: Annotated[time | None, Body()] = None,
+):
+    start_process = start_datetime + process_after
+    duration = end_datetime - start_process
+    return {
+        "item_id": item_id,
+        "start_datetime": start_datetime,
+        "end_datetime": end_datetime,
+        "process_after": process_after,
+        "repeat_at": repeat_at,
+        "start_process": start_process,
+        "duration": duration,
+    }
+```
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -95,23 +168,22 @@ class CallRecord(BaseModel):<br>
 def create(rec: CallRecord):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;call_id&quot;: str(rec.call_id), &quot;started_at&quot;: <span style="border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);color:#ea580c;border-radius:7px;padding:2px 6px;font-weight:700">rec.started_at.isoformat()</span>}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">call_id: UUID</b>：UUID 类型自动校验格式，传非法字符串 422。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">started_at: datetime</b>：ISO 时间字符串自动解析成 datetime 对象。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">timedelta</b>：时长类型：请求里传秒数或 ISO 时长，拿到 timedelta。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">isoformat()</b>：输出时转回 ISO 字符串，保证 JSON 可序列化。</span></div></div>
-</div>
 
-### 常见坑
-
-- datetime 不带时区跨系统对时出错。
-- 金额用 float 算出 0.30000000004。
-- bytes 字段传大文件把 JSON 撑爆。
-- pathlib.Path 与 fastapi.Path 撞名导入混淆。
-
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 调用记录 id 用 UUID、开始时间用 datetime、LLM 超时用 timedelta，都是这一节的直接应用。
 - 会话过期时间、token 有效期用 timedelta 表达，比裸 int 秒数自带单位、不易误读。
 - 以后算费用/额度用 Decimal，避免 float 的 0.1+0.2 精度坑。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. datetime 字段传什么格式？
    <details><summary>看答案</summary>

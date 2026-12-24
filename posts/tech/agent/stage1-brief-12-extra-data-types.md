@@ -30,24 +30,22 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 - **`frozenset` / `set`**：集合字段去重（第10节）；**`Path`** 类型可表示文件路径（注意与 fastapi.Path 撞名，导入时改名）。
 - **这些类型在路径/查询/请求体/响应里通用**，规则一致，学会一处处处可用。
 
-## 分段学
+## 官方要点提炼
 
-### 看图学示例
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/extra-data-types/)。
 
-```python
-from datetime import datetime, timedelta
-from uuid import UUID
-from pydantic import BaseModel
+到目前为止，你一直在使用常见的数据类型，如:
 
-class CallRecord(BaseModel):
-    call_id: UUID
-    started_at: datetime
-    timeout: timedelta = timedelta(seconds=30)
+但是你也可以使用更复杂的数据类型。
 
-@app.post("/calls")
-def create(rec: CallRecord):
-    return {"call_id": str(rec.call_id), "started_at": rec.started_at.isoformat()}
-```
+你仍然会拥有现在已经看到的相同的特性:
+
+官方本节结构：
+
+- 其他数据类型
+- 例子
+
+## 代码标注图（增补）
 
 <div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
 <div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
@@ -64,16 +62,22 @@ class CallRecord(BaseModel):<br>
 def create(rec: CallRecord):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;return {&quot;call_id&quot;: str(rec.call_id), &quot;started_at&quot;: <span style="border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);color:#ea580c;border-radius:7px;padding:2px 6px;font-weight:700">rec.started_at.isoformat()</span>}
 </div>
-<div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">call_id: UUID</b>：UUID 类型自动校验格式，传非法字符串 422。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">started_at: datetime</b>：ISO 时间字符串自动解析成 datetime 对象。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">timedelta</b>：时长类型：请求里传秒数或 ISO 时长，拿到 timedelta。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">isoformat()</b>：输出时转回 ISO 字符串，保证 JSON 可序列化。</span></div></div>
-</div>
 
-## 项目对照（agent-starter）
+## 项目对照（agent-starter）（增补）
 
 - 调用记录 id 用 UUID、开始时间用 datetime、LLM 超时用 timedelta，都是这一节的直接应用。
 - 会话过期时间、token 有效期用 timedelta 表达，比裸 int 秒数自带单位、不易误读。
 - 以后算费用/额度用 Decimal，避免 float 的 0.1+0.2 精度坑。
 
-## 一问一答
+## 动手任务（增补）
+
+在 Windows 的 `main.py` 里做，做完再往下学：
+
+1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
+2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
+3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
+
+## 一问一答（增补）
 
 1. datetime 字段传什么格式？
    <details><summary>看答案</summary>
