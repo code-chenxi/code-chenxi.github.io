@@ -123,6 +123,7 @@ onMounted(() => { loadHotSearch(); loadMoments() })
 
     <!-- 说说 -->
     <div v-else-if="kind === 'moment'" class="moment-list">
+      <div v-if="!moments.length" class="empty-tip moment-empty-tip">💭 {{ t('momentEmpty') }}</div>
       <div v-for="m in pagedMoments" :key="m.date + m.content" class="moment-card">
         <div class="moment-card__head">
           <AuthorAvatar :size="34" :radius="10" />

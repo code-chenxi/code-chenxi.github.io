@@ -13,6 +13,7 @@ let timer = null
 function go(i) { cur.value = i; expanded.value = false; restart() }
 function restart() {
   clearInterval(timer)
+  if (latestMoments.value.length < 2) return
   timer = setInterval(() => { if (!expanded.value) cur.value = (cur.value + 1) % latestMoments.value.length }, 5000)
 }
 onMounted(() => { loadMoments(); restart() })
@@ -22,7 +23,11 @@ onUnmounted(() => clearInterval(timer))
 <template>
   <div class="sidebar-card moment-card">
     <div class="sidebar-card__title"><span>💭</span><span>{{ t('moment') }}</span></div>
-    <a href="#/moment" class="moment-slide" :key="cur">
+    <div v-if="!latestMoments.length" class="moment-empty">
+      <span class="moment-empty__icon">💭</span>
+      <span>{{ t('momentEmpty') }}</span>
+    </div>
+    <a v-else href="#/moment" class="moment-slide" :key="cur">
       <span class="moment-slide__head">
         <AuthorAvatar :size="30" :radius="9" />
         <span class="moment-slide__meta">{{ latestMoments[cur].datetime || latestMoments[cur].date }}<span v-if="latestMoments[cur].location"> · 📍{{ lang === 'en' ? (latestMoments[cur].locationEn || latestMoments[cur].location) : latestMoments[cur].location }}</span></span>
@@ -41,7 +46,7 @@ onUnmounted(() => clearInterval(timer))
         <img v-for="(img, i) in latestMoments[cur].images" :key="i" loading="lazy" decoding="async" :src="img" alt="" />
       </span>
     </a>
-    <div class="moment-card__foot">
+    <div v-if="latestMoments.length" class="moment-card__foot">
       <div class="moment-dots">
         <button v-for="(m, i) in latestMoments" :key="i" :class="{ active: i === cur }" @click="go(i)" :aria-label="'moment ' + (i + 1)"></button>
       </div>
@@ -51,6 +56,10 @@ onUnmounted(() => clearInterval(timer))
 </template>
 
 <style scoped>
+.moment-empty { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: var(--front-text-muted); font-size: 14px; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(91,108,255,.10), rgba(138,92,246,.10) 55%, rgba(255,154,98,.12)); }
+.moment-empty__icon { font-size: 34px; opacity: .72; }
 .moment-slide { display: flex; flex-direction: column; gap: 10px; text-decoration: none; animation: moment-in .45s ease both; }
 @keyframes moment-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
 .moment-slide__head { display: flex; align-items: center; gap: 10px; }

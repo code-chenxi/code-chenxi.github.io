@@ -12,7 +12,6 @@ export async function loadMoments() {
     const r = await fetch('/moments.json')
     const data = await r.json()
     const list = (data.list || []).filter((m) => m.content)
-    if (!list.length) return
     momentsState.value = [...list].sort((a, b) =>
       ((b.datetime || b.date) || '').localeCompare((a.datetime || a.date) || ''))
   } catch { /* 兜底本地数据 */ }
