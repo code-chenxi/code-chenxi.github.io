@@ -549,7 +549,6 @@ html[lang='en'] .logo-text { font-size: 16px; gap: 7px; }
 html[lang='en'] .front-header__actions { gap: 4px; flex-shrink: 0; }
 html[lang='en'] .icon-btn { width: 36px; height: 36px; }
 html[lang='en'] .lang-btn { padding: 0 8px; }
-html[lang='en'] .front-header__actions .nav-weather { display: none; }
 @media (max-width: 1240px) {
   html[lang='en'] .front-header__nav { display: none; }
   html[lang='en'] .menu-btn { display: inline-flex; }

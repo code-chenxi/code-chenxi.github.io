@@ -6,6 +6,8 @@ import { t, lang } from '../../i18n.js'
 // 浏览器直连会被拦，故失败时自动切 Open-Meteo（免 key、支持跨域）保证可用。
 // IP：先试酷酷API ipdz/ipdw，同样受 CORS 限制，失败切 ipify/ipapi。
 const cities = ['上海', '北京', '广州', '深圳', '杭州', '南京', '成都', '武汉', '西安', '重庆']
+const CITY_EN = { '上海': 'Shanghai', '北京': 'Beijing', '广州': 'Guangzhou', '深圳': 'Shenzhen', '杭州': 'Hangzhou', '南京': 'Nanjing', '成都': 'Chengdu', '武汉': 'Wuhan', '西安': "Xi'an", '重庆': 'Chongqing' }
+const cityLabel = () => (lang.value === 'en' ? (CITY_EN[city.value] || city.value) : city.value)
 const city = ref(localStorage.getItem('blog-weather-city') || '上海')
 const custom = ref('')
 const days = ref([])
@@ -97,15 +99,14 @@ onUnmounted(() => removeEventListener('click', onDocClick))
 <template>
   <div ref="rootEl" class="nav-weather">
     <button class="nav-weather__btn" @click="open = !open">
-      <span v-if="days.length">{{ days[0].icon }} {{ city }} {{ days[0].temp }}</span>
-      <span v-else>🌤️ {{ city }}</span>
-      <span v-if="ipLoc" class="nav-weather__ip">📍 {{ ipLoc.split(' ')[0] }}</span>
+      <span v-if="days.length">{{ days[0].icon }} {{ cityLabel() }} {{ days[0].temp }}</span>
+      <span v-else>🌤️ {{ cityLabel() }}</span>
       <i class="nav-caret">▾</i>
     </button>
     <div v-if="open" class="nav-weather__pop">
       <div class="weather-head">
         <span class="weather-title">🌤️ {{ t('weather') }}</span>
-        <span class="weather-city-now">📍 {{ city }}</span>
+        <span class="weather-city-now">📍 {{ cityLabel() }}</span>
       </div>
       <div class="city-grid">
         <button v-for="c in cities" :key="c" class="city-pill" :class="{ active: city === c }" @click="pickCity(c)">{{ c }}</button>

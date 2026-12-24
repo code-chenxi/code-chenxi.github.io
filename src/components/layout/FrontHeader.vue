@@ -96,7 +96,7 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
 <style scoped>
 .front-header { position: sticky; top: 12px; z-index: 100; padding: 0 var(--sp-6); }
 .front-header__inner {
-  max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-4);
+  max-width: 1460px; margin: 0 auto; padding: 0 var(--sp-4);
   display: flex; align-items: center; height: var(--header-h);
   background: var(--front-header-bg); backdrop-filter: blur(18px) saturate(1.5);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
@@ -110,9 +110,9 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
   width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #5b6cff, #8a5cf6);
   color: #fff; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.front-header__nav { display: flex; align-items: center; flex: 1; min-width: 0; justify-content: center; margin-left: 28px; gap: 2px; }
+.front-header__nav { display: flex; align-items: center; flex: 1; min-width: 0; justify-content: center; margin-left: 18px; gap: 0; }
 .nav-item {
-  padding: 8px 13px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--front-text-secondary);
+  padding: 8px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--front-text-secondary);
   transition: all 0.2s; white-space: nowrap;
 }
 .nav-item:hover { background: var(--front-hover-bg); color: var(--brand-primary); transform: translateY(-1px); }
