@@ -126,6 +126,7 @@ function setList(i) {
     <div class="music-veil"></div>
     <div class="music-inner">
       <div class="music-head">
+        <a class="back-blog" href="#/">← {{ t('backHome') }}</a>
         <span class="music-head__eyebrow">MUSIC HALL</span>
         <h1 class="music-head__title">🎵 {{ t('music') }}</h1>
         <p class="music-head__desc">{{ t('musicDesc') }}<span v-if="totalTracks"> · {{ playlists.length }} {{ t('playlistsUnit') }} / {{ totalTracks }} {{ t('tracksUnit') }}</span></p>
@@ -246,13 +247,18 @@ function setList(i) {
 </template>
 
 <style scoped>
-.music-page { position: relative; border-radius: 28px; overflow: hidden; isolation: isolate;
-  border: 1px solid rgba(168,140,255,.35); box-shadow: 0 30px 70px rgba(20,14,60,.45); padding: 34px 30px 24px; }
+.music-page { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; isolation: isolate;
+  padding: 30px clamp(16px, 3vw, 44px) 26px; box-sizing: border-box; }
+.back-blog { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; padding: 9px 18px;
+  border-radius: 999px; color: #fff; font-size: 14px; font-weight: 800; text-decoration: none;
+  background: linear-gradient(135deg, #5b6cff, #a855f7, #ff9a62); box-shadow: 0 12px 28px rgba(124,92,246,.45);
+  transition: transform .2s ease; }
+.back-blog:hover { transform: translateY(-2px); }
 .music-bg { position: absolute; inset: -40px; z-index: -2; background: url('/cover-bg.jpg') center/cover no-repeat;
   filter: blur(34px) saturate(1.25); transform: scale(1.08); transition: background-image .6s ease; }
 .music-veil { position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(155deg, rgba(16,14,44,.84), rgba(58,28,92,.78) 55%, rgba(120,52,40,.68)); }
-.music-head { color: #fff; margin-bottom: 22px; }
+.music-head { color: #fff; margin-bottom: 22px; display: flex; flex-direction: column; align-items: flex-start; }
 .music-head__eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .28em;
   background: linear-gradient(90deg, #a5b0ff, #ffb38a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .music-head__title { margin: 6px 0 4px; font-size: clamp(30px, 4vw, 42px); font-weight: 900; }
