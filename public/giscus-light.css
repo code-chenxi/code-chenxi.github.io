@@ -13,3 +13,11 @@ main { font-family: 'JetBrains Mono','Maple Mono CN','PingFang SC','Microsoft Ya
 .gsc-comment-author a, a { color: #6d4ce0; }
 .gsc-reactions-button { border-radius: 999px !important; }
 img.gsc-comment-author-avatar, .gsc-comment-author-avatar img { border-radius: 12px !important; }
+
+/* Reactions layout: left-aligned row with count, not lonely centered */
+.gsc-reactions { display: flex !important; align-items: center; gap: 10px; text-align: left !important; margin: 4px 0 14px; }
+.gsc-reactions-count { font-weight: 800; font-size: 14px; }
+.gsc-reactions-menu { display: inline-flex !important; }
+.gsc-reactions-button { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; }
+.gsc-social-reaction-summary-item { border-radius: 999px !important; padding: 2px 10px !important; }
+.gsc-header { display: flex; align-items: center; justify-content: space-between; }

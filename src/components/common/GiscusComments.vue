@@ -13,7 +13,7 @@ const box = ref(null)
 const themeUrl = () =>
   'https://code-chenxi.github.io/giscus-' +
   (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light') +
-  '.css?v=20261224b'
+  '.css?v=20261224c'
 let observer = null
 onMounted(() => {
   const s = document.createElement('script')
@@ -28,7 +28,7 @@ onMounted(() => {
     'data-mapping': 'specific',
     'data-term': props.term,
     'data-strict': '0',
-    'data-reactions-enabled': '0',
+    'data-reactions-enabled': '1',
     'data-emit-metadata': '0',
     'data-input-position': 'top',
     'data-theme': themeUrl(),

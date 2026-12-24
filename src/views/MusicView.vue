@@ -574,19 +574,25 @@ function setList(i) {
 @media (max-width: 820px) { .float-btns { bottom: 210px; }
 }
 
-/* ===== 播放栏按钮统一 + 音量 ===== */
-.pb-controls { align-items: center; gap: 10px; }
-.pb-btn { width: 44px; height: 44px; flex: none; }
-.pb-btn .ic { width: 22px; height: 22px; }
-.pb-btn.play { width: 52px; height: 52px; }
-.pb-btn.play .ic { width: 25px; height: 25px; }
-.pb-btn.small { width: 40px; height: 40px; }
-.pb-btn.small .ic { width: 21px; height: 21px; }
-.float-btn { width: 48px; height: 48px; }
-.float-btn .ic { width: 22px; height: 22px; }
+/* ===== 播放栏按钮统一 + 音量（整体缩小一档） ===== */
+.pb-controls { align-items: center; gap: 6px; }
+.pb-btn { width: 38px; height: 38px; flex: none; }
+.pb-btn .ic { width: 19px; height: 19px; }
+.pb-btn.play { width: 44px; height: 44px; }
+.pb-btn.play .ic { width: 22px; height: 22px; }
+.pb-btn.small { width: 34px; height: 34px; }
+.pb-btn.small .ic { width: 18px; height: 18px; }
+.float-btns { gap: 10px; }
+.float-btn { width: 40px; height: 40px; }
+.float-btn .ic { width: 19px; height: 19px; }
+.pb { padding: 10px 0 8px; }
+.pb-cover { width: 46px; height: 46px; }
 @media (max-width: 820px) {
-  .pb-btn { width: 42px; height: 42px; }
-  .pb-btn.play { width: 50px; height: 50px; }
+  .pb-btn { width: 36px; height: 36px; }
+  .pb-btn .ic { width: 18px; height: 18px; }
+  .pb-btn.play { width: 42px; height: 42px; }
+  .pb-btn.play .ic { width: 21px; height: 21px; }
+  .float-btn { width: 38px; height: 38px; }
 }
 
 .player-bar-wrap { left: 0; right: 0; transform: none; bottom: 0; width: 100%;

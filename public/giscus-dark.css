@@ -25,3 +25,11 @@ main, .gsc-comments-count, .gsc-reactions-count, .gsc-reactions-menu,
 .gsc-reactions-button { color: #f0efff !important; background: #241f4a !important; border-color: rgba(167,139,250,.45) !important; }
 .gsc-comment-box-tabs button { background: transparent !important; color: #c4bfe8 !important; border-color: rgba(167,139,250,.4) !important; }
 .gsc-comment-box-tabs button[aria-selected="true"] { background: #241f4a !important; color: #fff !important; }
+
+/* Reactions layout: left-aligned row with count, not lonely centered */
+.gsc-reactions { display: flex !important; align-items: center; gap: 10px; text-align: left !important; margin: 4px 0 14px; }
+.gsc-reactions-count { font-weight: 800; font-size: 14px; }
+.gsc-reactions-menu { display: inline-flex !important; }
+.gsc-reactions-button { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; }
+.gsc-social-reaction-summary-item { border-radius: 999px !important; padding: 2px 10px !important; }
+.gsc-header { display: flex; align-items: center; justify-content: space-between; }
