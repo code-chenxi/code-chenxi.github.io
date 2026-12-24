@@ -1,5 +1,5 @@
 ---
-title: "异步入门 async/await（清单 阶段1 00-async） ⭐（12 周计划必学）"
+title: "异步入门 async/await ⭐（12 周计划必学）"
 date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
@@ -10,7 +10,7 @@ slug: stage1-detail-00-async
 summary: "官方链接：https://fastapi.tiangolo.com/async/"
 ---
 
-官方链接：https://fastapi.tiangolo.com/async/
+<small>清单：<a href="https://code-chenxi.github.io/agent-starter/docs/learning/fastapi-prerequisites.html">阶段1 00-async</a> · 官方：<a href="https://fastapi.tiangolo.com/async/">https://fastapi.tiangolo.com/async/</a></small>
 
 FastAPI 路径操作可以写普通 `def`，也可以写 `async def`。选哪种不看潮流，看函数体里等待的是什么：等网络/数据库用 async，跑阻塞代码用 def。
 
@@ -32,7 +32,9 @@ FastAPI 路径操作可以写普通 `def`，也可以写 `async def`。选哪种
 - **判断口诀**：要 `await` 别的库就 `async def`；只有同步阻塞调用就 `def`；两者都不沾（纯计算小逻辑）随便，`def` 更简单。
 - **CPU 密集计算 async 帮不上忙**：事件循环是单线程协作式，算得久照样堵；这类活要放线程池/进程池或后台任务。
 
-## 协程、await 与事件循环
+## 分段学
+
+### 协程、await 与事件循环
 
 协程可以理解为「能暂停的函数」：执行到 `await` 时若对方还没好，它把执行权交还事件循环，自己挂起；对方就绪后事件循环再把它唤醒继续跑。
 
@@ -42,7 +44,7 @@ FastAPI 路径操作可以写普通 `def`，也可以写 `async def`。选哪种
 
 忘记 await 是新手第一坑：`fake_llm('A', 1)` 写了却没 await，代码不报错（只有警告），结果还是个协程对象，返回给前端会序列化失败。
 
-## FastAPI 怎么处理 def 与 async def
+### FastAPI 怎么处理 def 与 async def
 
 路径操作写 `async def`：FastAPI 直接在事件循环里 await 它，你负责保证里面不阻塞。
 
@@ -52,7 +54,7 @@ FastAPI 路径操作可以写普通 `def`，也可以写 `async def`。选哪种
 
 这和 Spring 的对照：Spring MVC 默认一请求一线程（类似 def 进线程池）；WebFlux 是事件循环模型（类似 async def），阻塞调用同样是禁忌。
 
-## 并发等待：gather 的正确用法
+### 并发等待：gather 的正确用法
 
 Agent 场景常要同时查多个工具或同时问多个模型：串行 await 三次各 1 秒就是 3 秒，gather 并发约 1 秒。
 
@@ -65,7 +67,7 @@ a, b = await asyncio.gather(call_tool('calc'), call_tool('search'))
 # 两个工具同时等，总耗时 ≈ max(两者)，不是相加
 ```
 
-## 阻塞代码混进 async 的补救
+### 阻塞代码混进 async 的补救
 
 手头只有同步库时，用 `from fastapi.concurrency import run_in_threadpool` 把同步函数丢进线程池再 await，事件循环不被堵。
 
@@ -78,7 +80,7 @@ from fastapi.concurrency import run_in_threadpool
 result = await run_in_threadpool(sync_tool, arg)  # 同步工具进线程池
 ```
 
-## 完整示例
+### 完整示例
 
 示例中，它用 TestClient 自测并打印结果，核心片段：
 
@@ -109,7 +111,7 @@ async def parallel():
 <div style="margin-top:14px;display:grid;gap:9px;line-height:1.55;text-align:left"><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#2563eb">async def</b>：协程函数。调用只拿到任务单，不 await 不执行。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#16a34a">await</b>：在这里等。等的时候让出事件循环，去处理别的请求。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#9333ea">@app.get("/parallel")</b>：路由装饰器，约等于 Spring 的 @GetMapping("/parallel")。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #ea580c;background:rgba(234,88,12,.18);border-radius:5px;margin-top:2px"></span><span><b style="color:#ea580c">asyncio.gather(...)</b>：A、B 两个任务单同时交给事件循环，同时等。</span></div><div style="display:flex;gap:9px;align-items:flex-start"><span style="flex:none;width:16px;height:16px;border:2.5px dashed #db2777;background:rgba(219,39,119,.16);border-radius:5px;margin-top:2px"></span><span><b style="color:#db2777">a, b</b>：两个都完成才一起赋值。B 先好也要等 A，总耗时 0.2 秒。</span></div></div>
 </div>
 
-## 常见坑
+### 常见坑
 
 - 在 async def 里用 time.sleep / requests / 同步 open 读大文件，堵死事件循环。
 - 调用协程函数忘记 await，拿到协程对象还以为是结果。
@@ -124,7 +126,7 @@ async def parallel():
 - 若某个工具是同步阻塞的（如本地计算器还好、同步读大文件不好），在 async 接口里要用 `run_in_threadpool` 包一层，别直接调。
 - ⭐ 项要求落进项目：学完本节后，对照 app.py 找到对应代码行，能讲清它为什么这样写、改错会怎样，才算过关。
 
-## 本章自检
+## 一问一答
 
 1. `async def` 函数直接调用会立即执行函数体吗？
    <details><summary>看答案</summary>
@@ -138,6 +140,12 @@ async def parallel():
    <details><summary>看答案</summary>
    用普通 def，FastAPI 会把它放线程池，不堵事件循环。
    </details>
+
+## 总结
+
+- **async 解决「等」，不解决「算」**：等待时让出事件循环，CPU 计算照样堵。
+- **口诀**：要 await 别的库就 `async def`；只有同步阻塞调用就 `def`；同步库混进 async 用 `run_in_threadpool`。
+- **并发用 gather**：同时等，总耗时约等于最慢的那个；失败处理看 `return_exceptions`。
 
 - [ ] 能解释协程为什么调用了却不执行
 - [ ] 能说清 def 路径操作在线程池、async def 在事件循环
