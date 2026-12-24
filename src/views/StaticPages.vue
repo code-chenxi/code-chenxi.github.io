@@ -55,7 +55,15 @@ const pagedMoments = computed(() => moments.value.slice(0, shown.value))
 const pagedHot = computed(() => hotSearch.value.slice(0, shown.value))
 const DETAIL_PAGE_SIZE = 20
 const detailPage = ref(1)
-watch(() => [props.kind, props.name], () => { detailPage.value = 1 })
+const LIST_PAGE_SIZE = 8
+const listPage = ref(1)
+watch(() => [props.kind, props.name], () => { detailPage.value = 1; listPage.value = 1 })
+const listPageCount = computed(() => Math.max(1, Math.ceil(groups.value.length / LIST_PAGE_SIZE)))
+const pagedGroups = computed(() => groups.value.slice((listPage.value - 1) * LIST_PAGE_SIZE, listPage.value * LIST_PAGE_SIZE))
+function goListPage(p) {
+  listPage.value = Math.min(Math.max(1, p), listPageCount.value)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 const detailPageCount = computed(() => Math.max(1, Math.ceil((detail.value?.posts.length || 0) / DETAIL_PAGE_SIZE)))
 const pagedDetail = computed(() => (detail.value?.posts || []).slice((detailPage.value - 1) * DETAIL_PAGE_SIZE, detailPage.value * DETAIL_PAGE_SIZE))
 function goDetailPage(p) {
@@ -100,7 +108,7 @@ onMounted(() => { loadMoments(); loadHotSearch() })
 
     <!-- 专栏 / 系列：列表 -->
     <div v-if="(kind === 'column' || kind === 'series') && !isDetail" class="project-grid">
-      <a v-for="(g, i) in groups" :key="g.name" class="project-card" :class="'tone-' + (i % 4)" :href="`#/${kind}/${encodeURIComponent(g.name)}`">
+      <a v-for="(g, i) in pagedGroups" :key="g.name" class="project-card" :class="'tone-' + (i % 4)" :href="`#/${kind}/${encodeURIComponent(g.name)}`">
         <div class="project-card__head">
           <span class="project-card__icon">{{ kind === 'column' ? '📚' : '🧵' }}</span>
           <span class="project-card__name">{{ term(g.name) }}</span>
@@ -113,6 +121,8 @@ onMounted(() => { loadMoments(); loadHotSearch() })
         </div>
       </a>
     </div>
+
+    <Pagination v-if="(kind === 'column' || kind === 'series') && !isDetail" :page="listPage" :page-count="listPageCount" @change="goListPage" />
 
     <!-- 专栏 / 系列：详情 -->
     <div v-else-if="isDetail" class="list-card detail-card">
