@@ -7,11 +7,17 @@ import Pagination from '../components/common/Pagination.vue'
 const items = ref([])
 const updated = ref('')
 const state = ref('loading')
-const filter = ref('all')
+const filter = ref('domestic')
 const page = ref(1)
 const PAGE_SIZE = 10
-const sources = computed(() => ['all', ...new Set(items.value.map((i) => i.source))])
-const filtered = computed(() => filter.value === 'all' ? items.value : items.value.filter((i) => i.source === filter.value))
+const DOMESTIC = ['量子位', '雷锋网', '钛媒体', 'InfoQ中文', 'IT之家']
+const regionOf = (i) => i.region || (DOMESTIC.includes(i.source) ? 'domestic' : 'intl')
+const sources = computed(() => ['domestic', 'intl', 'all', ...new Set(items.value.map((i) => i.source))])
+const filtered = computed(() => {
+  if (filter.value === 'all') return items.value
+  if (filter.value === 'domestic' || filter.value === 'intl') return items.value.filter((i) => regionOf(i) === filter.value)
+  return items.value.filter((i) => i.source === filter.value)
+})
 const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / PAGE_SIZE)))
 const shown = computed(() => filtered.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
 function setFilter(s) { filter.value = s; page.value = 1 }
@@ -40,7 +46,7 @@ onMounted(async () => {
     </div>
     <div class="news-filters">
       <button v-for="s in sources" :key="s" class="news-filter" :class="{ active: filter === s }" @click="setFilter(s)">
-        {{ s === 'all' ? t('all') : s }}
+        {{ ['all', 'domestic', 'intl'].includes(s) ? t(s) : s }}
       </button>
     </div>
     <div class="list-card">
