@@ -21,6 +21,49 @@ long-lived `dev` branch carries daily work.
   `dev` through a PR, then delete the task branch. The remote keeps
   `main` and `dev` as the only long-lived branches.
 
+## Tags and Releases (proactive, fixed 2026-12-25, synced from agent-starter)
+
+Do not wait to be asked: when accumulated changes are roughly enough
+for a milestone, cut a tag and a GitHub Release on your own
+initiative. "Roughly enough" means any of:
+
+- a larger stage is complete (a redesign, a content restructure, a
+  planned batch);
+- a coherent user-visible batch has landed on `main` — e.g. a new
+  section, a rendering overhaul, or a synced learning-document
+  restructure — rather than a single small fix;
+- enough smaller changes have piled up since the last release that
+  the release notes would read as a real changelog, not one line.
+
+Rules:
+
+- Not every PR gets a release; small fixes ride along into the next
+  one. When in doubt and the batch is coherent, release — roughly
+  enough is enough.
+- Tag from `main` only, after the merge to `main` and the Pages
+  deployment have succeeded. Never tag `dev`.
+- Version bump: minor (`v1.1.0`) for a feature/content batch, patch
+  (`v1.0.1`) for a fix-only batch, major only on a deliberate
+  decision.
+- Release notes list the real changes since the previous tag,
+  grouped by theme, plus the verification result (build / Pages).
+  Never invent changes or numbers.
+- After releasing, say so in the report (tag, title, what it covers)
+  so it is visible without being asked.
+
+## Root README Sync (fixed 2026-12-25)
+
+- Whenever a change makes the root `README.md` inaccurate — new or
+  removed sections, article counts, structure, features, or workflow
+  rules — update the root README in the same batch, not as a later
+  cleanup. If the repository keeps a second README (e.g.
+  `README.zh-CN.md`), sync both.
+- Check the README against the change before opening the PR: counts,
+  links, and feature descriptions must match what actually shipped.
+  Never leave stale numbers or dead links in the README.
+- A README-only correction still goes through the normal
+  Issue / PR flow.
+
 ## Five Steps per Task
 
 1. **Create an Issue**: English title. The body must be complete:
