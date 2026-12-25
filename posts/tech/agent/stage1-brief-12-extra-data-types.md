@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 14
 slug: stage1-brief-12-extra-data-types
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/"
@@ -33,7 +33,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/extra-data-types/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/extra-data-types/)。
 
 到目前为止，你一直在使用常见的数据类型，如:
 

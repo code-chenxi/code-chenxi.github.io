@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 42
 slug: stage1-brief-40-cors
 summary: "浏览器同源策略默认禁止网页跨域调接口。CORS 是服务端通过响应头主动放行指定来源的机制，只影响浏览器，不影响 curl 和后端调用。"
@@ -33,7 +33,7 @@ summary: "浏览器同源策略默认禁止网页跨域调接口。CORS 是服�
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/cors/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/cors/)。
 
 [CORS 或者「跨域资源共享」](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) 指浏览器中运行的前端拥有与后端通信的 JavaScript 代码，而后端处于与前端不同的「源」的情况。
 

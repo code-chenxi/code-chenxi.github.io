@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 48
 slug: stage1-brief-46-metadata
 summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述、版本、联系方式，以及 /docs、/redoc、/openapi.json 三个地址的开关。文档是给调用方看的合同，元数据写全能省大量沟通；"
@@ -33,7 +33,7 @@ summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/metadata/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/metadata/)。
 
 你可以在 **FastAPI** 应用程序中自定义多个元数据配置。
 

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（提炼版）
+series: 阶段2 · Agent进阶（02-复习版）
 seriesOrder: 5
 slug: stage2-brief-04-response-directly
 summary: "return 一个 Response 对象就是接管：框架不再做 response_model 过滤与序列化，内容、状态码、响应头全归你。"

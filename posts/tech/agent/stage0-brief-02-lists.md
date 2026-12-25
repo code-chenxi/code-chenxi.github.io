@@ -4,7 +4,7 @@ date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 2
 slug: stage0-brief-02-lists
 summary: "列表用方括号装一组有序元素，下标从 0 开始，-1 是最后一个。下标越界抛 IndexError，看到它先查下标范围。lst.sort() 原地排序（改原列表），sorted(lst) 返回新列表不动原列表；"

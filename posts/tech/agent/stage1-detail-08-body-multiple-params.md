@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 10
 slug: stage1-detail-08-body-multiple-params
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-multiple-params/"
@@ -307,48 +307,6 @@ async def update_item(item_id: int, item: Annotated[Item, Body(embed=True)]):
 你还可以声明将作为请求体的一部分所接收的单一值。
 
 你还可以指示 **FastAPI** 在仅声明了一个请求体参数的情况下，将原本的请求体嵌入到一个键中。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from typing import Annotated<br>
-from fastapi import Body<br>
-<br>
-@app.post(&quot;/agent/run&quot;)<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">def run(req: AgentRequest, importance: Annotated[int, Body(ge=1, le=5)]):</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;text&quot;: req.text, &quot;importance&quot;: importance}<br>
-# 请求体: <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">{&quot;req&quot;: {&quot;text&quot;: &quot;...&quot;}, &quot;importance&quot;: 3}</span>  # 注意 req 被嵌入
-</div>
-
-## 项目对照（agent-starter）
-
-- 若 /agent 将来要同时传请求和上下文（如 user 模型+request 模型），就是多参数请求体，调用方要按参数名套键。
-- 只加一个标量开关（如 stream: bool）时，用 Body() 标注它进请求体，避免被当查询参数。
-- 更常见做法是把标量直接加进 AgentRequest 字段，结构更扁平；多参数是备选不是首选。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 两个模型参数时请求体长什么样？
-   <details><summary>看答案</summary>
-   以参数名为键的对象：{"a": {...}, "b": {...}}。
-   </details>
-2. 单模型想嵌入参数名键怎么办？
-   <details><summary>看答案</summary>
-   Annotated[Model, Body(embed=True)]。
-   </details>
-3. 请求体里的单个 int 怎么声明？
-   <details><summary>看答案</summary>
-   Annotated[int, Body()]，否则会被当查询参数。
-   </details>
 
 ## 总结
 

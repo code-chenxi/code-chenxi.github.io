@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 20
 slug: stage1-brief-18-extra-models
 summary: "同一个资源按用途拆多个模型：入参收密码、出参不露密码、存库只存哈希，靠 response_model 做最后一道过滤。"
@@ -35,7 +35,7 @@ summary: "同一个资源按用途拆多个模型：入参收密码、出参不�
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/extra-models/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/extra-models/)。
 
 书接上文，多个关联模型这种情况很常见。
 

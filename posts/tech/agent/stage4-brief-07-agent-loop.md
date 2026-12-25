@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（提炼版）
+series: 阶段4 · 部署与工程化（02-复习版）
 seriesOrder: 7
 slug: stage4-brief-07-agent-loop
 summary: "Agent Loop = 循环执行「模型决策 → 工具执行 → 结果回喂」直到模型给出最终回答；工具注册表管理模型能调用的全部工具。"

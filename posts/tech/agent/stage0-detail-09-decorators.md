@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-09 详细版：装饰器原理（清单 0.4）"
+title: "阶段 0-09 01-学习版：装饰器原理（清单 0.4）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 9
 slug: stage0-detail-09-decorators
 summary: "装饰器就建立在这两条上：把函数当普通值传来传去。装饰器是接收函数、返回新函数的函数，在不改原函数代码的前提下给它加行为：@timer 是语法糖，等价于 slow = timer(slow)，定义时就执行包装，之后每次调用…"

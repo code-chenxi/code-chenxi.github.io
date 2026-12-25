@@ -4,7 +4,7 @@ date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 1
 slug: stage0-brief-01-variables-and-types
 summary: "变量是给值起的名字，赋值即创建，不用声明类型；重新赋值旧值就被替换。可以把变量理解成贴在值上的标签：x = 3 是把标签 x 贴到整数 3 上，再写 x = \"hello\" 就是把标签撕下来贴到字符串上，所以同一变量能换…"

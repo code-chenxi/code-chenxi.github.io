@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-03 详细版：if 语句（清单 0.1）"
+title: "阶段 0-03 01-学习版：if 语句（清单 0.1）"
 date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 3
 slug: stage0-detail-03-if-statements
 summary: "if 的核心是条件表达式，结果只有 True 或 False：比较运算符：== 等于、!= 不等于、<、<=、>、>=。可以链式比较：0 < age < 120。"

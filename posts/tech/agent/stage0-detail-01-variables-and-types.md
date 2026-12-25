@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-01 详细版：变量和简单的数据类型（清单 0.1）"
+title: "阶段 0-01 01-学习版：变量和简单的数据类型（清单 0.1）"
 date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 1
 slug: stage0-detail-01-variables-and-types
 summary: "运行结果是 Hello Python world!。这一行做了两件事：把字符串 \"Hello Python world!\" 存进变量 message，再把变量的值打印出来。"

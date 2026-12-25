@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 20
 slug: stage0-brief-20-cli-git
 summary: "命令行三要素：当前目录 pwd（Windows cd）、列文件 ls/dir、切目录 cd 路径，.. 上一级。路径分绝对（从盘符/根开始）和相对（从当前目录算）；引号包带空格路径。"

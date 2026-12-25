@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 49
 slug: stage1-brief-47-frontend
 summary: "前端框架（Vue/React + Vite 等）构建后产出一堆静态文件。app.frontend() 把这个目录挂到 FastAPI 上，一个进程同时 serve 页面和 API。"
@@ -32,7 +32,7 @@ summary: "前端框架（Vue/React + Vite 等）构建后产出一堆静态文�
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/frontend/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/frontend/)。
 
 你可以使用 `app.frontend()`（或 `router.frontend()`）来提供静态前端应用。
 

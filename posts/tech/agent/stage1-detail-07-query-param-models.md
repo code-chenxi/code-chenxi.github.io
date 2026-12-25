@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 9
 slug: stage1-detail-07-query-param-models
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-param-models/"
@@ -204,54 +204,6 @@ OpenAPI 会逐一列出这组参数的字段，并将它们标记为可选。
 > **提示**
 >
 > 剧透警告：你也可以使用 Pydantic 模型来声明 cookie 和 headers，但你将在本教程的后面部分阅读到这部分内容。🤫
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from typing import Annotated<br>
-from fastapi import Query<br>
-from pydantic import BaseModel, ConfigDict, Field<br>
-<br>
-class PageParams(BaseModel):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">model_config = ConfigDict(extra=&quot;forbid&quot;)</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">limit: int = Field(10, ge=1, le=100)</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;offset: int = Field(0, ge=0)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;keyword: str | None = None<br>
-<br>
-@app.get(&quot;/calls&quot;)<br>
-def list_calls(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">params: Annotated[PageParams, Query()]</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return params.model_dump()
-</div>
-
-## 项目对照（agent-starter）
-
-- Agent 调用历史、会话列表、工具列表将来都用同一套分页参数，抽 PageParams 模型复用正合适。
-- extra='forbid' 能抓出调用方把 limit 拼成 limt 的错误，而不是默默返回默认 10 条让人困惑。
-- 排序字段 order_by 若限定取值，可在模型里用 Literal['time','tool'] 约束。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 查询参数模型怎么注入函数？
-   <details><summary>看答案</summary>
-   参数标注 Annotated[模型类, Query()]。
-   </details>
-2. extra='forbid' 解决什么问题？
-   <details><summary>看答案</summary>
-   未知/拼错的查询参数直接 422，而不是被忽略用默认值。
-   </details>
-3. 什么时候不值得用模型？
-   <details><summary>看答案</summary>
-   参数很少且不复用时，逐个写更直白。
-   </details>
 
 ## 总结
 

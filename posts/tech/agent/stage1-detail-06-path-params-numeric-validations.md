@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 8
 slug: stage1-detail-06-path-params-numeric-validations
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/"
@@ -310,52 +310,6 @@ async def read_items(
 > 之所以使用这些函数（而不是直接使用类），是为了让你的编辑器不要因为它们的类型而标记错误。
 >
 > 这样你就可以使用常规的编辑器和编码工具，而不必添加自定义配置来忽略这些错误。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from typing import Annotated<br>
-from fastapi import Path, Query<br>
-<br>
-@app.get(&quot;/calls/{call_id}&quot;)<br>
-def get_call(call_id: <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">Annotated[int, Path(gt=0, title=&quot;调用记录 ID&quot;)]</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;call_id&quot;: call_id}<br>
-<br>
-@app.get(&quot;/calls&quot;)<br>
-def list_calls(limit: <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">Annotated[int, Query(ge=1, le=100)] = 10</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;limit&quot;: limit}
-</div>
-
-## 项目对照（agent-starter）
-
-- 以后 /calls/{call_id}、/sessions/{session_id} 都应加 Path(gt=0)，负数 id 直接 422 不进业务代码。
-- 历史列表 limit 用 Query(ge=1, le=100) 封顶，这是防滥用的基本功。
-- temperature 若做查询参数，ge=0/le=2 与 LLM 接口的合法范围对齐，非法值在自家接口就拦掉。
-- ⭐ 项要求落进项目：学完本节后，对照 app.py 找到对应代码行，能讲清它为什么这样写、改错会怎样，才算过关。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. Path(gt=0) 与 Path(ge=0) 区别？
-   <details><summary>看答案</summary>
-   gt 严格大于 0（0 不合法），ge 大于等于 0（0 合法）。
-   </details>
-2. id 合法但记录不存在，返回 422 还是 404？
-   <details><summary>看答案</summary>
-   404；422 是格式/范围校验，存在性是业务校验自己抛 HTTPException。
-   </details>
-3. limit 封顶用哪个函数？
-   <details><summary>看答案</summary>
-   查询参数用 Query(ge=1, le=100)，规则参数与 Path 相同。
-   </details>
 
 ## 总结
 

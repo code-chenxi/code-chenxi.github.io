@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 22
 slug: stage1-brief-20-request-forms
 summary: "表单是另一种请求体编码（application/x-www-form-urlencoded），字段用 Form() 声明，OAuth2 登录接口就是它。JSON 接口字段靠模型或裸参数推断；"
@@ -35,7 +35,7 @@ summary: "表单是另一种请求体编码（application/x-www-form-urlencoded�
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-forms/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-forms/)。
 
 当你需要接收表单字段而不是 JSON 时，可以使用 `Form`。
 

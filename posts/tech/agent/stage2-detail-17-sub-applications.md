@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（详细版）
+series: 阶段2 · Agent进阶（01-学习版）
 seriesOrder: 18
 slug: stage2-detail-17-sub-applications
 summary: "app.mount 把另一个 FastAPI（或任意 ASGI）应用挂到路径前缀下：多服务拼一个进程，文档与路由各自独立。"

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 18
 slug: stage1-brief-16-header-param-models
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/header-param-models/"
@@ -30,7 +30,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/header-param-mode
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/header-param-models/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/header-param-models/)。
 
 如果您有一组相关的 **header 参数**，您可以创建一个 **Pydantic 模型**来声明它们。
 

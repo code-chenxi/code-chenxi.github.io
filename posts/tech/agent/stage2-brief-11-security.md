@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（提炼版）
+series: 阶段2 · Agent进阶（02-复习版）
 seriesOrder: 12
 slug: stage2-brief-11-security
 summary: "安全方案本质是特殊依赖：APIKey、HTTPBearer、OAuth2 各声明一种凭证长相，框架负责从请求里取、文档里展示。"

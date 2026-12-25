@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 5
 slug: stage1-brief-03-query-params
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params/"
@@ -34,7 +34,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params/"
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/query-params/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/query-params/)。
 
 声明的参数不是路径参数时，路径操作函数会把该参数自动解释为“查询”参数。
 

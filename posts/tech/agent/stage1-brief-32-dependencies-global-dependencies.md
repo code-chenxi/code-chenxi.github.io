@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 34
 slug: stage1-brief-32-dependencies-global-dependencies
 summary: "应用级全局依赖写在 FastAPI(dependencies=[...])，所有接口每个请求先过它；路由器级再叠一层管组内接口。"
@@ -35,7 +35,7 @@ summary: "应用级全局依赖写在 FastAPI(dependencies=[...])，所有接口
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/global-dependencies/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/global-dependencies/)。
 
 有时，我们要为整个应用添加依赖项。
 

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 35
 slug: stage1-detail-33-dependencies-dependencies-with-yield
 summary: "会用 yield 依赖管理连接、会话、文件等需释放的资源。理解获取/注入/释放的时机与异常路径保证。会写事务型依赖（成功提交、失败回滚）。"
@@ -528,51 +528,6 @@ async def get_db():
     with MySuperContextManager() as db:
         yield db
 ```
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-def get_db():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;db = FakeDB()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;try:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">yield db</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">finally:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;db.close()</span><br>
-<br>
-@app.get(&quot;/items/{name}&quot;)<br>
-def get_item(name: str, db: Annotated[FakeDB, Depends(get_db)]):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return db.query(name)<br>
-<br>
-def get_tx():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;try:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;yield {&quot;tx&quot;: True}<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">except Exception:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rollback(); raise</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;else:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;commit()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;finally:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;close()
-</div>
-
-## 项目对照（agent-starter）
-
-- 数据库会话：41 节 SQL 数据库的 `get_db` 正是本节形态，一请求一会话、结束自动关，先学机制再接真库。
-- 模型客户端连接、临时文件、工具执行的工作目录，都用 yield 依赖获取与清理，异常路径不留残留。
-- Agent 事务边界：工具写操作与会话记录同事务，成功提交、失败回滚，避免「工具执行了但记录没存」或反之的半截状态。
-- 测试照示例写事件断言：正常与异常两条路径都验证释放发生，连接泄漏在测试期就暴露。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-dependencies-with-yield/
 
 ## 总结
 

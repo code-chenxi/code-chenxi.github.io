@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 15
 slug: stage0-brief-15-venv
 summary: "虚拟环境给每个项目隔离一份 Python 和依赖，项目 A 要旧版、项目 B 要新版互不打架，系统 Python 保持干净。创建：python -m venv .venv；"

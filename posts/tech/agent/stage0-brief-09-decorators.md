@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 9
 slug: stage0-brief-09-decorators
 summary: "函数是一等公民：能赋值给变量、能当参数传、能在函数里定义并返回。装饰器是接收函数、返回新函数的函数，在不改原函数代码的前提下加行为（计时、日志、重试、权限）。"

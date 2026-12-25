@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-08 详细版：类与对象、继承（清单 0.3）"
+title: "阶段 0-08 01-学习版：类与对象、继承（清单 0.3）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 8
 slug: stage0-detail-08-classes
 summary: "字典能存数据，但数据和操作数据的函数是散的。类把数据（属性）和行为（方法）打包成一个整体，造出的每个对象自带一份数据。"

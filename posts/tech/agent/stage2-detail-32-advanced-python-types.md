@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（详细版）
+series: 阶段2 · Agent进阶（01-学习版）
 seriesOrder: 33
 slug: stage2-detail-32-advanced-python-types
 summary: "官方：https://fastapi.tiangolo.com/advanced/advanced-python-types/"

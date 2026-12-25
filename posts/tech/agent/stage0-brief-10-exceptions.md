@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 10
 slug: stage0-brief-10-exceptions
 summary: "try 放可能出错的代码，except 接住指定异常，else 没出错时跑，finally 无论如何都跑（关文件、释放连接）。只接你预料到的异常，别裸 except: 吞掉一切，bug 会被藏起来。"

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（详细版）
+series: 阶段4 · 部署与工程化（01-学习版）
 seriesOrder: 4
 slug: stage4-detail-04-logging
 summary: "本地调试 print 够用，上线后它有三个致命问题：没有级别（分不清正常信息和错误）、没有时间与来源（无法排序定位）、无法控制输出（想关关不掉、想收集收集不了）。logging 是标准库的日志系统，类比 Java 的 S"

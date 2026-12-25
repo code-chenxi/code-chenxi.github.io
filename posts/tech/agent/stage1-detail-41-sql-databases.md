@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 43
 slug: stage1-detail-41-sql-databases
 summary: "Agent 的会话历史、工具调用记录都要落库。这一节用 SQLAlchemy 把模型（表结构）、会话（连接）、Schema（接口形状）三件事分清。"
@@ -582,63 +582,6 @@ $ uv run fastapi dev
 你可以使用 [**SQLModel**](https://sqlmodel.tiangolo.com/) 与 SQL 数据库进行交互，并通过*数据模型*和*表模型*简化代码。
 
 你可以在 **SQLModel** 文档中学习到更多内容，其中有一个更详细的[将 SQLModel 与 **FastAPI** 一起使用的迷你教程](https://sqlmodel.tiangolo.com/tutorial/fastapi/)。🚀
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from sqlalchemy import ForeignKey, create_engine<br>
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, sessionmaker<br>
-<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">engine = create_engine(&quot;sqlite:///./agent.db&quot;, connect_args={&quot;check_same_thread&quot;: False})</span><br>
-<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">SessionLocal = sessionmaker(bind=engine, autoflush=False)</span><br>
-<br>
-class Base(DeclarativeBase):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;pass<br>
-<br>
-<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">class Conversation(Base):</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;__tablename__ = &quot;conversations&quot;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;id: Mapped[int] = mapped_column(primary_key=True)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;title: Mapped[str] = mapped_column(default=&quot;&quot;)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);color:#ea580c;border-radius:7px;padding:2px 6px;font-weight:700">messages: Mapped[list[&quot;Message&quot;]] = relationship(back_populates=&quot;conversation&quot;)</span><br>
-<br>
-class Message(Base):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;__tablename__ = &quot;messages&quot;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;id: Mapped[int] = mapped_column(primary_key=True)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;conversation_id: Mapped[int] = mapped_column(ForeignKey(&quot;conversations.id&quot;))<br>
-&nbsp;&nbsp;&nbsp;&nbsp;role: Mapped[str]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;content: Mapped[str]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;conversation: Mapped[Conversation] = relationship(back_populates=&quot;messages&quot;)<br>
-<br>
-Base.metadata.create_all(engine)  # 仅起步阶段，正式项目用 Alembic 迁移
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 落库设计（可直接照此建表）：`conversations(id, username, title, created_at)`、`messages(id, conversation_id, role, content, created_at)`、
-`tool_calls(id, message_id, tool, args_json, result_json)`。`/agent` 流程变为：验 JWT 拿用户（38 节）→ 建/取会话 → 存用户消息 → 调模型与工具 → 存回复与工具调用 → 返回。username 列让每人只能查自己的会话；created_at 给历史排序和评估回放用。SQLite 文件放项目目录起步，部署时连接串切 PostgreSQL，模型代码不动。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. get_db 为什么用 yield 依赖？
-2. N+1 是什么、怎么解？
-3. 同步 Session 能放进 async 路由吗？
-
-<details><summary>答案</summary>
-
-1. 请求结束时 finally 关闭会话，回收连接，异常路径也不漏。
-2. 列表逐项触发子查询；用 selectinload 预加载。
-3. 不能，会阻塞事件循环；同步路由配同步会话，或换异步引擎。
-
-</details>
 
 ## 总结
 

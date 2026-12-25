@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 33
 slug: stage1-brief-31-dependencies-dependencies-in-path-operation-decorators
 summary: "只校验、不要返回值的依赖放进装饰器 dependencies=[...] 列表，接口签名保持干净，校验照常拦截。"
@@ -35,7 +35,7 @@ summary: "只校验、不要返回值的依赖放进装饰器 dependencies=[...]
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-in-path-operation-decorators/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-in-path-operation-decorators/)。
 
 有时，我们并不需要在*路径操作函数*中使用依赖项的返回值。
 

@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-16 详细版：HTTP 协议（清单 0.11）"
+title: "阶段 0-16 01-学习版：HTTP 协议（清单 0.11）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 16
 slug: stage0-detail-16-http
 summary: "HTTP 是客户端与服务端之间的一问一答：请求 = 方法 + 路径 + 头 + 体；响应 = 状态码 + 头 + 体。头是键值对元数据，体是真正数据。"

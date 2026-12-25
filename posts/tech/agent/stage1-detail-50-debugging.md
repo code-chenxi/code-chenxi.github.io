@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 52
 slug: stage1-detail-50-debugging
 summary: "接口不对时别靠猜。调试三件套：看状态码与 detail、打日志、下断点。FastAPI 的校验错误和异常信息本身就写得很清楚，先读它。"
@@ -147,52 +147,6 @@ from myapp import app
 看起来可能是这样：
 
 ![官方示意图](/post-images/fastapi-official/50-debugging-image02.png)
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-import logging<br>
-from fastapi import FastAPI<br>
-<br>
-logging.basicConfig(level=logging.INFO)<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">logger = logging.getLogger(__name__)</span><br>
-app = FastAPI()<br>
-<br>
-@app.post(&quot;/agent&quot;)<br>
-async def agent(payload: dict):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">logger.info(&quot;收到请求: %s&quot;, payload)</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700"># breakpoint()</span>  # 取消注释：运行到此处进 pdb，p payload 查看，c 继续<br>
-&nbsp;&nbsp;&nbsp;&nbsp;text = payload.get(&quot;text&quot;, &quot;&quot;)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;echo&quot;: text}
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 调试落地方案：openidea 里配两个运行配置——uvicorn --reload 日常开发、Debug 模式断点调试；
-logging 统一格式（时间+级别+模块），/agent 记录工具名与耗时不记录敏感原文；每个 bug 修复附带回归用例。接真实模型后，模型原始输出在 DEBUG 级别记录，排查结构化输出解析失败时打开。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 500 先看什么？
-2. 复现 bug 的最佳载体？
-3. 日志里绝不能打什么？
-
-<details><summary>答案</summary>
-
-1. 服务端 traceback 最后一行与自己代码的帧。
-2. 一条 TestClient 测试用例，修完作回归。
-3. 密码、token、API Key 等凭据。
-
-</details>
 
 ## 总结
 

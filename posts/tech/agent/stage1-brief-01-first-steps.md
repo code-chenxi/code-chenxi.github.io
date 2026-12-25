@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 3
 slug: stage1-brief-01-first-steps
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/first-steps/"
@@ -166,7 +166,7 @@ Test-Path .agents\skills\fastapi
 
 ## 官方教程
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/first-steps/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/first-steps/)。
 
 最简单的 FastAPI 文件可能像下面这样：
 

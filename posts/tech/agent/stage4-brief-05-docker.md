@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（提炼版）
+series: 阶段4 · 部署与工程化（02-复习版）
 seriesOrder: 5
 slug: stage4-brief-05-docker
 summary: "Docker 用容器隔离运行环境：镜像打包应用与依赖，容器是运行实例，一份镜像到处一致运行。"

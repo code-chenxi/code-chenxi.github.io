@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-02 详细版：列表（清单 0.1）"
+title: "阶段 0-02 01-学习版：列表（清单 0.1）"
 date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 2
 slug: stage0-detail-02-lists
 summary: "列表用方括号装一组有序元素，元素可以是任何类型，也可以混装：下标从 0 开始：tools[0] 是第一个，tools[-1] 是最后一个，tools[-2] 是倒数第二个。越界访问抛 IndexError。"

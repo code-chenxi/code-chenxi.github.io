@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 18
 slug: stage0-brief-18-rest
 summary: "REST 把一切当资源：URL 表示资源（名词复数），HTTP 方法表示动作，不在 URL 里写动词。"

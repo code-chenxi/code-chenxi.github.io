@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（详细版）
+series: 阶段2 · Agent进阶（01-学习版）
 seriesOrder: 6
 slug: stage2-detail-05-custom-response
 summary: "继承 Response 并重写 render，就能让接口默认吐 XML、CSV 等任意格式，还能设为全应用的 default_response_class。"

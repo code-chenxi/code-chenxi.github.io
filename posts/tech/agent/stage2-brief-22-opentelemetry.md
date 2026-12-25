@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（提炼版）
+series: 阶段2 · Agent进阶（02-复习版）
 seriesOrder: 23
 slug: stage2-brief-22-opentelemetry
 summary: "官方：https://fastapi.tiangolo.com/advanced/opentelemetry/"

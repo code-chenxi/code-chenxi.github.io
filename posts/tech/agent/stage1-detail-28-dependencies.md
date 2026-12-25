@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 30
 slug: stage1-detail-28-dependencies
 summary: "理解依赖的执行时机：接口函数之前，返回值注入参数。会写公共参数依赖、鉴权依赖、异步依赖，并用别名复用。能规划 agent-starter 哪些横切逻辑该做成依赖。"
@@ -341,49 +341,6 @@ paying_user --> pro_items
 在声明需求的同时，所有这些依赖项也会为你的*路径操作*添加参数、验证等内容。
 
 **FastAPI** 会负责把这些全部添加到 OpenAPI 模式中，以便它们显示在交互式文档系统里。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">def common_params(q: str | None = None,</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;skip: int = Query(0, ge=0),<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;limit: int = Query(5, ge=1, le=50)) -&gt; dict:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;q&quot;: q, &quot;skip&quot;: skip, &quot;limit&quot;: limit}<br>
-<br>
-<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">Commons = Annotated[dict, Depends(common_params)]</span><br>
-<br>
-@app.get(&quot;/items/&quot;)<br>
-<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">def list_items(commons: Commons):</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;return ITEMS[commons[&quot;skip&quot;]: commons[&quot;skip&quot;] + commons[&quot;limit&quot;]]<br>
-<br>
-def verify_token(x_token: Annotated[str | None, Header()] = None):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;if x_token != &quot;secret-token&quot;:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise HTTPException(status_code=401, detail=&quot;invalid token&quot;)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return x_token
-</div>
-
-## 项目对照（agent-starter）
-
-当前 `app.py` 接口少、逻辑直写没问题。增长后按依赖拆分：
-
-- `get_settings`：模型名、max_tokens、超时等配置统一注入，测试时可覆盖成假配置。
-- `get_current_user`：鉴权依赖，接口拿到用户对象再做配额与权限判断（36 节正式形态）。
-- `common_params`：会话列表、工具清单、历史记录的分页与搜索参数共用。
-- 工具执行前的配额/限流检查做成依赖，拦截在 Agent 逻辑之前，超限回 429（24 节错误码分工）。
-- 接口函数因此只剩业务：取参数、调模型、执行工具、拼响应，横切逻辑全在依赖里，测试可单独测依赖、也可覆盖依赖测接口。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-官方链接：https://fastapi.tiangolo.com/tutorial/dependencies/
 
 ## 总结
 

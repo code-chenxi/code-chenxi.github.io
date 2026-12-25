@@ -4,7 +4,7 @@ date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 4
 slug: stage0-brief-04-dictionaries
 summary: "字典是键→值映射：{\"color\": \"green\", \"points\": 5}。d[\"color\"] 取值，键不存在抛 KeyError；"

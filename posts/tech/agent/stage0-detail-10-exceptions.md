@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-10 详细版：异常处理（清单 0.5）"
+title: "阶段 0-10 01-学习版：异常处理（清单 0.5）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 10
 slug: stage0-detail-10-exceptions
 summary: "外部输入、文件、网络都可能出问题：用户输字母当数字、文件不存在、模型返回格式不对。异常机制把「正常流程」和「出错处理」分开，不用每步都 if 检查返回值。try 放可能出错的代码；except 接住指定异常；"

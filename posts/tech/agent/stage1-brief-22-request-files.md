@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 24
 slug: stage1-brief-22-request-files
 summary: "文件上传走 multipart/form-data 编码，字段声明为 UploadFile（推荐）或 bytes（小文件），多文件用列表。"
@@ -35,7 +35,7 @@ summary: "文件上传走 multipart/form-data 编码，字段声明为 UploadFil
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-files/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-files/)。
 
 你可以使用 `File` 定义由客户端上传的文件。
 

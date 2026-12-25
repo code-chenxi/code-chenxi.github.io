@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 13
 slug: stage0-brief-13-async
 summary: "async 解决等待：网络、文件、模型调用大部分时间在等，等待时让出执行权去做别的，单线程并发。async def 定义协程函数，调用得到协程对象不执行；await 等它完成，等待期间事件循环跑其他任务。"

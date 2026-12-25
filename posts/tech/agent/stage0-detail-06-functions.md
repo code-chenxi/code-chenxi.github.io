@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-06 详细版：函数（清单 0.1）"
+title: "阶段 0-06 01-学习版：函数（清单 0.1）"
 date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 6
 slug: stage0-detail-06-functions
 summary: "def 登记做法、定义时不执行，调用时才跑函数体。函数名蛇形命名，动词开头。紧跟 def 的三引号字符串是文档字符串（docstring），说明函数干什么，编辑器悬停会显示。参数是函数接收数据的入口，调用时传的值叫实参。"

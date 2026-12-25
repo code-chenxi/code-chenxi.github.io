@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（详细版）
+series: 阶段2 · Agent进阶（01-学习版）
 seriesOrder: 1
 slug: stage2-detail-00-advanced
 summary: "阶段2不是新框架，而是把阶段1的默认行为逐项打开：响应怎么发、依赖怎么组合、安全怎么细化、应用怎么挂载与部署在代理后。"

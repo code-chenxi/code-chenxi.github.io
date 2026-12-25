@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 17
 slug: stage0-brief-17-json
 summary: "JSON 是文本数据格式：对象 {}、数组 []、字符串双引号、数字、true/false、null。和 Python 字典/列表几乎一一对应。"
