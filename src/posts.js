@@ -199,9 +199,9 @@ function wrapAnnot(body, docTitle) {
   return out.join('\n')
 }
 
-// 本节目标做成独立卡片块，与紧随其后的官方正文分隔
+// 本节目标做成可折叠引用块，与紧随其后的官方正文分隔
 function wrapGoals(html) {
-  const m = html.match(/<h2 id="h-\d+">本节目标<\/h2>\s*/)
+  const m = html.match(/<h2 id="(h-\d+)">本节目标<\/h2>\s*/)
   if (!m) return html
   const listStart = m.index + m[0].length
   const open = html.slice(listStart).match(/^<(ul|ol)>/)
@@ -215,8 +215,10 @@ function wrapGoals(html) {
     depth += t[0].startsWith('</') ? -1 : 1
     if (depth === 0) {
       const end = t.index + t[0].length
-      return html.slice(0, m.index) + '<section class="goals-card">' +
-        html.slice(m.index, end) + '</section>' + html.slice(end)
+      return html.slice(0, m.index) +
+        '<details class="fold-quote goals-fold">' +
+        `<summary id="${m[1]}">本节目标</summary>` +
+        html.slice(listStart, end) + '</details>' + html.slice(end)
     }
   }
   return html
