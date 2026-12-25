@@ -20,6 +20,14 @@ const route = ref(parse())
 function parse() {
   const h = location.hash.replace(/^#/, '') || '/'
   const parts = h.split('/').filter(Boolean).map(decodeURIComponent)
+  // 旧 slug 别名（2026-12-25 删复习版、去 -detail-）：#/post/stageN-(detail|brief)-* -> #/post/stageN-*
+  if (parts[0] === 'post' && parts[1]) {
+    const m = parts[1].match(/^(stage\d)-(?:detail|brief)-(.+)$/)
+    if (m) {
+      parts[1] = `${m[1]}-${m[2]}`
+      history.replaceState(null, '', `#/post/${parts[1]}`)
+    }
+  }
   return parts
 }
 function onHash() {
