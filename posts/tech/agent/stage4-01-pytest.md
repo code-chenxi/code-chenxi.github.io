@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化
+series: 配套知识
 seriesOrder: 1
 slug: stage4-01-pytest
 summary: "pytest 是 Python 生态最主流的测试框架。它和标准库 unittest 的最大区别是少样板：不需要继承 TestCase 类、不需要 self.assertEqual，普通函数 + assert 就是一个测试"
