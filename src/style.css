@@ -162,7 +162,8 @@ a { color: inherit; text-decoration: none; }
 .md-body .annot-body { padding: 16px 18px 4px; }
 .md-body .annot-body .code-annot { margin: 0 0 14px !important; }
 .md-body .annot-body .code-annot > div:first-child { border: none !important; background: transparent !important; padding: 2px 0 !important; }
-.md-body .annot-body .annot-legend > div { padding: 5px 10px; border: 1px solid var(--front-border); border-radius: 10px; background: var(--front-soft-bg); }
+.md-body .annot-legend { display: grid; gap: 8px; }
+.md-body .annot-legend > div { padding: 5px 10px; border: 1px solid var(--front-border); border-radius: 10px; background: var(--front-soft-bg); }
 .md-body .annot-body .code-annot b { border: 1.5px dashed currentColor; border-radius: 999px; padding: 0 9px; white-space: nowrap; }
 .md-body .md-table-wrap { margin: 1.1em 0; }
 .md-body .md-table-title { font-size: 13.5px; font-weight: 700; color: var(--front-text-title); text-align: center; margin-bottom: 8px; }
