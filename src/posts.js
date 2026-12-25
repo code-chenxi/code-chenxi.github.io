@@ -33,7 +33,7 @@ function excerpt(body, n = 120) {
 
 // 代码块：highlight.js 高亮 + 语言标签 + 复制按钮 + 行号
 const renderer = new marked.Renderer()
-const SHELL_LANGS = new Set(['bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'powershell', 'ps1', 'pwsh'])
+const SHELL_LANGS = new Set(['bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'powershell', 'ps1', 'pwsh', 'pwsh-session'])
 const toBash = (cmd) => {
   if (cmd.includes('astral.sh/uv/install.ps1')) return 'curl -LsSf https://astral.sh/uv/install.sh | sh'
   const tp = cmd.match(/^Test-Path\s+(.+)$/)
@@ -48,9 +48,19 @@ const toPowershell = (cmd) => {
   if (env) return `$env:${env[1]}=${env[2]}`
   return cmd
 }
-function renderTerminal(text) {
+const BASH_ONLY_RE = /astral\.sh\/uv\/(?:[\w.]+\/)?install\.sh|\b(?:curl|wget)\b[^\n]*\|\s*(?:sh|bash|less)\b|^\s*(?:brew|sudo\s+port|apt(?:-get)?|yum|dnf|pacman)\b|(?:^|\s)(?:>>?|source|\.)\s+~\/|^\s*rm\s+~\/|\.bashrc|\.zshrc|generate-shell-completion\s+(?:bash|zsh|fish|elvish)\b/m
+const POWERSHELL_ONLY_RE = /astral\.sh\/uv\/(?:[\w.]+\/)?install\.ps1|\birm\b[^\n]*\|\s*(?:iex|more)\b|^\s*(?:winget|scoop)\b|\$PROFILE\b|generate-shell-completion\s+powershell\b|\$HOME\\[^\n]*\.exe\b/m
+function terminalShell(text, lang) {
+  const bashOnly = BASH_ONLY_RE.test(text)
+  const powershellOnly = POWERSHELL_ONLY_RE.test(text)
+  if (bashOnly !== powershellOnly) return bashOnly ? 'bash' : 'ps'
+  if (bashOnly && powershellOnly) return ['bash', 'sh', 'zsh'].includes(lang) ? 'bash' : 'ps'
+  return null
+}
+function renderTerminal(text, lang = 'console') {
   const lines = text.split('\n')
   const hasPrompt = lines.some((l) => l.startsWith('$ ') || l.startsWith('PS> '))
+  const onlyShell = terminalShell(text, lang)
   const commandsPs = []
   const commandsBash = []
   const rows = []
@@ -59,26 +69,33 @@ function renderTerminal(text) {
       rows.push('<span class="term-line term-progress-row" data-kind="progress"><span class="term-progress"><span class="term-bar"></span></span><span class="term-pct">0%</span></span>')
     } else if (line.startsWith('$ ') || line.startsWith('PS> ') || (line.trim() && !hasPrompt)) {
       const cmd = line.startsWith('$ ') ? line.slice(2) : line.startsWith('PS> ') ? line.slice(4) : line
-      const cmdPs = toPowershell(cmd), cmdBash = toBash(cmd)
+      const cmdPs = onlyShell ? cmd : toPowershell(cmd)
+      const cmdBash = onlyShell ? cmd : toBash(cmd)
       commandsPs.push(cmdPs); commandsBash.push(cmdBash)
-      rows.push(`<span class="term-line" data-kind="cmd" data-text="${escapeHtml('PS> ' + cmdPs)}" data-text-ps="${escapeHtml('PS> ' + cmdPs)}" data-text-bash="${escapeHtml('$ ' + cmdBash)}"></span>`)
+      const initial = onlyShell === 'bash' ? '$ ' + cmdBash : 'PS> ' + cmdPs
+      rows.push(`<span class="term-line" data-kind="cmd" data-text="${escapeHtml(initial)}" data-text-ps="${escapeHtml('PS> ' + cmdPs)}" data-text-bash="${escapeHtml('$ ' + cmdBash)}"></span>`)
     } else if (line.trim()) {
       rows.push(`<span class="term-line term-out" data-kind="out">${escapeHtml(line)}</span>`)
     }
   }
   const rawPs = encodeURIComponent(commandsPs.join('\n'))
   const rawBash = encodeURIComponent(commandsBash.join('\n'))
+  const rawInitial = onlyShell === 'bash' ? rawBash : rawPs
   const fastButton = rows.length > 1
     ? '<button type="button" class="term-fast" aria-label="fast">fast <span aria-hidden="true">→</span></button>'
     : ''
+  const shellControl = onlyShell
+    ? `<span class="code-block__lang">${onlyShell === 'bash' ? 'bash' : 'powershell'}</span>`
+    : `<span class="term-tabs" role="tablist"><button type="button" class="term-tab active" data-shell="ps" role="tab" aria-selected="true">powershell</button><button type="button" class="term-tab" data-shell="bash" role="tab" aria-selected="false">bash</button></span>`
   return `<div class="code-block term-block" data-term><div class="code-block__head"><span class="mac-dots"><i></i><i></i><i></i></span>` +
-    `<span class="term-tabs" role="tablist"><button type="button" class="term-tab active" data-shell="ps" role="tab" aria-selected="true">powershell</button><button type="button" class="term-tab" data-shell="bash" role="tab" aria-selected="false">bash</button></span>` +
-    `<button class="code-copy" data-code="${rawPs}" data-code-ps="${rawPs}" data-code-bash="${rawBash}">复制</button></div>` +
+    shellControl +
+    `<button class="code-copy" data-code="${rawInitial}" data-code-ps="${rawPs}" data-code-bash="${rawBash}">复制</button></div>` +
     `<pre class="term-pre"><code>${rows.join('\n')}</code></pre>` +
     `${fastButton}</div>`
 }
 renderer.code = ({ text, lang }) => {
-  if (SHELL_LANGS.has((lang || '').toLowerCase())) return renderTerminal(text)
+  const normalizedLang = (lang || '').toLowerCase()
+  if (SHELL_LANGS.has(normalizedLang)) return renderTerminal(text, normalizedLang)
   const language = lang && hljs.getLanguage(lang) ? lang : 'plaintext'
   const highlighted = hljs.highlight(text, { language }).value
   const lines = highlighted.split('\n').map((l) => `<span class="code-line">${l || ' '}</span>`).join('')
