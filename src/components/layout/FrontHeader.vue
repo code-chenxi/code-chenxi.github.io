@@ -194,4 +194,14 @@ const openSearch = () => dispatchEvent(new Event('open-search'))
   .lang-btn { padding: 0 7px; }
   .icon-btn { width: 38px; }
 }
+
+@media (max-width: 430px) {
+  .lang-label { display: none; }
+  .lang-btn { height: 42px; padding: 0 9px; }
+  .icon-btn { width: 42px; height: 42px; }
+  .logo-text { flex: 1 1 auto; overflow: hidden; }
+  .logo-name { overflow: hidden; text-overflow: ellipsis; }
+  .front-header__actions { flex-shrink: 0; }
+  .lang-menu button { padding: 12px; min-height: 44px; }
+}
 </style>

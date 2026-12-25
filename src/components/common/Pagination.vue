@@ -72,11 +72,11 @@ const items = computed(() => {
 
 @media (max-width: 640px) {
   .pagination { gap: 5px; }
-  .page-btn { min-width: 36px; height: 38px; padding: 0 8px; font-size: 13px; border-radius: 11px; }
+  .page-btn { min-width: 40px; height: 42px; padding: 0 8px; font-size: 13px; border-radius: 11px; }
   .nav-label { display: none; }
   .pagination { flex-wrap: wrap; }
   .page-jump { margin-left: 0; }
-  .jump-input { width: 48px; height: 38px; font-size: 16px; border-radius: 11px; }
+  .jump-input { width: 48px; height: 42px; font-size: 16px; border-radius: 11px; }
   .jump-label { display: none; }
 }
 </style>

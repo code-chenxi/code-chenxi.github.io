@@ -115,7 +115,8 @@ function grad(slug) {
   .article-card__info { padding: 16px 16px 18px; }
   .article-card__title { font-size: 17.5px; }
   .card-tags { flex-wrap: wrap; overflow: visible; }
-  .card-tags .tag-chip { max-width: none; padding: 5px 11px; }
+  .card-tags .tag-chip { max-width: none; padding: 5px 11px; min-height: 34px; align-items: center; }
+  .cover-cat { min-height: 36px; display: inline-flex; align-items: center; padding: 7px 14px; }
 
 }
 </style>
