@@ -33,7 +33,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-multiple-par
 
 既然我们已经知道了如何使用 `Path` 和 `Query`，下面让我们来了解一下请求体声明的更高级用法。
 
-### 混合使用 `Path`、`Query` 和请求体参数
+## 混合使用 `Path`、`Query` 和请求体参数
 
 首先，毫无疑问地，你可以随意地混合使用 `Path`、`Query` 和请求体参数声明，**FastAPI** 会知道该如何处理。
 
@@ -71,7 +71,7 @@ async def update_item(
 >
 > 请注意，在这种情况下，将从请求体获取的 `item` 是可选的。因为它的默认值为 `None`。
 
-### 多个请求体参数
+## 多个请求体参数
 
 在上面的示例中，*路径操作*将期望一个具有 `Item` 的属性的 JSON 请求体，就像：
 
@@ -135,7 +135,7 @@ async def update_item(item_id: int, item: Item, user: User):
 
 它将执行对复合数据的校验，并且像现在这样为 OpenAPI 模式和自动化文档对其进行记录。
 
-### 请求体中的单一值
+## 请求体中的单一值
 
 与使用 `Query` 和 `Path` 为查询参数和路径参数定义额外数据的方式相同，**FastAPI** 提供了一个同等的 `Body`。
 
@@ -191,7 +191,7 @@ async def update_item(
 
 同样的，它将转换数据类型，校验，生成文档等。
 
-### 多个请求体参数和查询参数
+## 多个请求体参数和查询参数
 
 当然，除了请求体参数外，你还可以在任何需要的时候声明额外的查询参数。
 
@@ -240,7 +240,7 @@ async def update_item(
 >
 > `Body` 同样具有与 `Query`、`Path` 以及其他后面将看到的类完全相同的额外校验和元数据参数。
 
-### 嵌入单个请求体参数
+## 嵌入单个请求体参数
 
 假设你只有一个来自 Pydantic 模型 `Item` 的请求体参数 `item`。
 
@@ -298,7 +298,7 @@ async def update_item(item_id: int, item: Annotated[Item, Body(embed=True)]):
 }
 ```
 
-### 总结
+## 总结
 
 你可以添加多个请求体参数到*路径操作函数*中，即使一个请求只能有一个请求体。
 

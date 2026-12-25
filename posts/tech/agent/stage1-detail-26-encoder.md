@@ -39,7 +39,7 @@ summary: "能说清哪些类型不能直接 JSON 序列化，jsonable_encoder �
 
 对于这种要求， **FastAPI**提供了`jsonable_encoder()`函数。
 
-### 使用`jsonable_encoder`
+## 使用`jsonable_encoder`
 
 让我们假设你有一个数据库名为`fake_db`，它只能接收与JSON兼容的数据。
 

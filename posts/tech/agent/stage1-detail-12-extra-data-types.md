@@ -48,7 +48,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 - 数据验证。
 - 自动注解和文档。
 
-### 其他数据类型
+## 其他数据类型
 
 下面是一些你可以使用的其他数据类型:
 
@@ -82,7 +82,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
   - 在请求和响应中被当做 `float` 一样处理。
 - 你可以在这里检查所有有效的 Pydantic 数据类型: [Pydantic 数据类型](https://pydantic.dev/docs/validation/latest/concepts/types/)。
 
-### 例子
+## 例子
 
 下面是一个*路径操作*的示例，其中的参数使用了上面的一些类型。
 

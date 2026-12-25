@@ -45,7 +45,7 @@ summary: "能说清表单编码与 JSON 编码的区别，以及各自适用场�
 > $ uv add python-multipart
 > ```
 
-### 导入 `Form`
+## 导入 `Form`
 
 从 `fastapi` 导入 `Form`：
 
@@ -61,7 +61,7 @@ async def login(username: Annotated[str, Form()], password: Annotated[str, Form(
     return {"username": username}
 ```
 
-### 定义 `Form` 参数
+## 定义 `Form` 参数
 
 创建表单参数的方式与 `Body` 或 `Query` 相同：
 
@@ -91,7 +91,7 @@ async def login(username: Annotated[str, Form()], password: Annotated[str, Form(
 >
 > 要声明表单请求体，必须显式使用 `Form`，否则这些参数会被当作查询参数或请求体（JSON）参数。
 
-### 布尔表单字段
+## 布尔表单字段
 
 浏览器在提交 HTML 表单时会忽略未选中的复选框。将布尔表单参数的默认值声明为 `False`，即可在复选框未选中时接收到 `False`：
 
@@ -109,7 +109,7 @@ async def update_preferences(subscribe: Annotated[bool, Form()] = False):
 
 选中的复选框会发送其值，默认值为 `"on"`。**FastAPI** 会将 `"on"` 解析为 `True`。
 
-### 关于 "表单字段"
+## 关于 "表单字段"
 
 HTML 表单（`<form></form>`）向服务器发送数据时通常会对数据使用一种“特殊”的编码方式，这与 JSON 不同。
 
@@ -137,7 +137,7 @@ HTML 表单（`<form></form>`）向服务器发送数据时通常会对数据使
 >
 > 这不是 **FastAPI** 的限制，而是 HTTP 协议的一部分。
 
-### 小结
+## 小结
 
 使用 `Form` 来声明表单数据输入参数。
 

@@ -34,7 +34,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/schema-extra-exam
 
 这里有几种实现方式。
 
-### Pydantic 模型中的额外 JSON Schema 数据
+## Pydantic 模型中的额外 JSON Schema 数据
 
 你可以为一个 Pydantic 模型声明 `examples`，它们会被添加到生成的 JSON Schema 中。
 
@@ -89,7 +89,7 @@ async def update_item(item_id: int, item: Item):
 >
 > 你可以在本页末尾阅读更多内容。
 
-### `Field` 的附加参数
+## `Field` 的附加参数
 
 在 Pydantic 模型中使用 `Field()` 时，你也可以声明额外的 `examples`：
 
@@ -111,7 +111,7 @@ async def update_item(item_id: int, item: Item):
     return results
 ```
 
-### JSON Schema 中的 `examples` - OpenAPI
+## JSON Schema 中的 `examples` - OpenAPI
 
 在以下任意场景中使用：
 
@@ -125,7 +125,7 @@ async def update_item(item_id: int, item: Item):
 
 你也可以声明一组 `examples`，这些带有附加信息的示例将被添加到它们在 **OpenAPI** 中的 **JSON Schema** 里。
 
-#### 带有 `examples` 的 `Body`
+### 带有 `examples` 的 `Body`
 
 这里我们向 `Body()` 传入 `examples`，其中包含一个期望的数据示例：
 
@@ -164,13 +164,13 @@ async def update_item(
     return results
 ```
 
-#### 文档 UI 中的示例
+### 文档 UI 中的示例
 
 使用上述任一方法，在 `/docs` 中看起来会是这样：
 
 ![官方示意图](/post-images/fastapi-official/11-schema-extra-example-image01.png)
 
-#### 带有多个 `examples` 的 `Body`
+### 带有多个 `examples` 的 `Body`
 
 当然，你也可以传入多个 `examples`：
 
@@ -222,7 +222,7 @@ async def update_item(
 
 不过，在撰写本文时，用于展示文档 UI 的 Swagger UI 并不支持显示 **JSON Schema** 中数据的多个示例。但请继续阅读，下面有一种变通方法。
 
-#### OpenAPI 特定的 `examples`
+### OpenAPI 特定的 `examples`
 
 在 **JSON Schema** 支持 `examples` 之前，OpenAPI 就已支持一个同名但不同的字段 `examples`。
 
@@ -234,7 +234,7 @@ async def update_item(
 
 这不放在 OpenAPI 内部包含的各个 JSON Schema 里，而是直接放在*路径操作*上。
 
-#### 使用 `openapi_examples` 参数
+### 使用 `openapi_examples` 参数
 
 你可以在 FastAPI 中通过参数 `openapi_examples` 来声明这个 OpenAPI 特定的 `examples`，适用于：
 
@@ -312,13 +312,13 @@ async def update_item(
     return results
 ```
 
-#### 文档 UI 中的 OpenAPI 示例
+### 文档 UI 中的 OpenAPI 示例
 
 当把 `openapi_examples` 添加到 `Body()` 后，`/docs` 会如下所示：
 
 ![官方示意图](/post-images/fastapi-official/11-schema-extra-example-image02.png)
 
-### 技术细节
+## 技术细节
 
 > **提示**
 >
@@ -354,7 +354,7 @@ OpenAPI 还在规范的其他部分添加了 `example` 和 `examples` 字段：
 >
 > 这个旧的、OpenAPI 特定的 `examples` 参数，自 FastAPI `0.103.0` 起改名为 `openapi_examples`。
 
-#### JSON Schema 的 `examples` 字段
+### JSON Schema 的 `examples` 字段
 
 后来，JSON Schema 在新版本的规范中添加了 [`examples`](https://json-schema.org/draft/2019-09/json-schema-validation.html#rfc.section.9.5) 字段。
 
@@ -370,7 +370,7 @@ OpenAPI 还在规范的其他部分添加了 `example` 和 `examples` 字段：
 >
 > 因此，FastAPI 0.99.0 之前的版本仍然使用低于 3.1.0 的 OpenAPI 版本。
 
-#### Pydantic 与 FastAPI 的 `examples`
+### Pydantic 与 FastAPI 的 `examples`
 
 当你在 Pydantic 模型中添加 `examples`，通过 `schema_extra` 或 `Field(examples=["something"])`，这些示例会被添加到该 Pydantic 模型的 **JSON Schema** 中。
 
@@ -380,13 +380,13 @@ OpenAPI 还在规范的其他部分添加了 `example` 和 `examples` 字段：
 
 但现在 FastAPI 0.99.0 及以上使用 OpenAPI 3.1.0（其使用 JSON Schema 2020-12）以及 Swagger UI 5.0.0 及以上后，一切更加一致，示例会包含在 JSON Schema 中。
 
-#### Swagger UI 与 OpenAPI 特定的 `examples`
+### Swagger UI 与 OpenAPI 特定的 `examples`
 
 由于截至 2023-08-26，Swagger UI 不支持多个 JSON Schema 示例，用户无法在文档中展示多个示例。
 
 为了解决这个问题，FastAPI `0.103.0` **增加了支持**，可以通过新参数 `openapi_examples` 声明同样的旧式 **OpenAPI 特定的** `examples` 字段。🤓
 
-#### 总结
+### 总结
 
 我曾经说我不太喜欢历史... 结果现在在这儿上“技术史”课。😅
 

@@ -33,7 +33,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/path-params-numer
 
 与使用 `Query` 为查询参数声明更多的校验和元数据的方式相同，你也可以使用 `Path` 为路径参数声明相同类型的校验和元数据。
 
-### 导入 `Path`
+## 导入 `Path`
 
 首先，从 `fastapi` 导入 `Path`，并导入 `Annotated`：
 
@@ -63,7 +63,7 @@ async def read_items(
 >
 > 请确保在使用 `Annotated` 之前，将 FastAPI 版本[升级](https://fastapi.tiangolo.com/zh/deployment/versions/#upgrading-the-fastapi-versions)到至少 0.95.1。
 
-### 声明元数据
+## 声明元数据
 
 你可以声明与 `Query` 相同的所有参数。
 
@@ -91,7 +91,7 @@ async def read_items(
 >
 > 路径参数总是必需的，因为它必须是 URL 路径的一部分。在其类型中添加 `None` 并不会使其变为可选参数。使用 `Path` 声明的参数不能有默认值。
 
-### 按需对参数排序
+## 按需对参数排序
 
 > **提示**
 >
@@ -145,7 +145,7 @@ async def read_items(
     return results
 ```
 
-### 按需对参数排序的技巧
+## 按需对参数排序的技巧
 
 > **提示**
 >
@@ -181,7 +181,7 @@ async def read_items(*, item_id: int = Path(title="The ID of the item to get"), 
     return results
 ```
 
-#### 使用 `Annotated` 更好
+### 使用 `Annotated` 更好
 
 请记住，如果你使用 `Annotated`，因为你没有使用函数参数的默认值，所以你不会有这个问题，你大概率也不需要使用 `*`。
 
@@ -202,7 +202,7 @@ async def read_items(
     return results
 ```
 
-### 数值校验：大于等于
+## 数值校验：大于等于
 
 使用 `Query` 和 `Path`（以及你稍后会看到的其他类）你可以声明数值约束。
 
@@ -225,7 +225,7 @@ async def read_items(
     return results
 ```
 
-### 数值校验：大于和小于等于
+## 数值校验：大于和小于等于
 
 同样适用于：
 
@@ -250,7 +250,7 @@ async def read_items(
     return results
 ```
 
-### 数值校验：浮点数、大于和小于
+## 数值校验：浮点数、大于和小于
 
 数值校验同样适用于 `float` 值。
 
@@ -282,7 +282,7 @@ async def read_items(
     return results
 ```
 
-### 总结
+## 总结
 
 你能够以与[查询参数和字符串校验](https://fastapi.tiangolo.com/zh/tutorial/query-params-str-validations/)相同的方式使用 `Query`、`Path`（以及其他你还没见过的类）声明元数据和字符串校验。
 
