@@ -1,11 +1,11 @@
 ---
-title: "AI 辅助开发"
+title: "使用 AI 开发"
 date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶
-seriesOrder: 39
+series: 使用 AI 开发
+seriesOrder: 1
 slug: stage2-38-ai-development
 summary: "官方：https://fastapi.tiangolo.com/advanced/ai-development/"
 ---
