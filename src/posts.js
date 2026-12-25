@@ -136,7 +136,9 @@ renderer.heading = ({ tokens, depth }) => {
   return `<h${depth} id="${id}">${text}</h${depth}>\n`
 }
 renderer.blockquote = function ({ tokens }) {
+  // Official admonitions arrive as 提示：提示; keep one label.
   const inner = this.parser.parse(tokens)
+    .replace(/<strong>(提示|注意|警告|危险)：\1<\/strong>/g, '<strong>$1</strong>')
   const warn = /^<p><strong>(注意|警告|危险)/.test(inner.trim())
   return `<blockquote${warn ? ' class="quote-warn"' : ''}>${inner}</blockquote>\n`
 }
