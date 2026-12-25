@@ -263,10 +263,9 @@ function wrapAnnot(body, docTitle) {
             `$1${escapeHtml(name)}$2`)
           out.push(block)
         } else {
-          let name = caption ||
-            (!inAnnotSection && lastHeading && lastHeading !== docTitle
-              ? lastHeading : `${docTitle}标注图`)
-          name = name.replace(/^第\s*\d+\s*步[：:]\s*/, '')
+          // Top-right card name is always 标注图 -- never the
+          // section heading (e.g. 本节目标) or the document title.
+          const name = '标注图'
           const [diagram, folded] = splitLegend(block)
           out.push('<div class="annot-card"><div class="annot-head">' +
             '<span class="mac-dots"><i></i><i></i><i></i></span>' +
