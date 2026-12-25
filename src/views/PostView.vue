@@ -250,7 +250,7 @@ async function onBodyClick(e) {
       <AuthorAvatar :size="24" :radius="7" />
       <span>{{ t('authorName') }}</span>
       <span class="dot-sep">·</span>
-      <span>{{ post.date }}</span>
+      <span>{{ t('createdOn') }} {{ post.date }}</span>
       <span class="dot-sep">·</span>
       <span>{{ post.words }} {{ t('words') }}</span>
     </div>
