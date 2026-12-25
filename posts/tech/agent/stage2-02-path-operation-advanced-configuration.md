@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶
+series: 阶段 2 高级用户指南
 seriesOrder: 3
 slug: stage2-02-path-operation-advanced-configuration
 summary: "装饰器参数里藏着文档与契约的控制钮：operation_id、deprecated、include_in_schema、openapi_extra，不改逻辑只改契约。"

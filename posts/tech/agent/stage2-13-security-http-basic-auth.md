@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶
+series: 阶段 2 高级用户指南
 seriesOrder: 14
 slug: stage2-13-security-http-basic-auth
 summary: "HTTPBasic 是最古老的认证：浏览器弹窗输账号密码，base64 编码随请求发——只配 HTTPS，只适合内部小工具。"

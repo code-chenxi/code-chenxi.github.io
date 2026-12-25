@@ -4,8 +4,8 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶
-seriesOrder: 38
+series: 编辑器支持
+seriesOrder: 1
 slug: stage2-37-editor-support
 summary: "官方：https://fastapi.tiangolo.com/advanced/editor-support/"
 ---

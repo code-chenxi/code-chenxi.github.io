@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶
+series: 阶段 2 高级用户指南
 seriesOrder: 21
 slug: stage2-20-websockets
 summary: "官方：https://fastapi.tiangolo.com/advanced/websockets/"
