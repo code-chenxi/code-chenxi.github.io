@@ -14,9 +14,9 @@ summary: "浏览器同源策略默认禁止网页跨域调接口。CORS 是服�
 
 ## 本节目标
 
-- 能配置 CORSMiddleware 白名单
-- 知道预检 OPTIONS 由中间件自动应答
-- 知道带凭据不能用 *、自定义头要 expose
+- 能解释同源策略与预检请求
+- 会配置 CORSMiddleware 白名单
+- 知道带凭证时为什么不能用 *
 
 <details>
 <summary>核心要点速览</summary>

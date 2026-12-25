@@ -14,10 +14,10 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body/"
 
 ## 本节目标
 
-- 能声明 BaseModel 并在 POST 接口接收
-- 知道必填/可选字段的判定与 422 结构
-- 会用 model_dump / exclude_unset
-- 能说清三类参数的自动分拣规则
+- 能声明 `BaseModel` 并在 POST 接口接收请求体
+- 知道有默认值的字段可选、无默认值的字段必填
+- 会用 `model_dump()` 把模型转成 dict
+- 能说清路径、查询、请求体参数的识别规则
 
 <details>
 <summary>核心要点速览</summary>

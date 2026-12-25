@@ -14,9 +14,11 @@ summary: "Agent 的会话历史、工具调用记录都要落库。这一节用 
 
 ## 本节目标
 
-- 能建 engine/Session 和 ORM 模型
-- 知道会话按请求开闭
-- 能声明一对多 relationship
+- 会用 SQLModel 定义表模型（table=True、Field 主键与索引）。
+- 能搭 create_engine 引擎、get_session 会话依赖和 SessionDep 注入。
+- 会写创建、列表、读取单个、删除的 CRUD 路由，查不到时抛 404。
+- 会分 HeroBase、HeroCreate、HeroPublic、HeroUpdate 多个模型控制输入输出字段。
+- 知道写入后要 session.commit()，创建后用 refresh 拿回数据库生成的值。
 
 <details>
 <summary>核心要点速览</summary>

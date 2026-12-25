@@ -14,9 +14,10 @@ summary: "会用 tags/summary/description/response_description 写可读的接�
 
 ## 本节目标
 
-- 会用 tags/summary/description/response_description 写可读的接口文档。
-- 理解 deprecated 与 include_in_schema 的作用与边界。
-- 知道 operation_id 对生成客户端的意义。
+- 会用 `tags` 为路径操作分组、可用 `Enum` 管理标签
+- 会用 `summary`/`description` 或 docstring 写接口说明
+- 会用 `response_description` 描述响应
+- 会用 `deprecated` 标记弃用的路径操作
 
 <details>
 <summary>核心要点速览</summary>

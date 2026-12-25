@@ -14,9 +14,10 @@ summary: "路由全挤在 app.py 里迟早失控。APIRouter 把接口按业务�
 
 ## 本节目标
 
-- 能按模块拆 APIRouter
-- 知道 prefix/tags/dependencies 的作用
-- 能用 include_router 组装应用
+- 会按 app 包、routers 子包、internal 等结构拆分多文件应用。
+- 会用 APIRouter 在模块里声明路径操作，并配置 prefix、tags、dependencies、responses。
+- 会用 include_router 把路由器挂回主应用，同一路由器可多次以不同 prefix 包含。
+- 知道相对导入与绝对导入的写法，导入子模块避免多个 router 名称冲突。
 
 <details>
 <summary>核心要点速览</summary>

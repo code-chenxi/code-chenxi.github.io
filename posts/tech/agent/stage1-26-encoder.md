@@ -14,9 +14,10 @@ summary: "能说清哪些类型不能直接 JSON 序列化，jsonable_encoder �
 
 ## 本节目标
 
-- 能说清哪些类型不能直接 JSON 序列化，jsonable_encoder 如何处理。
-- 知道什么时候框架自动编码、什么时候必须手动调。
-- 理解编码单向性与读回还原的方式，留意 Decimal 精度细节。
+- 能说清 Pydantic 模型、datetime 等不能直接存入只收 JSON 兼容数据的存储。
+- 会用 jsonable_encoder 把模型转成 dict、把 datetime 转成 ISO 格式字符串。
+- 知道转换结果是 JSON 兼容的 Python 结构，可再用 json.dumps 序列化。
+- 知道框架内部也用它转换数据，手动存存储时需要自己调用。
 
 <details>
 <summary>核心要点速览</summary>

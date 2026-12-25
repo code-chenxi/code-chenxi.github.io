@@ -14,9 +14,10 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 
 ## 本节目标
 
-- 能用 UUID/datetime/timedelta 声明字段
-- 知道金额用 Decimal 的原因
-- 知道这些类型跨参数位置通用
+- 能用 `UUID`/`datetime`/`date`/`time`/`timedelta` 声明参数
+- 知道这些类型在请求与响应中的表示形式
+- 知道 `Decimal`、`bytes`、`frozenset` 也可作类型声明
+- 会在函数里对 `datetime` 与 `timedelta` 做日期运算
 
 <details>
 <summary>核心要点速览</summary>

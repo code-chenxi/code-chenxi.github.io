@@ -14,9 +14,11 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/response-model/"
 
 ## 本节目标
 
-- 能声明响应模型并验证过滤效果
-- 知道响应校验失败是 500 的原因
-- 能区分请求/响应模型并用 list/Union 响应
+- 能用 `response_model` 或返回类型声明响应模型并过滤多余字段
+- 知道响应数据无效时会返回服务器错误
+- 会声明 `list` 响应模型
+- 会用 `response_model_exclude_unset`/`include`/`exclude` 控制返回字段
+- 知道可直接返回 `Response` 或禁用响应模型
 
 <details>
 <summary>核心要点速览</summary>

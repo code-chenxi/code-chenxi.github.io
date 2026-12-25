@@ -14,9 +14,10 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/cookie-params/"
 
 ## 本节目标
 
-- 能用 Cookie() 读可选 Cookie
-- 知道 Cookie 不可信需服务端查证
-- 知道写 Cookie 在进阶主题
+- 会用 `Cookie()` 声明可选 Cookie 参数
+- 知道不声明 `Cookie` 会被当作查询参数
+- 知道浏览器处理 Cookie 的特殊方式会影响 `/docs` 调试
+- 知道 Cookie 值不可信、需服务端查证
 
 <details>
 <summary>核心要点速览</summary>
