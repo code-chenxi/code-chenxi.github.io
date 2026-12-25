@@ -58,6 +58,28 @@ function terminalShell(text, lang) {
   return null
 }
 let inContentTab = false
+// Official termy console fences carry <font color>/<span style>/<b>/<u>
+// colour markup: strip it from commands/copy, keep colours in output.
+const TERM_TAG_RE = /<font\s+color="([^"]+)">|<\/font>|<span\s+style="([^"]+)">|<\/span>|<u(?:\s+style="[^"]*")?>|<\/u>|<b>|<\/b>/g
+const termPlain = (line) => line.replace(TERM_TAG_RE, '')
+function termHtml(line) {
+  let out = ''
+  let pos = 0
+  for (const m of line.matchAll(TERM_TAG_RE)) {
+    out += escapeHtml(line.slice(pos, m.index))
+    if (m[1] !== undefined) out += `<span style="color:${escapeHtml(m[1])}">`
+    else if (m[2] !== undefined) {
+      const styles = m[2].split(';').map((x) => x.trim())
+        .filter((x) => ['color', 'background-color'].includes(x.split(':')[0].trim()))
+        .join(';')
+      out += styles ? `<span style="${escapeHtml(styles)}">` : '<span>'
+    } else if (m[0] === '</font>' || m[0] === '</span>') out += '</span>'
+    else if (m[0].startsWith('<u')) out += '<u>'
+    else out += m[0]
+    pos = m.index + m[0].length
+  }
+  return out + escapeHtml(line.slice(pos))
+}
 function renderTerminal(text, lang = 'console') {
   const lines = text.split('\n')
   const hasPrompt = lines.some((l) => l.startsWith('$ ') || l.startsWith('PS> '))
@@ -75,14 +97,14 @@ function renderTerminal(text, lang = 'console') {
     if (line.trim() === '---> 100%') {
       rows.push('<span class="term-line term-progress-row" data-kind="progress"><span class="term-progress"><span class="term-bar"></span></span><span class="term-pct">0%</span></span>')
     } else if (line.startsWith('$ ') || line.startsWith('PS> ') || (line.trim() && !hasPrompt)) {
-      const cmd = line.startsWith('$ ') ? line.slice(2) : line.startsWith('PS> ') ? line.slice(4) : line
+      const cmd = termPlain(line.startsWith('$ ') ? line.slice(2) : line.startsWith('PS> ') ? line.slice(4) : line)
       const cmdPs = onlyShell ? cmd : toPowershell(cmd)
       const cmdBash = onlyShell ? cmd : toBash(cmd)
       commandsPs.push(cmdPs); commandsBash.push(cmdBash)
       const initial = onlyShell === 'bash' ? '$ ' + cmdBash : 'PS> ' + cmdPs
       rows.push(`<span class="term-line" data-kind="cmd" data-text="${escapeHtml(initial)}" data-text-ps="${escapeHtml('PS> ' + cmdPs)}" data-text-bash="${escapeHtml('$ ' + cmdBash)}"></span>`)
     } else if (line.trim()) {
-      rows.push(`<span class="term-line term-out" data-kind="out">${escapeHtml(line)}</span>`)
+      rows.push(`<span class="term-line term-out" data-kind="out">${termHtml(line)}</span>`)
     }
   }
   const rawPs = encodeURIComponent(commandsPs.join('\n'))
@@ -155,7 +177,7 @@ function extractToc(body) {
     if (!m) continue
     seq++
     if (m[1].length >= 2 && m[1].length <= 5) {
-      toc.push({ id: 'h-' + seq, level: m[1].length, text: m[2].replace(/<\/?dfn[^>]*>/g, '').replace(/[*`]/g, '').trim() })
+      toc.push({ id: 'h-' + seq, level: m[1].length, text: m[2].replace(/<\/?(?:dfn|abbr)[^>]*>/g, '').replace(/[*`]/g, '').trim() })
     }
   }
   return toc
@@ -384,15 +406,17 @@ function restoreTabs(html, stash) {
   })
 }
 
-// 官方 <dfn title="...">术语</dfn>：渲染成虚线下划线 tooltip 术语，
-// data-tip + CSS 弹出，不留 title 避免浏览器原生提示叠加；代码区不碰
+// 官方 <dfn>/<abbr title="...">术语</...>：渲染成虚线下划线 tooltip
+// 术语，data-tip + CSS 弹出，不留 title 避免原生提示叠加；代码区不碰。
+// termy/screenshot 包裹 div 直接去掉，内层终端/图片自己渲染。
 function dfnTips(body) {
   const stash = []
   const keep = (m) => `\u0001${stash.push(m) - 1}\u0002`
   const out = body
+    .replace(/^> <div class="(?:termy|screenshot)">\s*$/gm, '>').replace(/^> <\/div>\s*$/gm, '>').replace(/<div class="(?:termy|screenshot)">\s*\n([\s\S]*?)\n\s*<\/div>/g, '$1')
     .replace(/```[\s\S]*?```|`[^`\n]+`/g, keep)
-    .replace(/<dfn\s+title="([^"]*)">/g,
-      (_, tip) => `<dfn class="dfn-tip" tabindex="0" data-tip="${escapeHtml(tip)}">`)
+    .replace(/<(dfn|abbr)\s+title="([^"]*)">/g,
+      (_, tag, tip) => `<${tag} class="dfn-tip" tabindex="0" data-tip="${escapeHtml(tip)}">`)
   return out.replace(/\u0001(\d+)\u0002/g, (_, i) => stash[Number(i)])
 }
 
