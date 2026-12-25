@@ -136,7 +136,9 @@ renderer.heading = ({ tokens, depth }) => {
   return `<h${depth} id="${id}">${text}</h${depth}>\n`
 }
 renderer.blockquote = function ({ tokens }) {
+  // Official admonitions arrive as 提示：提示; keep one label.
   const inner = this.parser.parse(tokens)
+    .replace(/<strong>(提示|注意|警告|危险)：\1<\/strong>/g, '<strong>$1</strong>')
   const warn = /^<p><strong>(注意|警告|危险)/.test(inner.trim())
   return `<blockquote${warn ? ' class="quote-warn"' : ''}>${inner}</blockquote>\n`
 }
@@ -214,8 +216,10 @@ function splitLegend(block) {
   if (children.length < 2) return [block, '']
   const [s, e] = children[children.length - 1]
   const legend = block.slice(s, e).replace(/^<div\b/, '<div class="annot-legend"')
+  const title = (block.match(/data-legend-title="([^"]+)"/) || [])[1] ||
+    '这些命令的作用'
   return [block.slice(0, s) + block.slice(e),
-    '<details class="fold-quote annot-fold"><summary>这些命令的作用</summary>' +
+    `<details class="fold-quote annot-fold"><summary>${escapeHtml(title)}</summary>` +
     legend + '</details>']
 }
 
