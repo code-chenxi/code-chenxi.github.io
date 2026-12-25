@@ -1,5 +1,5 @@
 ---
-title: "01-uv 安装"
+title: "01 uv 安装"
 date: 2026-12-25
 category: 工具
 tags: [Python, uv, 工具]
