@@ -254,7 +254,8 @@ async function onBodyClick(e) {
       </a>
     </div>
     <div class="post-comments">
-      <GiscusComments :key="post.slug" :term="`post-${post.slug}`" category="Posts" category-id="DIC_kwDOWeS78c4DOOgn" />
+      <!-- 评论 term 沿用旧 detail slug（2026-12-25 扁平化改名），保住已有 Discussion 线程 -->
+      <GiscusComments :key="post.slug" :term="`post-${post.slug.replace(/^(stage\d)-/, '$1-detail-')}`" category="Posts" category-id="DIC_kwDOWeS78c4DOOgn" />
     </div>
     <div v-if="toast" class="copy-toast">✅ {{ toast }}</div>
     <div v-if="lightbox" class="lightbox" @click="lightbox = ''"><img loading="lazy" decoding="async" :src="lightbox" alt="" /></div>

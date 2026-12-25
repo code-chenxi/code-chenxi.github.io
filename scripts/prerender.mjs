@@ -34,9 +34,7 @@ const posts = walk('posts').map((file) => {
   const { meta, body } = parseFrontmatter(readFileSync(file, 'utf8'))
   const slug = meta.slug || basename(file, '.md')
   const title = meta.title || slug
-  // 02-复习版/01-学习版同名会让搜索引擎当重复页：预渲染标题加版本后缀区分（取自 series）
-  const edition = (String(meta.series || '').match(/（(02-复习版|01-学习版)）/) || [])[1]
-  const displayTitle = edition && !title.includes(edition) ? `${title}（${edition}）` : title
+  const displayTitle = title
   return { slug, title, displayTitle, date: meta.date || '', category: meta.category || '', summary: meta.summary || '', body }
 }).sort((a, b) => b.date.localeCompare(a.date))
 
@@ -72,6 +70,30 @@ ${marked.parse(post.body)}
   writeFileSync(`public/p/${post.slug}.html`, html)
 }
 
+// 旧 slug 重定向（2026-12-25 删复习版、去 -detail- 扁平化）：
+// stageN-detail-* 与 stageN-brief-* 的预渲染页跳到新 slug，避免外链/搜索引擎收录 404
+let redirects = 0
+for (const post of posts) {
+  const m = post.slug.match(/^(stage\d)-(.+)$/)
+  if (!m) continue
+  for (const old of [`${m[1]}-detail-${m[2]}`, `${m[1]}-brief-${m[2]}`]) {
+    const target = `${SITE}/p/${post.slug}.html`
+    writeFileSync(`public/p/${old}.html`, `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>${esc(post.title)} · 林晨曦的部落阁</title>
+<link rel="canonical" href="${target}">
+<meta http-equiv="refresh" content="0; url=${target}">
+<script>location.replace('${SITE}/#/post/${post.slug}')</script>
+</head>
+<body><p>文章已迁移：<a href="${target}">${esc(post.title)}</a></p></body>
+</html>
+`)
+    redirects++
+  }
+}
+
 const today = new Date().toISOString().slice(0, 10)
 const urls = [
   { loc: `${SITE}/`, lastmod: today, priority: '1.0' },
@@ -83,4 +105,4 @@ ${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><pri
 </urlset>
 `
 writeFileSync('public/sitemap.xml', sitemap)
-console.log(`prerender: ${posts.length} posts, sitemap ${urls.length} urls`)
+console.log(`prerender: ${posts.length} posts, ${redirects} redirect stubs, sitemap ${urls.length} urls`)
