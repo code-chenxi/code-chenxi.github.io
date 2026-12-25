@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化
+series: 配套知识
 seriesOrder: 8
 slug: stage4-08-evaluation
 summary: "传统代码改完跑测试，全绿就基本放心。Agent 不同：改一句 system 提示、换一个模型版本、加一个工具，行为可能整体漂移——某些场景变好、另一些悄悄变坏。手动聊几句只能测到你想到的那几个场景。评估把「感觉变好了」变"
