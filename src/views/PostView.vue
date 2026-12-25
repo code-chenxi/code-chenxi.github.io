@@ -409,4 +409,18 @@ async function onBodyClick(e) {
   background: rgba(15,23,42,.92); color: #fff; font-size: 14px; font-weight: 700; padding: 12px 22px;
   border-radius: 999px; box-shadow: 0 16px 38px rgba(0,0,0,.35); animation: toast-in .25s ease; }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+@media (max-width: 900px) {
+  .toc-fold, .toc-fold-spacer { width: 36px; min-width: 36px; height: 42px; }
+  .toc-item { min-height: 44px; }
+}
+@media (max-width: 768px) {
+  .post-title { overflow-wrap: anywhere; }
+  .post-meta { font-size: 13px; row-gap: 4px; }
+  .tax-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 7px 13px; }
+  .post-cover { max-height: 220px; margin-bottom: 18px; }
+  .lightbox { padding: 12px; }
+  .lightbox img { max-width: 100%; max-height: 92dvh; }
+  .ctx-menu button, .ctx-menu a { padding: 12px; }
+}
 </style>

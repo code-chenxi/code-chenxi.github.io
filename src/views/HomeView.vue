@@ -164,4 +164,11 @@ const heroCoverFailed = ref(false)
 /* 查看全部 / 归档按钮主题适配 */
 .articles-head-card .section-head__more { background: #fff; color: #6d4ce0 !important; border: 1px solid rgba(109,76,224,.35); }
 :global([data-theme='dark']) .articles-head-card .section-head__more { background: rgba(20,16,48,.85); color: #d9d2ff !important; border: 1px solid rgba(167,139,250,.65); box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+
+@media (max-width: 560px) {
+  .hero__title { font-size: 24px; }
+  .articles-head-card { padding: 18px 16px 16px; border-radius: 22px; }
+  .articles-head-card .section-head__more { min-height: 44px; align-items: center; }
+  .home-filter-clear { min-height: 44px; }
+}
 </style>
