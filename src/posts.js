@@ -168,10 +168,10 @@ function cleanSummary(text) {
     .trim()
 }
 
-// 标注图图例放进可折叠引用块（标题「这些命令的作用」），代码常显
-function foldLegend(block) {
+// 标注图卡片独立，图例折叠块在卡片下方外部，不嵌套
+function splitLegend(block) {
   const tags = [...block.matchAll(/<div\b[^>]*>|<\/div>/g)]
-  if (tags.length < 4) return block
+  if (tags.length < 4) return [block, '']
   let depth = 0, start = null
   const children = []
   for (const m of tags.slice(1)) {
@@ -183,12 +183,12 @@ function foldLegend(block) {
       depth++
     }
   }
-  if (children.length < 2) return block
+  if (children.length < 2) return [block, '']
   const [s, e] = children[children.length - 1]
   const legend = block.slice(s, e).replace(/^<div\b/, '<div class="annot-legend"')
-  return block.slice(0, s) +
+  return [block.slice(0, s) + block.slice(e),
     '<details class="fold-quote annot-fold"><summary>这些命令的作用</summary>' +
-    legend + '</details>' + block.slice(e)
+    legend + '</details>']
 }
 
 // 标注图：窗口卡片（三色点表头），图名称在右上角，图下不写名称；
@@ -236,10 +236,11 @@ function wrapAnnot(body, docTitle) {
             (!inAnnotSection && lastHeading && lastHeading !== docTitle
               ? lastHeading : `${docTitle}标注图`)
           name = name.replace(/^第\s*\d+\s*步[：:]\s*/, '')
+          const [diagram, folded] = splitLegend(block)
           out.push('<div class="annot-card"><div class="annot-head">' +
             '<span class="mac-dots"><i></i><i></i><i></i></span>' +
             `<span class="annot-name">${escapeHtml(name)}</span></div>` +
-            `<div class="annot-body">${foldLegend(block)}</div></div>`)
+            `<div class="annot-body">${diagram}</div></div>` + folded)
         }
         continue
       }
