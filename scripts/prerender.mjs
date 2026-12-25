@@ -38,6 +38,43 @@ const posts = walk('posts').map((file) => {
   return { slug, title, displayTitle, date: meta.date || '', category: meta.category || '', summary: meta.summary || '', body }
 }).sort((a, b) => b.date.localeCompare(a.date))
 
+// Content tabs (=== "title" + indented body) flatten for the
+// static SEO page: title as a bold line, body dedented, all
+// panels visible. Handles top-level, blockquote and list contexts.
+function flattenTabs(body) {
+  const lines = body.split('\n')
+  const out = []
+  let i = 0
+  const headerRe = /^((?:>\s?)*)(\s*)=== "([^"]+)"\s*$/
+  const stripPrefix = (line, prefix) => {
+    let rest = line
+    for (let q = 0; q < (prefix.match(/>/g) || []).length; q++) {
+      const m = rest.match(/^>\s?/)
+      if (!m) return null
+      rest = rest.slice(m[0].length)
+    }
+    return rest
+  }
+  while (i < lines.length) {
+    const m = lines[i].match(headerRe)
+    if (!m) { out.push(lines[i]); i++; continue }
+    const [, prefix, indentStr, title] = m
+    const indent = indentStr.length
+    out.push(`${prefix}${indentStr}**${title}**`)
+    i++
+    while (i < lines.length) {
+      const rest = stripPrefix(lines[i], prefix)
+      if (rest === null) break
+      if (!rest.trim()) { out.push(prefix.trimEnd()); i++; continue }
+      const ind = rest.length - rest.trimStart().length
+      if (ind < indent + 4) break
+      out.push(prefix + indentStr + rest.slice(indent + 4))
+      i++
+    }
+  }
+  return out.join('\n')
+}
+
 rmSync('public/p', { recursive: true, force: true })
 mkdirSync('public/p', { recursive: true })
 for (const post of posts) {
@@ -62,7 +99,7 @@ for (const post of posts) {
 <a class="back" href="${SITE}/#/post/${post.slug}">← 在博客里打开（完整版）</a>
 <h1>${esc(post.title)}</h1>
 <p class="meta">${esc(post.date)}${post.category ? ' · ' + esc(post.category) : ''} · 林晨曦的部落阁</p>
-${marked.parse(post.body)}
+${marked.parse(flattenTabs(post.body))}
 <p><a href="${SITE}/">林晨曦的部落阁首页</a></p>
 </body>
 </html>

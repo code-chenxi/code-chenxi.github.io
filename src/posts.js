@@ -48,8 +48,8 @@ const toPowershell = (cmd) => {
   if (env) return `$env:${env[1]}=${env[2]}`
   return cmd
 }
-const BASH_ONLY_RE = /astral\.sh\/uv\/(?:[\w.]+\/)?install\.sh|\b(?:curl|wget)\b[^\n]*\|\s*(?:sh|bash|less)\b|^\s*(?:brew|sudo\s+port|apt(?:-get)?|yum|dnf|pacman)\b|(?:^|\s)(?:>>?|source|\.)\s+~\/|^\s*rm\s+~\/|\.bashrc|\.zshrc|generate-shell-completion\s+(?:bash|zsh|fish|elvish)\b/m
-const POWERSHELL_ONLY_RE = /astral\.sh\/uv\/(?:[\w.]+\/)?install\.ps1|\birm\b[^\n]*\|\s*(?:iex|more)\b|^\s*(?:winget|scoop)\b|\$PROFILE\b|generate-shell-completion\s+powershell\b|\$HOME\\[^\n]*\.exe\b/m
+const BASH_ONLY_RE = /astral\.sh\/uv\/(?:[\w.]+\/)?install\.sh|\b(?:curl|wget)\b[^\n]*\|\s*(?:sh|bash|less)\b|^\s*(?:\$\s*)?(?:brew|sudo\s+port|apt(?:-get)?|yum|dnf|pacman)\b|(?:^|\s)(?:>>?|source|\.)\s+~\/|^\s*(?:\$\s*)?rm\s+~\/|\.bashrc|\.zshrc|generate-shell-completion\s+(?:bash|zsh|fish|elvish)\b/m
+const POWERSHELL_ONLY_RE = /astral\.sh\/uv\/(?:[\w.]+\/)?install\.ps1|\birm\b[^\n]*\|\s*(?:iex|more)\b|^\s*(?:PS>\s*|\$\s*)?(?:winget|scoop)\b|\$PROFILE\b|generate-shell-completion\s+powershell\b|\$HOME\\[^\n]*\.exe\b/m
 function terminalShell(text, lang) {
   const bashOnly = BASH_ONLY_RE.test(text)
   const powershellOnly = POWERSHELL_ONLY_RE.test(text)
@@ -57,10 +57,17 @@ function terminalShell(text, lang) {
   if (bashOnly && powershellOnly) return ['bash', 'sh', 'zsh'].includes(lang) ? 'bash' : 'ps'
   return null
 }
+let inContentTab = false
 function renderTerminal(text, lang = 'console') {
   const lines = text.split('\n')
   const hasPrompt = lines.some((l) => l.startsWith('$ ') || l.startsWith('PS> '))
-  const onlyShell = terminalShell(text, lang)
+  // Inside a content tab the platform is already chosen by the tab:
+  // console $ commands stay bash, pwsh-session stays PowerShell,
+  // verbatim with no PowerShell/Bash switcher.
+  const onlyShell = inContentTab
+    ? (['powershell', 'ps1', 'pwsh', 'pwsh-session'].includes(lang) ||
+       lines.some((l) => l.startsWith('PS> ')) ? 'ps' : 'bash')
+    : terminalShell(text, lang)
   const commandsPs = []
   const commandsBash = []
   const rows = []
@@ -292,6 +299,85 @@ function wrapGoals(html) {
   return html
 }
 
+// Material-style content tabs (official uv docs structure):
+// === "title" followed by a four-space indented body; consecutive
+// headers at the same indent form one group. Works at top level,
+// inside a blockquote (> === "Windows") and inside a list item
+// (indented header). Each group renders to tab-bar HTML stashed
+// behind a placeholder so marked keeps the surrounding structure.
+const TAB_HEADER_RE = /^((?:>\s?)*)(\s*)=== "([^"]+)"\s*$/
+let tabSeq = 0
+function extractTabs(md, stash) {
+  const lines = md.split('\n')
+  const out = []
+  let i = 0
+  const headerAt = (idx) => {
+    const m = lines[idx] && lines[idx].match(TAB_HEADER_RE)
+    return m ? { prefix: m[1], indent: m[2].length, title: m[3] } : null
+  }
+  const stripPrefix = (line, prefix) => {
+    let rest = line
+    const quotes = (prefix.match(/>/g) || []).length
+    for (let q = 0; q < quotes; q++) {
+      const m = rest.match(/^>\s?/)
+      if (!m) return null
+      rest = rest.slice(m[0].length)
+    }
+    return rest
+  }
+  while (i < lines.length) {
+    const first = headerAt(i)
+    if (!first) { out.push(lines[i]); i++; continue }
+    const { prefix, indent } = first
+    const tabs = []
+    while (i < lines.length) {
+      const h = headerAt(i)
+      if (!h || h.prefix !== prefix || h.indent !== indent) break
+      i++
+      const body = []
+      while (i < lines.length) {
+        const rest = stripPrefix(lines[i], prefix)
+        if (rest === null) break
+        if (!rest.trim()) { body.push(''); i++; continue }
+        const ind = rest.length - rest.trimStart().length
+        if (ind < indent + 4) break
+        body.push(rest.slice(indent + 4)); i++
+      }
+      while (body.length && !body[body.length - 1].trim()) body.pop()
+      tabs.push({ title: h.title, body: body.join('\n') })
+      let j = i
+      while (j < lines.length) {
+        const r = stripPrefix(lines[j], prefix)
+        if (r !== null && !r.trim()) j++; else break
+      }
+      const nxt = j < lines.length ? headerAt(j) : null
+      if (nxt && nxt.prefix === prefix && nxt.indent === indent) i = j
+      else break
+    }
+    tabSeq++
+    const group = tabSeq
+    const buttons = tabs.map((t, idx) =>
+      `<button type="button" class="content-tab${idx === 0 ? ' active' : ''}" role="tab" id="content-tab-${group}-${idx}" aria-selected="${idx === 0}" aria-controls="content-panel-${group}-${idx}" data-tab-index="${idx}">${escapeHtml(t.title)}</button>`).join('')
+    const panels = tabs.map((t, idx) => {
+      const prev = inContentTab
+      inContentTab = true
+      const html = restoreTabs(marked.parse(extractTabs(t.body, stash)), stash)
+      inContentTab = prev
+      return `<div class="content-tab-panel${idx === 0 ? ' active' : ''}" role="tabpanel" id="content-panel-${group}-${idx}" aria-labelledby="content-tab-${group}-${idx}"${idx === 0 ? '' : ' hidden'}>${html}</div>`
+    }).join('')
+    const token = `\u0001TAB${stash.length}\u0002`
+    stash.push(`<div class="content-tabs" data-content-tabs><div class="content-tab-bar" role="tablist">${buttons}</div>${panels}</div>`)
+    out.push(prefix + ' '.repeat(indent) + token)
+  }
+  return out.join('\n')
+}
+function restoreTabs(html, stash) {
+  return html.replace(/<p>(\u0001TAB\d+\u0002)<\/p>|(\u0001TAB\d+\u0002)/g, (m, p1, p2) => {
+    const idx = Number((p1 || p2).slice(4, -1))
+    return stash[idx] ?? m
+  })
+}
+
 export const posts = Object.entries(files)
   .map(([path, raw]) => {
     const fileSlug = path.split('/').pop().replace(/\.md$/, '')
@@ -309,7 +395,12 @@ export const posts = Object.entries(files)
       summary: cleanSummary(meta.summary || excerpt(body)),
       top: meta.top === 'true',
       body,
-      get html() { return (headingSeq = 0, wrapGoals(marked.parse(renderMath(wrapAnnot(body, meta.title || fileSlug))))) },
+      get html() {
+        headingSeq = 0
+        const stash = []
+        const md = extractTabs(renderMath(wrapAnnot(body, meta.title || fileSlug)), stash)
+        return wrapGoals(restoreTabs(marked.parse(md), stash))
+      },
       toc: extractToc(body),
       words: body.replace(/\s/g, '').length
     }

@@ -206,6 +206,24 @@ watch(() => props.slug, () => nextTick(initTerminals))
 
 async function onBodyClick(e) {
   if (e.target.tagName === 'IMG') { lightbox.value = e.target.src; return }
+  const contentTab = e.target.closest('.content-tab')
+  if (contentTab) {
+    const group = contentTab.closest('[data-content-tabs]')
+    if (group && !contentTab.classList.contains('active')) {
+      const idx = contentTab.dataset.tabIndex
+      group.querySelectorAll(':scope > .content-tab-bar > .content-tab').forEach((x) => {
+        const on = x === contentTab
+        x.classList.toggle('active', on)
+        x.setAttribute('aria-selected', on ? 'true' : 'false')
+      })
+      group.querySelectorAll(':scope > .content-tab-panel').forEach((panel, n) => {
+        const on = String(n) === idx
+        panel.classList.toggle('active', on)
+        panel.hidden = !on
+      })
+    }
+    return
+  }
   const btn = e.target.closest('.code-copy')
   if (!btn) return
   try { await navigator.clipboard.writeText(decodeURIComponent(btn.dataset.code)); showToast(t('copied')) } catch (err) { showToast(t('copyFail')) }
