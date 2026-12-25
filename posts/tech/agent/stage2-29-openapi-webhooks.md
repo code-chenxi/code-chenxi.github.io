@@ -17,5 +17,5 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/openapi-webhooks/"
 ## 本节目标
 
 - 能写 webhooks 声明并在 schema 里找到事件目录
-- 能区分 webhooks 与 callbacks 的适用场景
-- 能列出真推送要自建的五件事
+- 能区分 webhooks 与 callbacks 的声明方式
+- 知道框架只记录 webhook、不负责真正推送

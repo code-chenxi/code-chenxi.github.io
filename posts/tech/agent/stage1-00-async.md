@@ -14,10 +14,10 @@ summary: "官方链接：https://fastapi.tiangolo.com/async/"
 
 ## 本节目标
 
-- 能解释协程为什么调用了却不执行
-- 能说清 def 路径操作在线程池、async def 在事件循环
-- 能在 async 接口里正确并发两个调用并处理失败
-- 看到阻塞调用能判断该改 def、换异步库还是 run_in_threadpool
+- 能说清异步代码适合等待 I/O、并发与并行的区别
+- 会用 `async def` + `await` 调用支持 `await` 的库
+- 知道不支持 `await` 时用 `def`，`def` 路径操作在线程池运行
+- 能判断路径操作该用 `async def` 还是 `def`
 
 <details>
 <summary>核心要点速览</summary>

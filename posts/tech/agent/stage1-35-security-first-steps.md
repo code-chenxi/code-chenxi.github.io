@@ -14,9 +14,10 @@ summary: "这一节先不验真假，只把 OAuth2 密码模式的形状搭出�
 
 ## 本节目标
 
-- 能说清 OAuth2 密码流的 token 获取与携带方式
-- 能写出 /token 登录接口的规范返回形状
-- 知道 oauth2_scheme 注入的只是原始 token
+- 能说清 OAuth2 password 流：前端把用户名密码发到 tokenUrl，换回令牌后带 Bearer 头访问接口。
+- 会用 OAuth2PasswordBearer(tokenUrl=...) 声明安全方案，并作为依赖注入接口拿到 token 字符串。
+- 知道没有 Authorization Bearer 头时框架直接返回 401。
+- 知道本节尚未实现发 token 的接口，文档里的授权表单还不能真正生效。
 
 <details>
 <summary>核心要点速览</summary>

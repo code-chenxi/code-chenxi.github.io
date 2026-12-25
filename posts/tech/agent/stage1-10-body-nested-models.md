@@ -14,9 +14,10 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body-nested-model
 
 ## 本节目标
 
-- 能写两层嵌套模型并预判 loc
-- 知道 list/set/dict 字段的校验行为
-- 能判断 dict 与模型的取舍
+- 会声明 `list`/`set` 类型字段
+- 会定义子模型并嵌套进父模型
+- 会声明子模型列表与深度嵌套模型
+- 会用任意 `dict` 声明请求体
 
 <details>
 <summary>核心要点速览</summary>

@@ -14,8 +14,9 @@ summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述
 
 ## 本节目标
 
-- 能配 title/description/openapi_tags
-- 知道元数据只影响文档展示
+- 会配 FastAPI 构造参数（title/description/version）
+- 知道 /docs、/redoc、/openapi.json 三个地址
+- 会用 openapi_tags 给分组写说明
 
 <details>
 <summary>核心要点速览</summary>
