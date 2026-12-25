@@ -91,7 +91,7 @@ $ uv run fastapi dev
 
 第一步是设置你的项目并添加 FastAPI。
 
-安装 [`uv`](https://docs.astral.sh/uv/getting-started/installation/)，然后创建一个项目并添加 FastAPI：
+安装 [`uv`](#/post/tool-uv-install)，然后创建一个项目并添加 FastAPI：
 
 ```console
 $ uv init awesome-project --bare
