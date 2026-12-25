@@ -104,6 +104,11 @@ renderer.heading = ({ tokens, depth }) => {
   const id = 'h-' + (++headingSeq)
   return `<h${depth} id="${id}">${text}</h${depth}>\n`
 }
+renderer.blockquote = function ({ tokens }) {
+  const inner = this.parser.parse(tokens)
+  const warn = /^<p><strong>(注意|警告|危险)/.test(inner.trim())
+  return `<blockquote${warn ? ' class="quote-warn"' : ''}>${inner}</blockquote>\n`
+}
 marked.use({ renderer })
 
 // 从正文提取大纲（h2/h3），id 与 renderer 生成顺序一致
