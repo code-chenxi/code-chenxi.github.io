@@ -199,6 +199,29 @@ function wrapAnnot(body, docTitle) {
   return out.join('\n')
 }
 
+// 本节目标做成独立卡片块，与紧随其后的官方正文分隔
+function wrapGoals(html) {
+  const m = html.match(/<h2 id="h-\d+">本节目标<\/h2>\s*/)
+  if (!m) return html
+  const listStart = m.index + m[0].length
+  const open = html.slice(listStart).match(/^<(ul|ol)>/)
+  if (!open) return html
+  const tag = open[1]
+  let depth = 0
+  const re = new RegExp(`</?${tag}>`, 'g')
+  re.lastIndex = listStart
+  let t
+  while ((t = re.exec(html))) {
+    depth += t[0].startsWith('</') ? -1 : 1
+    if (depth === 0) {
+      const end = t.index + t[0].length
+      return html.slice(0, m.index) + '<section class="goals-card">' +
+        html.slice(m.index, end) + '</section>' + html.slice(end)
+    }
+  }
+  return html
+}
+
 export const posts = Object.entries(files)
   .map(([path, raw]) => {
     const fileSlug = path.split('/').pop().replace(/\.md$/, '')
@@ -216,7 +239,7 @@ export const posts = Object.entries(files)
       summary: cleanSummary(meta.summary || excerpt(body)),
       top: meta.top === 'true',
       body,
-      get html() { return (headingSeq = 0, marked.parse(renderMath(wrapAnnot(body, meta.title || fileSlug)))) },
+      get html() { return (headingSeq = 0, wrapGoals(marked.parse(renderMath(wrapAnnot(body, meta.title || fileSlug))))) },
       toc: extractToc(body),
       words: body.replace(/\s/g, '').length
     }
