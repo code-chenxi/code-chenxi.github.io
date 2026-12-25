@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 41
+series: 阶段 1 教程-用户指南
+seriesOrder: 43
 slug: stage1-41-sql-databases
 summary: "Agent 的会话历史、工具调用记录都要落库。这一节用 SQLAlchemy 把模型（表结构）、会话（连接）、Schema（接口形状）三件事分清。"
 ---

@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 30
+series: 阶段 1 教程-用户指南
+seriesOrder: 32
 slug: stage1-30-dependencies-sub-dependencies
 summary: "会把依赖链式组装成分层结构（资源 → 身份 → 权限）。理解同一请求内依赖结果缓存与 use_cache=False 的用途。能区分 401/403 并在对应层抛出。"
 ---

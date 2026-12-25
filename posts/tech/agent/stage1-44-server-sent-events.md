@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 44
+series: 阶段 1 教程-用户指南
+seriesOrder: 46
 slug: stage1-44-server-sent-events
 summary: "SSE（Server-Sent Events）是浏览器原生支持的服务端推送格式：text/event-stream，前端用 EventSource 订阅，断线自动重连。"
 ---

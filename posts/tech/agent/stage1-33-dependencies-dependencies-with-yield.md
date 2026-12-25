@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 33
+series: 阶段 1 教程-用户指南
+seriesOrder: 35
 slug: stage1-33-dependencies-dependencies-with-yield
 summary: "会用 yield 依赖管理连接、会话、文件等需释放的资源。理解获取/注入/释放的时机与异常路径保证。会写事务型依赖（成功提交、失败回滚）。"
 ---

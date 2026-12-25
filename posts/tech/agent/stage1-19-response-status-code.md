@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 19
+series: 阶段 1 教程-用户指南
+seriesOrder: 21
 slug: stage1-19-response-status-code
 summary: "能为创建、受理、删除、查询四类操作选对成功状态码。会在装饰器声明状态码，也会用注入 Response 动态改码。理解状态码是契约而非装饰，能落到 agent-starter 的接口设计。"
 ---
