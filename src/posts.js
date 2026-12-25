@@ -118,6 +118,29 @@ function cleanSummary(text) {
     .trim()
 }
 
+// 标注图图例放进可折叠引用块（标题「这些命令的作用」），代码常显
+function foldLegend(block) {
+  const tags = [...block.matchAll(/<div\b[^>]*>|<\/div>/g)]
+  if (tags.length < 4) return block
+  let depth = 0, start = null
+  const children = []
+  for (const m of tags.slice(1)) {
+    if (m[0].startsWith('</')) {
+      depth--
+      if (depth === 0 && start !== null) { children.push([start, m.index + m[0].length]); start = null }
+    } else {
+      if (depth === 0) start = m.index
+      depth++
+    }
+  }
+  if (children.length < 2) return block
+  const [s, e] = children[children.length - 1]
+  const legend = block.slice(s, e).replace(/^<div\b/, '<div class="annot-legend"')
+  return block.slice(0, s) +
+    '<details class="fold-quote annot-fold"><summary>这些命令的作用</summary>' +
+    legend + '</details>' + block.slice(e)
+}
+
 // 标注图：窗口卡片（三色点表头），图名称在右上角，图下不写名称；
 // 图片图注仍在图下（renderer.image 处理）
 function wrapAnnot(body, docTitle) {
@@ -166,7 +189,7 @@ function wrapAnnot(body, docTitle) {
           out.push('<div class="annot-card"><div class="annot-head">' +
             '<span class="mac-dots"><i></i><i></i><i></i></span>' +
             `<span class="annot-name">${escapeHtml(name)}</span></div>` +
-            `<div class="annot-body">${block}</div></div>`)
+            `<div class="annot-body">${foldLegend(block)}</div></div>`)
         }
         continue
       }
