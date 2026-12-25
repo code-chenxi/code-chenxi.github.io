@@ -34,7 +34,7 @@ summary: "接口不对时别靠猜。调试三件套：看状态码与 detail、
 
 你可以在编辑器中连接调试器，例如使用 Visual Studio Code 或 PyCharm。
 
-### 调用 `uvicorn`
+## 调用 `uvicorn`
 
 在你的 FastAPI 应用中直接导入 `uvicorn` 并运行：
 
@@ -54,7 +54,7 @@ if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
 ```
 
-#### 关于 `__name__ == "__main__"`
+### 关于 `__name__ == "__main__"`
 
 `__name__ == "__main__"` 的主要目的是使用以下代码调用文件时执行一些代码：
 
@@ -68,7 +68,7 @@ $ uv run python myapp.py
 from myapp import app
 ```
 
-##### 更多细节
+#### 更多细节
 
 假设你的文件命名为 `myapp.py`。
 
@@ -114,7 +114,7 @@ from myapp import app
 >
 > 更多信息请检查 [Python 官方文档](https://docs.python.org/3/library/__main__.html).
 
-### 使用你的调试器运行代码
+## 使用你的调试器运行代码
 
 由于是从代码直接运行的 Uvicorn 服务器，所以你可以从调试器直接调用 Python 程序（你的 FastAPI 应用）。
 

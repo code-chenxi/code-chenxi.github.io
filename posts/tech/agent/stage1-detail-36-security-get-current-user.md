@@ -52,7 +52,7 @@ async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):
 
 接下来，我们学习如何返回当前用户。
 
-### 创建用户模型
+## 创建用户模型
 
 首先，创建 Pydantic 用户模型。
 
@@ -89,7 +89,7 @@ async def read_users_me(current_user: Annotated[User, Depends(get_current_user)]
     return current_user
 ```
 
-### 创建 `get_current_user` 依赖项
+## 创建 `get_current_user` 依赖项
 
 创建 `get_current_user` 依赖项。
 
@@ -130,7 +130,7 @@ async def read_users_me(current_user: Annotated[User, Depends(get_current_user)]
     return current_user
 ```
 
-### 获取用户
+## 获取用户
 
 `get_current_user` 使用创建的（伪）工具函数，该函数接收 `str` 类型的令牌，并返回 Pydantic 的 `User` 模型：
 
@@ -165,7 +165,7 @@ async def read_users_me(current_user: Annotated[User, Depends(get_current_user)]
     return current_user
 ```
 
-### 注入当前用户
+## 注入当前用户
 
 在*路径操作* 的 `Depends` 中使用 `get_current_user`：
 
@@ -216,7 +216,7 @@ async def read_users_me(current_user: Annotated[User, Depends(get_current_user)]
 >
 > 而不是局限于只能有一个返回该类型数据的依赖项。
 
-### 其它模型
+## 其它模型
 
 接下来，直接在*路径操作函数*中获取当前用户，并用 `Depends` 在**依赖注入**系统中处理安全机制。
 
@@ -232,7 +232,7 @@ async def read_users_me(current_user: Annotated[User, Depends(get_current_user)]
 
 尽管使用应用所需的任何模型、类、数据库。**FastAPI** 通过依赖注入系统都能帮您搞定。
 
-### 代码大小
+## 代码大小
 
 这个示例看起来有些冗长。毕竟这个文件同时包含了安全、数据模型的工具函数，以及路径操作等代码。
 
@@ -279,7 +279,7 @@ async def read_users_me(current_user: Annotated[User, Depends(get_current_user)]
     return current_user
 ```
 
-### 小结
+## 小结
 
 现在，我们可以直接在*路径操作函数*中获取当前用户。
 

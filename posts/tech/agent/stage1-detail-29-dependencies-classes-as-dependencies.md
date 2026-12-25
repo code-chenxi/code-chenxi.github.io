@@ -35,7 +35,7 @@ summary: "会用类本身作依赖，把一组参数打包成有类型提示的�
 
 在深入探究 **依赖注入** 系统之前，让我们升级之前的例子。
 
-### 来自前一个例子的`dict`
+## 来自前一个例子的`dict`
 
 在前面的例子中, 我们从依赖项 ("可依赖对象") 中返回了一个 `dict`:
 
@@ -64,7 +64,7 @@ async def read_users(commons: Annotated[dict, Depends(common_parameters)]):
 
 对此，我们可以做的更好...
 
-### 什么构成了依赖项
+## 什么构成了依赖项
 
 到目前为止，你看到的依赖项都被声明为函数。
 
@@ -88,7 +88,7 @@ something(some_argument, some_keyword_argument="foo")
 
 这就是 "可调用对象"。
 
-### 类作为依赖项
+## 类作为依赖项
 
 你可能会注意到，要创建一个 Python 类的实例，你可以使用相同的语法。
 
@@ -201,7 +201,7 @@ async def read_users(commons: Annotated[dict, Depends(common_parameters)]):
 
 在两个例子下，数据都将被转换、验证、在 OpenAPI schema 上文档化，等等。
 
-### 使用它
+## 使用它
 
 现在，你可以使用这个类来声明你的依赖项了。
 
@@ -232,7 +232,7 @@ async def read_items(commons: Annotated[CommonQueryParams, Depends(CommonQueryPa
 
 **FastAPI** 调用 `CommonQueryParams` 类。这将创建该类的一个 "实例"，该实例将作为参数 `commons` 被传递给你的函数。
 
-### 类型注解 vs `Depends`
+## 类型注解 vs `Depends`
 
 注意，我们在上面的代码中编写了两次`CommonQueryParams`：
 
@@ -333,7 +333,7 @@ async def read_items(commons: Annotated[Any, Depends(CommonQueryParams)]):
 
 ![官方示意图](/post-images/fastapi-official/29-dependencies-classes-as-dependencies-image02.png)
 
-### 快捷方式
+## 快捷方式
 
 但是你可以看到，我们在这里有一些代码重复了，编写了`CommonQueryParams`两次：
 

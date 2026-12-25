@@ -48,7 +48,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body/"
 >
 > 由于不推荐，在使用 `GET` 时，Swagger UI 的交互式文档不会显示请求体的文档，而且中间的代理可能也不支持它。
 
-### 导入 Pydantic 的 `BaseModel`
+## 导入 Pydantic 的 `BaseModel`
 
 首先，你需要从 `pydantic` 中导入 `BaseModel`：
 
@@ -69,7 +69,7 @@ async def create_item(item: Item):
     return item
 ```
 
-### 创建数据模型
+## 创建数据模型
 
 然后，把数据模型声明为继承 `BaseModel` 的类。
 
@@ -114,7 +114,7 @@ async def create_item(item: Item):
 }
 ```
 
-### 声明为参数
+## 声明为参数
 
 使用与声明路径和查询参数相同的方式，把它添加至*路径操作*：
 
@@ -137,7 +137,7 @@ async def create_item(item: Item):
 
 ...并把其类型声明为你创建的模型 `Item`。
 
-### 结果
+## 结果
 
 仅使用这些 Python 类型声明，**FastAPI** 就可以：
 
@@ -150,7 +150,7 @@ async def create_item(item: Item):
 - 为你的模型生成 [JSON Schema](https://json-schema.org) 定义，如果对你的项目有意义，还可以在其他地方使用它们。
 - 这些 schema 会成为生成的 OpenAPI Schema 的一部分，并被自动文档的 UIs 使用。
 
-### 自动文档
+## 自动文档
 
 你的模型的 JSON Schema 会成为生成的 OpenAPI Schema 的一部分，并显示在交互式 API 文档中：
 
@@ -160,7 +160,7 @@ async def create_item(item: Item):
 
 ![官方示意图](/post-images/fastapi-official/04-body-image02.png)
 
-### 编辑器支持
+## 编辑器支持
 
 在编辑器中，函数内部你会在各处得到类型提示与补全（如果接收的不是 Pydantic 模型，而是 `dict`，就不会有这样的支持）：
 
@@ -194,7 +194,7 @@ async def create_item(item: Item):
 > - 查找
 > - 代码审查
 
-### 使用模型
+## 使用模型
 
 在函数内部直接访问模型对象的所有属性：
 
@@ -219,7 +219,7 @@ async def create_item(item: Item):
     return item_dict
 ```
 
-### 请求体 + 路径参数
+## 请求体 + 路径参数
 
 可以同时声明路径参数和请求体。
 
@@ -242,7 +242,7 @@ async def update_item(item_id: int, item: Item):
     return {"item_id": item_id, **item.model_dump()}
 ```
 
-### 请求体 + 路径 + 查询参数
+## 请求体 + 路径 + 查询参数
 
 也可以同时声明**请求体**、**路径**和**查询**参数。
 
@@ -282,7 +282,7 @@ async def update_item(item_id: int, item: Item, q: str | None = None):
 >
 > 但添加这些类型注解可以让你的编辑器提供更好的支持并检测错误。
 
-### 不使用 Pydantic
+## 不使用 Pydantic
 
 即便不使用 Pydantic 模型也能使用 **Body** 参数。详见[请求体 - 多参数：请求体中的单值](https://fastapi.tiangolo.com/zh/tutorial/body-multiple-params/#singular-values-in-body)。
 

@@ -40,7 +40,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/cookie-param-mode
 >
 > 此技术同样适用于 `Query` 、 `Cookie` 和 `Header` 。😎
 
-### 带有 Pydantic 模型的 Cookie
+## 带有 Pydantic 模型的 Cookie
 
 在 **Pydantic** 模型中声明所需的 **cookie** 参数，然后将参数声明为 `Cookie` ：
 
@@ -64,7 +64,7 @@ async def read_items(cookies: Annotated[Cookies, Cookie()]):
 
 **FastAPI** 将从请求中接收到的 **cookie** 中**提取**出**每个字段**的数据，并提供你定义的 Pydantic 模型。
 
-### 查看文档
+## 查看文档
 
 你可以在文档 UI 的 `/docs` 中查看定义的 cookie：
 
@@ -78,7 +78,7 @@ async def read_items(cookies: Annotated[Cookies, Cookie()]):
 >
 > 但是即使你**填写数据**并点击“执行”，由于文档界面使用 **JavaScript**，cookie 将不会被发送。而你会看到一条**错误**消息，就好像你没有输入任何值一样。
 
-### 禁止额外的 Cookie
+## 禁止额外的 Cookie
 
 在某些特殊使用情况下（可能并不常见），你可能希望**限制**你想要接收的 cookie。
 
@@ -125,13 +125,13 @@ async def read_items(cookies: Annotated[Cookies, Cookie()]):
 }
 ```
 
-### 组合参数模型
+## 组合参数模型
 
 你可以将多个 cookie 参数模型与单独的 cookie 参数及依赖项组合使用。每个模型都会独立提取和验证，具体说明请参阅[查询参数模型](https://fastapi.tiangolo.com/zh/tutorial/query-param-models/#combine-parameter-models)。
 
 每个模型的 `extra` 配置适用于所有 cookie 参数，包括在其他模型或依赖项中声明的参数。使用 `extra="forbid"` 时，该模型之外的任何 cookie 都会被拒绝。使用 `extra="allow"` 时，这些 cookie 会作为模型的额外字段包含在内。
 
-### 可选 Cookie 参数模型
+## 可选 Cookie 参数模型
 
 使用 `| None` 并将默认值设为 `None` 来声明 cookie 参数模型，即可将这组参数设为可选。
 
@@ -156,7 +156,7 @@ async def read_items(preferences: Annotated[Preferences | None, Cookie()] = None
 
 默认值、额外字段和 OpenAPI 的规则与[可选查询参数模型](https://fastapi.tiangolo.com/zh/tutorial/query-param-models/#optional-query-parameter-models)相同。
 
-### 总结
+## 总结
 
 你可以使用 **Pydantic 模型**在 **FastAPI** 中声明 **cookie**。😎
 
