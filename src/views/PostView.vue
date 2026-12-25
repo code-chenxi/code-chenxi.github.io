@@ -173,6 +173,22 @@ function initTerminals() {
       })
       timers.push(setTimeout(finish, delay + 100))
     }
+    term.querySelectorAll('.term-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.classList.contains('active')) return
+        term.querySelectorAll('.term-tab').forEach((x) => {
+          x.classList.toggle('active', x === tab)
+          x.setAttribute('aria-selected', x === tab ? 'true' : 'false')
+        })
+        const shell = tab.dataset.shell
+        lines.forEach((ln) => {
+          if (ln.dataset.kind === 'cmd') ln.dataset.text = ln.dataset[shell === 'bash' ? 'textBash' : 'textPs']
+        })
+        const copy = term.querySelector('.code-copy')
+        if (copy) copy.dataset.code = copy.dataset[shell === 'bash' ? 'codeBash' : 'codePs']
+        play()
+      })
+    })
     btn.addEventListener('click', () => (done ? play() : finish()))
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return }
     lines.forEach((ln) => { ln.style.visibility = 'hidden' })

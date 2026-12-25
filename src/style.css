@@ -673,3 +673,7 @@ body { -webkit-tap-highlight-color: transparent; }
 .md-body .term-fast.done { top: auto; bottom: 8px; }
 .md-body .term-caret::after { content: "▋"; color: #a1a1aa; animation: term-blink 1s steps(1) infinite; }
 @keyframes term-blink { 50% { opacity: 0; } }
+
+.md-body .term-tabs { display: inline-flex; gap: 2px; background: #161b26; border: 1px solid #3a3a42; border-radius: 8px; padding: 2px; justify-self: center; }
+.md-body .term-tab { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; color: #a1a1aa; background: none; border: none; border-radius: 6px; padding: 2px 12px; cursor: pointer; }
+.md-body .term-tab.active { background: #3a3a42; color: #fff; }
