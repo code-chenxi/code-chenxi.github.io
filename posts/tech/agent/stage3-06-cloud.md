@@ -4,7 +4,7 @@ date: 2026-12-18
 category: RAG与评估
 tags: [Python, Agent, RAG]
 column: Python Agent 学习
-series: 阶段3 · RAG与评估
+series: 部署
 seriesOrder: 7
 slug: stage3-06-cloud
 summary: "官方链接：https://fastapi.tiangolo.com/deployment/cloud/"
