@@ -33,7 +33,49 @@ function excerpt(body, n = 120) {
 
 // 代码块：highlight.js 高亮 + 语言标签 + 复制按钮 + 行号
 const renderer = new marked.Renderer()
+const SHELL_LANGS = new Set(['bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'powershell', 'ps1', 'pwsh'])
+const toBash = (cmd) => {
+  if (cmd.includes('astral.sh/uv/install.ps1')) return 'curl -LsSf https://astral.sh/uv/install.sh | sh'
+  const tp = cmd.match(/^Test-Path\s+(.+)$/)
+  if (tp) return 'test -e ' + tp[1].replace(/\\/g, '/')
+  const env = cmd.match(/^\$env:(\w+)\s*=\s*"?([^"]*)"?$/)
+  if (env) return `export ${env[1]}="${env[2]}"`
+  return cmd.replace(/\\/g, '/')
+}
+const toPowershell = (cmd) => {
+  if (cmd.includes('astral.sh/uv/install.sh')) return 'irm https://astral.sh/uv/install.ps1 | iex'
+  const env = cmd.match(/^export\s+(\w+)=(.+)$/)
+  if (env) return `$env:${env[1]}=${env[2]}`
+  return cmd
+}
+function renderTerminal(text) {
+  const lines = text.split('\n')
+  const hasPrompt = lines.some((l) => l.startsWith('$ ') || l.startsWith('PS> '))
+  const commandsPs = []
+  const commandsBash = []
+  const rows = []
+  for (const line of lines) {
+    if (line.trim() === '---> 100%') {
+      rows.push('<span class="term-line term-progress-row" data-kind="progress"><span class="term-progress"><span class="term-bar"></span></span><span class="term-pct">0%</span></span>')
+    } else if (line.startsWith('$ ') || line.startsWith('PS> ') || (line.trim() && !hasPrompt)) {
+      const cmd = line.startsWith('$ ') ? line.slice(2) : line.startsWith('PS> ') ? line.slice(4) : line
+      const cmdPs = toPowershell(cmd), cmdBash = toBash(cmd)
+      commandsPs.push(cmdPs); commandsBash.push(cmdBash)
+      rows.push(`<span class="term-line" data-kind="cmd" data-text="${escapeHtml('PS> ' + cmdPs)}" data-text-ps="${escapeHtml('PS> ' + cmdPs)}" data-text-bash="${escapeHtml('$ ' + cmdBash)}"></span>`)
+    } else if (line.trim()) {
+      rows.push(`<span class="term-line term-out" data-kind="out">${escapeHtml(line)}</span>`)
+    }
+  }
+  const rawPs = encodeURIComponent(commandsPs.join('\n'))
+  const rawBash = encodeURIComponent(commandsBash.join('\n'))
+  return `<div class="code-block term-block" data-term><div class="code-block__head"><span class="mac-dots"><i></i><i></i><i></i></span>` +
+    `<span class="term-tabs" role="tablist"><button type="button" class="term-tab active" data-shell="ps" role="tab" aria-selected="true">powershell</button><button type="button" class="term-tab" data-shell="bash" role="tab" aria-selected="false">bash</button></span>` +
+    `<button class="code-copy" data-code="${rawPs}" data-code-ps="${rawPs}" data-code-bash="${rawBash}">复制</button></div>` +
+    `<pre class="term-pre"><code>${rows.join('\n')}</code></pre>` +
+    `<button type="button" class="term-fast" aria-label="fast">fast <span aria-hidden="true">→</span></button></div>`
+}
 renderer.code = ({ text, lang }) => {
+  if (SHELL_LANGS.has((lang || '').toLowerCase())) return renderTerminal(text)
   const language = lang && hljs.getLanguage(lang) ? lang : 'plaintext'
   const highlighted = hljs.highlight(text, { language }).value
   const lines = highlighted.split('\n').map((l) => `<span class="code-line">${l || ' '}</span>`).join('')
