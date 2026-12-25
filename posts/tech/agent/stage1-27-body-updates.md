@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 27
+series: 阶段 1 教程-用户指南
+seriesOrder: 29
 slug: stage1-27-body-updates
 summary: "能说清 PUT 全量替换与 PATCH 部分更新的语义区别。会用全可选模型 + exclude_unset 实现正确的 PATCH。理解「没传」与「传了 null」的区别及测试覆盖点。"
 ---

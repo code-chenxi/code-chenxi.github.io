@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 29
+series: 阶段 1 教程-用户指南
+seriesOrder: 31
 slug: stage1-29-dependencies-classes-as-dependencies
 summary: "会用类本身作依赖，把一组参数打包成有类型提示的对象。会用可调用类实例作带配置、带状态的依赖。理解实例状态的作用域与多进程部署的限制。上一节分页依赖返回 dict，字段访问靠字符串键，拼错不报错。换成类："
 ---

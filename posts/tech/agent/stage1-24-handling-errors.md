@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 24
+series: 阶段 1 教程-用户指南
+seriesOrder: 26
 slug: stage1-24-handling-errors
 summary: "会用 HTTPException 抛带结构化 detail 与 headers 的错误。会用自定义异常 + 处理器把领域错误统一映射成 HTTP 响应。"
 ---

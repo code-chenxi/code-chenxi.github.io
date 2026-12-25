@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 14
+series: 阶段 1 教程-用户指南
+seriesOrder: 16
 slug: stage1-14-header-params
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/header-params/"
 ---

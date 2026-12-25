@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 26
+series: 阶段 1 教程-用户指南
+seriesOrder: 28
 slug: stage1-26-encoder
 summary: "能说清哪些类型不能直接 JSON 序列化，jsonable_encoder 如何处理。知道什么时候框架自动编码、什么时候必须手动调。理解编码单向性与读回还原的方式，留意 Decimal 精度细节。"
 ---

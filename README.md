@@ -59,7 +59,7 @@ date: 2026-12-24
 category: FastAPI开发
 tags: [FastAPI, Python]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
+series: 阶段 1 教程-用户指南
 summary: 一句话摘要，不写会自动截取正文开头
 ---
 

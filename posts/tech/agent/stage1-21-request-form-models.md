@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 21
+series: 阶段 1 教程-用户指南
+seriesOrder: 23
 slug: stage1-21-request-form-models
 summary: "会把散写的 Form() 字段收进 Pydantic 模型并正确声明。理解 extra=\"forbid\" 的价值与表单模型的能力边界。能判断什么时候用散字段、什么时候用模型。上一节的反馈接口只有三个字段，散写没问题。"
 ---

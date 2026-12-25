@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 23
+series: 阶段 1 教程-用户指南
+seriesOrder: 25
 slug: stage1-23-request-forms-and-files
 summary: "会写普通字段与文件同传的接口，声明与发送都正确。理解一个请求一种编码的约束，知道复杂元数据的替代方案。知道凭证不该放表单字段，正式鉴权走请求头。纯表单是 urlencoded 编码，纯文件是 multipart 编码。"
 ---

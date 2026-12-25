@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 34
+series: 阶段 1 教程-用户指南
+seriesOrder: 36
 slug: stage1-34-security
 summary: "能区分认证与授权，以及 401/403 的分工。认清 OAuth2 密码模式、HTTP Bearer、API Key 三种方案的形态与选型。理解框架负责解析与文档、校验逻辑自己写的边界。"
 ---

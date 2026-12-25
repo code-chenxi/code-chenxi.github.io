@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 18
+series: 阶段 1 教程-用户指南
+seriesOrder: 20
 slug: stage1-18-extra-models
 summary: "能说清为什么一个资源要拆入参、出参、存库三个模型。会用继承组织模型族，会用 Union 表达二选一响应。理解 response_model 的过滤是安全边界，并能落到 agent-starter。"
 ---
