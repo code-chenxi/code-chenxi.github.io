@@ -265,7 +265,7 @@ $ uv run fastapi dev
 
 然后在 `/docs` UI 中，你能够看到 **FastAPI** 会用这些**模型**来**记录** API，并且还会用它们来**序列化**和**验证**数据。
 
-![官方示意图](/post-images/fastapi-official/41-sql-databases-image01.png)
+![Swagger UI：创建 Hero 时请求含 id](/post-images/fastapi-official/41-sql-databases-image01.png)
 
 ## 使用多个模型更新应用
 
@@ -577,7 +577,7 @@ $ uv run fastapi dev
 
 如果你进入 `/docs` API UI，你会看到它现在已经更新，并且在创建 hero 时，它不会再期望从客户端接收 `id` 数据等。
 
-![官方示意图](/post-images/fastapi-official/41-sql-databases-image02.png)
+![Swagger UI：创建 Hero 时请求不含 id](/post-images/fastapi-official/41-sql-databases-image02.png)
 
 ## 总结
 

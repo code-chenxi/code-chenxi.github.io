@@ -78,7 +78,7 @@ async def login(data: Annotated[FormData, Form()]):
 
 你可以在文档 UI 中验证它，地址为 `/docs`：
 
-![官方示意图](/post-images/fastapi-official/21-request-form-models-image01.png)
+![Swagger UI：表单模型字段](/post-images/fastapi-official/21-request-form-models-image01.png)
 
 ## 禁止额外的表单字段
 

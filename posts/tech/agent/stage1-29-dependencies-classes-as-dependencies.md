@@ -332,7 +332,7 @@ async def read_items(commons: Annotated[Any, Depends(CommonQueryParams)]):
 
 但是声明类型是被鼓励的，因为那样你的编辑器就会知道将传递什么作为参数 `commons` ，然后它可以帮助你完成代码，类型检查，等等：
 
-![官方示意图](/post-images/fastapi-official/29-dependencies-classes-as-dependencies-image02.png)
+![编辑器：commons.skip 的类型提示](/post-images/fastapi-official/29-dependencies-classes-as-dependencies-image02.png)
 
 ## 快捷方式
 

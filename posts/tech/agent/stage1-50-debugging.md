@@ -131,7 +131,7 @@ from myapp import app
 
 看起来可能是这样：
 
-![官方示意图](/post-images/fastapi-official/50-debugging-image01.png)
+![VS Code 调试：停在断点处](/post-images/fastapi-official/50-debugging-image01.png)
 
 ---
 
@@ -146,7 +146,7 @@ from myapp import app
 
 看起来可能是这样：
 
-![官方示意图](/post-images/fastapi-official/50-debugging-image02.png)
+![PyCharm 调试：停在断点处](/post-images/fastapi-official/50-debugging-image02.png)
 
 ## 总结
 

@@ -376,7 +376,7 @@ $ docker run -d --name mycontainer -p 80:80 myimage
 
 你将看到自动生成的交互式 API 文档（由 [Swagger UI](https://github.com/swagger-api/swagger-ui) 提供）：
 
-![官方示意图](/post-images/fastapi-official/08-docker-official-index-01-swagger-ui-simple.png)
+![Docker 容器中的交互式 API 文档（Swagger UI，/docs）](/post-images/fastapi-official/08-docker-official-index-01-swagger-ui-simple.png)
 
 ## 备选 API 文档 { #alternative-api-docs }
 
@@ -384,7 +384,7 @@ $ docker run -d --name mycontainer -p 80:80 myimage
 
 你将看到备选的自动文档（由 [ReDoc](https://github.com/Redocly/redoc) 提供）：
 
-![官方示意图](/post-images/fastapi-official/08-docker-official-index-02-redoc-simple.png)
+![Docker 容器中的备选 API 文档（ReDoc，/redoc）](/post-images/fastapi-official/08-docker-official-index-02-redoc-simple.png)
 
 ## 使用单文件 FastAPI 构建 Docker 镜像 { #build-a-docker-image-with-a-single-file-fastapi }
 

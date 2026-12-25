@@ -92,4 +92,4 @@ def read_users():
 
 您会看到您的文档不仅有正常的*路径操作*显示，现在还多了一些**网络钩子**：
 
-![官方示意图](/post-images/fastapi-official/29-openapi-webhooks-official-image01.png)
+![文档中除路径操作外还显示 Webhooks 网络钩子](/post-images/fastapi-official/29-openapi-webhooks-official-image01.png)

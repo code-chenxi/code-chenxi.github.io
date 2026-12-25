@@ -168,7 +168,7 @@ async def update_item(
 
 使用上述任一方法，在 `/docs` 中看起来会是这样：
 
-![官方示意图](/post-images/fastapi-official/11-schema-extra-example-image01.png)
+![Swagger UI：请求体示例值](/post-images/fastapi-official/11-schema-extra-example-image01.png)
 
 ### 带有多个 `examples` 的 `Body`
 
@@ -316,7 +316,7 @@ async def update_item(
 
 当把 `openapi_examples` 添加到 `Body()` 后，`/docs` 会如下所示：
 
-![官方示意图](/post-images/fastapi-official/11-schema-extra-example-image02.png)
+![Swagger UI：多个 OpenAPI 示例的下拉选择](/post-images/fastapi-official/11-schema-extra-example-image02.png)
 
 ## 技术细节
 
