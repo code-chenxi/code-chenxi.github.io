@@ -214,8 +214,10 @@ function splitLegend(block) {
   if (children.length < 2) return [block, '']
   const [s, e] = children[children.length - 1]
   const legend = block.slice(s, e).replace(/^<div\b/, '<div class="annot-legend"')
+  const title = (block.match(/data-legend-title="([^"]+)"/) || [])[1] ||
+    '这些命令的作用'
   return [block.slice(0, s) + block.slice(e),
-    '<details class="fold-quote annot-fold"><summary>这些命令的作用</summary>' +
+    `<details class="fold-quote annot-fold"><summary>${escapeHtml(title)}</summary>` +
     legend + '</details>']
 }
 
