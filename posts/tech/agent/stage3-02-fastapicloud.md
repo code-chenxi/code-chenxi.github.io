@@ -4,7 +4,7 @@ date: 2026-12-18
 category: RAG与评估
 tags: [Python, Agent, RAG]
 column: Python Agent 学习
-series: 阶段3 · RAG与评估
+series: 部署
 seriesOrder: 3
 slug: stage3-02-fastapicloud
 summary: "官方链接：https://fastapi.tiangolo.com/deployment/fastapicloud/"
@@ -23,6 +23,8 @@ summary: "官方链接：https://fastapi.tiangolo.com/deployment/fastapicloud/"
 
 你可以用**一条命令**将你的 FastAPI 应用部署到 [FastAPI Cloud](https://fastapicloud.com)。🚀
 
+<div class="termy">
+
 ```console
 $ uv run fastapi deploy
 
@@ -32,6 +34,8 @@ Deploying to FastAPI Cloud...
 
 🐔 Ready the chicken! Your app is ready at https://myapp.fastapicloud.dev
 ```
+
+</div>
 
 CLI 会自动检测你的 FastAPI 应用并将其部署到云端。如果你尚未登录，浏览器会自动打开以完成认证流程。
 
