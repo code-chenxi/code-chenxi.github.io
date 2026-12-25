@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化
+series: 配套知识
 seriesOrder: 3
 slug: stage4-03-sqlite
 summary: "SQLite 不是一个需要安装启动的数据库服务，而是一个嵌入应用的库：数据存在单个文件里，应用进程直接读写。手机 App、浏览器、无数桌面软件内部都用它。类比 Java 世界：类似 H2 的文件模式，但它是生产级、跨语言"

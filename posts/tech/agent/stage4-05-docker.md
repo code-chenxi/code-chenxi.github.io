@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化
+series: 配套知识
 seriesOrder: 5
 slug: stage4-05-docker
 summary: "「在我机器上能跑」是软件协作的经典事故：Python 版本不同、系统库缺失、依赖版本漂移。Docker 把应用连同运行环境打成镜像，任何装了 Docker 的机器拉下来就能一致运行。它解决的是环境一致性与隔离，不是性能问"
