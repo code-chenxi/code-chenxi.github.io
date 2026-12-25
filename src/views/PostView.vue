@@ -205,7 +205,7 @@ onMounted(() => nextTick(initTerminals))
 watch(() => props.slug, () => nextTick(initTerminals))
 
 async function onBodyClick(e) {
-  if (e.target.tagName === 'IMG') { lightbox.value = e.target.src; return }
+  if (e.target.tagName === 'IMG' && !e.target.classList.contains('inline-icon')) { lightbox.value = e.target.src; return }
   const contentTab = e.target.closest('.content-tab')
   if (contentTab) {
     const group = contentTab.closest('[data-content-tabs]')
