@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（详细版）
+series: 阶段2 · Agent进阶（01-学习版）
 seriesOrder: 11
 slug: stage2-detail-10-advanced-dependencies
 summary: "依赖进阶三板斧：带参数的依赖工厂、类依赖、yield 资源释放，外加全局/路由级挂载位置的选择。"

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 23
 slug: stage1-brief-21-request-form-models
 summary: "表单字段多了就收进 Pydantic 模型，用 Annotated[模型, Form()] 声明，校验、默认值、文档都回到模型里统一管。"
@@ -35,7 +35,7 @@ summary: "表单字段多了就收进 Pydantic 模型，用 Annotated[模型, Fo
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-form-models/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-form-models/)。
 
 你可以在 FastAPI 中使用 **Pydantic 模型**声明**表单字段**。
 

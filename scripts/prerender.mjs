@@ -34,8 +34,8 @@ const posts = walk('posts').map((file) => {
   const { meta, body } = parseFrontmatter(readFileSync(file, 'utf8'))
   const slug = meta.slug || basename(file, '.md')
   const title = meta.title || slug
-  // 提炼版/详细版同名会让搜索引擎当重复页：预渲染标题加版本后缀区分（取自 series）
-  const edition = (String(meta.series || '').match(/（(提炼版|详细版)）/) || [])[1]
+  // 02-复习版/01-学习版同名会让搜索引擎当重复页：预渲染标题加版本后缀区分（取自 series）
+  const edition = (String(meta.series || '').match(/（(02-复习版|01-学习版)）/) || [])[1]
   const displayTitle = edition && !title.includes(edition) ? `${title}（${edition}）` : title
   return { slug, title, displayTitle, date: meta.date || '', category: meta.category || '', summary: meta.summary || '', body }
 }).sort((a, b) => b.date.localeCompare(a.date))

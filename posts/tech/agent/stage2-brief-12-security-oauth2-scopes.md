@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（提炼版）
+series: 阶段2 · Agent进阶（02-复习版）
 seriesOrder: 13
 slug: stage2-brief-12-security-oauth2-scopes
 summary: "Scope 是 token 的权限清单：登录时授予、接口处用 Security(..., scopes=[...]) 声明需要哪些，缺了就 403。"

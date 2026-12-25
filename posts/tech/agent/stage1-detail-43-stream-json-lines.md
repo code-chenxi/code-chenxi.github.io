@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 45
 slug: stage1-detail-43-stream-json-lines
 summary: "模型生成回复是逐 token 出的，等全部生成完再返回，用户要干等。流式响应让服务端边产生边发送，客户端边收边显示。"
@@ -195,53 +195,6 @@ async def stream_items_no_annotation():
 ### 服务器发送事件（SSE）
 
 FastAPI 还对 Server-Sent Events（SSE）提供一等支持，它们与此非常相似，但有一些额外细节。你可以在下一章了解更多：[服务器发送事件（SSE）](https://fastapi.tiangolo.com/zh/tutorial/server-sent-events/)。🤓
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from collections.abc import AsyncIterable<br>
-from fastapi import FastAPI<br>
-from pydantic import BaseModel<br>
-<br>
-app = FastAPI()<br>
-<br>
-<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">class Chunk(BaseModel):</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;seq: int<br>
-&nbsp;&nbsp;&nbsp;&nbsp;text: str<br>
-<br>
-@app.post(&quot;/agent/stream&quot;)<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">async def stream_reply() -&gt; AsyncIterable[Chunk]:</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;for i, piece in enumerate([&quot;计算&quot;, &quot;结果&quot;, &quot;是 101&quot;]):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">yield Chunk(seq=i, text=piece)</span>   # 产出一个就发一个
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 流式落地方案：新增 `POST /agent/stream`，事件模型统一为带 `type` 字段的联合类型——`text`（文本片段）、
-`tool_call`（工具名与参数）、`tool_result`（执行结果）、`done`（含 token 用量）、`error`（失败原因）。mock 阶段先用假分片验证前端打字机效果，接真实模型时把上游流式接口的 chunk 转成本地事件模型，接口形状不变。落库（41 节）在流结束时一次性存完整回复，断开则存已产出部分并标记中断。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. yield 路由为什么状态码改不了？
-2. 客户端断开时服务端要注意什么？
-3. 流式变一次性返回先查什么？
-
-<details><summary>答案</summary>
-
-1. 首块发出时响应头与状态码已经送出。
-2. 取消上游模型流，避免继续生成烧 token。
-3. 中间件与反向代理的响应缓冲。
-
-</details>
 
 ## 总结
 

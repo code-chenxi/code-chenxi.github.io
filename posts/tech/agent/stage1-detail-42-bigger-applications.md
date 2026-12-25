@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 44
 slug: stage1-detail-42-bigger-applications
 summary: "路由全挤在 app.py 里迟早失控。APIRouter 把接口按业务拆到不同模块，每个模块管自己的前缀、标签和依赖，主文件只负责组装。"
@@ -855,61 +855,6 @@ router.include_router(other_router)
 > 使用文档化的 API（例如路径操作装饰器和 `.include_router()`）来添加路由和路由器。
 >
 > 将 `router.routes` 视为较低层级的路由树，它可以包含路由定义和被包含的路由器；避免把它当作最终路径操作的扁平列表来依赖。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException<br>
-<br>
-async def verify_token(x_token: str = Header()):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;if x_token != &quot;demo-token&quot;:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise HTTPException(400, &quot;X-Token 头不正确&quot;)<br>
-<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">users = APIRouter(prefix=&quot;/users&quot;, tags=[&quot;users&quot;],</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dependencies=[Depends(verify_token)])<br>
-items = APIRouter(prefix=&quot;/items&quot;, tags=[&quot;items&quot;],<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dependencies=[Depends(verify_token)])<br>
-<br>
-<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">@users.get(&quot;/me&quot;)</span><br>
-async def read_me():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;username&quot;: &quot;chenxi&quot;}<br>
-<br>
-@items.get(&quot;/&quot;)<br>
-async def list_items():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return [{&quot;name&quot;: &quot;键盘&quot;}]<br>
-<br>
-app = FastAPI()<br>
-<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">app.include_router(users)</span><br>
-app.include_router(items)
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 拆分落地方案：`app.py` 瘦身为组装层（建 app、CORS/日志中间件、include 三个 router）；
-`routers/auth.py` 放 `/token`（38 节），`routers/agent.py` 放 `/agent` 并在 router 级挂登录依赖，`routers/conversations.py` 放会话与消息 CRUD（41 节），`dependencies.py` 放 get_db 与 get_current_user，`schemas.py` 放 AgentRequest 等模型，`/health` 留在组装层或单独 system router 且不挂认证。拆的时候先原样搬运、跑通现有测试，再加新接口——重构和新功能别混在一个提交里。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 拆分按什么标准？
-2. 依赖方向应该怎样？
-3. router 级依赖与路由参数依赖重复声明会执行两次吗？
-
-<details><summary>答案</summary>
-
-1. 按业务资源，一个 router 管一个资源的全部接口。
-2. 单向：main → routers → dependencies/schemas/models，router 间不互 import。
-3. 不会，同一请求内依赖结果被缓存。
-
-</details>
 
 ## 总结
 

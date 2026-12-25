@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 37
 slug: stage1-detail-35-security-first-steps
 summary: "这一节先不验真假，只把 OAuth2 密码模式的形状搭出来：客户端拿用户名密码换 token，之后每个请求在请求头里带 token。理解形状之后，后面三节才逐步把假 token 换成真校验、真哈希、真 JWT。"
@@ -253,53 +253,6 @@ async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):
 ### 小结
 
 只需增加三四行代码，你就已经拥有了一种初步的安全机制。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from typing import Annotated<br>
-from fastapi import Depends, FastAPI<br>
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm<br>
-<br>
-app = FastAPI()<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">oauth2_scheme = OAuth2PasswordBearer(tokenUrl=&quot;token&quot;)</span><br>
-<br>
-@app.post(&quot;/token&quot;)<br>
-async def login(<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">form: Annotated[OAuth2PasswordRequestForm, Depends()]</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">return {&quot;access_token&quot;: form.username, &quot;token_type&quot;: &quot;bearer&quot;}</span>  # 假 token，仅演示<br>
-<br>
-@app.get(&quot;/items/&quot;)<br>
-async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;token&quot;: token}
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 后续接真实模型 API 后，`/agent` 每次调用都花钱，认证是防刷的第一道门。落地方案：
-加 `/token` 登录接口（用户先写死在配置里也行），`/agent` 和未来的会话接口加 token 依赖，`/health` 保持公开给探活。这一节先把骨架搭对，校验逻辑按 36–38 节逐步补真。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. `OAuth2PasswordBearer` 和 `OAuth2PasswordRequestForm` 分别用在哪类接口？
-2. 登录成功返回的两个字段名为什么不能改？
-3. token 放在请求哪里、什么格式？
-
-<details><summary>答案</summary>
-
-1. 前者用在业务接口抽 token，后者用在登录接口收用户名密码表单。
-2. OAuth2 规范固定为 access_token 和 token_type，客户端与文档页按此解析。
-3. Authorization 请求头，格式 Bearer 加空格加 token。
-
-</details>
 
 ## 总结
 

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（提炼版）
+series: 阶段4 · 部署与工程化（02-复习版）
 seriesOrder: 1
 slug: stage4-brief-01-pytest
 summary: "pytest 是 Python 的标准测试框架：写 test_ 开头的函数、用普通 assert 断言，它负责发现、运行与报告。"

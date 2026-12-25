@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 47
 slug: stage1-detail-45-background-tasks
 summary: "发通知、写日志、清理临时文件这类事不该让用户等。BackgroundTasks 让响应先返回，任务在响应发出后于同一进程内执行。它适合轻量、丢了也不致命的活；关键业务和长任务要用真正的任务队列。"
@@ -178,51 +178,6 @@ async def send_notification(
 ### 回顾
 
 导入并使用 `BackgroundTasks` 通过 *路径操作函数* 中的参数和依赖项来添加后台任务。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from fastapi import BackgroundTasks, FastAPI<br>
-<br>
-app = FastAPI()<br>
-sent: list[str] = []<br>
-<br>
-def write_notification(email: str, message: str) -&gt; None:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;sent.append(f&quot;{email}: {message}&quot;)   # 真实场景是发邮件/写文件<br>
-<br>
-@app.post(&quot;/notify/{email}&quot;)<br>
-async def notify(email: str, <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">background_tasks: BackgroundTasks</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">background_tasks.add_task(write_notification, email, &quot;任务完成&quot;)</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">return {&quot;message&quot;: &quot;已受理，通知随后发送&quot;}</span>
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 后台化清单：调用日志与用量统计（丢一两条可接受）、会话标题生成（失败就用首句截断兜底）、临时文件清理。
-同步保留的：用户消息与模型回复落库、额度扣减。等出现「批量评估跑一小时」这类需求时，再引入任务队列 + 状态查询接口，不用 BackgroundTasks 硬撑。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 判断能否后台化的标准是什么？
-2. 任务抛异常客户端知道吗？
-3. 依赖里能登记后台任务吗？
-
-<details><summary>答案</summary>
-
-1. 丢了是否影响用户或账目；会则同步或上队列。
-2. 不知道，响应已发出，必须靠日志告警。
-3. 能，声明 BackgroundTasks 参数即可。
-
-</details>
 
 ## 总结
 

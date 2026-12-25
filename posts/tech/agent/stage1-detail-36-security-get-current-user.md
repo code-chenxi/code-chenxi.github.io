@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 38
 slug: stage1-detail-36-security-get-current-user
 summary: "上一节路由只拿到 token 字符串。这一节把字符串翻译成当前用户对象，业务代码直接用 current_user，不用每个接口自己查用户。"
@@ -288,55 +288,6 @@ async def read_users_me(current_user: Annotated[User, Depends(get_current_user)]
 只要再为用户或客户端的*路径操作*添加真正发送 `username` 和 `password` 的功能就可以了。
 
 下一章见。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-async def get_current_user(<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">token: Annotated[str, Depends(oauth2_scheme)]</span>) -&gt; User:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;user = fake_users_db.get(token)  # 本节 token 就是用户名<br>
-&nbsp;&nbsp;&nbsp;&nbsp;if not user:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise HTTPException(401, &quot;无效的认证凭据&quot;,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">headers={&quot;WWW-Authenticate&quot;: &quot;Bearer&quot;}</span>)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return User(**user)<br>
-<br>
-async def get_current_active_user(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;current_user: Annotated[User, Depends(get_current_user)]) -&gt; User:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;if current_user.disabled:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise HTTPException(400, &quot;用户已被禁用&quot;)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return current_user<br>
-<br>
-@app.get(&quot;/users/me&quot;)<br>
-async def read_me(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">current_user: Annotated[User, Depends(get_current_active_user)]</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return current_user
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 做会话历史时，数据表必然带 `username` 列。路由通过 `current_user` 依赖拿到身份后，
-查询一律加 `WHERE username = current_user.username`，天然隔离各用户数据。这一层依赖写好，后面加角色权限（管理员看全部会话）也只是再叠一个依赖，不动路由签名。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 依赖链三层分别负责什么？
-2. 为什么禁用返回 400 而不是 401？
-3. 响应里防密码哈希泄露有哪两道保险？
-
-<details><summary>答案</summary>
-
-1. 抽 token、查用户、查禁用状态。
-2. 身份有效但状态不允许，不是未认证。
-3. 依赖层转成不含哈希的 User 模型，路由再用 response_model 过滤。
-
-</details>
 
 ## 总结
 

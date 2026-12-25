@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 51
 slug: stage1-detail-49-testing
 summary: "TestClient 在进程内直接调 ASGI 应用，不用起服务器、不用占端口，请求响应和真 HTTP 一致。接口测试就靠它加 pytest 断言。项目已有 tests/test_app.py 在用这套。"
@@ -333,57 +333,6 @@ test_main.py <span style="color: green; white-space: pre;">......               
 
 <span style="color: green;">================= 1 passed in 0.03s =================</span>
 ```
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from fastapi.testclient import TestClient<br>
-from app import app<br>
-<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">client = TestClient(app)</span><br>
-<br>
-def test_health():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;r = client.get(&quot;/health&quot;)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;assert r.status_code == 200<br>
-&nbsp;&nbsp;&nbsp;&nbsp;assert r.json()[&quot;mode&quot;] == &quot;mock&quot;<br>
-<br>
-def test_agent_calc():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;r = client.post(&quot;/agent&quot;, json={&quot;text&quot;: &quot;calc 12*8+5&quot;})<br>
-&nbsp;&nbsp;&nbsp;&nbsp;assert r.status_code == 200<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">assert r.json()[&quot;result&quot;] == &quot;101&quot;</span><br>
-<br>
-def test_empty_text_rejected():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;r = client.post(&quot;/agent&quot;, json={&quot;text&quot;: &quot;   &quot;})<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">assert r.status_code == 422</span>
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 测试演进路线：现有 test_app.py 锁住 mock Agent 行为；加认证（38 节）补 401/登录用例；
-加落库（41 节）用 dependency_overrides 换内存库测 CRUD；加流式（43 节）按行解析断言事件序列；接真实模型时 mock 模型层，保留一组手动冒烟用例验证真接口。每周任务的验收标准里写明新增用例，推送前全量绿灯。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 一个接口至少配哪三类用例？
-2. 隔离数据库用什么机制？
-3. 断言粒度怎么把握？
-
-<details><summary>答案</summary>
-
-1. 正常、校验失败、业务错误。
-2. dependency_overrides 把 get_db 换成测试库。
-3. 状态码加关键字段，不逐字锁死含随机值的整包。
-
-</details>
 
 ## 总结
 

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: RAG与评估
 tags: [Python, Agent, RAG]
 column: Python Agent 学习
-series: 阶段3 · RAG与评估（提炼版）
+series: 阶段3 · RAG与评估（02-复习版）
 seriesOrder: 6
 slug: stage3-brief-05-concepts
 summary: "官方链接：https://fastapi.tiangolo.com/deployment/concepts/"

@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-11 详细版：上下文管理器 with（清单 0.6）"
+title: "阶段 0-11 01-学习版：上下文管理器 with（清单 0.6）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 11
 slug: stage0-detail-11-context-managers
 summary: "文件打开要关、连接要还、锁要解。手动写容易忘，中途报错更忘：能进 with 的对象实现了两个特殊方法：__enter__ 进入时调用，返回值赋给 as 后的变量；"

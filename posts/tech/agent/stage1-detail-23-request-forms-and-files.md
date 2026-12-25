@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 25
 slug: stage1-detail-23-request-forms-and-files
 summary: "会写普通字段与文件同传的接口，声明与发送都正确。理解一个请求一种编码的约束，知道复杂元数据的替代方案。知道凭证不该放表单字段，正式鉴权走请求头。纯表单是 urlencoded 编码，纯文件是 multipart 编码。"
@@ -104,38 +104,6 @@ async def create_file(
 ### 小结
 
 在同一个请求中接收数据和文件时，应同时使用 `File` 和 `Form`。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-@app.post(&quot;/documents&quot;)<br>
-async def create_document(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">title: Annotated[str, Form(min_length=1)]</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;token: Annotated[str, Form()],<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">file: Annotated[UploadFile, File()]</span>,<br>
-):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">content = await file.read()</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;title&quot;: title, &quot;filename&quot;: file.filename, &quot;size&quot;: len(content)}
-</div>
-
-## 项目对照（agent-starter）
-
-- 「上传文档 + 提问」接口：`question: Form()` + `file: UploadFile` 同传，一次请求带齐，适合演示与小工具形态。
-- 若之后加模型选项、温度、工具开关等一堆配置，改两步走：先 JSON 建会话/任务，再传文件，避免表单字段膨胀。
-- 文件侧规则不变：限大小、验类型、落盘名自生成、内容进 prompt 前防注入。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-官方链接：https://fastapi.tiangolo.com/tutorial/request-forms-and-files/
 
 ## 总结
 

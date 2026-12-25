@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（详细版）
+series: 阶段2 · Agent进阶（01-学习版）
 seriesOrder: 19
 slug: stage2-detail-18-behind-a-proxy
 summary: "上线后应用躲在 Nginx 后面：路径前缀靠 root_path、真实 IP 与协议靠转发头，配错了文档和跳转全是错地址。"

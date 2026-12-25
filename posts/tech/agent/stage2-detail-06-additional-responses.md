@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（详细版）
+series: 阶段2 · Agent进阶（01-学习版）
 seriesOrder: 7
 slug: stage2-detail-06-additional-responses
 summary: "responses={404: {...}} 把错误响应的模型写进 OpenAPI，文档里不再只有成功一种结局，客户端能提前写好分支。"

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 8
 slug: stage0-brief-08-classes
 summary: "类是模板，对象是按模板造出的实例：class Dog: 定义，dog = Dog(\"旺财\", 3) 造对象。__init__(self, name, age) 是构造方法，造对象时自动调用；"

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（提炼版）
+series: 阶段4 · 部署与工程化（02-复习版）
 seriesOrder: 2
 slug: stage4-brief-02-httpx
 summary: "httpx 是现代 Python HTTP 客户端，同步/异步双模式，是调用 LLM API、第三方接口的标准工具，类比 Java 的 OkHttp/RestClient。"

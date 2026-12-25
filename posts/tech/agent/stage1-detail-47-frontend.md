@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 49
 slug: stage1-detail-47-frontend
 summary: "前端框架（Vue/React + Vite 等）构建后产出一堆静态文件。app.frontend() 把这个目录挂到 FastAPI 上，一个进程同时 serve 页面和 API。"
@@ -213,53 +213,6 @@ app.include_router(router, prefix="/app")
 `app.frontend()` 提供的是你的前端构建已经生成的文件。
 
 它不会运行服务端渲染。它适用于生成静态文件的前端框架，而不适用于需要在服务器上为每个请求进行动态渲染的框架。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from fastapi import FastAPI<br>
-<br>
-app = FastAPI()<br>
-<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">@app.get(&quot;/api/health&quot;)</span><br>
-<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">async def health():</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;status&quot;: &quot;ok&quot;}<br>
-<br>
-# dist 是前端 npm run build 的产物目录<br>
-<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">app.frontend(&quot;/&quot;, directory=&quot;dist&quot;, fallback=&quot;index.html&quot;)</span>
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 前端落地方案：聊天界面独立仓库或子目录构建，产物 dist 随部署包走；FastAPI 组装层最后 `app.frontend("/", directory=dist)`，
-API 统一 `/api` 前缀避免与前端路由撞名。开发联调走 Vite proxy，生产同域免 CORS。流式聊天接口（43 节）在同域下 fetch 读取无跨域障碍。
-部署检查清单：dist 已构建且 index.html 存在、API 前缀与前端路由不冲突、
-index.html 缓存头为短缓存、assets 长缓存、刷新任意前端路由不 404。
-这五项在发版后逐项点一遍，比用户报障后再查省事得多。
-检查结果记进发版记录，下次照单复用。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. fallback auto 的判断顺序？
-2. 为什么回退要看 Accept 头？
-3. 生产同域后 CORS 还需要吗？
-
-<details><summary>答案</summary>
-
-1. 有 404.html 用它，否则回退 index.html。
-2. 区分页面导航与 API/资源请求，避免吞掉真 404。
-3. 不需要，可去掉或收紧。
-
-</details>
 
 ## 总结
 

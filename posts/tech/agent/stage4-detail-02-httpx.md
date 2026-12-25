@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（详细版）
+series: 阶段4 · 部署与工程化（01-学习版）
 seriesOrder: 2
 slug: stage4-detail-02-httpx
 summary: "httpx 是 requests 的精神续作：API 相似，但补齐了现代需求——异步支持、HTTP/2、类型标注、流式处理。FastAPI 的 TestClient 底层也基于 httpx，所以学它一举两得。"

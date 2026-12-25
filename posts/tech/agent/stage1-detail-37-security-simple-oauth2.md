@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 39
 slug: stage1-detail-37-security-simple-oauth2
 summary: "前两节的登录接口来者不拒。这一节把 35 的发 token 和 36 的查用户拼起来，并加上密码校验：密码不对不发 token。密码在库里只存哈希，登录时把输入哈希后比对——本节用假哈希演示流程，38 节换真算法。"
@@ -727,50 +727,6 @@ async def read_users_me(
 唯一欠缺的是，它仍然不是真的**安全**。
 
 下一章你将看到如何使用安全的密码哈希库和 JWT 令牌。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-def fake_hash_password(password: str) -&gt; str:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return &quot;fakehashed&quot; + password  # 仅演示，毫无安全性<br>
-<br>
-@app.post(&quot;/token&quot;)<br>
-async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()]):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">record = fake_users_db.get(form.username)</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;if not record or <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">fake_hash_password(form.password) != record[&quot;hashed_password&quot;]</span>:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">raise HTTPException(400, &quot;用户名或密码不正确&quot;)</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;access_token&quot;: form.username, &quot;token_type&quot;: &quot;bearer&quot;}
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 自用阶段可以先上这套：单用户、密码哈希放环境变量，`/agent` 加认证依赖，防的是公网扫描器乱调接口烧额度。
-但只要准备给别人用或绑真实模型 Key，就必须先完成 38 节的 JWT 签名和真哈希，否则 token 伪造等于大门敞开。
-自用阶段也要留意：服务若绑了公网可达的地址，扫描器会来试接口，
-至少把密码设强、服务只监听内网或走隧道，别把演示配置裸奔在公网上。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 登录校验三步是什么？
-2. 为什么说认证强度取决于 token 防伪？
-3. 真密码哈希应选什么？
-
-<details><summary>答案</summary>
-
-1. 查用户、比密码哈希、成功才发 token。
-2. 业务接口只认 token，token 可伪造则登录校验形同虚设。
-3. bcrypt/argon2 等成熟算法与库，不自创。
-
-</details>
 
 ## 总结
 

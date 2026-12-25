@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 27
 slug: stage1-detail-25-path-operation-configuration
 summary: "会用 tags/summary/description/response_description 写可读的接口文档。理解 deprecated 与 include_in_schema 的作用与边界。"
@@ -278,41 +278,6 @@ API 文档会把该路径操作标记为弃用：
 ### 小结
 
 通过传递参数给*路径操作装饰器*，即可轻松地配置*路径操作*、添加元数据。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-@app.get(&quot;/tasks/{task_id}&quot;, response_model=TaskOut, <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">tags=[&quot;tasks&quot;]</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">summary=&quot;按 id 查任务&quot;</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;description=&quot;返回单个任务详情，不存在时 404。&quot;,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;response_description=&quot;查到的任务对象&quot;)<br>
-def get_task(task_id: int):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;id&quot;: task_id, &quot;title&quot;: &quot;写周报&quot;}<br>
-<br>
-@app.get(&quot;/old-tasks&quot;, <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">deprecated=True</span>, summary=&quot;旧版列表（已弃用）&quot;)<br>
-def old_tasks():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return []
-</div>
-
-## 项目对照（agent-starter）
-
-- 给 `/health`、`/agent` 补 tags 与中文 summary/description，`/docs` 打开即可演示与自测。
-- 接口增长后按域分组：agent（对话）、tools（工具清单）、sessions（会话）、admin（管理）；admin 组接口考虑隐藏或加鉴权。
-- 旧接口迁移先 deprecated 后删除，summary 里写明替代路径。
-- 文档写清错误情况：`/agent` 的 description 应列明三类 422 的 code（24 节），调用方照文档写分支。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-官方链接：https://fastapi.tiangolo.com/tutorial/path-operation-configuration/
 
 ## 总结
 

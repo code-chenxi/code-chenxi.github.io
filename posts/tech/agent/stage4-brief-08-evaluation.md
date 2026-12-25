@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（提炼版）
+series: 阶段4 · 部署与工程化（02-复习版）
 seriesOrder: 8
 slug: stage4-brief-08-evaluation
 summary: "评估 = 用固定用例集批量跑 Agent，按通过率量化效果，让改提示词/换模型/加工具的每一次变更都有数据说话。"

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 12
 slug: stage0-brief-12-generators
 summary: "迭代器是能逐个吐值的对象：iter() 拿到，next() 取下一个，取完抛 StopIteration。for 循环底层就是它。生成器是带 yield 的函数：调用不执行，返回生成器对象；"

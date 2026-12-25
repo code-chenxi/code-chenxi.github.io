@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-19 详细版：Pydantic 基础（清单 0.14）"
+title: "阶段 0-19 01-学习版：Pydantic 基础（清单 0.14）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 19
 slug: stage0-detail-19-pydantic
 summary: "用类型注解定义结构，构造时自动校验和转换。能转的转（字符串数字转 int），转不了抛 ValidationError，错误信息结构化：哪个字段、什么问题、输入是什么。"

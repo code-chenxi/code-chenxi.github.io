@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 5
 slug: stage1-detail-03-query-params
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params/"
@@ -291,46 +291,6 @@ async def read_user_item(
 > **提示**
 >
 > 还可以像在[路径参数](https://fastapi.tiangolo.com/zh/tutorial/path-params/#predefined-values)中那样使用 `Enum`。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-@app.get(&quot;/sessions/{session_id}/messages&quot;)<br>
-def list_messages(session_id: int, <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">limit: int = 10</span>, <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">keyword: str | None = None</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;session_id&quot;: session_id, &quot;limit&quot;: limit, &quot;keyword&quot;: keyword}<br>
-# GET /sessions/3/messages<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">?limit=5&amp;keyword=calc</span>
-</div>
-
-## 项目对照（agent-starter）
-
-- 给 Agent 加调用历史列表时，`GET /calls?limit=20&tool=calc` 的 limit/tool 就是查询参数。
-- 分页三件套 limit/offset 或 page/size 是查询参数的经典场景，默认值给合理上限防止一次拉爆。
-- 调试开关如 `?debug=true` 也放查询参数，但别把密钥放 URL 里（会进日志）。
-- ⭐ 项要求落进项目：学完本节后，对照 app.py 找到对应代码行，能讲清它为什么这样写、改错会怎样，才算过关。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 参数有默认值和没默认值，调用方不传时分别怎样？
-   <details><summary>看答案</summary>
-   有默认值用默认值继续；没默认值是必填，缺失返回 422。
-   </details>
-2. `?verbose=1` 而 verbose: bool，结果是？
-   <details><summary>看答案</summary>
-   True；bool 解析接受 1/true/on/yes 等。
-   </details>
-3. 过滤条件该放路径还是查询？
-   <details><summary>看答案</summary>
-   查询参数；路径用于定位资源本身。
-   </details>
 
 ## 总结
 

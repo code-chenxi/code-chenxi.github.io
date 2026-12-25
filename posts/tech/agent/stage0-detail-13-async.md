@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-13 详细版：async/await 与事件循环（清单 0.8）"
+title: "阶段 0-13 01-学习版：async/await 与事件循环（清单 0.8）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 13
 slug: stage0-detail-13-async
 summary: "调模型 API 一次等 2 秒，同步写法这 2 秒程序什么都不干。十个请求排队就是 20 秒。async 的思路：等待时让出执行权，单线程里轮流推进多个任务，总时间接近最慢的那个。"

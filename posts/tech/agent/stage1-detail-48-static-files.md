@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 50
 slug: stage1-detail-48-static-files
 summary: "StaticFiles 把一个目录挂到某个 URL 前缀下，目录里的文件按相对路径直接访问。图片、CSS、JS、用户上传文件都走它。"
@@ -79,56 +79,6 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 ### 更多信息
 
 更多细节和选项请查阅 [Starlette 的静态文件文档](https://starlette.dev/staticfiles/)。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from fastapi import FastAPI, Request<br>
-from fastapi.staticfiles import StaticFiles<br>
-<br>
-app = FastAPI()<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">app.mount(&quot;/static&quot;, StaticFiles(directory=&quot;static&quot;), name=&quot;static&quot;)</span><br>
-<br>
-@app.get(&quot;/logo-url&quot;)<br>
-async def logo_url(request: Request):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;url&quot;: str(<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">request.url_for(&quot;static&quot;, path=&quot;logo.png&quot;)</span>)}
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 静态文件规划：前端构建产物走 47 节 frontend()；用户上传附件单独目录挂 `/files` 并做类型/大小校验与随机命名；
-生成的图表图片等产物放独立输出目录挂载只读。三个目录互不混放，挂载前逐个确认里面没有不该公开的文件。
-上传接口的校验清单：扩展名白名单、大小上限、随机文件名、存入后记录元数据到数据库（41 节）。
-下载走挂载直链还是鉴权接口，取决于文件是否公开：公开附件直链省事，
-私有文件必须走带 current_user 依赖的下载接口，校验归属后再 FileResponse 返回。
-这条界线在设计上传功能时先定好，后补鉴权往往要改前端全部链接。
-定期清理无主文件：数据库记录与磁盘文件对账，删掉过期且无引用的，
-避免上传目录只涨不消。清理任务可放后台任务（45 节）低频执行，
-但删除前先记录清单，误删能追溯。
-清理结果写日志，异常时能定位是哪一轮删的。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. mount 为什么要放在 API 路由之后？
-2. html=True 适合什么？
-3. 上传文件直链的风险举一例？
-
-<details><summary>答案</summary>
-
-1. 前缀匹配覆盖面大，先注册会抢走本该走路由的路径。
-2. 挂纯静态站，目录路径返回 index.html。
-3. HTML/SVG 存储型 XSS，或敏感文件被猜名下载。
-
-</details>
 
 ## 总结
 

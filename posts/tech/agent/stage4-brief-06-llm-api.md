@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（提炼版）
+series: 阶段4 · 部署与工程化（02-复习版）
 seriesOrder: 6
 slug: stage4-brief-06-llm-api
 summary: "LLM 接口的主流形态是 Chat Completions：发消息数组、收回复消息，在此之上叠加 Tool Calling、结构化输出与流式。"

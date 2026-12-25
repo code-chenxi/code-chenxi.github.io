@@ -4,7 +4,7 @@ date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 7
 slug: stage0-brief-07-type-annotations
 summary: "书中未覆盖，为 FastAPI/Pydantic 打底。格式：参数名: 类型，-> 返回类型；X | None 表示二选一；list[str]、dict[str, str] 表示容器元素类型。"

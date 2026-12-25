@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 40
 slug: stage1-detail-38-security-oauth2-jwt
 summary: "JWT 解决上一节的伪造洞：token 里装着用户名和过期时间，并用只有服务端知道的密钥签名，改任何一处签名就对不上。服务端不用存 token，验签通过就认人——这叫无状态认证，横向扩容时不用共享会话存储。"
@@ -822,57 +822,6 @@ OAuth2 支持 “scopes”（作用域）。
 你可以以相对简单的方式使用和实现像 OAuth2 这样的安全、标准协议。
 
 在**高级用户指南**中，你可以进一步了解如何使用 OAuth2 的 “scopes”，以遵循相同标准实现更细粒度的权限系统。带作用域的 OAuth2 是许多大型身份认证提供商（如 Facebook、Google、GitHub、Microsoft、X（Twitter）等）用来授权第三方应用代表其用户与其 API 交互的机制。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-import jwt<br>
-from datetime import datetime, timedelta, timezone<br>
-<br>
-<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">SECRET_KEY = &quot;本地演示密钥-生产从环境变量读&quot;</span><br>
-ALGORITHM = &quot;HS256&quot;<br>
-<br>
-def create_access_token(username: str) -&gt; str:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;expire = datetime.now(timezone.utc) + timedelta(minutes=30)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">jwt.encode({&quot;sub&quot;: username, &quot;exp&quot;: expire}, SECRET_KEY, algorithm=ALGORITHM)</span><br>
-<br>
-async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]) -&gt; User:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;try:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;username = payload.get(&quot;sub&quot;)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;except jwt.InvalidTokenError:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise HTTPException(401, &quot;无效的认证凭据&quot;,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headers={&quot;WWW-Authenticate&quot;: &quot;Bearer&quot;})<br>
-&nbsp;&nbsp;&nbsp;&nbsp;...
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 的完整认证落地方案到此齐了：`.env` 放 `SECRET_KEY` 与用户密码哈希，`/token` 登录签发 30 分钟 JWT，
-`/agent` 与会话接口用 `get_current_user` 依赖验签并查用户状态，`/health` 公开。后续加多用户时用户表进数据库（41 节），依赖链结构不变。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. JWT 三段分别是什么？
-2. 验签通过后为什么还要查库？
-3. JWT 难以吊销怎么缓解？
-
-<details><summary>答案</summary>
-
-1. 头部（算法）、载荷（sub/exp 等声明）、签名。
-2. 用户可能已被删除或禁用，token 本身不反映最新状态。
-3. 短过期时间，校验时查用户状态，敏感操作重新验密码。
-
-</details>
 
 ## 总结
 

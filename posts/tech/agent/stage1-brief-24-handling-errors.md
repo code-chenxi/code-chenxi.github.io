@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 26
 slug: stage1-brief-24-handling-errors
 summary: "业务错误抛 HTTPException，领域错误用自定义异常 + 处理器统一映射，校验失败框架自动 422，错误格式全站保持一致。"
@@ -35,7 +35,7 @@ summary: "业务错误抛 HTTPException，领域错误用自定义异常 + 处�
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/handling-errors/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/handling-errors/)。
 
 某些情况下，需要向使用你的 API 的客户端返回错误提示。
 

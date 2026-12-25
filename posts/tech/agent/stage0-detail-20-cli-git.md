@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-20 详细版：命令行与 Git 基础（清单 0.15）"
+title: "阶段 0-20 01-学习版：命令行与 Git 基础（清单 0.15）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 20
 slug: stage0-detail-20-cli-git
 summary: "终端是打字操作电脑的界面。最常用：pwd 看当前目录（Windows cmd 用 cd 不带参数），ls/dir 列文件，cd 路径 切目录，cd .. 回上一级，mkdir 建目录。"
