@@ -117,15 +117,19 @@ function initTerminals() {
           ln.querySelector('.term-pct').textContent = '100%'
         }
       })
-      btn.classList.add('done')
-      btn.innerHTML = 'restart <span aria-hidden="true">↻</span>'
-      btn.setAttribute('aria-label', 'restart')
+      if (btn) {
+        btn.classList.add('done')
+        btn.innerHTML = 'restart <span aria-hidden="true">↻</span>'
+        btn.setAttribute('aria-label', 'restart')
+      }
     }
     const play = () => {
       clearAll(); done = false
-      btn.classList.remove('done')
-      btn.innerHTML = 'fast <span aria-hidden="true">→</span>'
-      btn.setAttribute('aria-label', 'fast')
+      if (btn) {
+        btn.classList.remove('done')
+        btn.innerHTML = 'fast <span aria-hidden="true">→</span>'
+        btn.setAttribute('aria-label', 'fast')
+      }
       lines.forEach((ln) => {
         ln.style.visibility = 'hidden'; ln.classList.remove('term-caret')
         if (ln.dataset.kind === 'cmd') ln.textContent = ''
@@ -189,7 +193,7 @@ function initTerminals() {
         play()
       })
     })
-    btn.addEventListener('click', () => (done ? play() : finish()))
+    if (btn) btn.addEventListener('click', () => (done ? play() : finish()))
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return }
     lines.forEach((ln) => { ln.style.visibility = 'hidden' })
     new IntersectionObserver((es, obs) => {
