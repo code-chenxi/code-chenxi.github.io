@@ -68,11 +68,14 @@ function renderTerminal(text) {
   }
   const rawPs = encodeURIComponent(commandsPs.join('\n'))
   const rawBash = encodeURIComponent(commandsBash.join('\n'))
+  const fastButton = rows.length > 1
+    ? '<button type="button" class="term-fast" aria-label="fast">fast <span aria-hidden="true">→</span></button>'
+    : ''
   return `<div class="code-block term-block" data-term><div class="code-block__head"><span class="mac-dots"><i></i><i></i><i></i></span>` +
     `<span class="term-tabs" role="tablist"><button type="button" class="term-tab active" data-shell="ps" role="tab" aria-selected="true">powershell</button><button type="button" class="term-tab" data-shell="bash" role="tab" aria-selected="false">bash</button></span>` +
     `<button class="code-copy" data-code="${rawPs}" data-code-ps="${rawPs}" data-code-bash="${rawBash}">复制</button></div>` +
     `<pre class="term-pre"><code>${rows.join('\n')}</code></pre>` +
-    `<button type="button" class="term-fast" aria-label="fast">fast <span aria-hidden="true">→</span></button></div>`
+    `${fastButton}</div>`
 }
 renderer.code = ({ text, lang }) => {
   if (SHELL_LANGS.has((lang || '').toLowerCase())) return renderTerminal(text)
