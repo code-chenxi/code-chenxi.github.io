@@ -25,33 +25,25 @@ uvx library-skills --copy
 
 独立项目流程如下（建在别的 uv 项目里面时，`pyproject.toml` 里加空 workspace 声明，技能才会装进项目自己的 `.agents`）：
 
-![](/post-images/02-skills-0-independent.png)
+![独立项目安装流程](/post-images/02-skills-0-independent.png)
 
 `uv add` 会创建 `.venv` 并装好 FastAPI，技能从 `.venv` 里拷出来。没装 FastAPI 会报 `Target Python environment not found`。
 
 运行 `uvx library-skills --copy` 后交互式选择：
 
-1. 空格选中 `fastapi`，回车确认。
+![选择技能：空格选中 fastapi，回车确认](/post-images/02-skills-1-select.png)
 
-![](/post-images/02-skills-1-select.png)
+![选择安装目标：Agents (.agents/skills)](/post-images/02-skills-2-target.png)
 
-2. 安装目标选 `Agents (.agents/skills)`，回车确认。
+![复制 Library Skills 工具技能](/post-images/02-skills-3-copy-tool.png)
 
-![](/post-images/02-skills-2-target.png)
-
-3. 询问是否复制 Library Skills 工具技能，选 `Copy Library Skills tool skill`，回车确认。
-
-![](/post-images/02-skills-3-copy-tool.png)
-
-4. 完成，输出 `Copied: fastapi (fastapi) -> .agents\skills\fastapi`。
-
-![](/post-images/02-skills-4-done.png)
+![安装完成：Copied: fastapi](/post-images/02-skills-4-done.png)
 
 ## 为什么加 `--copy`
 
 不加 `--copy` 默认建符号链接，Windows 上容易报权限错误：
 
-![](/post-images/02-skills-6-copy.png)
+![--copy 避免符号链接权限错误](/post-images/02-skills-6-copy.png)
 
 ## 验证装好了没有
 
@@ -61,7 +53,7 @@ uvx library-skills --copy
 Test-Path .agents\skills\fastapi\SKILL.md
 ```
 
-![](/post-images/02-skills-5-verify.png)
+![验证装好：Test-Path 返回 True](/post-images/02-skills-5-verify.png)
 
 返回 `True` 说明技能文件已经在项目里，才算装好；返回 `False` 就是没装上，回到上面检查 `uv add` 和 `--copy`。注意分清两个 `Copied`：
 
