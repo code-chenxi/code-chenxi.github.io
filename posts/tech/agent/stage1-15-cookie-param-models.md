@@ -14,8 +14,10 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/cookie-param-mode
 
 ## 本节目标
 
-- 能定义并注入 Cookie 模型
-- 知道 extra 策略与查询模型的差异原因
+- 能定义并注入 Cookie 参数模型
+- 会用 `extra='forbid'` 禁止额外 Cookie
+- 会组合多个 Cookie 模型与单独的 Cookie 参数
+- 会声明可选 Cookie 参数模型
 
 <details>
 <summary>核心要点速览</summary>

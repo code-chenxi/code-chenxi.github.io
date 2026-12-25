@@ -14,10 +14,10 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/"
 
 ## 本节目标
 
-- 能说出 /docs、/redoc、/openapi.json 的区别
-- 知道教程顺序与本清单编号的对应关系
-- 知道 ⭐ 与非 ⭐ 的学法差异
-- 遇到写法对不上时先查官网而非旧博客
+- 会用 uv 创建项目并安装 FastAPI
+- 会用 `uv run fastapi dev` 运行示例并打开 `/docs`
+- 会安装 FastAPI 官方 AI Agent 技能
+- 知道教程之后可继续读进阶用户指南
 
 <details>
 <summary>核心要点速览</summary>

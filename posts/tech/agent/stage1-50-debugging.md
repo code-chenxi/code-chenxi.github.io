@@ -14,9 +14,9 @@ summary: "接口不对时别靠猜。调试三件套：看状态码与 detail、
 
 ## 本节目标
 
-- 能用 logging 打关键日志
-- 能用 breakpoint 进 pdb 调试
-- 知道按状态码定位问题环节
+- 会把 uvicorn.run 写进应用文件，用 __name__ == "__main__" 控制直接运行才启动。
+- 能说清直接运行与被其他文件导入时 __name__ 的区别。
+- 会用 VS Code 或 PyCharm 的调试器运行应用并在断点处停下。
 
 <details>
 <summary>核心要点速览</summary>

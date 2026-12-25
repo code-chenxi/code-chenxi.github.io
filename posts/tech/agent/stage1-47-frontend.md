@@ -14,8 +14,11 @@ summary: "前端框架（Vue/React + Vite 等）构建后产出一堆静态文�
 
 ## 本节目标
 
-- 能把前端构建产物挂到 FastAPI
-- 知道 SPA fallback 的作用
+- 会用 app.frontend() 或 router.frontend() 挂载前端构建产物目录，API 路由优先匹配。
+- 会选 fallback 模式：index.html 处理 SPA 客户端路由、404.html 自定义未找到页、auto 自动判断、None 禁用。
+- 知道 fallback 只对接受 HTML 的 GET/HEAD 浏览器导航生效，缺失的静态资源仍返回 404。
+- 知道 check_dir 在开发环境目录缺失只警告、其他环境直接报错。
+- 知道它只提供静态构建输出，不做服务端渲染，中间件和依赖对前端响应同样生效。
 
 <details>
 <summary>核心要点速览</summary>

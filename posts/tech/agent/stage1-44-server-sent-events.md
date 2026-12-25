@@ -14,9 +14,9 @@ summary: "SSE（Server-Sent Events）是浏览器原生支持的服务端推送�
 
 ## 本节目标
 
-- 能用 EventSourceResponse 发 SSE
-- 知道事件的 data/event/id 字段
-- 知道断线续传靠 Last-Event-ID
+- 能说清 SSE 线缆格式（data/event/id/retry）
+- 会用 EventSourceResponse + yield 写 SSE
+- 知道 Last-Event-ID 重连续传与心跳
 
 <details>
 <summary>核心要点速览</summary>

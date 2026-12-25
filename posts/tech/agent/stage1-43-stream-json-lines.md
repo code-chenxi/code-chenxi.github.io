@@ -14,8 +14,10 @@ summary: "模型生成回复是逐 token 出的，等全部生成完再返回，
 
 ## 本节目标
 
-- 能用 AsyncIterable + yield 流式返回
-- 知道逐行 JSON 的客户端处理方式
+- 能说清流式传输是数据未全部准备好就逐项发送，客户端可边收边处理。
+- 知道 JSON Lines 每行一个 JSON 对象、内容类型为 application/jsonl。
+- 会用 yield + AsyncIterable[模型] 写 JSON Lines 流，同步版用 Iterable。
+- 知道它适合流式传输 AI LLM、日志、遥测等结构化数据。
 
 <details>
 <summary>核心要点速览</summary>

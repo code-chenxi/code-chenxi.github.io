@@ -14,9 +14,10 @@ summary: "上一节路由只拿到 token 字符串。这一节把字符串翻译
 
 ## 本节目标
 
-- 能用依赖链把 token 换成当前用户对象
-- 知道 401 要带 WWW-Authenticate 头
-- 能区分认证与禁用检查的分层
+- 能画出 oauth2_scheme → get_current_user → 接口的依赖链。
+- 会写 get_current_user 依赖，把 token 转成当前用户对象注入接口。
+- 知道注入的用户类型可自选模型、字典、字符串或数据库实例，不限于 Pydantic User。
+- 知道安全与依赖注入代码只写一次，多个接口可复用同一套。
 
 <details>
 <summary>核心要点速览</summary>

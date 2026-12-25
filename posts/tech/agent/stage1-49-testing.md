@@ -14,9 +14,10 @@ summary: "TestClient 在进程内直接调 ASGI 应用，不用起服务器、�
 
 ## 本节目标
 
-- 能用 TestClient 写接口测试
-- 能断言状态码与响应体
-- 知道依赖覆盖隔离外部服务
+- 会用 TestClient 创建测试客户端，像 httpx 一样发请求。
+- 会用 assert 断言状态码和响应 JSON，写 test_ 开头的测试函数。
+- 会分文件组织应用代码与测试代码。
+- 会测正常、坏 token、资源不存在、重复创建等成功与错误用例。
 
 <details>
 <summary>核心要点速览</summary>

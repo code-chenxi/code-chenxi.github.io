@@ -14,8 +14,10 @@ summary: "StaticFiles 把一个目录挂到某个 URL 前缀下，目录里的�
 
 ## 本节目标
 
-- 能 mount 静态目录
-- 能用 url_for 生成静态 URL
+- 会用 app.mount() 把 StaticFiles 挂载到指定路径提供静态文件。
+- 能说清挂载是添加独立子应用处理全部子路径，不进主应用的 OpenAPI 文档。
+- 知道 directory、name 等参数可按应用需求调整。
+- 知道托管前端时改用 app.frontend()，它底层也是 StaticFiles。
 
 <details>
 <summary>核心要点速览</summary>

@@ -14,9 +14,9 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/path-params-numer
 
 ## 本节目标
 
-- 能用 Path 写数值范围校验并预判边界
-- 知道 Query 数值校验与 Path 同构
-- 能区分 422 格式层与 404 业务层
+- 会用 `Path` 为路径参数声明 `gt`/`ge`/`lt`/`le` 数值校验
+- 知道 `Query` 也能声明同样的数值校验和元数据
+- 知道数值校验在进函数前完成，函数里拿到的是合法值
 
 <details>
 <summary>核心要点速览</summary>

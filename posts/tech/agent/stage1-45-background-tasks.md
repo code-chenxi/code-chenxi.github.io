@@ -14,8 +14,10 @@ summary: "发通知、写日志、清理临时文件这类事不该让用户等�
 
 ## 本节目标
 
-- 能用 BackgroundTasks 登记后台任务
-- 知道它适合轻量任务、重活要任务队列
+- 会用 BackgroundTasks 参数和 add_task 登记响应后运行的任务。
+- 知道任务函数可以是 async def 或普通 def，框架会正确处理。
+- 知道可在路径操作、依赖、子依赖多层声明 BackgroundTasks，任务会被合并后运行。
+- 能判断繁重计算或需多进程多服务器时改用 Celery 等队列工具。
 
 <details>
 <summary>核心要点速览</summary>
