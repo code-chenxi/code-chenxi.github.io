@@ -32,7 +32,6 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/tutorial/"
 
 </details>
 
-## 官方教程
 
 本教程将一步步向你展示如何使用 **FastAPI** 的绝大部分特性。
 
