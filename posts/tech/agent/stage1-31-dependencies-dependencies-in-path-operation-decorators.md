@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 31
+series: 阶段 1 教程-用户指南
+seriesOrder: 33
 slug: stage1-31-dependencies-dependencies-in-path-operation-decorators
 summary: "会把纯校验依赖放进装饰器 dependencies 列表。理解执行顺序与短路语义，能与参数依赖正确分工。会用路由器级 dependencies 给一组接口统一加校验。"
 ---

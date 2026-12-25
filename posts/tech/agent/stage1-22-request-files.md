@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 22
+series: 阶段 1 教程-用户指南
+seriesOrder: 24
 slug: stage1-22-request-files
 summary: "能区分 UploadFile 与 bytes 两种接收方式并正确选型。会写单文件、多文件、可选文件三种接口，客户端发送方式正确。知道文件名与 content_type 不可信，大小限制要自己做。"
 ---

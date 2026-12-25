@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 20
+series: 阶段 1 教程-用户指南
+seriesOrder: 22
 slug: stage1-20-request-forms
 summary: "能说清表单编码与 JSON 编码的区别，以及各自适用场景。会用 Annotated[..., Form()] 声明带校验的表单字段。知道 python-multipart 的作用，客户端发送方式不会用错。"
 ---

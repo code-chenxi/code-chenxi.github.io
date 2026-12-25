@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 28
+series: 阶段 1 教程-用户指南
+seriesOrder: 30
 slug: stage1-28-dependencies
 summary: "理解依赖的执行时机：接口函数之前，返回值注入参数。会写公共参数依赖、鉴权依赖、异步依赖，并用别名复用。能规划 agent-starter 哪些横切逻辑该做成依赖。"
 ---

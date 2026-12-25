@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 32
+series: 阶段 1 教程-用户指南
+seriesOrder: 34
 slug: stage1-32-dependencies-global-dependencies
 summary: "会声明应用级全局依赖，理解它对全部接口生效。能规划公开/用户/admin 三层校验的路由器划分。理解全局、路由器、接口三层依赖的执行顺序。"
 ---

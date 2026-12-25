@@ -4,8 +4,8 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门 / 教程-用户指南
-seriesOrder: 25
+series: 阶段 1 教程-用户指南
+seriesOrder: 27
 slug: stage1-25-path-operation-configuration
 summary: "会用 tags/summary/description/response_description 写可读的接口文档。理解 deprecated 与 include_in_schema 的作用与边界。"
 ---
