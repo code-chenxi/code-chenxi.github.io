@@ -661,7 +661,8 @@ body { -webkit-tap-highlight-color: transparent; }
 .md-body .term-block { position: relative; }
 .md-body .term-pre { padding: 14px 18px !important; }
 .md-body .term-pre code { counter-reset: none; }
-.md-body .term-line { display: block; min-height: 1.75em; white-space: pre-wrap; word-break: break-all; color: #e6e6eb; font-family: 'JetBrains Mono', Consolas, monospace; }
+.md-body .term-pre code { line-height: 1.5; }
+.md-body .term-line { display: block; min-height: 1.5em; white-space: pre-wrap; word-break: break-all; color: #e6e6eb; font-family: 'JetBrains Mono', Consolas, monospace; }
 .md-body .term-line::before { content: none !important; }
 .md-body .term-out { color: #a1a1aa; }
 .md-body .term-progress-row { display: flex; align-items: center; gap: 10px; }
