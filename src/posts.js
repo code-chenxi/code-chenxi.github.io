@@ -155,7 +155,7 @@ function extractToc(body) {
     if (!m) continue
     seq++
     if (m[1].length >= 2 && m[1].length <= 5) {
-      toc.push({ id: 'h-' + seq, level: m[1].length, text: m[2].replace(/[*`]/g, '').trim() })
+      toc.push({ id: 'h-' + seq, level: m[1].length, text: m[2].replace(/<\/?dfn[^>]*>/g, '').replace(/[*`]/g, '').trim() })
     }
   }
   return toc
@@ -385,6 +385,18 @@ function restoreTabs(html, stash) {
   })
 }
 
+// 官方 <dfn title="...">术语</dfn>：渲染成虚线下划线 tooltip 术语，
+// data-tip + CSS 弹出，不留 title 避免浏览器原生提示叠加；代码区不碰
+function dfnTips(body) {
+  const stash = []
+  const keep = (m) => `\u0001${stash.push(m) - 1}\u0002`
+  const out = body
+    .replace(/```[\s\S]*?```|`[^`\n]+`/g, keep)
+    .replace(/<dfn\s+title="([^"]*)">/g,
+      (_, tip) => `<dfn class="dfn-tip" tabindex="0" data-tip="${escapeHtml(tip)}">`)
+  return out.replace(/\u0001(\d+)\u0002/g, (_, i) => stash[Number(i)])
+}
+
 export const posts = Object.entries(files)
   .map(([path, raw]) => {
     const fileSlug = path.split('/').pop().replace(/\.md$/, '')
@@ -405,7 +417,7 @@ export const posts = Object.entries(files)
       get html() {
         headingSeq = 0
         const stash = []
-        const md = extractTabs(renderMath(wrapAnnot(body, meta.title || fileSlug)), stash)
+        const md = extractTabs(renderMath(wrapAnnot(dfnTips(body), meta.title || fileSlug)), stash)
         return wrapGoals(restoreTabs(marked.parse(md), stash))
       },
       toc: extractToc(body),

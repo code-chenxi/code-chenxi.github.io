@@ -375,7 +375,7 @@ async def root():
 `@app.get("/")` 告诉 **FastAPI** 在它下方的函数负责处理如下访问请求：
 
 - 请求路径为 `/`
-- 使用 `get` 操作
+- 使用 <dfn title="一种 HTTP GET 方法"><code>get</code> 操作</dfn>
 
 > **@decorator 信息**
 >

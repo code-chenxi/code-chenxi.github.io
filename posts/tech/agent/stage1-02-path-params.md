@@ -72,7 +72,7 @@ async def read_item(item_id: int):
 >
 > 类型声明将为函数提供错误检查、代码补全等编辑器支持。
 
-## 数据转换
+## 数据<dfn title="也称为：序列化、解析、编组">转换</dfn>
 
 运行示例并访问 [http://127.0.0.1:8000/items/3](http://127.0.0.1:8000/items/3)，返回的响应如下：
 
@@ -84,7 +84,7 @@ async def read_item(item_id: int):
 >
 > 注意，函数接收并返回的值是 `3`（ `int`），不是 `"3"`（`str`）。
 >
-> **FastAPI** 通过类型声明自动进行请求的“解析”。
+> **FastAPI** 通过类型声明自动进行请求的<dfn title="将来自 HTTP 请求中的字符串转换为 Python 数据类型">“解析”</dfn>。
 
 ## 数据校验
 
@@ -229,7 +229,7 @@ async def get_model(model_name: ModelName):
 
 > **提示**
 >
-> 如果你好奇，"AlexNet"、"ResNet" 和 "LeNet" 只是机器学习模型的名字。
+> 如果你好奇，"AlexNet"、"ResNet" 和 "LeNet" 只是机器学习<dfn title="技术上来说是深度学习模型架构">模型</dfn>的名字。
 
 ### 声明*路径参数*
 
@@ -413,7 +413,7 @@ async def read_file(file_path: str):
 通过简短、直观的 Python 标准类型声明，**FastAPI** 可以获得：
 
 - 编辑器支持：错误检查，代码自动补全等
-- 数据 "解析"
+- 数据 "<dfn title="将来自 HTTP 请求中的字符串转换为 Python 数据类型">解析</dfn>"
 - 数据校验
 - API 注解和自动文档
 
