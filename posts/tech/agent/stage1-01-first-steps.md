@@ -501,11 +501,6 @@ FastAPI 是开源并基于标准的。你可以将 FastAPI 应用部署到你选
 - 使用命令 `fastapi dev` 运行开发服务器。
 - 可选：使用 `fastapi deploy` 部署你的应用。
 
-## 总结
-
-- **骨架三件事**：`app = FastAPI()` 建实例、装饰器绑路径+方法、return 自动转 JSON。
-- **路径只看装饰器字符串**，函数名不决定路径；同一路径不同方法可共存。
-- **流水线定位问题**：404 匹配环节、422 校验环节、500 函数内部。
 
 - [ ] 能在 Windows 上用 uv 装好 FastAPI 并用 `uv run fastapi dev` 跑起官方最小示例
 - [ ] 能装 FastAPI 技能并验证
