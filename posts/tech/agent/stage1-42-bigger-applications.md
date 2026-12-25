@@ -81,7 +81,7 @@ summary: "路由全挤在 app.py 里迟早失控。APIRouter 把接口按业务�
 - 还有一个子目录 `app/internal/` 包含另一个 `__init__.py` 文件，因此它是又一个「Python 子包」：`app.internal`。
 - `app/internal/admin.py` 是另一个子模块：`app.internal.admin`。
 
-![官方示意图](/post-images/fastapi-official/42-bigger-applications-package.drawio.svg)
+![Python 包结构：app 包与子包、模块](/post-images/fastapi-official/42-bigger-applications-package.png)
 
 带有注释的同一文件结构：
 
@@ -374,7 +374,7 @@ from .dependencies import get_token_header
 
 请记住我们的程序/文件结构是怎样的：
 
-![官方示意图](/post-images/fastapi-official/42-bigger-applications-package.drawio.svg)
+![Python 包结构：app 包与子包、模块](/post-images/fastapi-official/42-bigger-applications-package.png)
 
 ---
 
@@ -827,7 +827,7 @@ $ uv run fastapi dev
 
 你将看到使用了正确路径（和前缀）和正确标签的自动化 API 文档，包括了来自所有子模块的路径：
 
-![官方示意图](/post-images/fastapi-official/42-bigger-applications-image01.png)
+![Swagger UI：各子模块接口与标签](/post-images/fastapi-official/42-bigger-applications-image01.png)
 
 ## 多次使用不同的 `prefix` 包含同一个路由器
 

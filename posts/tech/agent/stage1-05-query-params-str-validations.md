@@ -422,7 +422,7 @@ http://localhost:8000/items/?q=foo&q=bar
 
 交互式 API 文档会相应更新，以支持多个值：
 
-![官方示意图](/post-images/fastapi-official/05-query-params-str-validations-image02.png)
+![Swagger UI：列表查询参数 q 的多个值](/post-images/fastapi-official/05-query-params-str-validations-image02.png)
 
 ### 具有默认值的查询参数列表 / 多个值
 
@@ -609,7 +609,7 @@ async def read_items(
 
 文档将会像下面这样展示它：
 
-![官方示意图](/post-images/fastapi-official/05-query-params-str-validations-image01.png)
+![Swagger UI：已弃用的查询参数 item-query](/post-images/fastapi-official/05-query-params-str-validations-image01.png)
 
 ## 从 OpenAPI 中排除参数
 
