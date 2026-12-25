@@ -164,7 +164,7 @@ async def create_item(item: Item) -> Item:
 
 ## 从 docstring 获取描述
 
-描述内容比较长且占用多行时，可以在函数的 文档字符串 中声明*路径操作*的描述，**FastAPI** 会从中读取。
+描述内容比较长且占用多行时，可以在函数的 <dfn title="作为函数内部的第一个表达式（不赋给任何变量）的多行字符串，用于文档用途">文档字符串</dfn> 中声明*路径操作*的描述，**FastAPI** 会从中读取。
 
 文档字符串支持 [Markdown](https://en.wikipedia.org/wiki/Markdown)，能正确解析和显示 Markdown 的内容，但要注意文档字符串的缩进。
 
@@ -248,7 +248,7 @@ async def create_item(item: Item) -> Item:
 
 ## 弃用*路径操作*
 
-如果需要把*路径操作*标记为弃用，但不删除它，可以传入 `deprecated` 参数：
+如果需要把*路径操作*标记为<dfn title="过时，建议不要使用">弃用</dfn>，但不删除它，可以传入 `deprecated` 参数：
 
 ```python
 from fastapi import FastAPI

@@ -199,7 +199,7 @@ async def stream_items() -> AsyncIterable[ServerSentEvent]:
 
 如果你需要发送**不**进行 JSON 编码的数据，请使用 `raw_data` 而不是 `data`。
 
-这对于发送预格式化文本、日志行或特殊的 "哨兵" 值（例如 `[DONE]`）很有用。
+这对于发送预格式化文本、日志行或特殊的 <dfn title="用于指示特殊条件或状态的值">"哨兵"</dfn> 值（例如 `[DONE]`）很有用。
 
 ```python
 from collections.abc import AsyncIterable

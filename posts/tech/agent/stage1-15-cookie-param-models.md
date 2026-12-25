@@ -84,7 +84,7 @@ async def read_items(cookies: Annotated[Cookies, Cookie()]):
 
 在某些特殊使用情况下（可能并不常见），你可能希望**限制**你想要接收的 cookie。
 
-你的 API 现在可以控制自己的 cookie 同意。🤪🍪
+你的 API 现在可以控制自己的 <dfn title="只是个玩笑，别当真。和 cookie 同意无关，不过连 API 现在都能拒绝可怜的 cookie，挺好玩的。来，吃块小饼干吧。🍪">cookie 同意</dfn>。🤪🍪
 
 你可以使用 Pydantic 的模型配置来禁止（ `forbid` ）任何额外（ `extra` ）字段：
 
@@ -110,9 +110,9 @@ async def read_items(cookies: Annotated[Cookies, Cookie()]):
 
 如果客户端尝试发送一些**额外的 cookie**，他们将收到**错误**响应。
 
-可怜的 cookie 通知条，费尽心思为了获得你的同意，却被API 拒绝了。🍪
+可怜的 cookie 通知条，费尽心思为了获得你的同意，却被<dfn title="又是个玩笑，别理我。给你的小饼干配点咖啡吧。☕">API 拒绝了</dfn>。🍪
 
-例如，如果客户端尝试发送一个值为 `good-list-please` 的 `santa_tracker` cookie，客户端将收到一个**错误**响应，告知他们 `santa_tracker` cookie 是不允许的：
+例如，如果客户端尝试发送一个值为 `good-list-please` 的 `santa_tracker` cookie，客户端将收到一个**错误**响应，告知他们 `santa_tracker` <dfn title="圣诞老人不赞成没有小饼干。🎅 好吧，不再讲 cookie 的笑话了。">cookie 是不允许的</dfn>：
 
 ```json
 {
@@ -160,7 +160,7 @@ async def read_items(preferences: Annotated[Preferences | None, Cookie()] = None
 
 ## 总结
 
-你可以使用 **Pydantic 模型**在 **FastAPI** 中声明 **cookie**。😎
+你可以使用 **Pydantic 模型**在 **FastAPI** 中声明 <dfn title="临走前再吃一块小饼干吧。🍪">**cookie**</dfn>。😎
 
 ## 总结
 

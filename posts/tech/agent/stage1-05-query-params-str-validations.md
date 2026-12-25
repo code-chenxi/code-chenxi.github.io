@@ -148,7 +148,7 @@ FastAPI 现在会：
 
 ## 另一种（旧的）方式：把 `Query` 作为默认值
 
-早期版本的 FastAPI（0.95.0 之前）要求你把 `Query` 作为参数的默认值，而不是放在 `Annotated` 里。你很可能会在别处看到这种写法，所以我也给你解释一下。
+早期版本的 FastAPI（<dfn title="早于 2023-03">0.95.0</dfn> 之前）要求你把 `Query` 作为参数的默认值，而不是放在 `Annotated` 里。你很可能会在别处看到这种写法，所以我也给你解释一下。
 
 > **提示**
 >
@@ -256,7 +256,7 @@ async def read_items(
 
 ## 添加正则表达式
 
-你可以定义一个参数必须匹配的 正则表达式 `pattern`：
+你可以定义一个参数必须匹配的 <dfn title="正则表达式（regex 或 regexp）是用于定义字符串搜索模式的字符序列。">正则表达式</dfn> `pattern`：
 
 ```python
 from typing import Annotated
@@ -575,7 +575,7 @@ async def read_items(q: Annotated[str | None, Query(alias="item-query")] = None)
 
 现在假设你不再喜欢这个参数了。
 
-由于还有客户端在使用它，你不得不保留一段时间，但你希望文档清楚地将其展示为已弃用。
+由于还有客户端在使用它，你不得不保留一段时间，但你希望文档清楚地将其展示为<dfn title="已过时，不推荐使用">已弃用</dfn>。
 
 那么将参数 `deprecated=True` 传给 `Query`：
 
@@ -712,7 +712,7 @@ def check_valid_id(id: str):
 
 #### 一个随机条目
 
-使用 `data.items()` 我们会得到一个包含每个字典项键和值的元组的 可迭代对象。
+使用 `data.items()` 我们会得到一个包含每个字典项键和值的元组的 <dfn title="可以用 for 循环迭代的对象，例如 list、set 等">可迭代对象</dfn>。
 
 我们用 `list(data.items())` 把这个可迭代对象转换成一个真正的 `list`。
 
