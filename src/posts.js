@@ -115,6 +115,10 @@ renderer.code = ({ text, lang }) => {
 const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 renderer.image = ({ href, title, text }) => {
   const caption = (text || '').trim()
+  // 行内小图标（如 uv logo）：不套 figure/图注，与文字同行
+  if (/-icon\.svg($|\?)/.test(href || '')) {
+    return `<img class="inline-icon" src="${escapeHtml(href)}" alt="${escapeHtml(caption)}" loading="lazy" decoding="async" />`
+  }
   return `<figure class="md-figure"><img src="${escapeHtml(href)}" alt="${escapeHtml(caption)}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy" decoding="async" />` +
     (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : '') + `</figure>`
 }
