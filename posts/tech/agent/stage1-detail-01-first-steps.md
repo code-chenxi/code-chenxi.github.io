@@ -184,7 +184,7 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 
 该行显示了你的应用在本机所提供服务的 URL 地址。
 
-#### 查看
+### 查看
 
 打开浏览器访问 [http://127.0.0.1:8000](http://127.0.0.1:8000)。
 
@@ -194,7 +194,7 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 {"message": "Hello World"}
 ```
 
-#### 交互式 API 文档
+### 交互式 API 文档
 
 跳转到 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)。
 
@@ -202,7 +202,7 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 
 ![Swagger UI](/post-images/fastapi-official/01-first-steps-index-01-swagger-ui-simple.png)
 
-#### 可选的 API 文档
+### 可选的 API 文档
 
 前往 [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)。
 
@@ -210,31 +210,31 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 
 ![ReDoc](/post-images/fastapi-official/01-first-steps-index-02-redoc-simple.png)
 
-#### OpenAPI
+### OpenAPI
 
 **FastAPI** 使用定义 API 的 **OpenAPI** 标准将你的所有 API 转换成「模式」。
 
-##### 「模式」
+#### 「模式」
 
 「模式」是对事物的一种定义或描述。它并非具体的实现代码，而只是抽象的描述。
 
-##### API「模式」
+#### API「模式」
 
 在这种场景下，[OpenAPI](https://github.com/OAI/OpenAPI-Specification) 是一种规定如何定义 API 模式的规范。
 
 「模式」的定义包括你的 API 路径，以及它们可能使用的参数等等。
 
-##### 数据「模式」
+#### 数据「模式」
 
 「模式」这个术语也可能指的是某些数据比如 JSON 的结构。
 
 在这种情况下，它可以表示 JSON 的属性及其具有的数据类型，等等。
 
-##### OpenAPI 和 JSON Schema
+#### OpenAPI 和 JSON Schema
 
 OpenAPI 为你的 API 定义 API 模式。该模式中包含了你的 API 发送和接收的数据的定义（或称为「模式」），这些定义通过 JSON 数据模式标准 **JSON Schema** 所生成。
 
-##### 查看 `openapi.json`
+#### 查看 `openapi.json`
 
 如果你对原始的 OpenAPI 模式长什么样子感到好奇，FastAPI 自动生成了包含所有 API 描述的 JSON（模式）。
 
@@ -261,7 +261,7 @@ OpenAPI 为你的 API 定义 API 模式。该模式中包含了你的 API 发送
 ...
 ```
 
-##### OpenAPI 的用途
+#### OpenAPI 的用途
 
 驱动 FastAPI 内置的 2 个交互式文档系统的正是 OpenAPI 模式。
 
@@ -269,7 +269,7 @@ OpenAPI 为你的 API 定义 API 模式。该模式中包含了你的 API 发送
 
 你还可以使用它自动生成与你的 API 进行通信的客户端代码。例如 web 前端，移动端或物联网嵌入程序。
 
-#### 在 `pyproject.toml` 中配置应用 `entrypoint`
+### 在 `pyproject.toml` 中配置应用 `entrypoint`
 
 你可以在 `pyproject.toml` 文件中配置应用的位置，例如：
 
@@ -306,7 +306,7 @@ entrypoint = "backend.main:app"
 from backend.main import app
 ```
 
-#### 带路径或使用 `--entrypoint` CLI 选项的 `fastapi dev`
+### 带路径或使用 `--entrypoint` CLI 选项的 `fastapi dev`
 
 你也可以把文件路径传给 `fastapi dev` 命令，它会尝试推断要使用的 FastAPI 应用对象：
 
@@ -324,7 +324,7 @@ $ uv run fastapi dev --entrypoint main:app
 
 另外，其他工具可能无法找到它，例如 [VS Code 扩展](https://fastapi.tiangolo.com/zh/editor-support/) 或 [FastAPI Cloud](https://fastapicloud.com)，因此推荐在 `pyproject.toml` 中使用 `entrypoint`。
 
-#### 部署你的应用（可选）
+### 部署你的应用（可选）
 
 你可以选择用一条命令将 FastAPI 应用部署到 [FastAPI Cloud](https://fastapicloud.com)。🚀
 
@@ -342,9 +342,9 @@ CLI 会自动检测你的 FastAPI 应用并将其部署到云端。如果你尚�
 
 就这些！现在你可以通过该 URL 访问你的应用了。✨
 
-### 分步概括
+## 分步概括
 
-#### 步骤 1：导入 `FastAPI`
+### 步骤 1：导入 `FastAPI`
 
 ```python
 from fastapi import FastAPI
@@ -364,7 +364,7 @@ async def root():
 >
 > 你也可以通过 `FastAPI` 使用所有的 [Starlette](https://starlette.dev/) 的功能。
 
-#### 步骤 2：创建一个 `FastAPI`「实例」
+### 步骤 2：创建一个 `FastAPI`「实例」
 
 ```python
 from fastapi import FastAPI
@@ -380,9 +380,9 @@ async def root():
 
 这个实例将是创建你所有 API 的主要交互对象。
 
-#### 步骤 3：创建一个*路径操作*
+### 步骤 3：创建一个*路径操作*
 
-##### 路径
+#### 路径
 
 这里的「路径」指的是 URL 中从第一个 `/` 起的后半部分。
 
@@ -404,7 +404,7 @@ https://example.com/items/foo
 
 开发 API 时，「路径」是用来分离「关注点」和「资源」的主要手段。
 
-##### 操作
+#### 操作
 
 这里的「操作」指的是一种 HTTP「方法」。
 
@@ -439,7 +439,7 @@ https://example.com/items/foo
 
 我们也打算称呼它们为「操作」。
 
-##### 定义一个*路径操作装饰器*
+#### 定义一个*路径操作装饰器*
 
 ```python
 from fastapi import FastAPI
@@ -491,7 +491,7 @@ async def root():
 >
 > 比如，当使用 GraphQL 时通常你所有的动作都通过 `POST` 一种方法执行。
 
-#### 步骤 4：定义**路径操作函数**
+### 步骤 4：定义**路径操作函数**
 
 这是我们的「**路径操作函数**」：
 
@@ -533,7 +533,7 @@ def root():
 >
 > 如果你不知道两者的区别，请查阅 [并发: *赶时间吗？*](https://fastapi.tiangolo.com/zh/async/#in-a-hurry)。
 
-#### 步骤 5：返回内容
+### 步骤 5：返回内容
 
 ```python
 from fastapi import FastAPI
@@ -551,11 +551,11 @@ async def root():
 
 还有许多其他将会自动转换为 JSON 的对象和模型（包括 ORM 对象等）。尝试下使用你最喜欢的一种，它很有可能已经被支持。
 
-#### 步骤 6：部署
+### 步骤 6：部署
 
 用一条命令将你的应用部署到 **[FastAPI Cloud](https://fastapicloud.com)**：`fastapi deploy`。🎉
 
-##### 关于 FastAPI Cloud
+#### 关于 FastAPI Cloud
 
 **[FastAPI Cloud](https://fastapicloud.com)** 由 **FastAPI** 的作者和团队打造。
 
@@ -565,13 +565,13 @@ async def root():
 
 FastAPI Cloud 是 *FastAPI 及其朋友们* 开源项目的主要赞助和资金提供方。✨
 
-##### 部署到其他云服务商
+#### 部署到其他云服务商
 
 FastAPI 是开源并基于标准的。你可以将 FastAPI 应用部署到你选择的任何云服务商。
 
 按照你的云服务商的指南部署 FastAPI 应用即可。🤓
 
-### 总结
+## 总结
 
 - 导入 `FastAPI`。
 - 创建一个 `app` 实例。

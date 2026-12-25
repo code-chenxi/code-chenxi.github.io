@@ -60,7 +60,7 @@ summary: "Agent 的会话历史、工具调用记录都要落库。这一节用 
 
 这是一个非常简单和简短的教程。如果你想了解一般的数据库、SQL 或更高级的功能，请查看 [SQLModel 文档](https://sqlmodel.tiangolo.com/)。
 
-### 安装 `SQLModel`
+## 安装 `SQLModel`
 
 将 `sqlmodel` 添加到你的项目中：
 
@@ -69,13 +69,13 @@ $ uv add sqlmodel
 ---> 100%
 ```
 
-### 创建含有单一模型的应用
+## 创建含有单一模型的应用
 
 我们先创建应用的最简单的第一个版本，只有一个 **SQLModel** 模型。
 
 稍后我们将通过下面的**多个模型**提高其安全性和多功能性。🤓
 
-#### 创建模型
+### 创建模型
 
 导入 `SQLModel` 并创建一个数据库模型：
 
@@ -102,7 +102,7 @@ class Hero(SQLModel, table=True):
 - `Field(primary_key=True)` 会告诉 SQLModel `id` 是 SQL 数据库中的**主键**（你可以在 SQLModel 文档中了解更多关于 SQL 主键的信息）。 **注意：** 我们为主键字段使用 `int | None`，这样在 Python 代码中我们可以*在没有 `id` 的情况下创建对象*（`id=None`），并假定数据库会*在保存时生成它*。SQLModel 会理解数据库会提供 `id`，并在数据库模式中*将该列定义为非空的 `INTEGER`*。详见 [SQLModel 关于主键的文档](https://sqlmodel.tiangolo.com/tutorial/create-db-and-table/#primary-key-id)。
 - `Field(index=True)` 会告诉 SQLModel 应该为此列创建一个 **SQL 索引**，这样在读取按此列过滤的数据时，程序能在数据库中进行更快的查找。 SQLModel 会知道声明为 `str` 的内容将是类型为 `TEXT`（或 `VARCHAR`，具体取决于数据库）的 SQL 列。
 
-#### 创建引擎（Engine）
+### 创建引擎（Engine）
 
 SQLModel 的 `engine`（实际上它是一个 SQLAlchemy 的 `engine`）是用来与数据库**保持连接**的。
 
@@ -124,7 +124,7 @@ engine = create_engine(sqlite_url, connect_args=connect_args)
 
 不用担心，我们会按照代码结构确保**每个请求使用一个单独的 SQLModel 会话（session）**，这实际上就是 `check_same_thread` 想要实现的。
 
-#### 创建表
+### 创建表
 
 然后，我们来添加一个函数，使用 `SQLModel.metadata.create_all(engine)` 为所有*表模型***创建表**。
 
@@ -137,7 +137,7 @@ def create_db_and_tables():
 # Code below omitted 👇
 ```
 
-#### 创建会话（Session）依赖项
+### 创建会话（Session）依赖项
 
 **`Session`** 会存储**内存中的对象**并跟踪数据中所需更改的内容，然后它**使用 `engine`** 与数据库进行通信。
 
@@ -157,7 +157,7 @@ SessionDep = Annotated[Session, Depends(get_session)]
 # Code below omitted 👇
 ```
 
-#### 在启动时创建数据库表
+### 在启动时创建数据库表
 
 将 `create_db_and_tables` 注册为应用的[生命周期依赖项](https://fastapi.tiangolo.com/zh/advanced/lifespan/#run-a-dependency-for-the-whole-application)。FastAPI 会在启动时、处理请求之前调用它一次。
 
@@ -175,7 +175,7 @@ app = FastAPI(dependencies=[Depends(create_db_and_tables, scope="lifespan")])
 >
 > SQLModel 将会拥有封装 Alembic 的迁移工具，但目前你可以直接使用 [Alembic](https://alembic.sqlalchemy.org/en/latest/)。
 
-#### 创建 Hero
+### 创建 Hero
 
 因为每个 SQLModel 模型同时也是一个 Pydantic 模型，所以你可以在与 Pydantic 模型相同的**类型注解**中使用它。
 
@@ -198,7 +198,7 @@ def create_hero(hero: Hero, session: SessionDep) -> Hero:
 
 这里，我们使用 `SessionDep` 依赖项（一个 `Session`）将新的 `Hero` 添加到 `Session` 实例中，提交更改到数据库，刷新 `hero` 中的数据，并返回它。
 
-#### 读取 Hero
+### 读取 Hero
 
 我们可以使用 `select()` 从数据库中**读取** `Hero`，并利用 `limit` 和 `offset` 来对结果进行分页。
 
@@ -217,7 +217,7 @@ def read_heroes(
 # Code below omitted 👇
 ```
 
-#### 读取单个 Hero
+### 读取单个 Hero
 
 我们可以**读取**单个 `Hero`。
 
@@ -234,7 +234,7 @@ def read_hero(hero_id: int, session: SessionDep) -> Hero:
 # Code below omitted 👇
 ```
 
-#### 删除单个 Hero
+### 删除单个 Hero
 
 我们也可以**删除**一个 `Hero`。
 
@@ -251,7 +251,7 @@ def delete_hero(hero_id: int, session: SessionDep):
     return {"ok": True}
 ```
 
-#### 运行应用
+### 运行应用
 
 你可以运行这个应用：
 
@@ -265,7 +265,7 @@ $ uv run fastapi dev
 
 ![官方示意图](/post-images/fastapi-official/41-sql-databases-image01.png)
 
-### 使用多个模型更新应用
+## 使用多个模型更新应用
 
 现在让我们稍微**重构**一下这个应用，以提高**安全性**和**多功能性**。
 
@@ -277,7 +277,7 @@ $ uv run fastapi dev
 
 我们将通过添加一些**额外的模型**来解决这些问题，而 SQLModel 将在这里大放异彩。✨
 
-#### 创建多个模型
+### 创建多个模型
 
 在 **SQLModel** 中，任何含有 `table=True` 属性的模型类都是一个**表模型**。
 
@@ -285,7 +285,7 @@ $ uv run fastapi dev
 
 有了 SQLModel，我们就可以利用**继承**来在所有情况下**避免重复**所有字段。
 
-##### `HeroBase` - 基类
+#### `HeroBase` - 基类
 
 我们从一个 `HeroBase` 模型开始，该模型具有所有模型**共享的字段**：
 
@@ -302,7 +302,7 @@ class HeroBase(SQLModel):
 # Code below omitted 👇
 ```
 
-##### `Hero` - *表模型*
+#### `Hero` - *表模型*
 
 接下来，我们创建 `Hero`，实际的*表模型*，并添加那些不总是在其他模型中的**额外字段**：
 
@@ -330,7 +330,7 @@ class Hero(HeroBase, table=True):
 # Code below omitted 👇
 ```
 
-##### `HeroPublic` - 公共*数据模型*
+#### `HeroPublic` - 公共*数据模型*
 
 接下来，我们创建一个 `HeroPublic` 模型，这是将**返回**给 API 客户端的模型。
 
@@ -369,7 +369,7 @@ class HeroPublic(HeroBase):
 # Code below omitted 👇
 ```
 
-##### `HeroCreate` - 用于创建 hero 的*数据模型*
+#### `HeroCreate` - 用于创建 hero 的*数据模型*
 
 现在我们创建一个 `HeroCreate` 模型，这是用于**验证**客户端数据的模型。
 
@@ -409,7 +409,7 @@ class HeroCreate(HeroBase):
 # Code below omitted 👇
 ```
 
-##### `HeroUpdate` - 用于更新 hero 的*数据模型*
+#### `HeroUpdate` - 用于更新 hero 的*数据模型*
 
 在之前的应用程序中，我们没有办法**更新 hero**，但现在有了**多个模型**，我们便能做到这一点了。🎉
 
@@ -450,7 +450,7 @@ class HeroUpdate(HeroBase):
 # Code below omitted 👇
 ```
 
-#### 使用 `HeroCreate` 创建并返回 `HeroPublic`
+### 使用 `HeroCreate` 创建并返回 `HeroPublic`
 
 既然我们有了**多个模型**，我们就可以对使用它们的应用程序部分进行更新。
 
@@ -482,7 +482,7 @@ def create_hero(hero: HeroCreate, session: SessionDep):
 >
 > 通过 `response_model` 的声明，我们让 **FastAPI** 按照它自己的方式处理，而不会干扰类型注解以及编辑器和其他工具提供的帮助。
 
-#### 使用 `HeroPublic` 读取 Hero
+### 使用 `HeroPublic` 读取 Hero
 
 我们可以像之前一样**读取** `Hero`，同样，使用 `response_model=list[HeroPublic]` 确保正确地验证和序列化数据。
 
@@ -501,7 +501,7 @@ def read_heroes(
 # Code below omitted 👇
 ```
 
-#### 使用 `HeroPublic` 读取单个 Hero
+### 使用 `HeroPublic` 读取单个 Hero
 
 我们可以**读取**单个 hero：
 
@@ -518,7 +518,7 @@ def read_hero(hero_id: int, session: SessionDep):
 # Code below omitted 👇
 ```
 
-#### 使用 `HeroUpdate` 更新单个 Hero
+### 使用 `HeroUpdate` 更新单个 Hero
 
 我们可以**更新**单个 hero。为此，我们会使用 HTTP 的 `PATCH` 操作。
 
@@ -544,7 +544,7 @@ def update_hero(hero_id: int, hero: HeroUpdate, session: SessionDep):
 # Code below omitted 👇
 ```
 
-#### （再次）删除单个 Hero
+### （再次）删除单个 Hero
 
 **删除**一个 hero 基本保持不变。
 
@@ -563,7 +563,7 @@ def delete_hero(hero_id: int, session: SessionDep):
     return {"ok": True}
 ```
 
-#### （再次）运行应用
+### （再次）运行应用
 
 你可以再运行一次应用程序：
 
@@ -577,7 +577,7 @@ $ uv run fastapi dev
 
 ![官方示意图](/post-images/fastapi-official/41-sql-databases-image02.png)
 
-### 总结
+## 总结
 
 你可以使用 [**SQLModel**](https://sqlmodel.tiangolo.com/) 与 SQL 数据库进行交互，并通过*数据模型*和*表模型*简化代码。
 

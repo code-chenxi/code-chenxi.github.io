@@ -37,7 +37,7 @@ summary: "理解依赖的执行时机：接口函数之前，返回值注入参�
 
 它被设计得非常易用，能让任何开发者都能轻松把其他组件与 **FastAPI** 集成。
 
-### 什么是「依赖注入」
+## 什么是「依赖注入」
 
 在编程中，**「依赖注入」**指的是，你的代码（本文中为*路径操作函数*）声明其运行所需并要使用的东西：“依赖”。
 
@@ -52,13 +52,13 @@ summary: "理解依赖的执行时机：接口函数之前，返回值注入参�
 
 同时尽量减少代码重复。
 
-### 第一步
+## 第一步
 
 先来看一个非常简单的例子。它现在简单到几乎没什么用。
 
 但这样我们就可以专注于**依赖注入**系统是如何工作的。
 
-#### 创建依赖项，或“dependable”
+### 创建依赖项，或“dependable”
 
 首先关注依赖项。
 
@@ -109,7 +109,7 @@ async def read_users(commons: Annotated[dict, Depends(common_parameters)]):
 >
 > 在使用 `Annotated` 之前，请确保[升级 FastAPI 版本](https://fastapi.tiangolo.com/zh/deployment/versions/#upgrading-the-fastapi-versions)到至少 0.95.1。
 
-#### 导入 `Depends`
+### 导入 `Depends`
 
 ```python
 from typing import Annotated
@@ -130,7 +130,7 @@ async def read_users(commons: Annotated[dict, Depends(common_parameters)]):
     return commons
 ```
 
-#### 在“dependant”中声明依赖项
+### 在“dependant”中声明依赖项
 
 与在*路径操作函数*的参数中使用 `Body`、`Query` 等相同，给参数使用 `Depends` 来声明一个新的依赖项：
 
@@ -192,7 +192,7 @@ common_parameters --> read_users
 >
 > 只要把它传给 `Depends`，**FastAPI** 就知道该怎么做了。
 
-### 共享 `Annotated` 依赖项
+## 共享 `Annotated` 依赖项
 
 在上面的示例中，你会发现这里有一点点**代码重复**。
 
@@ -235,7 +235,7 @@ async def read_users(commons: CommonsDep):
 
 当你在**大型代码库**中，在**很多*路径操作***里反复使用**相同的依赖**时，这会特别有用。
 
-### 要不要使用 `async`？
+## 要不要使用 `async`？
 
 由于依赖项也会由 **FastAPI** 调用（与*路径操作函数*相同），因此定义函数时同样的规则也适用。
 
@@ -249,7 +249,7 @@ async def read_users(commons: CommonsDep):
 >
 > 如果不了解异步，请参阅文档中关于 `async` 和 `await` 的章节：[异步：*“着急了？”*](https://fastapi.tiangolo.com/zh/async/#in-a-hurry)。
 
-### 与 OpenAPI 集成
+## 与 OpenAPI 集成
 
 依赖项及子依赖项中声明的所有请求、验证和需求都会集成到同一个 OpenAPI 模式中。
 
@@ -257,7 +257,7 @@ async def read_users(commons: CommonsDep):
 
 ![官方示意图](/post-images/fastapi-official/28-dependencies-image01.png)
 
-### 簡单用法
+## 簡单用法
 
 观察一下就会发现，只要*路径*和*操作*匹配，就会使用声明的*路径操作函数*。随后，**FastAPI** 会用正确的参数调用该函数，并从请求中提取数据。
 
@@ -275,7 +275,7 @@ async def read_users(commons: CommonsDep):
 - 可注入（injectables）
 - 组件（components）
 
-### **FastAPI** 插件
+## **FastAPI** 插件
 
 可以使用**依赖注入**系统构建集成和“插件”。但实际上，根本**不需要创建“插件”**，因为通过依赖项可以声明无限多的集成与交互，使其可用于*路径操作函数*。
 
@@ -283,7 +283,7 @@ async def read_users(commons: CommonsDep):
 
 在接下来的章节中，你会看到关于关系型数据库、NoSQL 数据库、安全等方面的示例。
 
-### **FastAPI** 兼容性
+## **FastAPI** 兼容性
 
 依赖注入系统的简洁让 **FastAPI** 能与以下内容兼容：
 
@@ -296,7 +296,7 @@ async def read_users(commons: CommonsDep):
 - 响应数据注入系统
 - 等等...
 
-### 简单而强大
+## 简单而强大
 
 虽然**层级式依赖注入系统**的定义与使用非常简单，但它依然非常强大。
 
@@ -336,7 +336,7 @@ admin_user --> activate_user
 paying_user --> pro_items
 ```
 
-### 与 **OpenAPI** 集成
+## 与 **OpenAPI** 集成
 
 在声明需求的同时，所有这些依赖项也会为你的*路径操作*添加参数、验证等内容。
 

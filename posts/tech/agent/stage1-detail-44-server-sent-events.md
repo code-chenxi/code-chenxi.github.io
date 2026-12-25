@@ -39,7 +39,7 @@ summary: "SSE（Server-Sent Events）是浏览器原生支持的服务端推送�
 >
 > 新增于 FastAPI 0.135.0。
 
-### 什么是服务器发送事件？
+## 什么是服务器发送事件？
 
 SSE 是一种通过 HTTP 从服务器向客户端流式传输数据的标准。
 
@@ -59,7 +59,7 @@ SSE 常用于 AI 聊天流式输出、实时通知、日志与可观测性，以
 >
 > 如果你想流式传输二进制数据（例如视频或音频），请查看高级指南：[流式传输数据](https://fastapi.tiangolo.com/zh/advanced/stream-data/)。
 
-### 使用 FastAPI 流式传输 SSE
+## 使用 FastAPI 流式传输 SSE
 
 要在 FastAPI 中流式传输 SSE，在你的*路径操作函数*中使用 `yield`，并设置 `response_class=EventSourceResponse`。
 
@@ -127,7 +127,7 @@ async def sse_items() -> AsyncIterable[Item]:
 >
 > 由于 Pydantic 会在**Rust** 端序列化它，相比未声明返回类型，你将获得更高的**性能**。
 
-#### 非 async 的*路径操作函数*
+### 非 async 的*路径操作函数*
 
 你也可以使用常规的 `def` 函数（没有 `async`），并以同样的方式使用 `yield`。
 
@@ -146,7 +146,7 @@ def sse_items_no_async() -> Iterable[Item]:
 # Code below omitted 👇
 ```
 
-#### 无返回类型
+### 无返回类型
 
 你也可以省略返回类型。FastAPI 将使用 [`jsonable_encoder`](https://fastapi.tiangolo.com/zh/tutorial/encoder/) 转换数据并发送。
 
@@ -161,7 +161,7 @@ async def sse_items_no_annotation():
 # Code below omitted 👇
 ```
 
-### `ServerSentEvent`
+## `ServerSentEvent`
 
 如果你需要设置 `event`、`id`、`retry` 或 `comment` 等 SSE 字段，你可以 yield `ServerSentEvent` 对象，而不是直接返回数据。
 
@@ -195,7 +195,7 @@ async def stream_items() -> AsyncIterable[ServerSentEvent]:
 
 `data` 字段始终会被编码为 JSON。你可以传入任何可被序列化为 JSON 的值，包括 Pydantic 模型。
 
-### 原始数据
+## 原始数据
 
 如果你需要发送**不**进行 JSON 编码的数据，请使用 `raw_data` 而不是 `data`。
 
@@ -224,7 +224,7 @@ async def stream_logs() -> AsyncIterable[ServerSentEvent]:
 >
 > `data` 和 `raw_data` 是互斥的。每个 `ServerSentEvent` 上只能设置其中一个。
 
-### 使用 `Last-Event-ID` 恢复
+## 使用 `Last-Event-ID` 恢复
 
 当连接中断后浏览器重新连接时，会在 `Last-Event-ID` 头中发送上次收到的 `id`。
 
@@ -261,7 +261,7 @@ async def stream_items(
         yield ServerSentEvent(data=item, id=str(i))
 ```
 
-### 使用 POST 的 SSE
+## 使用 POST 的 SSE
 
 SSE 适用于**任意 HTTP 方法**，不仅仅是 `GET`。
 
@@ -287,7 +287,7 @@ async def stream_chat(prompt: Prompt) -> AsyncIterable[ServerSentEvent]:
     yield ServerSentEvent(raw_data="[DONE]", event="done")
 ```
 
-### 技术细节
+## 技术细节
 
 FastAPI 开箱即用地实现了一些 SSE 的最佳实践。
 

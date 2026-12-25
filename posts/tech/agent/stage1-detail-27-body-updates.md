@@ -33,7 +33,7 @@ summary: "能说清 PUT 全量替换与 PATCH 部分更新的语义区别。会�
 
 </details>
 
-### 用 `PUT` 替换式更新
+## 用 `PUT` 替换式更新
 
 更新数据可以使用 [HTTP `PUT`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/PUT) 操作。
 
@@ -72,7 +72,7 @@ async def update_item(item_id: str, item: Item):
 
 `PUT` 用于接收替换现有数据的数据。
 
-#### 关于替换的警告
+### 关于替换的警告
 
 用 `PUT` 把数据项 `bar` 更新为以下请求体时：
 
@@ -88,7 +88,7 @@ async def update_item(item_id: str, item: Item):
 
 因此，保存的数据会带有这个“新的” `tax` 值 `10.5`。
 
-### 用 `PATCH` 进行部分更新
+## 用 `PATCH` 进行部分更新
 
 也可以使用 [HTTP `PATCH`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/PATCH) 操作对数据进行*部分*更新。
 
@@ -104,7 +104,7 @@ async def update_item(item_id: str, item: Item):
 >
 > 但本指南会大致展示它们的预期用法。
 
-#### 使用 Pydantic 的 `exclude_unset` 参数
+### 使用 Pydantic 的 `exclude_unset` 参数
 
 如果要接收部分更新，建议在 Pydantic 模型的 `.model_dump()` 中使用 `exclude_unset` 参数。
 
@@ -148,7 +148,7 @@ async def update_item(item_id: str, item: Item) -> Item:
     return updated_item
 ```
 
-#### 使用 Pydantic 的 `update` 参数
+### 使用 Pydantic 的 `update` 参数
 
 接下来，用 `.model_copy()` 为已有模型创建副本，并传入 `update` 参数，值为包含更新数据的 `dict`。
 
@@ -188,7 +188,7 @@ async def update_item(item_id: str, item: Item) -> Item:
     return updated_item
 ```
 
-#### 部分更新小结
+### 部分更新小结
 
 简而言之，应用部分更新应当：
 
