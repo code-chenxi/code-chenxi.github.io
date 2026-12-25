@@ -756,7 +756,7 @@ JWT 除了用于识别用户并允许其直接在你的 API 上执行操作之�
 
 你会看到这样的用户界面：
 
-![官方示意图](/post-images/fastapi-official/38-security-oauth2-jwt-image07.png)
+![Swagger UI：JWT 示例的接口列表](/post-images/fastapi-official/38-security-oauth2-jwt-image07.png)
 
 像之前一样进行授权。
 
@@ -769,7 +769,7 @@ JWT 除了用于识别用户并允许其直接在你的 API 上执行操作之�
 >
 > 注意，代码中的任何地方都没有明文密码 “`secret`”，我们只有它的哈希版本。
 
-![官方示意图](/post-images/fastapi-official/38-security-oauth2-jwt-image08.png)
+![Swagger UI：输入用户名密码获取 JWT](/post-images/fastapi-official/38-security-oauth2-jwt-image08.png)
 
 调用 `/users/me/` 端点，你将得到如下响应：
 
@@ -782,11 +782,11 @@ JWT 除了用于识别用户并允许其直接在你的 API 上执行操作之�
 }
 ```
 
-![官方示意图](/post-images/fastapi-official/38-security-oauth2-jwt-image09.png)
+![Swagger UI：带 JWT 调用 /users/me](/post-images/fastapi-official/38-security-oauth2-jwt-image09.png)
 
 如果你打开开发者工具，你会看到发送的数据只包含令牌。密码只会在第一个请求中用于认证用户并获取访问令牌，之后就不会再发送密码了：
 
-![官方示意图](/post-images/fastapi-official/38-security-oauth2-jwt-image10.png)
+![开发者工具：Authorization 请求头](/post-images/fastapi-official/38-security-oauth2-jwt-image10.png)
 
 > **注意**
 >

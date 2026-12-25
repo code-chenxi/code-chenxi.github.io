@@ -257,7 +257,7 @@ async def read_users(commons: CommonsDep):
 
 因此，交互式文档中也会包含这些依赖项的所有信息：
 
-![官方示意图](/post-images/fastapi-official/28-dependencies-image01.png)
+![Swagger UI：依赖项的查询参数](/post-images/fastapi-official/28-dependencies-image01.png)
 
 ## 簡单用法
 

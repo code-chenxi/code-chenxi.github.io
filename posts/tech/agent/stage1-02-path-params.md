@@ -122,7 +122,7 @@ async def read_item(item_id: int):
 
 访问 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)，查看自动生成的交互式 API 文档：
 
-![官方示意图](/post-images/fastapi-official/02-path-params-image01.png)
+![Swagger UI：GET /items/{item_id} 路径参数](/post-images/fastapi-official/02-path-params-image01.png)
 
 > **提示**
 >
@@ -136,7 +136,7 @@ async def read_item(item_id: int):
 
 因此，**FastAPI** 还内置了 ReDoc 生成的备选 API 文档，可在此查看 [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)：
 
-![官方示意图](/post-images/fastapi-official/02-path-params-image02.png)
+![ReDoc：GET /items/{item_id} 路径参数](/post-images/fastapi-official/02-path-params-image02.png)
 
 同样，还有很多兼容工具，包括多种语言的代码生成工具。
 
@@ -262,7 +262,7 @@ async def get_model(model_name: ModelName):
 
 由于*路径参数*的可用值是预定义的，交互式文档可以很好地显示它们：
 
-![官方示意图](/post-images/fastapi-official/02-path-params-image03.png)
+![Swagger UI：枚举路径参数的下拉可选值](/post-images/fastapi-official/02-path-params-image03.png)
 
 ### 使用 Python *枚举*
 
