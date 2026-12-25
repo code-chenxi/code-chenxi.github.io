@@ -33,7 +33,31 @@ function excerpt(body, n = 120) {
 
 // 代码块：highlight.js 高亮 + 语言标签 + 复制按钮 + 行号
 const renderer = new marked.Renderer()
+const SHELL_LANGS = new Set(['bash', 'sh', 'shell', 'zsh', 'console', 'shell-session', 'powershell', 'ps1', 'pwsh'])
+function renderTerminal(text) {
+  const lines = text.split('\n')
+  const hasPrompt = lines.some((l) => l.startsWith('$ ') || l.startsWith('PS> '))
+  const commands = []
+  const rows = []
+  for (const line of lines) {
+    if (line.trim() === '---> 100%') {
+      rows.push('<span class="term-line term-progress-row" data-kind="progress"><span class="term-progress"><span class="term-bar"></span></span><span class="term-pct">0%</span></span>')
+    } else if (line.startsWith('$ ') || line.startsWith('PS> ') || (line.trim() && !hasPrompt)) {
+      const cmd = line.startsWith('$ ') ? line.slice(2) : line.startsWith('PS> ') ? line.slice(4) : line
+      commands.push(cmd)
+      rows.push(`<span class="term-line" data-kind="cmd" data-text="${escapeHtml('PS> ' + cmd)}"></span>`)
+    } else if (line.trim()) {
+      rows.push(`<span class="term-line term-out" data-kind="out">${escapeHtml(line)}</span>`)
+    }
+  }
+  const raw = encodeURIComponent(commands.join('\n'))
+  return `<div class="code-block term-block" data-term><div class="code-block__head"><span class="mac-dots"><i></i><i></i><i></i></span><span class="code-block__lang">bash/powershell</span>` +
+    `<button class="code-copy" data-code="${raw}">复制</button></div>` +
+    `<pre class="term-pre"><code>${rows.join('\n')}</code></pre>` +
+    `<button type="button" class="term-fast" aria-label="fast">fast <span aria-hidden="true">→</span></button></div>`
+}
 renderer.code = ({ text, lang }) => {
+  if (SHELL_LANGS.has((lang || '').toLowerCase())) return renderTerminal(text)
   const language = lang && hljs.getLanguage(lang) ? lang : 'plaintext'
   const highlighted = hljs.highlight(text, { language }).value
   const lines = highlighted.split('\n').map((l) => `<span class="code-line">${l || ' '}</span>`).join('')

@@ -1,6 +1,6 @@
 <script setup>
 import { t, term } from '../i18n.js'
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import GiscusComments from '../components/common/GiscusComments.vue'
 import { posts, randomCover } from '../posts.js'
 import AuthorAvatar from '../components/common/AuthorAvatar.vue'
@@ -98,6 +98,92 @@ function toggleSection(id) {
   next.has(id) ? next.delete(id) : next.add(id)
   collapsed.value = next
 }
+
+// Interactive bash/powershell terminals: typing, progress, fast/restart.
+function initTerminals() {
+  document.querySelectorAll('[data-term]:not([data-term-init])').forEach((term) => {
+    term.dataset.termInit = '1'
+    const lines = [...term.querySelectorAll('.term-line')]
+    const btn = term.querySelector('.term-fast')
+    let timers = [], raf = 0, done = false
+    const clearAll = () => { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf) }
+    const finish = () => {
+      clearAll(); done = true
+      lines.forEach((ln) => {
+        ln.style.visibility = 'visible'; ln.classList.remove('term-caret')
+        if (ln.dataset.kind === 'cmd') ln.textContent = ln.dataset.text
+        if (ln.dataset.kind === 'progress') {
+          ln.querySelector('.term-bar').style.width = '100%'
+          ln.querySelector('.term-pct').textContent = '100%'
+        }
+      })
+      btn.classList.add('done')
+      btn.innerHTML = 'restart <span aria-hidden="true">↻</span>'
+      btn.setAttribute('aria-label', 'restart')
+    }
+    const play = () => {
+      clearAll(); done = false
+      btn.classList.remove('done')
+      btn.innerHTML = 'fast <span aria-hidden="true">→</span>'
+      btn.setAttribute('aria-label', 'fast')
+      lines.forEach((ln) => {
+        ln.style.visibility = 'hidden'; ln.classList.remove('term-caret')
+        if (ln.dataset.kind === 'cmd') ln.textContent = ''
+        if (ln.dataset.kind === 'progress') {
+          ln.querySelector('.term-bar').style.width = '0'
+          ln.querySelector('.term-pct').textContent = '0%'
+        }
+      })
+      let delay = 150
+      lines.forEach((ln) => {
+        if (ln.dataset.kind === 'cmd') {
+          const text = ln.dataset.text
+          timers.push(setTimeout(() => {
+            ln.style.visibility = 'visible'; ln.classList.add('term-caret')
+            let i = 0
+            const type = () => {
+              if (done) return
+              ln.textContent = text.slice(0, ++i)
+              if (i < text.length) timers.push(setTimeout(type, 24))
+              else ln.classList.remove('term-caret')
+            }
+            type()
+          }, delay))
+          delay += text.length * 24 + 260
+        } else if (ln.dataset.kind === 'progress') {
+          timers.push(setTimeout(() => {
+            if (done) return
+            ln.style.visibility = 'visible'
+            const bar = ln.querySelector('.term-bar'), pct = ln.querySelector('.term-pct')
+            const start = performance.now()
+            const step = (now) => {
+              if (done) return
+              const p = Math.min(1, (now - start) / 1100)
+              bar.style.width = (p * 100) + '%'
+              pct.textContent = Math.round(p * 100) + '%'
+              if (p < 1) raf = requestAnimationFrame(step)
+            }
+            raf = requestAnimationFrame(step)
+          }, delay))
+          delay += 1350
+        } else {
+          timers.push(setTimeout(() => { if (!done) ln.style.visibility = 'visible' }, delay))
+          delay += 220
+        }
+      })
+      timers.push(setTimeout(finish, delay + 100))
+    }
+    btn.addEventListener('click', () => (done ? play() : finish()))
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return }
+    lines.forEach((ln) => { ln.style.visibility = 'hidden' })
+    new IntersectionObserver((es, obs) => {
+      if (es[0].isIntersecting) { obs.disconnect(); play() }
+    }, { threshold: .35 }).observe(term)
+  })
+}
+onMounted(() => nextTick(initTerminals))
+watch(() => props.slug, () => nextTick(initTerminals))
+
 async function onBodyClick(e) {
   if (e.target.tagName === 'IMG') { lightbox.value = e.target.src; return }
   const btn = e.target.closest('.code-copy')
