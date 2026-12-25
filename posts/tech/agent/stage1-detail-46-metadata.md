@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 48
 slug: stage1-detail-46-metadata
 summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述、版本、联系方式，以及 /docs、/redoc、/openapi.json 三个地址的开关。文档是给调用方看的合同，元数据写全能省大量沟通；"
@@ -297,58 +297,6 @@ app = FastAPI(docs_url="/documentation", redoc_url=None)
 async def read_items():
     return [{"name": "Foo"}]
 ```
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from fastapi import FastAPI<br>
-<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">tags_metadata = [</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;{&quot;name&quot;: &quot;agent&quot;, &quot;description&quot;: &quot;对话与工具调用&quot;},<br>
-&nbsp;&nbsp;&nbsp;&nbsp;{&quot;name&quot;: &quot;system&quot;, &quot;description&quot;: &quot;健康检查等系统接口&quot;},<br>
-]<br>
-<br>
-app = FastAPI(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">title=&quot;Agent Starter API&quot;</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;summary=&quot;Mock Agent 演示服务&quot;,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;description=&quot;## 说明\n- 先调 /token 登录\n- 请求头带 Bearer token&quot;,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;version=&quot;0.1.0&quot;,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">openapi_tags=tags_metadata</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;contact={&quot;name&quot;: &quot;维护者&quot;, &quot;email&quot;: &quot;dev@example.com&quot;},<br>
-)<br>
-<br>
-@app.get(&quot;/health&quot;, tags=[&quot;system&quot;], summary=&quot;健康检查&quot;)<br>
-async def health():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;status&quot;: &quot;ok&quot;}
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 元数据落地方案：title=「Agent Starter API」，description 写三件事——认证流程（/token + Bearer）、
-流式事件格式（type 字段约定）、错误响应格式（detail 字段）。openapi_tags 按 auth/agent/conversations/system 四组写说明。本地开发开文档，部署到公网时用环境变量控制是否关闭三件套。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 关文档要关哪三个参数？
-2. 函数 docstring 在文档里起什么作用？
-3. version 与 URL 里的 v1 关系？
-
-<details><summary>答案</summary>
-
-1. docs_url、redoc_url、openapi_url 全设 None。
-2. 自动成为该接口的 description。
-3. 不同概念但应可对应，发版同步更新。
-
-</details>
 
 ## 总结
 

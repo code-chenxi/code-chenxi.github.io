@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 39
 slug: stage1-brief-37-security-simple-oauth2
 summary: "前两节的登录接口来者不拒。这一节把 35 的发 token 和 36 的查用户拼起来，并加上密码校验：密码不对不发 token。密码在库里只存哈希，登录时把输入哈希后比对——本节用假哈希演示流程，38 节换真算法。"
@@ -33,7 +33,7 @@ summary: "前两节的登录接口来者不拒。这一节把 35 的发 token �
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/security/simple-oauth2/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/security/simple-oauth2/)。
 
 本章添加上一章示例中欠缺的部分，实现完整的安全流。
 

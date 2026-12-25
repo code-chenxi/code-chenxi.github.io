@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 19
 slug: stage0-brief-19-pydantic
 summary: "BaseModel 用类型注解定义数据结构并自动校验：字段类型、必填、默认值一次写清。定义：class User(BaseModel): name: str; age: int = 0；"

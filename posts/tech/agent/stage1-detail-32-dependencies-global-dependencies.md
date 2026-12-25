@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 34
 slug: stage1-detail-32-dependencies-global-dependencies
 summary: "会声明应用级全局依赖，理解它对全部接口生效。能规划公开/用户/admin 三层校验的路由器划分。理解全局、路由器、接口三层依赖的执行顺序。"
@@ -69,39 +69,6 @@ async def read_users():
 ### 为一组路径操作定义依赖项
 
 稍后，[大型应用 - 多文件](https://fastapi.tiangolo.com/zh/tutorial/bigger-applications/)一章中会介绍如何使用多个文件创建大型应用程序，在这一章中，你将了解到如何为一组*路径操作*声明单个 `dependencies` 参数。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-def verify_token(x_token: Annotated[str | None, Header()] = None):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;if x_token != &quot;secret-token&quot;:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise HTTPException(status_code=403, detail=&quot;X-Token header invalid&quot;)<br>
-<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">app = FastAPI(dependencies=[Depends(verify_token)])</span><br>
-<br>
-admin_router = <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">APIRouter(prefix=&quot;/admin&quot;, dependencies=[Depends(verify_key)])</span><br>
-<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">app.include_router(admin_router)</span>
-</div>
-
-## 项目对照（agent-starter）
-
-- 服务对内时：全局鉴权一处声明，`/agent`、会话、工具接口全受保护。
-- `/health` 必须公开给探活，登录接口必须公开给未登录用户——按第 3 节分域：公开路由器不挂、用户路由器挂鉴权、admin 路由器再叠一层。
-- 配额检查不适合全局：它依赖当前用户且只管 Agent 类接口，放参数依赖链（30 节）更准。
-- 测试时用 dependency_overrides 替换全局鉴权（阶段2 testing-dependencies），接口测试不必带真实 token。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-global-dependencies/
 
 ## 总结
 

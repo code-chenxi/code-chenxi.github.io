@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Agent进阶
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段2 · Agent进阶（提炼版）
+series: 阶段2 · Agent进阶（02-复习版）
 seriesOrder: 4
 slug: stage2-brief-03-additional-status-codes
 summary: "默认 200 不是唯一答案：创建 201、无内容 204、已接受 202，用 status_code 参数声明，用 Response 返回无体响应。"

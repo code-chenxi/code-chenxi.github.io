@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（详细版）
+series: 阶段4 · 部署与工程化（01-学习版）
 seriesOrder: 6
 slug: stage4-detail-06-llm-api
 summary: "主流 LLM API（OpenAI 及其兼容服务）都采用 Chat Completions 形态：POST 一个 JSON，包含模型名与消息数组，返回模型生成的消息。"

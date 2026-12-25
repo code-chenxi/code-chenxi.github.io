@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 15
 slug: stage1-brief-13-cookie-params
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/cookie-params/"
@@ -32,7 +32,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/cookie-params/"
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/cookie-params/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/cookie-params/)。
 
 定义 `Cookie` 参数与定义 `Query` 和 `Path` 参数一样。
 

@@ -4,7 +4,7 @@ date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 3
 slug: stage0-brief-03-if-statements
 summary: "== 相等、!= 不等、< <= > >= 比较，结果是 bool。字符串比较大小写敏感，忽略大小写先 .lower()。and/or 组合条件（不是 &&/||）；in/not in 检查值是否在列表里。"

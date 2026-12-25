@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 21
 slug: stage1-detail-19-response-status-code
 summary: "能为创建、受理、删除、查询四类操作选对成功状态码。会在装饰器声明状态码，也会用注入 Response 动态改码。理解状态码是契约而非装饰，能落到 agent-starter 的接口设计。"
@@ -144,42 +144,6 @@ async def create_item(name: str):
 ### 更改默认状态码
 
 稍后在[高级用户指南](https://fastapi.tiangolo.com/zh/advanced/response-change-status-code/)中，你将看到如何返回与此处声明的默认状态码不同的状态码。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from fastapi import status<br>
-<br>
-<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">@app.post(&quot;/tasks/&quot;</span>, <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">status_code=status.HTTP_201_CREATED</span>)<br>
-def create_task(task: TaskIn):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;...<br>
-<br>
-@app.delete(&quot;/tasks/{task_id}&quot;, <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">status_code=status.HTTP_204_NO_CONTENT</span>)<br>
-def delete_task(task_id: int):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;...
-</div>
-
-## 项目对照（agent-starter）
-
-当前 `app.py` 只有 `/health` 与 `/agent`，成功一律 200、失败抛 422。按本节规划后续接口：
-
-- `POST /agent` 同步执行保持 200；若改成「提交任务、异步执行」，应回 **202 + task_id**，另设 `GET /tasks/{id}` 查状态与结果——这正是 Agent 产品常见的形态。
-- 将来「创建会话」「保存待办」回 **201** 并带新对象；「删除会话」回 **204** 无体。
-- 失败分界要想清：模型输出结构不合法、未知工具属于调用/模型侧问题，现用 422 合理；工具内部未预料的崩溃应是 **500** 并记录日志，不要一律压成 422 把服务端 bug 藏起来。
-- 前端与测试按码断言：示例里每个接口都断言了状态码，这应成为项目测试的习惯（49-testing 已学）。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-官方链接：https://fastapi.tiangolo.com/tutorial/response-status-code/
 
 ## 总结
 

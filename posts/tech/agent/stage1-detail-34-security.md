@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 36
 slug: stage1-detail-34-security
 summary: "能区分认证与授权，以及 401/403 的分工。认清 OAuth2 密码模式、HTTP Bearer、API Key 三种方案的形态与选型。理解框架负责解析与文档、校验逻辑自己写的边界。"
@@ -128,44 +128,6 @@ FastAPI 在 `fastapi.security` 模块中为每个安全方案提供了几种工�
 在接下来的章节中，你将看到如何使用 **FastAPI** 所提供的这些工具为你的 API 增加安全性。
 
 而且你还将看到它如何自动地被集成到交互式文档系统中。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from fastapi.security import APIKeyHeader, HTTPBearer, OAuth2PasswordBearer<br>
-<br>
-oauth2_scheme = <span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">OAuth2PasswordBearer(tokenUrl=&quot;login&quot;)</span><br>
-bearer_scheme = <span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">HTTPBearer()</span><br>
-api_key_scheme = <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">APIKeyHeader(name=&quot;X-API-Key&quot;)</span><br>
-<br>
-@app.get(&quot;/me/oauth2&quot;)<br>
-def me_oauth2(<span style="border:2.5px dashed #ea580c;background:rgba(234,88,12,.16);color:#ea580c;border-radius:7px;padding:2px 6px;font-weight:700">token: Annotated[str, Depends(oauth2_scheme)]</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return check_token(token)   # 校验逻辑自己写，38 节换 JWT<br>
-<br>
-@app.get(&quot;/me/api-key&quot;)<br>
-def me_api_key(key: Annotated[str, Depends(api_key_scheme)]):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;...
-</div>
-
-## 项目对照（agent-starter）
-
-- 当前 `/agent` 无鉴权，只适合本地演示；对外前按 OAuth2 + JWT 路线加登录与当前用户，配额与工具权限建在身份之上。
-- 若 Agent 被其他服务调用，另开 API Key 通道并限权限范围，别把用户 token 当服务凭证混用。
-- 工具授权分层：只读工具登录可用，写操作工具加权限层依赖（30 节），高危工具再加确认流程。
-- 本节示例的 `check_token` 是演示校验，38 节换成 JWT 验签后才是正式形态。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-官方链接：https://fastapi.tiangolo.com/tutorial/security/
 
 ## 总结
 

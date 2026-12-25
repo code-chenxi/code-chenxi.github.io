@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 19
 slug: stage1-brief-17-response-model
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/response-model/"
@@ -33,7 +33,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/response-model/"
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/response-model/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/response-model/)。
 
 你可以通过为*路径操作函数*的**返回类型**添加注解来声明用于响应的类型。
 

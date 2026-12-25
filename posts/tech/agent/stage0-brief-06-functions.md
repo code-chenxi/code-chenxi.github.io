@@ -4,7 +4,7 @@ date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 6
 slug: stage0-brief-06-functions
 summary: "def 登记做法、定义时不执行；调用才跑。username 是形参（定义里的占位），\"jesse\" 是实参（调用时传的值）。函数体第一行的三引号字符串是文档字符串，写清函数做什么。"

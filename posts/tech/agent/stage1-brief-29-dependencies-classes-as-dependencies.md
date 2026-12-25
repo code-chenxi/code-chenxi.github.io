@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 31
 slug: stage1-brief-29-dependencies-classes-as-dependencies
 summary: "类也能作依赖：__init__ 参数即依赖参数、注入的是实例；可调用类实例还能带配置与状态，适合分页对象、限流器这类东西。"
@@ -35,7 +35,7 @@ summary: "类也能作依赖：__init__ 参数即依赖参数、注入的是实�
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/classes-as-dependencies/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/classes-as-dependencies/)。
 
 在深入探究 **依赖注入** 系统之前，让我们升级之前的例子。
 

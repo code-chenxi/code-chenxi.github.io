@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（提炼版）
+series: 阶段4 · 部署与工程化（02-复习版）
 seriesOrder: 3
 slug: stage4-brief-03-sqlite
 summary: "SQLite 是嵌入式数据库：整个库就是一个文件，零配置、零服务进程，是个人项目与原型阶段存结构化数据的首选。"

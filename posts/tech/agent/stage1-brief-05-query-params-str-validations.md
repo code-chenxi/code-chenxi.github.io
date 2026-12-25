@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 7
 slug: stage1-brief-05-query-params-str-validations
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params-str-validations/"
@@ -34,7 +34,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/query-params-str-
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/query-params-str-validations/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/query-params-str-validations/)。
 
 **FastAPI** 允许你为参数声明额外的信息和校验。
 

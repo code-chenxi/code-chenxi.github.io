@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 26
 slug: stage1-detail-24-handling-errors
 summary: "会用 HTTPException 抛带结构化 detail 与 headers 的错误。会用自定义异常 + 处理器把领域错误统一映射成 HTTP 响应。"
@@ -426,46 +426,6 @@ async def read_item(item_id: int):
 ```
 
 虽然本例只是用非常夸张的信息打印了错误，但足以说明：你可以使用该异常，然后直接复用默认的异常处理器。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-@app.get(&quot;/tools/{name}&quot;)<br>
-def get_tool(name: str):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;if name not in TOOLS:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">raise HTTPException(status_code=404, detail=f&quot;未知工具: {name}&quot;)</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;name&quot;: name}<br>
-<br>
-class QuotaExceeded(Exception):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;def __init__(self, limit: int): self.limit = limit<br>
-<br>
-<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">@app.exception_handler(QuotaExceeded)</span><br>
-async def quota_handler(request: Request, exc: QuotaExceeded):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return <span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">JSONResponse(status_code=429,</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content={&quot;detail&quot;: &quot;配额用完&quot;, &quot;code&quot;: &quot;quota_exceeded&quot;})
-</div>
-
-## 项目对照（agent-starter）
-
-当前 `app.py` 三处抛 422：模型输出结构不合法、未知工具、工具执行失败。按本节规范化：
-
-- 每类加 `code`：`invalid_model_output`、`unknown_tool`（附可用工具列表）、`tool_execution_failed`，前端按码提示。
-- 工具执行失败再分层：参数类型/取值问题 422；工具内部未预料崩溃记录日志回 500（或专用业务码），别把服务端 bug 伪装成调用方错误。
-- 接真实模型后新增：配额异常 → 429 带 `Retry-After`，模型调用超时 → 504，模型返回不可解析 → 502 或 422，按「谁的错」选码。
-- 错误格式定版后写进测试断言（code 与状态码），防止重构时悄悄漂移。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-官方链接：https://fastapi.tiangolo.com/tutorial/handling-errors/
 
 ## 总结
 

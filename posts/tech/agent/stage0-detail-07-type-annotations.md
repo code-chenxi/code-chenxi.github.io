@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-07 详细版：类型注解（清单 0.2）"
+title: "阶段 0-07 01-学习版：类型注解（清单 0.2）"
 date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 7
 slug: stage0-detail-07-type-annotations
 summary: "参数后冒号加类型，-> 后是返回值类型，变量赋值前也能注解。list[str] 是泛型写法：列表里装字符串。str | None 表示字符串或 None（Python 3.10+ 写法）。"

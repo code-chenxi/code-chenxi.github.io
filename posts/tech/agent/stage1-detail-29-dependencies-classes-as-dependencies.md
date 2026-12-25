@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 31
 slug: stage1-detail-29-dependencies-classes-as-dependencies
 summary: "会用类本身作依赖，把一组参数打包成有类型提示的对象。会用可调用类实例作带配置、带状态的依赖。理解实例状态的作用域与多进程部署的限制。上一节分页依赖返回 dict，字段访问靠字符串键，拼错不报错。换成类："
@@ -429,50 +429,6 @@ async def read_items(commons: Annotated[CommonQueryParams, Depends()]):
 > 如果这看起来更加混乱而不是更加有帮助，那么请忽略它，你不*需要*它。
 >
 > 这只是一个快捷方式。因为 **FastAPI** 关心的是帮助你减少代码重复。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">class Pagination:</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;def __init__(self, skip: int = Query(0, ge=0),<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;limit: int = Query(5, ge=1, le=50)):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.skip = skip<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.limit = limit<br>
-<br>
-@app.get(&quot;/items/&quot;)<br>
-def list_items(<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">page: Annotated[Pagination, Depends()]</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;skip&quot;: page.skip, &quot;limit&quot;: page.limit}<br>
-<br>
-class RateLimiter:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;def __init__(self, max_calls: int):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.max_calls = max_calls<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.calls = 0<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">def __call__(self, request: Request):</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.calls += 1<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if self.calls &gt; self.max_calls:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raise HTTPException(status_code=429, detail=&quot;rate limit exceeded&quot;)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return self.calls
-</div>
-
-## 项目对照（agent-starter）
-
-- 分页升级为 `Pagination` 类，会话、工具、历史记录列表共用。
-- Agent 接口演示版限流用可调用类；正式版计数迁共享存储并按用户计，超限回 429 带 Retry-After（24 节）。
-- 工具注册表、模型客户端这类带配置对象，构造时注入配置、作为依赖提供给接口，测试时替换成假实现。
-- 状态类依赖写测试时注意隔离：每个用例新建实例或重置计数。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-官方链接：https://fastapi.tiangolo.com/tutorial/dependencies-classes-as-dependencies/
 
 ## 总结
 

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 23
 slug: stage1-detail-21-request-form-models
 summary: "会把散写的 Form() 字段收进 Pydantic 模型并正确声明。理解 extra=\"forbid\" 的价值与表单模型的能力边界。能判断什么时候用散字段、什么时候用模型。上一节的反馈接口只有三个字段，散写没问题。"
@@ -293,39 +293,6 @@ async def create_profile(profile: Annotated[Profile, Form()], avatar: UploadFile
 ### 总结
 
 你可以使用 Pydantic 模型在 FastAPI 中声明表单字段。😎
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-class FeedbackForm(BaseModel):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">model_config = ConfigDict(extra=&quot;forbid&quot;)</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;topic: str = Field(min_length=2, max_length=20)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">score: int = Field(ge=1, le=5)</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;comment: str = &quot;&quot;<br>
-<br>
-@app.post(&quot;/feedback&quot;)<br>
-def feedback(<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">data: Annotated[FeedbackForm, Form()]</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return data.model_dump()
-</div>
-
-## 项目对照（agent-starter）
-
-- 将来登录接口用 `LoginForm`（username/password/remember）收表单，校验集中一处。
-- 若做无 JS 调试页，表单模型可复用 `AgentRequest` 的长度与去空白规则，避免 JSON 与表单两套标准漂移。
-- 判断标准：字段 ≤3 个且不复用，散写 `Form()` 更直白；字段多、要复用、要单测校验逻辑，就上模型。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-官方链接：https://fastapi.tiangolo.com/tutorial/request-form-models/
 
 ## 总结
 

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 42
 slug: stage1-detail-40-cors
 summary: "浏览器同源策略默认禁止网页跨域调接口。CORS 是服务端通过响应头主动放行指定来源的机制，只影响浏览器，不影响 curl 和后端调用。"
@@ -136,55 +136,6 @@ async def main():
 > 你也可以使用 `from starlette.middleware.cors import CORSMiddleware`。
 >
 > 出于方便，**FastAPI** 在 `fastapi.middleware` 中为开发者提供了几个中间件。但是大多数可用的中间件都是直接来自 Starlette。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from fastapi import FastAPI<br>
-from fastapi.middleware.cors import CORSMiddleware<br>
-<br>
-app = FastAPI()<br>
-app.add_middleware(<br>
-&nbsp;&nbsp;&nbsp;&nbsp;CORSMiddleware,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">allow_origins=[&quot;http://localhost:5173&quot;]</span>,  # 前端开发服务器<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">allow_credentials=True</span>,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;allow_methods=[&quot;GET&quot;, &quot;POST&quot;],<br>
-&nbsp;&nbsp;&nbsp;&nbsp;allow_headers=[&quot;Authorization&quot;, &quot;Content-Type&quot;],<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">expose_headers=[&quot;X-Process-Time&quot;]</span>,<br>
-)<br>
-<br>
-@app.get(&quot;/ping&quot;)<br>
-async def ping():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;pong&quot;: True}
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 联调期的 CORS 配置：白名单只放前端开发地址，`allow_headers` 含 Authorization（JWT 要用），
-`expose_headers` 暴露计时头方便前端展示耗时。等 47 节把前端构建产物挂到 FastAPI 同域 serving 后，生产环境可以收紧甚至去掉 CORS 中间件，减少一层配置面。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 预检请求用什么方法、带什么信息？
-2. allow_origins 匹配要注意什么？
-3. 同域部署后还需要 CORS 吗？
-
-<details><summary>答案</summary>
-
-1. OPTIONS，带 Origin 与 Access-Control-Request-Method 等。
-2. 逐字匹配协议+域名+端口，不带末尾斜杠。
-3. 不需要，CORS 只处理跨域场景。
-
-</details>
 
 ## 总结
 

@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-14 详细版：模块与包、导入机制（清单 0.9）"
+title: "阶段 0-14 01-学习版：模块与包、导入机制（清单 0.9）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 14
 slug: stage0-detail-14-modules
 summary: "一个 .py 文件就是一个模块，文件名就是模块名。文件夹是包，传统上要放 __init__.py（可以是空的），Python 3.3+ 没有也能当命名空间包，但项目里加上更明确，__init__.py 里可以统一导出常用…"

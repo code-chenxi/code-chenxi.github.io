@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-15 详细版：虚拟环境与包管理（清单 0.10）"
+title: "阶段 0-15 01-学习版：虚拟环境与包管理（清单 0.10）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 15
 slug: stage0-detail-15-venv
 summary: "不同项目依赖版本不同：老项目要 pydantic 1.x、新项目要 2.x，全装进系统 Python 必然打架。"

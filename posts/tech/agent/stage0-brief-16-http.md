@@ -4,7 +4,7 @@ date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（提炼版）
+series: 阶段0 · Python基础（02-复习版）
 seriesOrder: 16
 slug: stage0-brief-16-http
 summary: "HTTP 是请求-响应协议：客户端发请求，服务端回响应，一问一答，无状态（每次请求独立，靠 Cookie/Token 认人）。请求组成：方法 + 路径 + 头（headers）+ 体（body）。"

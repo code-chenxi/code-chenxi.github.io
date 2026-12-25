@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-05 详细版：用户输入和 while 循环（清单 0.1）"
+title: "阶段 0-05 01-学习版：用户输入和 while 循环（清单 0.1）"
 date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 5
 slug: stage0-detail-05-input-and-while
 summary: "input() 返回值永远是字符串，哪怕用户输入的是数字。不转就做算术会报错或得到字符串拼接。转换失败（用户输了字母）抛 ValueError，真实程序要捕获处理（阶段 0 后面异常处理）。"

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 35
 slug: stage1-brief-33-dependencies-dependencies-with-yield
 summary: "yield 依赖把「获取资源 → 注入接口 → 释放资源」写成一个函数：yield 前获取、yield 值注入、yield 后在响应发出后释放，异常时也保证释放。"
@@ -35,7 +35,7 @@ summary: "yield 依赖把「获取资源 → 注入接口 → 释放资源」写
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-with-yield/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/dependencies/dependencies-with-yield/)。
 
 FastAPI 支持那些在完成后执行一些额外步骤的依赖项。
 

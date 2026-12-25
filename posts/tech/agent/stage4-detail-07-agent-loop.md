@@ -4,7 +4,7 @@ date: 2026-12-18
 category: 部署工程化
 tags: [Python, Agent, 部署]
 column: Python Agent 学习
-series: 阶段4 · 部署与工程化（详细版）
+series: 阶段4 · 部署与工程化（01-学习版）
 seriesOrder: 7
 slug: stage4-detail-07-agent-loop
 summary: "普通聊天是「一问一答」；Agent 是「为完成任务自主多步行动」。拆开看，Agent = LLM（决策）+ 工具（行动）+ Loop（把两者串起来的循环代码）。模型本身没有记忆、不能执行任何动作，Agent 的全部工程都"

@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 25
 slug: stage1-brief-23-request-forms-and-files
 summary: "文件和普通字段同传时，编码统一为 multipart/form-data：普通字段用 Form()、文件用 File()/UploadFile，不能再混 JSON。"
@@ -35,7 +35,7 @@ summary: "文件和普通字段同传时，编码统一为 multipart/form-data�
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-forms-and-files/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/request-forms-and-files/)。
 
 FastAPI 支持同时使用 `File` 和 `Form` 定义文件和表单字段。
 

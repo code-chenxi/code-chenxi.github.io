@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 41
 slug: stage1-detail-39-middleware
 summary: "中间件是包在所有路由外面的一层：请求进来先过它，响应出去再过它。计时、日志、加响应头这类每个接口都要做的事放这里。和依赖的区别：依赖是某个路由主动声明的，中间件是全局无条件执行的，连 404 的请求也会经过。"
@@ -143,55 +143,6 @@ app.add_middleware(MiddlewareB)
 你可以稍后在[高级用户指南：高级中间件](https://fastapi.tiangolo.com/zh/advanced/middleware/)中阅读更多关于其他中间件的内容。
 
 你将在下一节中了解如何使用中间件处理 CORS。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-import time<br>
-from fastapi import FastAPI, Request<br>
-<br>
-app = FastAPI()<br>
-<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">@app.middleware(&quot;http&quot;)</span><br>
-async def add_process_time(request: Request, call_next):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;start = time.perf_counter()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">response = await call_next(request)</span>          # 路由在这里执行<br>
-&nbsp;&nbsp;&nbsp;&nbsp;elapsed = time.perf_counter() - start<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">response.headers[&quot;X-Process-Time&quot;] = f&quot;{elapsed:.4f}&quot;</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;return response<br>
-<br>
-@app.get(&quot;/ping&quot;)<br>
-async def ping():<br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;pong&quot;: True}
-</div>
-
-## 项目对照（agent-starter）
-
-agent-starter 的中间件规划：最外层请求 ID + 计时日志（记录路径、状态码、耗时，后续接 token 用量），
-CORS 按 40 节配置（前端联调时开）。`/agent` 的流式版本上线后，要验证日志中间件没有缓冲流式响应——这是 43、44 节和本节的交叉点，测试时专门用流式接口回归。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. `call_next` 代表什么？
-2. 404 请求会经过中间件吗？
-3. 认证为什么放依赖不放中间件？
-
-<details><summary>答案</summary>
-
-1. 剩下的整条处理链（内层中间件加路由），不是单个路由。
-2. 会，中间件在路由匹配外层。
-3. 需要进 OpenAPI、按路由开关、抛语义化 401。
-
-</details>
 
 ## 总结
 

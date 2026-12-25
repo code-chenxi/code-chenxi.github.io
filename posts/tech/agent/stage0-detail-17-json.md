@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-17 详细版：JSON 数据格式（清单 0.12）"
+title: "阶段 0-17 01-学习版：JSON 数据格式（清单 0.12）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 17
 slug: stage0-detail-17-json
 summary: "对象是键值对、数组是有序列表、字符串必须双引号、数字不带引号、布尔 true/false 小写、空值 null。它和 Python 字典/列表几乎一一对应，所以 API 数据交换默认用它：跨语言、人类可读、解析快。"

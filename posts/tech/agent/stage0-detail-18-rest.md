@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-18 详细版：REST 接口设计概念（清单 0.13）"
+title: "阶段 0-18 01-学习版：REST 接口设计概念（清单 0.13）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 18
 slug: stage0-detail-18-rest
 summary: "REST 把系统里的一切看成资源，用 URL 定位资源，用 HTTP 方法表达动作：URL 用名词复数、不写动词：不要 /getUser、/deleteUser，动作交给方法。"

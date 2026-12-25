@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（提炼版）
+series: 阶段1 · FastAPI与Agent入门（02-复习版）
 seriesOrder: 21
 slug: stage1-brief-19-response-status-code
 summary: "状态码是接口契约的一部分：创建回 201、已受理回 202、删除无内容回 204，在装饰器里用 status_code= 声明。默认成功码是 200，但语义不对时要改：新建资源 201 Created 是最常见的修正。"
@@ -35,7 +35,7 @@ summary: "状态码是接口契约的一部分：创建回 201、已受理回 20
 
 ## 官方要点提炼
 
-> 提炼自 FastAPI 官方中文教程对应页，完整原文见详细版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/response-status-code/)。
+> 提炼自 FastAPI 官方中文教程对应页，完整原文见01-学习版与[官方页（MIT 许可）](https://fastapi.tiangolo.com/zh/tutorial/response-status-code/)。
 
 与指定响应模型的方式相同，在以下任意*路径操作*中，可以使用 `status_code` 参数声明用于响应的 HTTP 状态码：
 

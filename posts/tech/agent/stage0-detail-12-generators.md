@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-12 详细版：生成器与迭代器（清单 0.7）"
+title: "阶段 0-12 01-学习版：生成器与迭代器（清单 0.7）"
 date: 2026-12-18
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 12
 slug: stage0-detail-12-generators
 summary: "能被 for 遍历的对象叫可迭代对象，iter() 把它变成迭代器，next() 逐个取值，取完抛 StopIteration，for 捕获它结束循环：列表、字符串、字典、文件都是可迭代的。理解这层，生成器就顺了。"

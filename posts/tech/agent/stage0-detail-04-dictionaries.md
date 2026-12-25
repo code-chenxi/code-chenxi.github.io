@@ -1,10 +1,10 @@
 ---
-title: "阶段 0-04 详细版：字典（清单 0.1）"
+title: "阶段 0-04 01-学习版：字典（清单 0.1）"
 date: 2026-12-16
 category: Python基础
 tags: [Python, 编程基础]
 column: Python Agent 学习
-series: 阶段0 · Python基础（详细版）
+series: 阶段0 · Python基础（01-学习版）
 seriesOrder: 4
 slug: stage0-detail-04-dictionaries
 summary: "字典用键值对存数据，靠键查找，不靠下标：键必须是不可变类型（字符串、数字、元组），值可以是任何类型。字典保持插入顺序（Python 3.7+），遍历时按写入先后。"

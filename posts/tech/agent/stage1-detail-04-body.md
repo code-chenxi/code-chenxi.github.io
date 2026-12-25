@@ -4,7 +4,7 @@ date: 2026-12-18
 category: FastAPI开发
 tags: [Python, FastAPI, Agent]
 column: Python Agent 学习
-series: 阶段1 · FastAPI与Agent入门（详细版）
+series: 阶段1 · FastAPI与Agent入门（01-学习版）
 seriesOrder: 6
 slug: stage1-detail-04-body
 summary: "官方链接：https://fastapi.tiangolo.com/tutorial/body/"
@@ -285,51 +285,6 @@ async def update_item(item_id: int, item: Item, q: str | None = None):
 ### 不使用 Pydantic
 
 即便不使用 Pydantic 模型也能使用 **Body** 参数。详见[请求体 - 多参数：请求体中的单值](https://fastapi.tiangolo.com/zh/tutorial/body-multiple-params/#singular-values-in-body)。
-
-## 代码标注图
-
-<div style="text-align:center;font-family:'JetBrains Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',ui-monospace,monospace;margin:18px 0">
-<div style="display:inline-block;text-align:left;max-width:100%;box-sizing:border-box;font-size:13.5px;line-height:2.1;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:14px 16px;overflow-x:auto;white-space:nowrap">
-from pydantic import BaseModel<br>
-<br>
-<span style="border:2.5px dashed #2563eb;background:rgba(37,99,235,.16);color:#2563eb;border-radius:7px;padding:2px 6px;font-weight:700">class AgentRequest(BaseModel):</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;text: str<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="border:2.5px dashed #16a34a;background:rgba(22,163,74,.16);color:#16a34a;border-radius:7px;padding:2px 6px;font-weight:700">temperature: float = 0.7</span><br>
-<br>
-@app.post(&quot;/agent&quot;)<br>
-<span style="border:2.5px dashed #9333ea;background:rgba(147,51,234,.16);color:#9333ea;border-radius:7px;padding:2px 6px;font-weight:700">def agent(req: AgentRequest):</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;return {&quot;text&quot;: req.text, &quot;temperature&quot;: req.temperature}
-</div>
-
-## 项目对照（agent-starter）
-
-- app.py 的 AgentRequest 就是这一节的标准用法：text 必填、Field 限长、validator 去空白。
-- ToolCall 模型校验 mock_llm 的输出，说明 BaseModel 不只校验 HTTP 请求，任何 dict 都能 model_validate。
-- 以后加 temperature、max_tokens 等生成参数，就往 AgentRequest 加带默认值的字段，老调用方不受影响。
-- ⭐ 项要求落进项目：学完本节后，对照 app.py 找到对应代码行，能讲清它为什么这样写、改错会怎样，才算过关。
-
-## 动手任务
-
-在 Windows 的 `main.py` 里做，做完再往下学：
-
-1. 把本节官方示例代码抄进 `main.py`（或在上一节代码上改），`fastapi dev main.py` 启动，浏览器打开 http://127.0.0.1:8000/docs 亲自调一次本节接口，看真实返回。
-2. 故意改错一处（参数类型、路径或字段名），先预测状态码（200 / 404 / 422），再刷新验证，预测错了回官方原文找原因。
-3. 答下面一问一答，不看答案先口头讲一遍，讲不顺的地方就是没懂的地方。
-
-## 一问一答
-
-1. 请求体缺必填字段返回什么？
-   <details><summary>看答案</summary>
-   422，detail 指出缺哪个字段，函数不执行。
-   </details>
-2. 模型对象怎么转 dict 且只含调用方传过的字段？
-   <details><summary>看答案</summary>
-   req.model_dump(exclude_unset=True)。
-   </details>
-3. price: float 传 "9.9" 字符串会怎样？
-   <details><summary>看答案</summary>
-   被 Pydantic 转换为 9.9 通过校验（宽松模式）。
-   </details>
 
 ## 总结
 
