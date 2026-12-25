@@ -122,11 +122,10 @@ renderer.image = ({ href, title, text }) => {
   return `<figure class="md-figure"><img src="${escapeHtml(href)}" alt="${escapeHtml(caption)}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy" decoding="async" />` +
     (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : '') + `</figure>`
 }
-// 表格：表上标题（由表头概括）
+// 表格：上方不加标题行，表头本身说明列义
 renderer.table = function ({ header, rows }) {
   const cell = (c) => `<${c.header ? 'th' : 'td'}${c.align ? ` align="${c.align}"` : ''}>${this.parser.parseInline(c.tokens)}</${c.header ? 'th' : 'td'}>`
-  const caption = header.map((c) => (c.text || '').replace(/[*`]/g, '').trim()).filter(Boolean).join(' / ')
-  return `<div class="md-table-wrap">${caption ? `<div class="md-table-title">表：${escapeHtml(caption)}</div>` : ''}<table><thead><tr>${header.map(cell).join('')}</tr></thead>` +
+  return `<div class="md-table-wrap"><table><thead><tr>${header.map(cell).join('')}</tr></thead>` +
     `<tbody>${rows.map((r) => `<tr>${r.map(cell).join('')}</tr>`).join('')}</tbody></table></div>\n`
 }
 let headingSeq = 0
