@@ -1,5 +1,5 @@
 ---
-title: "安装 AI Agent 技能"
+title: "02-安装 AI Agent 技能"
 date: 2026-12-25
 category: 工具
 tags: [Python, FastAPI, 工具]
