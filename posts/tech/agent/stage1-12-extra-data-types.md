@@ -32,7 +32,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 
 </details>
 
-到目前为止，你一直在使用常见的数据类型，如:
+到目前为止，你一直在使用常见的数据类型，如：
 
 - `int`
 - `float`
@@ -41,7 +41,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 
 但是你也可以使用更复杂的数据类型。
 
-你仍然会拥有现在已经看到的相同的特性:
+你仍然会拥有现在已经看到的相同的特性：
 
 - 很棒的编辑器支持。
 - 传入请求的数据转换。
@@ -51,20 +51,20 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 
 ## 其他数据类型
 
-下面是一些你可以使用的其他数据类型:
+下面是一些你可以使用的其他数据类型：
 
 - `UUID`:
-  - 一种标准的 "通用唯一标识符" ，在许多数据库和系统中用作ID。
+  - 一种标准的 "通用唯一标识符"，在许多数据库和系统中用作ID。
   - 在请求和响应中将以 `str` 表示。
 - `datetime.datetime`:
   - 一个 Python `datetime.datetime`.
-  - 在请求和响应中将表示为 ISO 8601 格式的 `str` ，比如: `2008-09-15T15:53:00+05:00`.
+  - 在请求和响应中将表示为 ISO 8601 格式的 `str`，比如：`2008-09-15T15:53:00+05:00`.
 - `datetime.date`:
   - Python `datetime.date`.
-  - 在请求和响应中将表示为 ISO 8601 格式的 `str` ，比如: `2008-09-15`.
+  - 在请求和响应中将表示为 ISO 8601 格式的 `str`，比如：`2008-09-15`.
 - `datetime.time`:
   - 一个 Python `datetime.time`.
-  - 在请求和响应中将表示为 ISO 8601 格式的 `str` ，比如: `14:23:55.003`.
+  - 在请求和响应中将表示为 ISO 8601 格式的 `str`，比如：`14:23:55.003`.
 - `datetime.timedelta`:
   - 一个 Python `datetime.timedelta`.
   - 在请求和响应中将表示为 `float` 代表总秒数。
@@ -72,7 +72,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 - `frozenset`:
   - 在请求和响应中，作为 `set` 对待：
     - 在请求中，列表将被读取，消除重复，并将其转换为一个 `set`。
-    - 在响应中 `set` 将被转换为 `list` 。
+    - 在响应中 `set` 将被转换为 `list`。
     - 产生的模式将指定那些 `set` 的值是唯一的 (使用 JSON Schema 的 `uniqueItems`)。
 - `bytes`:
   - 标准的 Python `bytes`。
@@ -81,7 +81,7 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/extra-data-types/
 - `Decimal`:
   - 标准的 Python `Decimal`。
   - 在请求和响应中被当做 `float` 一样处理。
-- 你可以在这里检查所有有效的 Pydantic 数据类型: [Pydantic 数据类型](https://pydantic.dev/docs/validation/latest/concepts/types/)。
+- 你可以在这里检查所有有效的 Pydantic 数据类型： [Pydantic 数据类型](https://pydantic.dev/docs/validation/latest/concepts/types/)。
 
 ## 例子
 
@@ -117,7 +117,7 @@ async def read_items(
     }
 ```
 
-注意，函数内的参数有原生的数据类型，你可以，例如，执行正常的日期操作，如:
+注意，函数内的参数有原生的数据类型，你可以，例如，执行正常的日期操作，如：
 
 ```python
 from datetime import datetime, time, timedelta

@@ -72,7 +72,7 @@ async def read_items(headers: Annotated[CommonHeaders, Header()]):
 
 在某些特殊使用情况下（可能并不常见），您可能希望**限制**您想要接收的 headers。
 
-您可以使用 Pydantic 的模型配置来禁止（ `forbid` ）任何额外（ `extra` ）字段：
+您可以使用 Pydantic 的模型配置来禁止（`forbid`）任何额外（`extra`）字段：
 
 ```python
 from typing import Annotated

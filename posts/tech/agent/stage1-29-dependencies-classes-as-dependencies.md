@@ -15,9 +15,9 @@ summary: "会用类本身作依赖，把一组参数打包成有类型提示的�
 ## 本节目标
 
 - 能说清依赖项的关键是可调用对象，函数和类都可以作依赖。
-- 会用类本身作依赖，在 __init__ 里声明一组参数。
+- 会用类本身作依赖，在 `__init__` 里声明一组参数。
 - 会把一组参数打包成有属性、有类型提示的对象注入接口，替代 dict。
-- 会用 Annotated[类, Depends()] 简写类依赖。
+- 会用 `Annotated[类, Depends()]` 简写类依赖。
 
 <details>
 <summary>核心要点速览</summary>
@@ -38,7 +38,7 @@ summary: "会用类本身作依赖，把一组参数打包成有类型提示的�
 
 ## 来自前一个例子的`dict`
 
-在前面的例子中, 我们从依赖项 ("可依赖对象") 中返回了一个 `dict`:
+在前面的例子中，我们从依赖项 ("可依赖对象") 中返回了一个 `dict`:
 
 ```python
 from typing import Annotated
@@ -61,7 +61,7 @@ async def read_users(commons: Annotated[dict, Depends(common_parameters)]):
 
 但是后面我们在路径操作函数的参数 `commons` 中得到了一个 `dict`。
 
-我们知道编辑器不能为 `dict` 提供很多支持(比如补全)，因为编辑器不知道 `dict` 的键和值类型。
+我们知道编辑器不能为 `dict` 提供很多支持（比如补全），因为编辑器不知道 `dict` 的键和值类型。
 
 对此，我们可以做的更好...
 
@@ -69,13 +69,13 @@ async def read_users(commons: Annotated[dict, Depends(common_parameters)]):
 
 到目前为止，你看到的依赖项都被声明为函数。
 
-但这并不是声明依赖项的唯一方法(尽管它可能是更常见的方法)。
+但这并不是声明依赖项的唯一方法（尽管它可能是更常见的方法）。
 
 关键因素是依赖项应该是 "可调用对象"。
 
 Python 中的 "**可调用对象**" 是指任何 Python 可以像函数一样 "调用" 的对象。
 
-所以，如果你有一个对象 `something` (可能*不是*一个函数)，你可以 "调用" 它(执行它)，就像：
+所以，如果你有一个对象 `something` (可能*不是*一个函数)，你可以 "调用" 它（执行它），就像：
 
 ```text
 something()
@@ -93,7 +93,7 @@ something(some_argument, some_keyword_argument="foo")
 
 你可能会注意到，要创建一个 Python 类的实例，你可以使用相同的语法。
 
-举个例子:
+举个例子：
 
 ```python
 class Cat:
@@ -103,9 +103,9 @@ class Cat:
 fluffy = Cat(name="Mr Fluffy")
 ```
 
-在这个例子中, `fluffy` 是一个 `Cat` 类的实例。
+在这个例子中，`fluffy` 是一个 `Cat` 类的实例。
 
-为了创建 `fluffy`，你调用了 `Cat` 。
+为了创建 `fluffy`，你调用了 `Cat`。
 
 所以，Python 类也是 **可调用对象**。
 
@@ -265,7 +265,7 @@ FastAPI 将从依赖项中提取声明的参数，这才是 FastAPI 实际调用
 
 ---
 
-在本例中，第一个 `CommonQueryParams` ：
+在本例中，第一个 `CommonQueryParams`：
 
 **Python**
 
@@ -285,7 +285,7 @@ commons: CommonQueryParams ...
 
 ...对于 **FastAPI** 没有任何特殊的意义。FastAPI 不会使用它进行数据转换、验证等 (因为对于这，它使用 `Depends(CommonQueryParams)`)。
 
-你实际上可以只这样编写:
+你实际上可以只这样编写：
 
 **Python**
 
@@ -303,7 +303,7 @@ commons: Annotated[Any, Depends(CommonQueryParams)]
 commons = Depends(CommonQueryParams)
 ```
 
-...就像:
+...就像：
 
 ```python
 from typing import Annotated, Any
@@ -330,7 +330,7 @@ async def read_items(commons: Annotated[Any, Depends(CommonQueryParams)]):
     return response
 ```
 
-但是声明类型是被鼓励的，因为那样你的编辑器就会知道将传递什么作为参数 `commons` ，然后它可以帮助你完成代码，类型检查，等等：
+但是声明类型是被鼓励的，因为那样你的编辑器就会知道将传递什么作为参数 `commons`，然后它可以帮助你完成代码，类型检查，等等：
 
 ![编辑器：commons.skip 的类型提示](/post-images/fastapi-official/29-dependencies-classes-as-dependencies-image02.png)
 
@@ -376,7 +376,7 @@ commons: Annotated[CommonQueryParams, Depends(CommonQueryParams)]
 commons: CommonQueryParams = Depends(CommonQueryParams)
 ```
 
-...而是这样写:
+...而是这样写：
 
 **Python**
 

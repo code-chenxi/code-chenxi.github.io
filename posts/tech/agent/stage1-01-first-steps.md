@@ -452,7 +452,7 @@ def root():
 
 > **注意**
 >
-> 如果你不知道两者的区别，请查阅 [并发: *赶时间吗？*](https://fastapi.tiangolo.com/zh/async/#in-a-hurry)。
+> 如果你不知道两者的区别，请查阅 [并发： *赶时间吗？*](https://fastapi.tiangolo.com/zh/async/#in-a-hurry)。
 
 ### 步骤 5：返回内容
 

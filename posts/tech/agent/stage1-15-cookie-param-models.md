@@ -40,11 +40,11 @@ summary: "官方链接：https://fastapi.tiangolo.com/tutorial/cookie-param-mode
 
 > **提示**
 >
-> 此技术同样适用于 `Query` 、 `Cookie` 和 `Header` 。😎
+> 此技术同样适用于 `Query`、`Cookie` 和 `Header`。😎
 
 ## 带有 Pydantic 模型的 Cookie
 
-在 **Pydantic** 模型中声明所需的 **cookie** 参数，然后将参数声明为 `Cookie` ：
+在 **Pydantic** 模型中声明所需的 **cookie** 参数，然后将参数声明为 `Cookie`：
 
 ```python
 from typing import Annotated
@@ -86,7 +86,7 @@ async def read_items(cookies: Annotated[Cookies, Cookie()]):
 
 你的 API 现在可以控制自己的 <dfn title="只是个玩笑，别当真。和 cookie 同意无关，不过连 API 现在都能拒绝可怜的 cookie，挺好玩的。来，吃块小饼干吧。🍪">cookie 同意</dfn>。🤪🍪
 
-你可以使用 Pydantic 的模型配置来禁止（ `forbid` ）任何额外（ `extra` ）字段：
+你可以使用 Pydantic 的模型配置来禁止（`forbid`）任何额外（`extra`）字段：
 
 ```python
 from typing import Annotated
