@@ -2,6 +2,7 @@ import { marked } from 'marked'
 import hljs from 'highlight.js/lib/common'
 import katex from 'katex'
 import { siteConfig } from './site-config.js'
+import { autoAnnotHtml } from './code-annot.js'
 
 // 构建时把 posts/ 下所有 .md 打进包里
 // posts/ 按分类分子目录（tech/life/vehicle），递归读取，排除模板
@@ -122,6 +123,12 @@ function renderTerminal(text, lang = 'console') {
     `<pre class="term-pre"><code>${rows.join('\n')}</code></pre>` +
     `${fastButton}</div>`
 }
+// Python blocks immediately followed by a hand-written code-annot
+// diagram in the markdown: wrapAnnot pre-scans and records them
+// (text -> remaining count) so renderer.code skips auto generation
+// for exactly those occurrences and never duplicates the diagram.
+let handwrittenAnnotBlocks = new Map()
+const annotBlockKey = (text) => text.replace(/\n+$/, '')
 renderer.code = ({ text, lang }) => {
   const normalizedLang = (lang || '').toLowerCase()
   if (SHELL_LANGS.has(normalizedLang)) return renderTerminal(text, normalizedLang)
@@ -129,9 +136,21 @@ renderer.code = ({ text, lang }) => {
   const highlighted = hljs.highlight(text, { language }).value
   const lines = highlighted.split('\n').map((l) => `<span class="code-line">${l || ' '}</span>`).join('')
   const raw = encodeURIComponent(text)
-  return `<div class="code-block"><div class="code-block__head"><span class="mac-dots"><i></i><i></i><i></i></span><span class="code-block__lang">${language}</span>` +
+  const block = `<div class="code-block"><div class="code-block__head"><span class="mac-dots"><i></i><i></i><i></i></span><span class="code-block__lang">${language}</span>` +
     `<button class="code-copy" data-code="${raw}">复制</button></div>` +
     `<pre><code class="hljs language-${language}">${lines}</code></pre></div>`
+  // Auto annotation diagram under multiline Python blocks (mirror of
+  // the workbench renderer): skipped inside content tabs and when a
+  // hand-written diagram already follows the block.
+  if (inContentTab || !['python', 'py'].includes(normalizedLang)) return block
+  const key = annotBlockKey(text)
+  const handwritten = handwrittenAnnotBlocks.get(key) || 0
+  if (handwritten > 0) {
+    handwrittenAnnotBlocks.set(key, handwritten - 1)
+    return block
+  }
+  const annot = autoAnnotHtml(text, normalizedLang)
+  return annot ? block + annotCard(annot) : block
 }
 // 图片：居中 + 图下标题（alt），点击放大由 PostView 的 lightbox 处理
 const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -246,7 +265,43 @@ function splitLegend(block) {
 
 // 标注图：窗口卡片（三色点表头），图名称在右上角，图下不写名称；
 // 图片图注仍在图下（renderer.image 处理）
+// Top-right card name is always 标注图 -- never the section heading
+// (e.g. 本节目标) or the document title. Legend folds outside/below.
+function annotCard(block) {
+  const [diagram, folded] = splitLegend(block)
+  return '<div class="annot-card"><div class="annot-head">' +
+    '<span class="mac-dots"><i></i><i></i><i></i></span>' +
+    `<span class="annot-name">${escapeHtml('标注图')}</span></div>` +
+    `<div class="annot-body">${diagram}</div></div>` + folded
+}
+
 function wrapAnnot(body, docTitle) {
+  // Pre-scan: record Python fences immediately followed by a
+  // hand-written code-annot diagram so renderer.code does not
+  // auto-generate a second one for those occurrences.
+  handwrittenAnnotBlocks = new Map()
+  {
+    const scan = body.split('\n')
+    for (let i = 0; i < scan.length; i++) {
+      const open = scan[i].trim().match(/^```(\S*)$/)
+      if (!open) continue
+      const buf = []
+      let j = i + 1
+      while (j < scan.length && !scan[j].trim().startsWith('```')) {
+        buf.push(scan[j]); j++
+      }
+      let k = j + 1
+      while (k < scan.length && !scan[k].trim()) k++
+      if (['python', 'py'].includes(open[1].toLowerCase()) &&
+          k < scan.length &&
+          scan[k].trim().startsWith('<div class="code-annot"')) {
+        const key = annotBlockKey(buf.join('\n'))
+        handwrittenAnnotBlocks.set(
+          key, (handwrittenAnnotBlocks.get(key) || 0) + 1)
+      }
+      i = j
+    }
+  }
   const lines = body.split('\n')
   const out = []
   let lastHeading = ''
@@ -285,14 +340,7 @@ function wrapAnnot(body, docTitle) {
             `$1${escapeHtml(name)}$2`)
           out.push(block)
         } else {
-          // Top-right card name is always 标注图 -- never the
-          // section heading (e.g. 本节目标) or the document title.
-          const name = '标注图'
-          const [diagram, folded] = splitLegend(block)
-          out.push('<div class="annot-card"><div class="annot-head">' +
-            '<span class="mac-dots"><i></i><i></i><i></i></span>' +
-            `<span class="annot-name">${escapeHtml(name)}</span></div>` +
-            `<div class="annot-body">${diagram}</div></div>` + folded)
+          out.push(annotCard(block))
         }
         continue
       }
