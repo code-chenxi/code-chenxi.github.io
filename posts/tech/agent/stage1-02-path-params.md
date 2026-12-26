@@ -82,7 +82,7 @@ async def read_item(item_id: int):
 
 > **提示**
 >
-> 注意，函数接收并返回的值是 `3`（ `int`），不是 `"3"`（`str`）。
+> 注意，函数接收并返回的值是 `3`（`int`），不是 `"3"`（`str`）。
 >
 > **FastAPI** 通过类型声明自动进行请求的<dfn title="将来自 HTTP 请求中的字符串转换为 Python 数据类型">“解析”</dfn>。
 
@@ -156,7 +156,7 @@ async def read_item(item_id: int):
 
 然后还要使用 `/users/{user_id}`，通过用户 ID 获取指定用户的数据。
 
-由于*路径操作*是按顺序依次运行的，因此，一定要在 `/users/{user_id}` 之前声明 `/users/me` ：
+由于*路径操作*是按顺序依次运行的，因此，一定要在 `/users/{user_id}` 之前声明 `/users/me`：
 
 ```python
 from fastapi import FastAPI

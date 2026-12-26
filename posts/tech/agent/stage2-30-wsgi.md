@@ -23,7 +23,7 @@ summary: "官方：https://fastapi.tiangolo.com/advanced/wsgi/"
 
 您可以挂载 WSGI 应用，正如您在 [子应用 - 挂载](https://fastapi.tiangolo.com/zh/advanced/sub-applications/)、[在代理之后](https://fastapi.tiangolo.com/zh/advanced/behind-a-proxy/) 中所看到的那样。
 
-为此, 您可以使用 `WSGIMiddleware` 来包装你的 WSGI 应用，如：Flask，Django，等等。
+为此，您可以使用 `WSGIMiddleware` 来包装你的 WSGI 应用，如：Flask，Django，等等。
 
 ## 使用 `WSGIMiddleware` { #using-wsgimiddleware }
 

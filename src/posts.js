@@ -3,6 +3,7 @@ import hljs from 'highlight.js/lib/common'
 import katex from 'katex'
 import { siteConfig } from './site-config.js'
 import { autoAnnotHtml } from './code-annot.js'
+import { fixMarkdown } from './md-fix.js'
 
 // 构建时把 posts/ 下所有 .md 打进包里
 // posts/ 按分类分子目录（tech/life/vehicle），递归读取，排除模板
@@ -170,10 +171,12 @@ renderer.table = function ({ header, rows }) {
     `<tbody>${rows.map((r) => `<tr>${r.map(cell).join('')}</tr>`).join('')}</tbody></table></div>\n`
 }
 let headingSeq = 0
-renderer.heading = ({ tokens, depth }) => {
-  const text = tokens.map((t) => t.text || '').join('')
+renderer.heading = function ({ tokens, depth }) {
+  // Inline markup in headings (**FastAPI**, `code`, links, dfn/abbr)
+  // renders as markup, not flattened text. The { #anchor } suffix is
+  // stripped earlier by fixMarkdown.
   const id = 'h-' + (++headingSeq)
-  return `<h${depth} id="${id}">${text}</h${depth}>\n`
+  return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`
 }
 renderer.blockquote = function ({ tokens }) {
   // Official admonitions arrive as 提示：提示; keep one label.
@@ -196,7 +199,7 @@ function extractToc(body) {
     if (!m) continue
     seq++
     if (m[1].length >= 2 && m[1].length <= 5) {
-      toc.push({ id: 'h-' + seq, level: m[1].length, text: m[2].replace(/<\/?(?:dfn|abbr)[^>]*>/g, '').replace(/[*`]/g, '').trim() })
+      toc.push({ id: 'h-' + seq, level: m[1].length, text: m[2].replace(/\s*\{\s*#[\w-]+\s*\}\s*$/, '').replace(/<\/?(?:dfn|abbr)[^>]*>/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').trim() })
     }
   }
   return toc
@@ -488,7 +491,7 @@ export const posts = Object.entries(files)
       get html() {
         headingSeq = 0
         const stash = []
-        const md = extractTabs(renderMath(wrapAnnot(dfnTips(body), meta.title || fileSlug)), stash)
+        const md = extractTabs(renderMath(wrapAnnot(dfnTips(fixMarkdown(body)), meta.title || fileSlug)), stash)
         return wrapGoals(restoreTabs(marked.parse(md), stash))
       },
       toc: extractToc(body),

@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { join, basename } from 'node:path'
 import { marked } from 'marked'
+import { fixMarkdown } from '../src/md-fix.js'
 
 const SITE = 'https://code-chenxi.github.io'
 const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -60,7 +61,8 @@ function flattenTabs(body) {
     if (!m) { out.push(lines[i]); i++; continue }
     const [, prefix, indentStr, title] = m
     const indent = indentStr.length
-    out.push(`${prefix}${indentStr}**${title}**`)
+    out.push(`${prefix}${indentStr}<strong>${esc(title)}</strong>`)
+    out.push(prefix.trimEnd())
     i++
     while (i < lines.length) {
       const rest = stripPrefix(lines[i], prefix)
@@ -99,7 +101,11 @@ for (const post of posts) {
 <a class="back" href="${SITE}/#/post/${post.slug}">← 在博客里打开（完整版）</a>
 <h1>${esc(post.title)}</h1>
 <p class="meta">${esc(post.date)}${post.category ? ' · ' + esc(post.category) : ''} · 林晨曦的部落阁</p>
-${marked.parse(flattenTabs(post.body).replace(/^> <div class="(?:termy|screenshot)">\s*$/gm, '>').replace(/^> <\/div>\s*$/gm, '>').replace(/<div class="(?:termy|screenshot)">\s*\n([\s\S]*?)\n\s*<\/div>/g, '$1').replace(/<(dfn|abbr)\s+title="([^"]*)">/g, (_, tag, tip) => `<${tag} class="dfn-tip" tabindex="0" data-tip="${esc(tip)}">`))}
+${marked.parse(flattenTabs(fixMarkdown(post.body)).replace(/^> <div class="(?:termy|screenshot)">\s*$/gm, '>').replace(/^> <\/div>\s*$/gm, '>').replace(/<div class="(?:termy|screenshot)">\s*\n([\s\S]*?)\n\s*<\/div>/g, '$1').replace(/<(dfn|abbr)\s+title="([^"]*)">/g, (_, tag, tip) => `<${tag} class="dfn-tip" tabindex="0" data-tip="${esc(tip)}">`))
+  // Same admonition cleanup as the SPA blockquote renderer:
+  // 提示：提示 collapses to one label, 注意/警告/危险 get warn tint.
+  .replace(/<strong>(提示|注意|警告|危险)：\1<\/strong>/g, '<strong>$1</strong>')
+  .replace(/<blockquote>(\s*<p><strong>(?:注意|警告|危险))/g, '<blockquote class="quote-warn">$1')}
 <p><a href="${SITE}/">林晨曦的部落阁首页</a></p>
 </body>
 </html>

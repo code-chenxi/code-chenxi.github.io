@@ -22,7 +22,7 @@ summary: "安全方案本质是特殊依赖：APIKey、HTTPBearer、OAuth2 各�
 
 ## 附加特性 { #additional-features }
 
-除 [教程 - 用户指南: 安全性](https://fastapi.tiangolo.com/zh/tutorial/security/index/) 中涵盖的功能之外，还有一些额外的功能来处理安全性。
+除 [教程 - 用户指南：安全性](https://fastapi.tiangolo.com/zh/tutorial/security/index/) 中涵盖的功能之外，还有一些额外的功能来处理安全性。
 
 > **提示：提示**
 >
@@ -33,6 +33,6 @@ summary: "安全方案本质是特殊依赖：APIKey、HTTPBearer、OAuth2 各�
 
 ## 先阅读教程 { #read-the-tutorial-first }
 
-接下来的部分假设你已经阅读了主要的 [教程 - 用户指南: 安全性](https://fastapi.tiangolo.com/zh/tutorial/security/index/)。
+接下来的部分假设你已经阅读了主要的 [教程 - 用户指南：安全性](https://fastapi.tiangolo.com/zh/tutorial/security/index/)。
 
 它们都基于相同的概念，但支持一些额外的功能。
