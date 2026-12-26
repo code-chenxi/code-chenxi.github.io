@@ -399,8 +399,8 @@ function analyze(code) {
 
     if (/^raise\s+HTTPException/.test(s)) {
       const kw = kwargs(s)
-      code = kw.status_code || '错误码'
-      const explain = `主动中断请求并返回 ${code} 错误，` +
+      const status = kw.status_code || '错误码'
+      const explain = `主动中断请求并返回 ${status} 错误，` +
         '`detail` 会出现在响应 JSON 里；后面的代码不再执行'
       add('raise', 80, balanced(s, s.indexOf('HTTPException')), explain)
       continue
