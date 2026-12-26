@@ -165,6 +165,19 @@ same specification as `code-chenxi/agent-starter`'s `docs/WORKFLOW.md`:
   obvious high-contrast colors. The top-right name is always
   「标注图」 — never the section heading (e.g. 「本节目标」) or the
   document title.
+- Multiline Python code blocks get an annotation diagram and legend
+  generated automatically by the renderer (`src/code-annot.js`),
+  not hand-written per block: only when the block has at least two
+  recognisable constructs and at least one core construct (route,
+  model class, dependency, parameter marker, ...). Console/JSON/
+  text blocks, directory trees, pure import lists, one-line
+  fragments, blocks inside content tabs, and blocks already
+  followed by a hand-written diagram are skipped. Long blocks
+  excerpt key lines only (`⋯` separators), the legend has at most
+  five entries, and only the fragment itself is boxed. This mirrors
+  the workbench module `app/workbench/code_annot.py` in
+  agent-starter — same judgement, wording, colors and structure;
+  keep the two in sync.
 
 ### Quote blocks
 
