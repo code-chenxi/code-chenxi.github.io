@@ -431,7 +431,7 @@ UserInDB(
 
 `token` 端点的响应必须是 JSON 对象。
 
-响应返回的内容应该包含 `token_type`。本例中用的是**Bearer**Token，因此， Token 类型应为**`bearer`**。
+响应返回的内容应该包含 `token_type`。本例中用的是**Bearer**Token，因此，Token 类型应为**`bearer`**。
 
 返回内容还应包含 `access_token` 字段，它是包含权限 Token 的字符串。
 

@@ -41,7 +41,7 @@ summary: "FastAPI(...) 的参数决定 OpenAPI 文档的门面：标题、描述
 | 参数 | 类型 | 描述 |
 | --- | --- | --- |
 | `title` | `str` | API 的标题。 |
-| `summary` | `str` | API 的简短摘要。 自 OpenAPI 3.1.0、FastAPI 0.99.0 起可用。 |
+| `summary` | `str` | API 的简短摘要。自 OpenAPI 3.1.0、FastAPI 0.99.0 起可用。 |
 | `description` | `str` | API 的简短描述。可以使用 Markdown。 |
 | `version` | `str` | API 的版本。这是你自己的应用程序的版本，而不是 OpenAPI 的版本。例如 `2.5.0`。 |
 | `terms_of_service` | `str` | API 服务条款的 URL。如果提供，则必须是 URL。 |

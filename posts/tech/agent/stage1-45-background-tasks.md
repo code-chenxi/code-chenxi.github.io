@@ -115,13 +115,13 @@ async def send_notification(email: str, background_tasks: BackgroundTasks):
 
 `.add_task()` 接收以下参数：
 
-- 在后台运行的任务函数(`write_notification`)。
-- 应按顺序传递给任务函数的任意参数序列(`email`)。
-- 应传递给任务函数的任意关键字参数(`message="some notification"`)。
+- 在后台运行的任务函数（`write_notification`）。
+- 应按顺序传递给任务函数的任意参数序列（`email`）。
+- 应传递给任务函数的任意关键字参数（`message="some notification"`）。
 
 ## 依赖注入
 
-使用 `BackgroundTasks` 也适用于依赖注入系统，你可以在多个级别声明 `BackgroundTasks` 类型的参数：在 *路径操作函数* 里，在依赖中(可依赖)，在子依赖中，等等。
+使用 `BackgroundTasks` 也适用于依赖注入系统，你可以在多个级别声明 `BackgroundTasks` 类型的参数：在 *路径操作函数* 里，在依赖中（可依赖），在子依赖中，等等。
 
 **FastAPI** 知道在每种情况下该做什么以及如何复用同一对象，因此所有后台任务被合并在一起并且随后在后台运行：
 
@@ -163,7 +163,7 @@ async def send_notification(
 
 它被直接导入/包含到FastAPI以便你可以从 `fastapi` 导入，并避免意外从 `starlette.background` 导入备用的 `BackgroundTask` (后面没有 `s`)。
 
-通过仅使用 `BackgroundTasks` (而不是 `BackgroundTask`)，使得能将它作为 *路径操作函数* 的参数 ，并让**FastAPI**为你处理其余部分, 就像直接使用 `Request` 对象。
+通过仅使用 `BackgroundTasks` (而不是 `BackgroundTask`)，使得能将它作为 *路径操作函数* 的参数，并让**FastAPI**为你处理其余部分，就像直接使用 `Request` 对象。
 
 在FastAPI中仍然可以单独使用 `BackgroundTask`，但你必须在代码中创建对象，并返回包含它的Starlette `Response`。
 

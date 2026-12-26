@@ -46,7 +46,7 @@ maybe: str | None = None
 | `dict[str, int]` | 键字符串、值整数的字典 |
 | `tuple[int, str]` | 固定位置的元组 |
 | `set[str]` | 字符串集合 |
-| `str \| None` | 字符串或 None |
+| <code>str &#124; None</code> | 字符串或 None |
 | `object` | 任意类型（比 Any 更严格） |
 | `Any` | 任意类型，不检查（少用） |
 
