@@ -154,6 +154,51 @@ renderer.code = ({ text, lang }) => {
   return annot ? block + annotCard(annot) : block
 }
 // 图片：居中 + 图下标题（alt），点击放大由 PostView 的 lightbox 处理
+const DARK_ANNOT_IMAGES = new Set([
+  '01-first-steps-uv-version.png',
+  '02-skills-0-independent.png',
+  '02-skills-1-select.png',
+  '02-skills-2-target.png',
+  '02-skills-3-copy-tool.png',
+  '02-skills-4-done.png',
+  '02-skills-6-copy.png',
+  '03-vscode-breakpoint.png',
+  '03-vscode-python-sidebar.png',
+  '03-vscode-quick-fix.png',
+  '03-vscode-run-button.png',
+  '03-vscode-ui-tour.png',
+  '04-body-image03.png',
+  '04-body-image04.png',
+  '04-body-image05.png',
+  '10-body-nested-models-image01.png',
+  '19-response-status-code-image02.png',
+  '22-opentelemetry-official-image01.png',
+  '29-dependencies-classes-as-dependencies-image02.png',
+  '31-generate-clients-official-image02.png',
+  '31-generate-clients-official-image03.png',
+  '31-generate-clients-official-image04.png',
+  '31-generate-clients-official-image05.png',
+  '31-generate-clients-official-image06.png',
+  '31-generate-clients-official-image07.png',
+  '31-generate-clients-official-image08.png',
+  '37-security-simple-oauth2-image05.png',
+  '50-debugging-image01.png',
+  'ref-02-fastapi-windows-02-fastapi-01-选择技能.png',
+  'ref-02-fastapi-windows-02-fastapi-02-选择安装位置.png',
+  'ref-02-fastapi-windows-02-fastapi-03-符号链接权限报错.png',
+  'ref-02-fastapi-windows-02-fastapi-04-工具技能复制完成.png',
+  'ref-03-vscode-python-03-vscode-01-Python扩展列表.png',
+  'ref-03-vscode-python-03-vscode-02-ai-lab项目与main代码.png',
+  'ref-04-fastapi-entrypoint-04-entrypoint-01-应用入口说明.png',
+  'ref-05-fastapicloud-ai-lab-05-cloud-01-登录与选择团队.png',
+  'ref-05-fastapicloud-ai-lab-05-cloud-02-确认创建应用.png',
+  'ref-05-fastapicloud-ai-lab-05-cloud-03-输入应用名称.png',
+  'ref-05-fastapicloud-ai-lab-05-cloud-04-选择项目目录.png',
+  'ref-05-fastapicloud-ai-lab-05-cloud-05-部署前确认.png',
+  'ref-05-fastapicloud-ai-lab-05-cloud-06-构建与部署完成.png',
+  'ref-05-fastapicloud-ai-lab-05-cloud-07-控制台Live状态.png',
+  'ref-10-fastapi-guides-02-firststeps-01-启动开发服务器.png',
+])
 const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 renderer.image = ({ href, title, text }) => {
   const caption = (text || '').trim()
@@ -161,7 +206,14 @@ renderer.image = ({ href, title, text }) => {
   if (/-icon\.svg($|\?)/.test(href || '')) {
     return `<img class="inline-icon" src="${escapeHtml(href)}" alt="${escapeHtml(caption)}" loading="lazy" decoding="async" />`
   }
-  return `<figure class="md-figure"><img src="${escapeHtml(href)}" alt="${escapeHtml(caption)}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy" decoding="async" />` +
+  // Dark annotated PNGs ship a generated -light sibling: light mode
+  // shows it, dark mode keeps the original (CSS toggles by theme).
+  const base = (href || '').split('/').pop()
+  const img = DARK_ANNOT_IMAGES.has(base)
+    ? `<img class="annot-img-light" src="${escapeHtml(href.replace(/\.png$/, '-light.png'))}" alt="${escapeHtml(caption)}" loading="lazy" decoding="async" />` +
+      `<img class="annot-img-dark" src="${escapeHtml(href)}" alt="${escapeHtml(caption)}" loading="lazy" decoding="async" />`
+    : `<img src="${escapeHtml(href)}" alt="${escapeHtml(caption)}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy" decoding="async" />`
+  return `<figure class="md-figure">${img}` +
     (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : '') + `</figure>`
 }
 // 表格：上方不加标题行，表头本身说明列义
