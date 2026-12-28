@@ -1,6 +1,6 @@
 // 构建时静态预渲染：每篇文章生成真实 HTML 页（爬虫可读），并生成 sitemap.xml
 // 输出到 public/p/<slug>.html 与 public/sitemap.xml（均 gitignore，构建时生成）
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs'
 import { join, basename } from 'node:path'
 import { marked } from 'marked'
 import { fixMarkdown } from '../src/md-fix.js'
@@ -95,13 +95,13 @@ for (const post of posts) {
 <meta property="og:title" content="${esc(post.displayTitle)}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
-<style>body{max-width:780px;margin:0 auto;padding:32px 20px 64px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;color:#1f2430}h1{line-height:1.35}.meta{color:#7a8194;font-size:14px;margin-bottom:24px}a{color:#5b6cff}pre{background:#14161f;color:#e6e8f2;padding:16px;border-radius:12px;overflow:auto}code{font-family:ui-monospace,Menlo,Consolas,monospace}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #d8dce8;padding:6px 10px}blockquote{margin:1em 0;padding:10px 16px;background:#eef0ff;border-left:4px solid #5b6cff;border-radius:8px;color:#4a5164}blockquote.quote-warn{background:#fdecec;border-left:3px solid #dc2626;color:#1f2430}.dfn-tip{position:relative;font-style:normal;cursor:help;text-decoration:underline dotted #5b6cff 1.5px;text-underline-offset:4px}.dfn-tip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,2px);width:max-content;max-width:min(320px,80vw);white-space:normal;background:#1f2430;color:#fff;font-size:12.5px;line-height:1.55;padding:7px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:30}.dfn-tip:hover::after,.dfn-tip:focus-visible::after{opacity:1;transform:translate(-50%,0)}.back{display:inline-block;margin-bottom:20px}</style>
+<style>body{max-width:780px;margin:0 auto;padding:32px 20px 64px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;color:#1f2430}h1{line-height:1.35}.meta{color:#7a8194;font-size:14px;margin-bottom:24px}a{color:#5b6cff}pre{background:#f7f7fb;color:#24292e;border:1px solid #ddd8f2;padding:16px;border-radius:12px;overflow:auto}code{font-family:ui-monospace,Menlo,Consolas,monospace}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #d8dce8;padding:6px 10px}blockquote{margin:1em 0;padding:10px 16px;background:#eef0ff;border-left:4px solid #5b6cff;border-radius:8px;color:#4a5164}blockquote.quote-warn{background:#fdecec;border-left:3px solid #dc2626;color:#1f2430}.dfn-tip{position:relative;font-style:normal;cursor:help;text-decoration:underline dotted #5b6cff 1.5px;text-underline-offset:4px}.dfn-tip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,2px);width:max-content;max-width:min(320px,80vw);white-space:normal;background:#1f2430;color:#fff;font-size:12.5px;line-height:1.55;padding:7px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:30}.dfn-tip:hover::after,.dfn-tip:focus-visible::after{opacity:1;transform:translate(-50%,0)}.back{display:inline-block;margin-bottom:20px}</style>
 </head>
 <body>
 <a class="back" href="${SITE}/#/post/${post.slug}">← 在博客里打开（完整版）</a>
 <h1>${esc(post.title)}</h1>
 <p class="meta">${esc(post.date)}${post.category ? ' · ' + esc(post.category) : ''} · 林晨曦的部落阁</p>
-${marked.parse(flattenTabs(fixMarkdown(post.body)).replace(/^> <div class="(?:termy|screenshot)">\s*$/gm, '>').replace(/^> <\/div>\s*$/gm, '>').replace(/<div class="(?:termy|screenshot)">\s*\n([\s\S]*?)\n\s*<\/div>/g, '$1').replace(/<(dfn|abbr)\s+title="([^"]*)">/g, (_, tag, tip) => `<${tag} class="dfn-tip" tabindex="0" data-tip="${esc(tip)}">`))
+${marked.parse(flattenTabs(fixMarkdown(post.body.replace(/(\/post-images\/[^\s)]+?)\.png/g, (m, stem) => existsSync(`public${stem}-light.png`) ? `${stem}-light.png` : m))).replace(/^> <div class="(?:termy|screenshot)">\s*$/gm, '>').replace(/^> <\/div>\s*$/gm, '>').replace(/<div class="(?:termy|screenshot)">\s*\n([\s\S]*?)\n\s*<\/div>/g, '$1').replace(/<(dfn|abbr)\s+title="([^"]*)">/g, (_, tag, tip) => `<${tag} class="dfn-tip" tabindex="0" data-tip="${esc(tip)}">`))
   // Same admonition cleanup as the SPA blockquote renderer:
   // 提示：提示 collapses to one label, 注意/警告/危险 get warn tint.
   .replace(/<strong>(提示|注意|警告|危险)：\1<\/strong>/g, '<strong>$1</strong>')
