@@ -735,7 +735,7 @@ body { -webkit-tap-highlight-color: transparent; }
   .section-head__more { min-height: 44px; align-items: center; }
 }
 
-/* 深色标注 PNG 双版：浅色显示生成浅版，深色保留原图 */
+/* 深色标注 PNG 双版：浅色近白底，深色透明边距（无白框） */
 .md-body .annot-img-dark { display: none; }
 [data-theme='dark'] .md-body .annot-img-light { display: none; }
 [data-theme='dark'] .md-body .annot-img-dark { display: block; }
