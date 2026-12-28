@@ -206,12 +206,13 @@ renderer.image = ({ href, title, text }) => {
   if (/-icon\.svg($|\?)/.test(href || '')) {
     return `<img class="inline-icon" src="${escapeHtml(href)}" alt="${escapeHtml(caption)}" loading="lazy" decoding="async" />`
   }
-  // Dark annotated PNGs ship a generated -light sibling: light mode
-  // shows it, dark mode keeps the original (CSS toggles by theme).
+  // Dark annotated PNGs ship generated -light/-dark siblings: light
+  // mode shows the near-white variant, dark mode the transparent-
+  // margin variant (no white frame; CSS toggles by theme).
   const base = (href || '').split('/').pop()
   const img = DARK_ANNOT_IMAGES.has(base)
     ? `<img class="annot-img-light" src="${escapeHtml(href.replace(/\.png$/, '-light.png'))}" alt="${escapeHtml(caption)}" loading="lazy" decoding="async" />` +
-      `<img class="annot-img-dark" src="${escapeHtml(href)}" alt="${escapeHtml(caption)}" loading="lazy" decoding="async" />`
+      `<img class="annot-img-dark" src="${escapeHtml(href.replace(/\.png$/, '-dark.png'))}" alt="${escapeHtml(caption)}" loading="lazy" decoding="async" />`
     : `<img src="${escapeHtml(href)}" alt="${escapeHtml(caption)}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy" decoding="async" />`
   return `<figure class="md-figure">${img}` +
     (caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : '') + `</figure>`
