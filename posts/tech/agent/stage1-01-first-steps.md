@@ -135,9 +135,9 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 
 **FastAPI** 使用定义 API 的 **OpenAPI** 标准将你的所有 API 转换成 "schema"。
 
-#### "schema"
+#### "Schema"
 
-"schema" 是对事物的一种定义或描述。它并非具体的实现代码，而只是抽象的描述。
+"Schema" 是对事物的一种定义或描述。它并非具体的实现代码，而只是抽象的描述。
 
 #### API "schema"
 
@@ -147,7 +147,7 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 
 #### 数据 "schema"
 
-"schema" 这个术语也可能指的是某些数据比如 JSON 的结构。
+"Schema" 这个术语也可能指的是某些数据比如 JSON 的结构。
 
 在这种情况下，它可以表示 JSON 的属性及其具有的数据类型，等等。
 
