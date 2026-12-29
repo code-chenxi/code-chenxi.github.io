@@ -24,4 +24,5 @@ summary: "第 1 周学习前置资料：2026-12-07 至 2026-12-09 在 Windows �
 | 08 | [Python 标准类型注解详解](https://github.com/code-chenxi/agent-starter/blob/main/docs/learning/reference/windows-fastapi-setup/08-Python标准类型注解详解.md) | 类型标注语法与用途 |
 | 09 | [Pydantic 数据校验详解](https://github.com/code-chenxi/agent-starter/blob/main/docs/learning/reference/windows-fastapi-setup/09-Pydantic数据校验详解.md) | 数据校验机制 |
 | 10 | [FastAPI 官方教程练习截图](https://github.com/code-chenxi/agent-starter/blob/main/docs/learning/reference/windows-fastapi-setup/10-FastAPI官方教程练习截图.md) | First Steps 与 Path Parameters 实操截图 |
+| 11 | [FastAPI 15 分钟入门视频总结](https://github.com/code-chenxi/agent-starter/blob/main/docs/learning/reference/fastapi-15min-video/README.md) | pixegami 视频完整总结与场景截图序列 |
 | 99 | [FastAPI 与 uv 日常命令速查](https://github.com/code-chenxi/agent-starter/blob/main/docs/learning/reference/windows-fastapi-setup/99-FastAPI与uv日常命令速查.md) | 常用命令清单 |

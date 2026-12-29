@@ -5,7 +5,7 @@ category: 参考资料
 tags: [FastAPI, Python, 参考]
 column: Python Agent 学习
 series: 参考资料
-seriesOrder: 11
+seriesOrder: 12
 slug: ref-99-fastapi-uv
 summary: "在 PowerShell 中执行："
 ---
